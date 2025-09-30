@@ -567,10 +567,10 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
           payload: {
             chatId: chatId,
             user: {
-              name: getCookie("username"),
-              email: getCookie("rocEmail"),
+              name: getCookie("username")|| "User",
+              email: getCookie("rocEmail")|| "user@gmail.com",
             },
-            userId: userId ? userId : getCookie("userId"),
+            userId: userId ? userId : getCookie("userId")??"123",
             startedAt: {
               $date: new Date().toISOString(),
             },

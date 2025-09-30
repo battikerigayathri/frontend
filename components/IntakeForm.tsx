@@ -25,7 +25,7 @@ const placeholders: Record<string, string> = {
       useCase: '',
       description: '',
       businessBenefit: '',
-      requestedBy:getCookie("rocEmail")
+      requestedBy:getCookie("rocEmail")??"user@gmail.com"
       ,
       businessStakeholder: '',
       sourceData: '',

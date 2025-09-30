@@ -201,9 +201,9 @@ const LandingPage = () => {
             ) : (
               <button
                 onClick={() => {
-                  deleteCookie("rocSid", {
-                    domain: ".resmed.com",
-                  });
+                  // deleteCookie("rocSid", {
+                  //   domain: ".resmed.com",
+                  // });
                   deleteCookie("res-ai-session");
                   toast.success("Logged Out!!");
                   window.location.reload();

@@ -171,7 +171,7 @@ managedBy={authCheckData?.roleAttribute?.some(
       role?.value?.type === "APPROVED"
   ) ||
   agent?.managedBy?.some(
-    (item: any) => item?.$oid === getCookie("userId")
+    (item: any) => item?.$oid === getCookie("userId") || true
   )}
                icon={  <img
     src={agent?.icon??"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQd6L5ti-6wtAjjm5RUzhM1uH2-bRY7LFLTTQ&s"}

@@ -148,7 +148,7 @@ useEffect(()=>{
 
         const submitValues = {
                 ...values,
-                createdBy: getCookie("userId"),
+                createdBy: getCookie("userId")??"123",
                 managedBy: managedByIds,
               };
       if (onSubmit) {

@@ -159,7 +159,7 @@ onSubmit: async (values: AgentFormValues) => {
     const submitValues = {
       ...values,
       roles: rolesArray,
-      createdBy: getCookie("userId"),
+      createdBy: getCookie("userId")??"123",
       managedBy: managedByIds,
     };
 

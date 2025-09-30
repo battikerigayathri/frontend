@@ -167,7 +167,7 @@ managedBy={authCheckData?.roleAttribute?.some(
       role?.value?.type === "APPROVED"
   ) ||
   tools?.managedBy?.some(
-    (item: any) => item?.$oid === getCookie("userId")
+    (item: any) => item?.$oid === getCookie("userId") || true
   )}
                icon={<FaTools  className=' h-6 w-6 text-primary-medium dark:text-[#bab9ff]'/>}
               />

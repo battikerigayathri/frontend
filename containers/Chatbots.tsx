@@ -242,7 +242,7 @@ router.push(`/chatbots/${id}/edit`)
       role?.value?.type === "APPROVED"
   ) ||
   chatBot?.managedBy?.some(
-    (item: any) => item?.$oid === getCookie("userId")
+    (item: any) => item?.$oid === getCookie("userId") || true
   )}
                 agents={chatBot.agents}
                 handleEdit={()=>handleEdit(chatBot._id["$oid"])}

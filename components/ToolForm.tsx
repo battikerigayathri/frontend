@@ -169,7 +169,7 @@ useEffect(()=>{
         const submitValues = {
             ...values,
             arguments: JSON.parse(values.arguments) ,
-            createdBy: getCookie("userId"),
+            createdBy: getCookie("userId") || "123",
             managedBy: managedByIds,
           };
       

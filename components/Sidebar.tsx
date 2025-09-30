@@ -390,7 +390,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-primary-dark dark:text-white">
-                  {name ? name : getCookie("username")}
+                  {name ? name : getCookie("username")?? "User"}
                 </p>
                 <p className="text-xs text-primary-dark/60 dark:text-gray-400">
                   {conversations.filter((conv) => conv.id !== "NEW").length}{" "}
