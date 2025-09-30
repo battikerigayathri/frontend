@@ -48,7 +48,7 @@ const StatusButton = ({ status, onAction }: {
       default:
         return {
           text: 'Request',
-          className: "inline-flex transform items-center cursor-pointer rounded-lg bg-[#7a58ff]  text-lg text-white transition-all duration-200 hover:scale-105 hover:bg-primary hover:shadow-lg hover:shadow-[#7a58ff]/25 focus:ring-4 focus:ring-[#bab9ff]/50 focus:outline-none",
+          className: "inline-flex transform items-center cursor-pointer rounded-lg bg-primary-medium  text-lg text-white transition-all duration-200 hover:scale-105 hover:bg-primary hover:shadow-lg hover:shadow-primary-medium/25 focus:ring-4 focus:ring-[#bab9ff]/50 focus:outline-none",
           // icon: <Download className="w-5 h-5 mr-1.5" />,
           isButton: true,
         };

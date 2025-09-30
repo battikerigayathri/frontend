@@ -108,7 +108,7 @@ export default function Home() {
     })();
   }, []);
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#bab9ff]/10 to-[#7a58ff]/20 py-8 dark:from-[#4800b6]/20 dark:to-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-[#bab9ff]/10 to-primary-medium/20 py-8 dark:from-primary-dark/20 dark:to-gray-900">
       <div className="mx-auto max-w-7xl px-6">
         <Puppy
           key={messages.length}
@@ -120,7 +120,7 @@ export default function Home() {
         <div className="mt-8 flex justify-center">
           <Link
             href="/"
-            className="inline-flex items-center rounded-lg bg-[#7a58ff] px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-[#4800b6] hover:shadow-[#7a58ff]/25"
+            className="inline-flex items-center rounded-lg bg-primary-medium px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-primary-dark hover:shadow-primary-medium/25"
           >
             <svg
               className="mr-2 h-5 w-5"

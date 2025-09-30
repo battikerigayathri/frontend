@@ -189,7 +189,7 @@
 
 /* Custom button animations */
 .btn-purple-primary {
-  @apply bg-[#7a58ff] text-white transition-all duration-200 hover:bg-[#4800b6];
+  @apply bg-primary-medium text-white transition-all duration-200 hover:bg-primary-dark;
 }
 
 .btn-purple-primary:hover {

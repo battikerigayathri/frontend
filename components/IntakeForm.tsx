@@ -64,15 +64,15 @@ const placeholders: Record<string, string> = {
   return (
     <div className="mx-auto max-w-5xl p-6">
       <div className="mb-8 text-center ">
-        <h1 className="text-3xl font-bold text-[#4800b6] " style={{fontFamily:"VastagoGroteskBold"}}>Intake Request Form</h1>
-        <p className="text-[#4800b6]/70 " style={{fontFamily:"PlusJakartaSans"}}>Please fill out the form to submit your request</p>
+        <h1 className="text-3xl font-bold text-primary-dark " style={{fontFamily:"VastagoGroteskBold"}}>Intake Request Form</h1>
+        <p className="text-primary-dark/70 " style={{fontFamily:"PlusJakartaSans"}}>Please fill out the form to submit your request</p>
       </div>
 
-      <div className="rounded-xl border border-[#bab9ff]/30 bg-white shadow-lg shadow-[#7a58ff]/10 dark:border-[#4800b6]/50 dark:bg-gray-800">
+      <div className="rounded-xl border border-[#bab9ff]/30 bg-white shadow-lg shadow-primary-medium/10 dark:border-primary-dark/50 dark:bg-gray-800">
         <form onSubmit={formik.handleSubmit} className="p-8 space-y-6">
           {['useCase', 'description', 'businessBenefit',"businessVertical", 'sourceData'].map((field) => (
             <div key={field}>
-              <label className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300 capitalize" style={{fontFamily:"VastagoGroteskSemiBold"}}>
+              <label className="block text-sm font-semibold text-primary-dark dark:text-gray-300 capitalize" style={{fontFamily:"VastagoGroteskSemiBold"}}>
                 {field == "description"?"Business Problem (Description)":field.replace(/([A-Z])/g, ' $1')} <span className="text-red-500">*</span>
               </label>
               <textarea
@@ -82,7 +82,7 @@ const placeholders: Record<string, string> = {
                 onBlur={formik.handleBlur}
                 value={formik.values[field]}
                 placeholder={placeholders[field]}
-                className="mt-1 w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-[#4800b6] focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:bg-gray-700 dark:text-white"
+                className="mt-1 w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:bg-gray-700 dark:text-white"
                 style={{fontFamily:"PlusJakartaSans"}}
               />
               {formik.touched[field] && formik.errors[field] && (
@@ -94,7 +94,7 @@ const placeholders: Record<string, string> = {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
   {['requestorName', 'requestedBy', 'businessStakeholderName', 'businessStakeholder'].map((field) => (
     <div key={field}>
-      <label className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300 capitalize" style={{fontFamily:"VastagoGroteskSemiBold"}}>
+      <label className="block text-sm font-semibold text-primary-dark dark:text-gray-300 capitalize" style={{fontFamily:"VastagoGroteskSemiBold"}}>
         {field.replace(/([A-Z])/g, ' $1')}  <span className="text-red-500">*</span>
       </label>
       <input
@@ -105,7 +105,7 @@ const placeholders: Record<string, string> = {
         value={formik.values[field]}
         placeholder={placeholders[field]}
         disabled={field == "requestedBy"}
-        className="mt-1 w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-[#4800b6] focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:bg-gray-700 dark:text-white"
+        className="mt-1 w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:bg-gray-700 dark:text-white"
         style={{fontFamily:"PlusJakartaSans"}}
       />
       {formik.touched[field] && formik.errors[field] && (
@@ -115,7 +115,7 @@ const placeholders: Record<string, string> = {
   ))}
 </div>
  <div key="targetUsers">
-      <label className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300 capitalize" style={{fontFamily:"VastagoGroteskSemiBold"}}>
+      <label className="block text-sm font-semibold text-primary-dark dark:text-gray-300 capitalize" style={{fontFamily:"VastagoGroteskSemiBold"}}>
         Target Users  <span className="text-red-500">*</span>
       </label>
        <textarea
@@ -125,7 +125,7 @@ const placeholders: Record<string, string> = {
                 onBlur={formik.handleBlur}
                 value={formik.values["targetUsers"]}
                 placeholder={placeholders["targetUsers"]}
-                className="mt-1 w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-[#4800b6] focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:bg-gray-700 dark:text-white"
+                className="mt-1 w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:bg-gray-700 dark:text-white"
                 style={{fontFamily:"PlusJakartaSans"}}
               />
       {formik.touched["targetUsers"] && formik.errors["targetUsers"] && (
@@ -133,7 +133,7 @@ const placeholders: Record<string, string> = {
       )}
     </div>
  <div key="timelineOrDeadline">
-      <label className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300 capitalize" style={{fontFamily:"VastagoGroteskSemiBold"}}>
+      <label className="block text-sm font-semibold text-primary-dark dark:text-gray-300 capitalize" style={{fontFamily:"VastagoGroteskSemiBold"}}>
         Timeline / Deadline  <span className="text-red-500">*</span>
       </label>
       <input
@@ -143,7 +143,7 @@ const placeholders: Record<string, string> = {
         onBlur={formik.handleBlur}
         value={formik.values["timelineOrDeadline"]}
         placeholder={placeholders["timelineOrDeadline"]}
-        className="mt-1 w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-[#4800b6] focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:bg-gray-700 dark:text-white"
+        className="mt-1 w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:bg-gray-700 dark:text-white"
         style={{fontFamily:"PlusJakartaSans"}}
       />
       {formik.touched["timelineOrDeadline"] && formik.errors["timelineOrDeadline"] && (
@@ -152,7 +152,7 @@ const placeholders: Record<string, string> = {
     </div>
 
           {/* <div>
-            <label className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300 mb-1" style={{fontFamily:"VastagoGroteskSemiBold"}}>
+            <label className="block text-sm font-semibold text-primary-dark dark:text-gray-300 mb-1" style={{fontFamily:"VastagoGroteskSemiBold"}}>
               Attachments
             </label>
             <div className="flex items-center space-x-4">
@@ -181,7 +181,7 @@ const placeholders: Record<string, string> = {
             <button
               type="submit"
               disabled={!formik.isValid || loading}
-              className="inline-flex items-center justify-center rounded-lg bg-[#7a58ff] px-6 py-3 text-sm font-medium text-white hover:bg-[#4800b6] focus:ring-2 focus:ring-[#bab9ff]/50"
+              className="inline-flex items-center justify-center rounded-lg bg-primary-medium px-6 py-3 text-sm font-medium text-white hover:bg-primary-dark focus:ring-2 focus:ring-[#bab9ff]/50"
               style={{fontFamily:"VastagoGroteskSemiBold"}}
             >
              {loading?"Loading..":"Submit Request"}

@@ -65,7 +65,7 @@ const StatusButton = ({ status, onAction }: {
       default:
         return {
           text: 'Request',
-          className: "inline-flex cursor-pointer transform items-center rounded-lg bg-[#7a58ff] p-2 text-lg text-white transition-all duration-200 hover:scale-105 hover:bg-primary hover:shadow-lg hover:shadow-[#7a58ff]/25 focus:ring-4 focus:ring-[#bab9ff]/50 focus:outline-none",
+          className: "inline-flex cursor-pointer transform items-center rounded-lg bg-primary-medium p-2 text-lg text-white transition-all duration-200 hover:scale-105 hover:bg-primary hover:shadow-lg hover:shadow-primary-medium/25 focus:ring-4 focus:ring-[#bab9ff]/50 focus:outline-none",
           icon: null,
           isButton: true,
         };

@@ -177,7 +177,7 @@ const LandingPage = () => {
           </div>
           <div className="flex items-center space-x-4">
             <button
-              className="box-a relative flex cursor-pointer items-center justify-center text-sm text-[#4800b6]"
+              className="box-a relative flex cursor-pointer items-center justify-center text-sm text-primary-dark"
               onClick={() => router.push("/intake-form")}
               style={{ fontFamily: "VastagoGroteskMedium", paddingRight: 20 }}
             >
@@ -288,7 +288,7 @@ const LandingPage = () => {
             ) && (
               <button
                 onClick={() => router.push("/agent/create")}
-                className="inline-flex items-center rounded-lg border-2 border-[#7a58ff] px-8 py-4 text-lg text-[#7a58ff] transition-all duration-200 hover:bg-[#7a58ff] hover:text-white hover:shadow-lg"
+                className="inline-flex items-center rounded-lg border-2 border-primary-medium px-8 py-4 text-lg text-primary-medium transition-all duration-200 hover:bg-primary-medium hover:text-white hover:shadow-lg"
                 style={{ fontFamily: "VastagoGroteskMedium" }}
               >
                 <svg
@@ -447,7 +447,7 @@ const LandingPage = () => {
                   {feature.title}
                 </h3>
                 <p
-                  className="text-[#4800b6]/70"
+                  className="text-primary-dark/70"
                   style={{ fontFamily: "PlusJakartaSans" }}
                 >
                   {feature.description}
@@ -461,7 +461,7 @@ const LandingPage = () => {
       {/* CTA Section */}
       {/* <section className="px-6 py-20">
         <div className="mx-auto max-w-4xl text-center">
-          <div className="rounded-3xl bg-gradient-to-r from-[#7a58ff] to-primary p-12 text-white">
+          <div className="rounded-3xl bg-gradient-to-r from-primary-medium to-primary p-12 text-white">
             <h2 className="mb-6 text-4xl font-bold">Ready to Get Started?</h2>
             <p className="mb-8 text-xl opacity-90">
               Join thousands of users who are already transforming their

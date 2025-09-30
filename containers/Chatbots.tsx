@@ -126,7 +126,7 @@ router.push(`/chatbots/${id}/edit`)
                   onClick={() => {
                     router.replace("/");
                   }}
-                  className="inline-flex items-center rounded-lg border border-[#7a58ff]/30 px-4 py-2 text-[#4800b6] transition-all duration-200 hover:border-[#7a58ff] hover:bg-[#7a58ff]/5"
+                  className="inline-flex items-center rounded-lg border border-primary-medium/30 px-4 py-2 text-primary-dark transition-all duration-200 hover:border-primary-medium hover:bg-primary-medium/5"
                 >
                   <svg
                     className="mr-2 h-4 w-4"
@@ -147,10 +147,10 @@ router.push(`/chatbots/${id}/edit`)
             </div>
          
             <div className="flex flex-col items-center justify-center">
-              <h1 className="mb-2 text-3xl font-bold text-[#4800b6] dark:text-white">
+              <h1 className="mb-2 text-3xl font-bold text-primary-dark dark:text-white">
                 Chat Assistants
               </h1>
-              <p className="text-[#4800b6]/70 dark:text-gray-300">
+              <p className="text-primary-dark/70 dark:text-gray-300">
                 Select a chat assistant to start interacting
               </p>
             </div>
@@ -158,7 +158,7 @@ router.push(`/chatbots/${id}/edit`)
 
                <button
               onClick={() => router.push("/agent")}
-              className="inline-flex cursor-pointer items-center rounded-lg bg-[#7a58ff] px-6 py-3 text-base font-medium text-white transition-colors duration-200 hover:bg-[#4800b6] focus:ring-4 focus:ring-[#bab9ff] focus:outline-none"
+              className="inline-flex cursor-pointer items-center rounded-lg bg-primary-medium px-6 py-3 text-base font-medium text-white transition-colors duration-200 hover:bg-primary-dark focus:ring-4 focus:ring-[#bab9ff] focus:outline-none"
             >
                 {/* <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -191,14 +191,14 @@ router.push(`/chatbots/${id}/edit`)
             </button>
             <button
               onClick={() => router.push("/skill")}
-              className="inline-flex cursor-pointer items-center rounded-lg bg-[#7a58ff] px-6 py-3 text-base font-medium text-white transition-colors duration-200 hover:bg-[#4800b6] focus:ring-4 focus:ring-[#bab9ff] focus:outline-none"
+              className="inline-flex cursor-pointer items-center rounded-lg bg-primary-medium px-6 py-3 text-base font-medium text-white transition-colors duration-200 hover:bg-primary-dark focus:ring-4 focus:ring-[#bab9ff] focus:outline-none"
             >
              
               Tools
             </button>
             <button
               onClick={() => router.push("/skill/create")}
-              className="inline-flex cursor-pointer items-center rounded-lg bg-[#7a58ff] px-6 py-3 text-base font-medium text-white transition-colors duration-200 hover:bg-[#4800b6] focus:ring-4 focus:ring-[#bab9ff] focus:outline-none"
+              className="inline-flex cursor-pointer items-center rounded-lg bg-primary-medium px-6 py-3 text-base font-medium text-white transition-colors duration-200 hover:bg-primary-dark focus:ring-4 focus:ring-[#bab9ff] focus:outline-none"
             >
               <svg
                 className="mr-2 h-5 w-5"
@@ -254,9 +254,9 @@ router.push(`/chatbots/${id}/edit`)
         ) : (
           /* Empty State */
           <div className="py-12 text-center">
-            <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#7a58ff]/30 bg-[#bab9ff]/30 dark:bg-[#4800b6]/30">
+            <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full border-2 border-primary-medium/30 bg-[#bab9ff]/30 dark:bg-primary-dark/30">
               <svg
-                className="h-12 w-12 text-[#7a58ff] dark:text-[#bab9ff]"
+                className="h-12 w-12 text-primary-medium dark:text-[#bab9ff]"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -269,16 +269,16 @@ router.push(`/chatbots/${id}/edit`)
                 />
               </svg>
             </div>
-            <h3 className="mb-2 text-xl font-semibold text-[#4800b6] dark:text-white">
+            <h3 className="mb-2 text-xl font-semibold text-primary-dark dark:text-white">
               No Chat Assistants Yet
             </h3>
-            <p className="mx-auto mb-8 max-w-sm text-[#4800b6]/70 dark:text-gray-300">
+            <p className="mx-auto mb-8 max-w-sm text-primary-dark/70 dark:text-gray-300">
               Get started by creating your first chat assistant to help users
               with their queries.
             </p>
             <button
               onClick={() => router.push("/skill/create")}
-              className="inline-flex transform items-center rounded-lg bg-[#7a58ff] px-8 py-4 text-center text-base font-medium text-white transition-all duration-200 hover:scale-105 hover:bg-[#4800b6] hover:shadow-lg hover:shadow-[#7a58ff]/25 focus:ring-4 focus:ring-[#bab9ff]/50 focus:outline-none"
+              className="inline-flex transform items-center rounded-lg bg-primary-medium px-8 py-4 text-center text-base font-medium text-white transition-all duration-200 hover:scale-105 hover:bg-primary-dark hover:shadow-lg hover:shadow-primary-medium/25 focus:ring-4 focus:ring-[#bab9ff]/50 focus:outline-none"
             >
               <svg
                 className="mr-2 h-5 w-5"

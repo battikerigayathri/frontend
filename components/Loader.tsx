@@ -33,10 +33,10 @@ const Loader: React.FC<LoaderProps> = ({
   const SpinnerLoader = () => (
     <div className="relative">
       <div
-        className={`${sizeClasses[size]} animate-spin rounded-full border-4 border-[#bab9ff]/30 border-t-[#7a58ff]`}
+        className={`${sizeClasses[size]} animate-spin rounded-full border-4 border-[#bab9ff]/30 border-t-primary-medium`}
       />
       <div
-        className={`${sizeClasses[size]} absolute inset-0 animate-spin rounded-full border-4 border-transparent border-r-[#4800b6] opacity-75`}
+        className={`${sizeClasses[size]} absolute inset-0 animate-spin rounded-full border-4 border-transparent border-r-primary-dark opacity-75`}
         style={{ animationDelay: "0.15s", animationDuration: "1.2s" }}
       />
     </div>
@@ -49,7 +49,7 @@ const Loader: React.FC<LoaderProps> = ({
           key={i}
           className={`${
             size === "sm" ? "w-2 h-2" : size === "md" ? "w-3 h-3" : size === "lg" ? "w-4 h-4" : "w-5 h-5"
-          } animate-bounce rounded-full bg-[#7a58ff]`}
+          } animate-bounce rounded-full bg-primary-medium`}
           style={{
             animationDelay: `${i * 0.2}s`,
             animationDuration: "1.4s",
@@ -62,7 +62,7 @@ const Loader: React.FC<LoaderProps> = ({
   const PulseLoader = () => (
     <div className="relative">
       <div
-        className={`${sizeClasses[size]} animate-pulse rounded-full bg-[#7a58ff] opacity-75`}
+        className={`${sizeClasses[size]} animate-pulse rounded-full bg-primary-medium opacity-75`}
       />
       <div
         className={`${sizeClasses[size]} absolute inset-0 animate-ping rounded-full bg-[#bab9ff] opacity-40`}
@@ -77,7 +77,7 @@ const Loader: React.FC<LoaderProps> = ({
           key={i}
           className={`${
             size === "sm" ? "w-1" : size === "md" ? "w-1.5" : size === "lg" ? "w-2" : "w-3"
-          } animate-wave rounded-full bg-[#7a58ff]`}
+          } animate-wave rounded-full bg-primary-medium`}
           style={{
             height: size === "sm" ? "16px" : size === "md" ? "24px" : size === "lg" ? "32px" : "40px",
             animationDelay: `${i * 0.1}s`,
@@ -105,7 +105,7 @@ const Loader: React.FC<LoaderProps> = ({
     <div className={`flex flex-col items-center justify-center space-y-4 ${className}`}>
       {renderLoader()}
       {text && (
-        <div className={`${textSizeClasses[size]} font-medium text-[#4800b6] dark:text-[#bab9ff]`} style={{fontFamily:"VastagoGroteskSemiBold"}}>
+        <div className={`${textSizeClasses[size]} font-medium text-primary-dark dark:text-[#bab9ff]`} style={{fontFamily:"VastagoGroteskSemiBold"}}>
           {text}
         </div>
       )}
@@ -115,7 +115,7 @@ const Loader: React.FC<LoaderProps> = ({
   if (fullScreen) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/80 backdrop-blur-sm dark:bg-gray-900/80">
-        <div className="rounded-2xl border border-[#bab9ff]/30 bg-white p-8 shadow-lg shadow-[#7a58ff]/10 dark:border-[#4800b6]/50 dark:bg-gray-800">
+        <div className="rounded-2xl border border-[#bab9ff]/30 bg-white p-8 shadow-lg shadow-primary-medium/10 dark:border-primary-dark/50 dark:bg-gray-800">
           {loaderContent}
         </div>
       </div>
@@ -127,7 +127,7 @@ const Loader: React.FC<LoaderProps> = ({
 
 // Loading skeleton components
 export const SkeletonCard = () => (
-  <div className="animate-pulse rounded-xl border border-[#bab9ff]/30 bg-white p-6 shadow-sm dark:border-[#4800b6]/50 dark:bg-gray-800">
+  <div className="animate-pulse rounded-xl border border-[#bab9ff]/30 bg-white p-6 shadow-sm dark:border-primary-dark/50 dark:bg-gray-800">
     <div className="flex items-start justify-between">
       <div className="flex-1">
         <div className="mb-2 h-6 w-3/4 rounded bg-[#bab9ff]/30 dark:bg-gray-700"></div>
@@ -156,7 +156,7 @@ export const SkeletonForm = () => (
     </div>
     <div className="flex justify-end space-x-4">
       <div className="h-10 w-24 rounded-lg bg-[#bab9ff]/30 dark:bg-gray-700"></div>
-      <div className="h-10 w-32 rounded-lg bg-[#7a58ff]/50 dark:bg-[#4800b6]/50"></div>
+      <div className="h-10 w-32 rounded-lg bg-primary-medium/50 dark:bg-primary-dark/50"></div>
     </div>
   </div>
 );
@@ -166,7 +166,7 @@ export const SkeletonList = ({ count = 3 }: { count?: number }) => (
     {Array.from({ length: count }).map((_, i) => (
       <div
         key={i}
-        className="animate-pulse rounded-lg border border-[#bab9ff]/30 bg-white p-4 dark:border-[#4800b6]/50 dark:bg-gray-800"
+        className="animate-pulse rounded-lg border border-[#bab9ff]/30 bg-white p-4 dark:border-primary-dark/50 dark:bg-gray-800"
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">

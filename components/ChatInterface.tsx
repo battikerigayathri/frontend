@@ -202,7 +202,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         if (!getCookie("userId") && !userId) {
           deleteCookie("rocSid");
           deleteCookie("res-ai-session");
-          router.push("/");
+          // router.push("/");
         }
 
         const chats = await serverFetch(
@@ -887,20 +887,20 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     setCurrentConversationId("NEW");
   };
   const TypingIndicator = () => (
-    // <div className="flex items-center space-x-2 text-[#7a58ff]">
-    //   <span className="text-sm text-[#4800b6]/70">Hold on... ResAI is working its magic</span>
+    // <div className="flex items-center space-x-2 text-primary-medium">
+    //   <span className="text-sm text-primary-dark/70">Hold on... ResAI is working its magic</span>
 
     //   <div className="flex space-x-1">
     //     <div
-    //       className="h-2 w-2 animate-bounce rounded-full bg-[#7a58ff]"
+    //       className="h-2 w-2 animate-bounce rounded-full bg-primary-medium"
     //       style={{ animationDelay: "0ms" }}
     //     />
     //     <div
-    //       className="h-2 w-2 animate-bounce rounded-full bg-[#7a58ff]"
+    //       className="h-2 w-2 animate-bounce rounded-full bg-primary-medium"
     //       style={{ animationDelay: "150ms" }}
     //     />
     //     <div
-    //       className="h-2 w-2 animate-bounce rounded-full bg-[#7a58ff]"
+    //       className="h-2 w-2 animate-bounce rounded-full bg-primary-medium"
     //       style={{ animationDelay: "300ms" }}
     //     />
     //   </div>
@@ -940,7 +940,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       {/* Main Chat Area */}
       <div className="flex flex-1 flex-col">
         {/* Header */}
-        <div className="border-b border-[#bab9ff]/20 bg-white/80 backdrop-blur-sm dark:border-[#4800b6]/30 dark:bg-gray-800/80">
+        <div className="border-b border-[#bab9ff]/20 bg-white/80 backdrop-blur-sm dark:border-primary-dark/30 dark:bg-gray-800/80">
           <div className="flex items-center justify-between px-6 py-4">
             <div className="flex items-center space-x-3">
               <button
@@ -996,7 +996,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               )}
               {/* <button
                 onClick={handleExportChat}
-                className="rounded-lg border border-[#bab9ff]/30 p-2 text-[#7a58ff] transition-colors hover:bg-[#bab9ff]/10 dark:border-[#4800b6]/30"
+                className="rounded-lg border border-[#bab9ff]/30 p-2 text-primary-medium transition-colors hover:bg-[#bab9ff]/10 dark:border-primary-dark/30"
                 title="Export chat"
               >
                 <svg
@@ -1022,7 +1022,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                     updateCurrentConversation([]);
                   }
                 }}
-                className="rounded-lg border border-[#bab9ff]/30 p-2 text-[#7a58ff] transition-colors hover:bg-[#bab9ff]/10 dark:border-[#4800b6]/30"
+                className="rounded-lg border border-[#bab9ff]/30 p-2 text-primary-medium transition-colors hover:bg-[#bab9ff]/10 dark:border-primary-dark/30"
                 title="Clear chat"
               >
                 <svg
@@ -1317,8 +1317,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 <button
                   onClick={() => setIsOpen(!isOpen)}
                   className={`flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 hover:scale-105 ${showFileUpload || selectedFiles.length > 0
-                      ? "bg-[#7a58ff] text-white"
-                      : "bg-[#bab9ff]/20 text-[#7a58ff] hover:bg-[#bab9ff]/30"
+                      ? "bg-primary-medium text-white"
+                      : "bg-[#bab9ff]/20 text-primary-medium hover:bg-[#bab9ff]/30"
                     }`}
                 >
                   <svg
@@ -1342,8 +1342,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                   onClick={() => setShowFileUpload(!showFileUpload)}
                   className={`flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 hover:scale-105 ${
                     showFileUpload || selectedFiles.length > 0
-                      ? "bg-[#7a58ff] text-white"
-                      : "bg-[#bab9ff]/20 text-[#7a58ff] hover:bg-[#bab9ff]/30"
+                      ? "bg-primary-medium text-white"
+                      : "bg-[#bab9ff]/20 text-primary-medium hover:bg-[#bab9ff]/30"
                   }`}
                   title="Attach files"
                 >

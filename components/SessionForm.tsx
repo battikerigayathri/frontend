@@ -65,34 +65,34 @@ const SessionForm: React.FC<SessionFormProps> = ({
     <div className="mx-auto max-w-5xl px-6">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="mb-2 text-3xl font-bold text-[#4800b6] dark:text-white">
+        <h1 className="mb-2 text-3xl font-bold text-primary-dark dark:text-white">
           Create Session
         </h1>
-        <p className="text-[#4800b6]/70 dark:text-gray-300">
+        <p className="text-primary-dark/70 dark:text-gray-300">
           Start a new chat session with user information
         </p>
       </div>
 
       {/* Form Container */}
-      <div className="rounded-xl border border-[#bab9ff]/30 bg-white shadow-lg shadow-[#7a58ff]/10 dark:border-[#4800b6]/50 dark:bg-gray-800">
+      <div className="rounded-xl border border-[#bab9ff]/30 bg-white shadow-lg shadow-primary-medium/10 dark:border-primary-dark/50 dark:bg-gray-800">
         <form onSubmit={formik.handleSubmit} className="p-8">
           {/* Chat Information Section */}
           <div className="mb-8">
-            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-[#4800b6] dark:border-[#4800b6]/30 dark:text-white">
+            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-primary-dark dark:border-primary-dark/30 dark:text-white">
               Chat Information
             </h2>
             <div className="space-y-2">
               <label
                 htmlFor="chatId"
-                className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300"
+                className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
               >
                 Selected Chat <span className="text-red-500">*</span>
               </label>
-              <div className="rounded-lg border border-[#bab9ff]/30 bg-[#bab9ff]/10 p-4 dark:border-[#4800b6]/30 dark:bg-[#4800b6]/10">
+              <div className="rounded-lg border border-[#bab9ff]/30 bg-[#bab9ff]/10 p-4 dark:border-primary-dark/30 dark:bg-primary-dark/10">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#7a58ff]/20 dark:bg-[#4800b6]">
+                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary-medium/20 dark:bg-primary-dark">
                     <svg
-                      className="h-5 w-5 text-[#7a58ff] dark:text-[#bab9ff]"
+                      className="h-5 w-5 text-primary-medium dark:text-[#bab9ff]"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -106,10 +106,10 @@ const SessionForm: React.FC<SessionFormProps> = ({
                     </svg>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-[#4800b6] dark:text-white">
+                    <p className="text-sm font-medium text-primary-dark dark:text-white">
                       {chat?.name || "Loading..."}
                     </p>
-                    <p className="font-mono text-xs text-[#4800b6]/70 dark:text-gray-300">
+                    <p className="font-mono text-xs text-primary-dark/70 dark:text-gray-300">
                       ID: {chat?.id || "N/A"}
                     </p>
                   </div>
@@ -142,7 +142,7 @@ const SessionForm: React.FC<SessionFormProps> = ({
 
           {/* User Information Section */}
           <div className="mb-8">
-            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-[#4800b6] dark:border-[#4800b6]/30 dark:text-white">
+            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-primary-dark dark:border-primary-dark/30 dark:text-white">
               User Information
             </h2>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -150,7 +150,7 @@ const SessionForm: React.FC<SessionFormProps> = ({
               <div className="space-y-2">
                 <label
                   htmlFor="user.name"
-                  className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300"
+                  className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
                 >
                   Full Name <span className="text-red-500">*</span>
                 </label>
@@ -161,7 +161,7 @@ const SessionForm: React.FC<SessionFormProps> = ({
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.user.name}
-                  className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-[#4800b6] placeholder-gray-500 transition-colors duration-200 focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-[#7a58ff]"
+                  className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
                   placeholder="e.g., User Name"
                 />
                 {formik.touched.user?.name && formik.errors.user?.name && (
@@ -186,7 +186,7 @@ const SessionForm: React.FC<SessionFormProps> = ({
               <div className="space-y-2">
                 <label
                   htmlFor="user.email"
-                  className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300"
+                  className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
                 >
                   Email Address <span className="text-red-500">*</span>
                 </label>
@@ -197,7 +197,7 @@ const SessionForm: React.FC<SessionFormProps> = ({
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.user.email}
-                  className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-[#4800b6] placeholder-gray-500 transition-colors duration-200 focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-[#7a58ff]"
+                  className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
                   placeholder="e.g., user@example.com"
                 />
                 {formik.touched.user?.email && formik.errors.user?.email && (
@@ -222,40 +222,40 @@ const SessionForm: React.FC<SessionFormProps> = ({
 
           {/* Session Preview Section */}
           <div className="mb-8">
-            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-[#4800b6] dark:border-[#4800b6]/30 dark:text-white">
+            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-primary-dark dark:border-primary-dark/30 dark:text-white">
               Session Preview
             </h2>
             <div className="rounded-lg bg-[#bab9ff]/10 p-4 dark:bg-gray-700">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-[#4800b6]/70 dark:text-gray-400">
+                  <span className="text-sm font-medium text-primary-dark/70 dark:text-gray-400">
                     Chat:
                   </span>
-                  <span className="text-sm text-[#4800b6] dark:text-white">
+                  <span className="text-sm text-primary-dark dark:text-white">
                     {chat?.name || "N/A"}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-[#4800b6]/70 dark:text-gray-400">
+                  <span className="text-sm font-medium text-primary-dark/70 dark:text-gray-400">
                     User:
                   </span>
-                  <span className="text-sm text-[#4800b6] dark:text-white">
+                  <span className="text-sm text-primary-dark dark:text-white">
                     {formik.values.user.name || "Not specified"}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-[#4800b6]/70 dark:text-gray-400">
+                  <span className="text-sm font-medium text-primary-dark/70 dark:text-gray-400">
                     Email:
                   </span>
-                  <span className="text-sm text-[#4800b6] dark:text-white">
+                  <span className="text-sm text-primary-dark dark:text-white">
                     {formik.values.user.email || "Not specified"}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-[#4800b6]/70 dark:text-gray-400">
+                  <span className="text-sm font-medium text-primary-dark/70 dark:text-gray-400">
                     Session Time:
                   </span>
-                  <span className="text-sm text-[#4800b6] dark:text-white">
+                  <span className="text-sm text-primary-dark dark:text-white">
                     {new Date().toLocaleString()}
                   </span>
                 </div>
@@ -264,18 +264,18 @@ const SessionForm: React.FC<SessionFormProps> = ({
           </div>
 
           {/* Form Actions */}
-          <div className="flex items-center justify-end space-x-4 border-t border-[#bab9ff]/30 pt-6 dark:border-[#4800b6]/30">
+          <div className="flex items-center justify-end space-x-4 border-t border-[#bab9ff]/30 pt-6 dark:border-primary-dark/30">
             <button
               type="button"
               onClick={handleResetForm}
-              className="focus:ring-opacity-20 rounded-lg border border-[#bab9ff]/30 bg-white px-6 py-3 text-sm font-medium text-[#4800b6] transition-colors duration-200 hover:bg-[#bab9ff]/10 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+              className="focus:ring-opacity-20 rounded-lg border border-[#bab9ff]/30 bg-white px-6 py-3 text-sm font-medium text-primary-dark transition-colors duration-200 hover:bg-[#bab9ff]/10 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
             >
               Reset Form
             </button>
             <button
               type="submit"
               disabled={!formik.isValid}
-              className="focus:ring-opacity-20 cursor-pointer rounded-lg bg-[#7a58ff] px-8 py-3 text-sm font-medium text-white transition-all duration-200 hover:scale-105 hover:bg-[#4800b6] hover:shadow-lg hover:shadow-[#7a58ff]/25 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50"
+              className="focus:ring-opacity-20 cursor-pointer rounded-lg bg-primary-medium px-8 py-3 text-sm font-medium text-white transition-all duration-200 hover:scale-105 hover:bg-primary-dark hover:shadow-lg hover:shadow-primary-medium/25 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {"Start Session"}
             </button>

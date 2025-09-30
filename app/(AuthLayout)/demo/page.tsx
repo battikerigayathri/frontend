@@ -12,27 +12,27 @@ export default function LoaderDemo() {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#bab9ff]/10 to-[#7a58ff]/20 py-8 dark:from-[#4800b6]/20 dark:to-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-[#bab9ff]/10 to-primary-medium/20 py-8 dark:from-primary-dark/20 dark:to-gray-900">
       <div className="mx-auto max-w-7xl px-6">
         {/* Header */}
         <div className="mb-12 text-center">
-          <h1 className="mb-4 text-4xl font-bold text-[#4800b6] dark:text-white">
+          <h1 className="mb-4 text-4xl font-bold text-primary-dark dark:text-white">
             Loading Components Demo
           </h1>
-          <p className="text-[#4800b6]/70 dark:text-gray-300">
+          <p className="text-primary-dark/70 dark:text-gray-300">
             Showcase of beautiful purple-themed loaders and skeleton components
           </p>
         </div>
 
         {/* Loader Variants */}
         <div className="mb-12">
-          <h2 className="mb-6 text-2xl font-semibold text-[#4800b6] dark:text-white">
+          <h2 className="mb-6 text-2xl font-semibold text-primary-dark dark:text-white">
             Loader Variants
           </h2>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
             {/* Spinner Loader */}
-            <div className="rounded-xl border border-[#bab9ff]/30 bg-white p-6 shadow-lg shadow-[#7a58ff]/10 dark:border-[#4800b6]/50 dark:bg-gray-800">
-              <h3 className="mb-4 text-lg font-medium text-[#4800b6] dark:text-white">
+            <div className="rounded-xl border border-[#bab9ff]/30 bg-white p-6 shadow-lg shadow-primary-medium/10 dark:border-primary-dark/50 dark:bg-gray-800">
+              <h3 className="mb-4 text-lg font-medium text-primary-dark dark:text-white">
                 Spinner
               </h3>
               <div className="flex flex-col items-center space-y-4">
@@ -44,8 +44,8 @@ export default function LoaderDemo() {
             </div>
 
             {/* Dots Loader */}
-            <div className="rounded-xl border border-[#bab9ff]/30 bg-white p-6 shadow-lg shadow-[#7a58ff]/10 dark:border-[#4800b6]/50 dark:bg-gray-800">
-              <h3 className="mb-4 text-lg font-medium text-[#4800b6] dark:text-white">
+            <div className="rounded-xl border border-[#bab9ff]/30 bg-white p-6 shadow-lg shadow-primary-medium/10 dark:border-primary-dark/50 dark:bg-gray-800">
+              <h3 className="mb-4 text-lg font-medium text-primary-dark dark:text-white">
                 Dots
               </h3>
               <div className="flex flex-col items-center space-y-4">
@@ -57,8 +57,8 @@ export default function LoaderDemo() {
             </div>
 
             {/* Pulse Loader */}
-            <div className="rounded-xl border border-[#bab9ff]/30 bg-white p-6 shadow-lg shadow-[#7a58ff]/10 dark:border-[#4800b6]/50 dark:bg-gray-800">
-              <h3 className="mb-4 text-lg font-medium text-[#4800b6] dark:text-white">
+            <div className="rounded-xl border border-[#bab9ff]/30 bg-white p-6 shadow-lg shadow-primary-medium/10 dark:border-primary-dark/50 dark:bg-gray-800">
+              <h3 className="mb-4 text-lg font-medium text-primary-dark dark:text-white">
                 Pulse
               </h3>
               <div className="flex flex-col items-center space-y-4">
@@ -70,8 +70,8 @@ export default function LoaderDemo() {
             </div>
 
             {/* Wave Loader */}
-            <div className="rounded-xl border border-[#bab9ff]/30 bg-white p-6 shadow-lg shadow-[#7a58ff]/10 dark:border-[#4800b6]/50 dark:bg-gray-800">
-              <h3 className="mb-4 text-lg font-medium text-[#4800b6] dark:text-white">
+            <div className="rounded-xl border border-[#bab9ff]/30 bg-white p-6 shadow-lg shadow-primary-medium/10 dark:border-primary-dark/50 dark:bg-gray-800">
+              <h3 className="mb-4 text-lg font-medium text-primary-dark dark:text-white">
                 Wave
               </h3>
               <div className="flex flex-col items-center space-y-4">
@@ -86,14 +86,14 @@ export default function LoaderDemo() {
 
         {/* Loaders with Text */}
         <div className="mb-12">
-          <h2 className="mb-6 text-2xl font-semibold text-[#4800b6] dark:text-white">
+          <h2 className="mb-6 text-2xl font-semibold text-primary-dark dark:text-white">
             Loaders with Text
           </h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="rounded-xl border border-[#bab9ff]/30 bg-white p-8 shadow-lg shadow-[#7a58ff]/10 dark:border-[#4800b6]/50 dark:bg-gray-800">
+            <div className="rounded-xl border border-[#bab9ff]/30 bg-white p-8 shadow-lg shadow-primary-medium/10 dark:border-primary-dark/50 dark:bg-gray-800">
               <Loader variant="spinner" size="lg" text="Loading..." />
             </div>
-            <div className="rounded-xl border border-[#bab9ff]/30 bg-white p-8 shadow-lg shadow-[#7a58ff]/10 dark:border-[#4800b6]/50 dark:bg-gray-800">
+            <div className="rounded-xl border border-[#bab9ff]/30 bg-white p-8 shadow-lg shadow-primary-medium/10 dark:border-primary-dark/50 dark:bg-gray-800">
               <Loader variant="dots" size="lg" text="Processing..." />
             </div>
           </div>
@@ -101,21 +101,21 @@ export default function LoaderDemo() {
 
         {/* Interactive Demo */}
         <div className="mb-12">
-          <h2 className="mb-6 text-2xl font-semibold text-[#4800b6] dark:text-white">
+          <h2 className="mb-6 text-2xl font-semibold text-primary-dark dark:text-white">
             Interactive Demo
           </h2>
-          <div className="rounded-xl border border-[#bab9ff]/30 bg-white p-8 shadow-lg shadow-[#7a58ff]/10 dark:border-[#4800b6]/50 dark:bg-gray-800">
+          <div className="rounded-xl border border-[#bab9ff]/30 bg-white p-8 shadow-lg shadow-primary-medium/10 dark:border-primary-dark/50 dark:bg-gray-800">
             <div className="flex flex-wrap gap-4">
               <button
                 onClick={() => setShowFullScreen(true)}
-                className="inline-flex items-center rounded-lg bg-[#7a58ff] px-6 py-3 text-white transition-all duration-200 hover:scale-105 hover:bg-[#4800b6] hover:shadow-lg hover:shadow-[#7a58ff]/25"
+                className="inline-flex items-center rounded-lg bg-primary-medium px-6 py-3 text-white transition-all duration-200 hover:scale-105 hover:bg-primary-dark hover:shadow-lg hover:shadow-primary-medium/25"
               >
                 Show Full Screen Loader
               </button>
               <button
                 onClick={simulateLoading}
                 disabled={isLoading("demo")}
-                className="inline-flex items-center rounded-lg bg-[#4800b6] px-6 py-3 text-white transition-all duration-200 hover:scale-105 hover:bg-[#7a58ff] hover:shadow-lg hover:shadow-[#4800b6]/25 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center rounded-lg bg-primary-dark px-6 py-3 text-white transition-all duration-200 hover:scale-105 hover:bg-primary-medium hover:shadow-lg hover:shadow-primary-dark/25 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isLoading("demo") ? (
                   <>
@@ -150,13 +150,13 @@ export default function LoaderDemo() {
 
         {/* Skeleton Components */}
         <div className="mb-12">
-          <h2 className="mb-6 text-2xl font-semibold text-[#4800b6] dark:text-white">
+          <h2 className="mb-6 text-2xl font-semibold text-primary-dark dark:text-white">
             Skeleton Components
           </h2>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
             {/* Skeleton Cards */}
             <div>
-              <h3 className="mb-4 text-lg font-medium text-[#4800b6] dark:text-white">
+              <h3 className="mb-4 text-lg font-medium text-primary-dark dark:text-white">
                 Skeleton Cards
               </h3>
               <div className="space-y-4">
@@ -167,17 +167,17 @@ export default function LoaderDemo() {
 
             {/* Skeleton Form */}
             <div>
-              <h3 className="mb-4 text-lg font-medium text-[#4800b6] dark:text-white">
+              <h3 className="mb-4 text-lg font-medium text-primary-dark dark:text-white">
                 Skeleton Form
               </h3>
-              <div className="rounded-xl border border-[#bab9ff]/30 bg-white p-6 shadow-lg shadow-[#7a58ff]/10 dark:border-[#4800b6]/50 dark:bg-gray-800">
+              <div className="rounded-xl border border-[#bab9ff]/30 bg-white p-6 shadow-lg shadow-primary-medium/10 dark:border-primary-dark/50 dark:bg-gray-800">
                 <SkeletonForm />
               </div>
             </div>
 
             {/* Skeleton List */}
             <div>
-              <h3 className="mb-4 text-lg font-medium text-[#4800b6] dark:text-white">
+              <h3 className="mb-4 text-lg font-medium text-primary-dark dark:text-white">
                 Skeleton List
               </h3>
               <SkeletonList count={5} />
@@ -187,13 +187,13 @@ export default function LoaderDemo() {
 
         {/* Usage Examples */}
         <div className="mb-12">
-          <h2 className="mb-6 text-2xl font-semibold text-[#4800b6] dark:text-white">
+          <h2 className="mb-6 text-2xl font-semibold text-primary-dark dark:text-white">
             Usage Examples
           </h2>
-          <div className="rounded-xl border border-[#bab9ff]/30 bg-white p-8 shadow-lg shadow-[#7a58ff]/10 dark:border-[#4800b6]/50 dark:bg-gray-800">
+          <div className="rounded-xl border border-[#bab9ff]/30 bg-white p-8 shadow-lg shadow-primary-medium/10 dark:border-primary-dark/50 dark:bg-gray-800">
             <div className="space-y-4">
               <div>
-                <h4 className="mb-2 font-medium text-[#4800b6] dark:text-white">
+                <h4 className="mb-2 font-medium text-primary-dark dark:text-white">
                   Basic Loader
                 </h4>
                 <code className="rounded bg-[#bab9ff]/20 px-2 py-1 text-sm dark:bg-gray-700">
@@ -201,7 +201,7 @@ export default function LoaderDemo() {
                 </code>
               </div>
               <div>
-                <h4 className="mb-2 font-medium text-[#4800b6] dark:text-white">
+                <h4 className="mb-2 font-medium text-primary-dark dark:text-white">
                   Loader with Text
                 </h4>
                 <code className="rounded bg-[#bab9ff]/20 px-2 py-1 text-sm dark:bg-gray-700">
@@ -209,7 +209,7 @@ export default function LoaderDemo() {
                 </code>
               </div>
               <div>
-                <h4 className="mb-2 font-medium text-[#4800b6] dark:text-white">
+                <h4 className="mb-2 font-medium text-primary-dark dark:text-white">
                   Full Screen Loader
                 </h4>
                 <code className="rounded bg-[#bab9ff]/20 px-2 py-1 text-sm dark:bg-gray-700">
@@ -224,7 +224,7 @@ export default function LoaderDemo() {
         <div className="text-center">
           <button
             onClick={() => window.history.back()}
-            className="inline-flex items-center rounded-lg border border-[#7a58ff] px-6 py-3 text-[#7a58ff] transition-all duration-200 hover:bg-[#7a58ff] hover:text-white"
+            className="inline-flex items-center rounded-lg border border-primary-medium px-6 py-3 text-primary-medium transition-all duration-200 hover:bg-primary-medium hover:text-white"
           >
             <svg
               className="mr-2 h-4 w-4"
@@ -262,7 +262,7 @@ export default function LoaderDemo() {
             className="rounded-full bg-white p-3 shadow-lg transition-all duration-200 hover:scale-110"
           >
             <svg
-              className="h-6 w-6 text-[#4800b6]"
+              className="h-6 w-6 text-primary-dark"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"

@@ -403,7 +403,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               </div>
               {/* <button
                 onClick={() => router.push("/settings")}
-                className="rounded-lg p-1.5 text-[#7a58ff] transition-colors hover:bg-[#bab9ff]/10"
+                className="rounded-lg p-1.5 text-primary-medium transition-colors hover:bg-[#bab9ff]/10"
                 title="Settings"
               >
                 <svg

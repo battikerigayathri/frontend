@@ -23,14 +23,14 @@ const ChatSessions = ({
       className="bg-opacity-10 fixed inset-0 z-50 flex items-center justify-center overflow-x-hidden overflow-y-auto bg-black backdrop-blur-sm transition-all duration-200 ease-in-out"
     >
       <div className="animate-in fade-in zoom-in-95 relative max-h-full w-full max-w-md p-4 duration-200">
-        <div className="relative transform rounded-lg border border-[#bab9ff]/30 bg-white shadow-xl shadow-[#7a58ff]/10 transition-all duration-200 dark:border-[#4800b6]/50 dark:bg-gray-700">
-          <div className="flex items-center justify-between rounded-t border-b border-[#bab9ff]/30 p-4 md:p-5 dark:border-[#4800b6]/30">
-            <h3 className="text-lg font-semibold text-[#4800b6] dark:text-white">
+        <div className="relative transform rounded-lg border border-[#bab9ff]/30 bg-white shadow-xl shadow-primary-medium/10 transition-all duration-200 dark:border-primary-dark/50 dark:bg-gray-700">
+          <div className="flex items-center justify-between rounded-t border-b border-[#bab9ff]/30 p-4 md:p-5 dark:border-primary-dark/30">
+            <h3 className="text-lg font-semibold text-primary-dark dark:text-white">
               Previous Chat Sessions
             </h3>
             <button
               type="button"
-              className="ms-auto inline-flex h-8 w-8 items-center justify-center rounded-lg bg-transparent text-sm text-[#7a58ff] transition-colors duration-200 hover:bg-[#bab9ff]/20 hover:text-[#4800b6] dark:hover:bg-[#4800b6]/20 dark:hover:text-white"
+              className="ms-auto inline-flex h-8 w-8 items-center justify-center rounded-lg bg-transparent text-sm text-primary-medium transition-colors duration-200 hover:bg-[#bab9ff]/20 hover:text-primary-dark dark:hover:bg-primary-dark/20 dark:hover:text-white"
               onClick={handleClose}
             >
               <svg
@@ -52,7 +52,7 @@ const ChatSessions = ({
             </button>
           </div>
           <div className="p-4 md:p-5">
-            <p className="mb-4 text-[#4800b6]/70 dark:text-gray-300">
+            <p className="mb-4 text-primary-dark/70 dark:text-gray-300">
               Select from previous interactions:
             </p>
             <ul className="mb-4 max-h-60 space-y-3 overflow-y-auto">
@@ -78,7 +78,7 @@ const ChatSessions = ({
                 <div className="py-8 text-center">
                   <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#bab9ff]/20">
                     <svg
-                      className="h-8 w-8 text-[#7a58ff]"
+                      className="h-8 w-8 text-primary-medium"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -91,10 +91,10 @@ const ChatSessions = ({
                       />
                     </svg>
                   </div>
-                  <p className="text-[#4800b6]/70 dark:text-gray-300">
+                  <p className="text-primary-dark/70 dark:text-gray-300">
                     No previous sessions found.
                   </p>
-                  <p className="mt-1 text-sm text-[#4800b6]/50 dark:text-gray-400">
+                  <p className="mt-1 text-sm text-primary-dark/50 dark:text-gray-400">
                     Start your first conversation below!
                   </p>
                 </div>
@@ -102,7 +102,7 @@ const ChatSessions = ({
             </ul>
             <button
               onClick={() => router.push(`/chatbots/${chatId}/session/create`)}
-              className="inline-flex w-full items-center justify-center rounded-lg bg-[#7a58ff] px-5 py-2.5 text-center text-sm font-medium text-white transition-all duration-200 hover:scale-105 hover:bg-[#4800b6] hover:shadow-lg hover:shadow-[#7a58ff]/25 focus:ring-4 focus:ring-[#bab9ff]/50 focus:outline-none"
+              className="inline-flex w-full items-center justify-center rounded-lg bg-primary-medium px-5 py-2.5 text-center text-sm font-medium text-white transition-all duration-200 hover:scale-105 hover:bg-primary-dark hover:shadow-lg hover:shadow-primary-medium/25 focus:ring-4 focus:ring-[#bab9ff]/50 focus:outline-none"
             >
               <svg
                 className="mr-2 h-4 w-4"

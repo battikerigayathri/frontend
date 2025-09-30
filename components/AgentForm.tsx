@@ -298,20 +298,20 @@ onSubmit: async (values: AgentFormValues) => {
     <div className="mx-auto max-w-5xl px-6">
       {/* Header */}
       <div className="mb-8 flex flex-col items-center justify-center">
-        <h1 className="mb-2 text-3xl font-bold text-[#4800b6] dark:text-white">
+        <h1 className="mb-2 text-3xl font-bold text-primary-dark dark:text-white">
           {agentData?"Update":"Create"} Agent
         </h1>
-        <p className="text-[#4800b6]/70 dark:text-gray-300">
+        <p className="text-primary-dark/70 dark:text-gray-300">
           Configure a new AI agent with tools and system instructions
         </p>
       </div>
 
       {/* Form Container */}
-      <div className="rounded-xl border border-[#bab9ff]/30 bg-white shadow-lg shadow-[#7a58ff]/10 dark:border-[#4800b6]/50 dark:bg-gray-800">
+      <div className="rounded-xl border border-[#bab9ff]/30 bg-white shadow-lg shadow-primary-medium/10 dark:border-primary-dark/50 dark:bg-gray-800">
         <form onSubmit={formik.handleSubmit} className="p-8">
           {/* Basic Information Section */}
           <div className="mb-8">
-            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-[#4800b6] dark:border-[#4800b6]/30 dark:text-white">
+            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-primary-dark dark:border-primary-dark/30 dark:text-white">
               Basic Information
             </h2>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -319,7 +319,7 @@ onSubmit: async (values: AgentFormValues) => {
               <div className="space-y-2">
                 <label
                   htmlFor="name"
-                  className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300"
+                  className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
                 >
                   Agent Name <span className="text-red-500">*</span>
                 </label>
@@ -330,7 +330,7 @@ onSubmit: async (values: AgentFormValues) => {
                   onChange={handleNameChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.name}
-                  className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-[#4800b6] placeholder-gray-500 transition-colors duration-200 focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-[#7a58ff]"
+                  className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
                   placeholder="e.g., Math Agent"
                 />
                 {formik.touched.name && formik.errors.name && (
@@ -366,7 +366,7 @@ onSubmit: async (values: AgentFormValues) => {
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.version}
-                  className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-[#bab9ff]/10 px-4 py-3 text-sm text-[#4800b6] transition-colors duration-200 focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-600 dark:text-white dark:focus:border-[#7a58ff]"
+                  className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-[#bab9ff]/10 px-4 py-3 text-sm text-primary-dark transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-600 dark:text-white dark:focus:border-primary-medium"
                   placeholder="e.g., 0.1.0"
                 />
                 {formik.touched.version && formik.errors.version && (
@@ -391,7 +391,7 @@ onSubmit: async (values: AgentFormValues) => {
               <div className="space-y-2 lg:col-span-2">
                 <label
                   htmlFor="slug"
-                  className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300"
+                  className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
                 >
                   Slug <span className="text-red-500">*</span>
                 </label>
@@ -431,7 +431,7 @@ onSubmit: async (values: AgentFormValues) => {
               <div className="space-y-2 lg:col-span-2">
                 <label
                   htmlFor="description"
-                  className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300"
+                  className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
                 >
                   Description <span className="text-red-500">*</span>
                 </label>
@@ -442,7 +442,7 @@ onSubmit: async (values: AgentFormValues) => {
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.description}
-                  className="focus:ring-opacity-20 block w-full resize-none rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-[#4800b6] placeholder-gray-500 transition-colors duration-200 focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-[#7a58ff]"
+                  className="focus:ring-opacity-20 block w-full resize-none rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
                   placeholder="Describe the agent's capabilities and purpose..."
                 />
                 {formik.touched.description && formik.errors.description && (
@@ -467,7 +467,7 @@ onSubmit: async (values: AgentFormValues) => {
 
           {/* System Instructions Section */}
           <div className="mb-8">
-            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-[#4800b6] dark:border-[#4800b6]/30 dark:text-white">
+            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-primary-dark dark:border-primary-dark/30 dark:text-white">
               System Instructions
             </h2>
             <div className="space-y-2">
@@ -489,7 +489,7 @@ onSubmit: async (values: AgentFormValues) => {
                 <button
                   type="button"
                   onClick={handleAddInstruction}
-                  className="focus:ring-opacity-20 rounded-lg bg-[#7a58ff] px-4 py-3 text-white transition-colors duration-200 hover:bg-[#4800b6] focus:ring-2 focus:ring-[#bab9ff]/50"
+                  className="focus:ring-opacity-20 rounded-lg bg-primary-medium px-4 py-3 text-white transition-colors duration-200 hover:bg-primary-dark focus:ring-2 focus:ring-[#bab9ff]/50"
                 >
                   Add
                 </button>
@@ -554,11 +554,11 @@ onSubmit: async (values: AgentFormValues) => {
 
           {/* Tools Selection Section */}
           <div className="mb-8">
-            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-[#4800b6] dark:border-[#4800b6]/30 dark:text-white">
+            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-primary-dark dark:border-primary-dark/30 dark:text-white">
               Available Tools
             </h2>
             <div className="space-y-2">
-              <label className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300">
+              <label className="block text-sm font-semibold text-primary-dark dark:text-gray-300">
                 Available Tools
               </label>
               <p className="mb-3 text-sm text-gray-500 dark:text-gray-400">
@@ -574,7 +574,7 @@ onSubmit: async (values: AgentFormValues) => {
                   <button
                     type="button"
                     onClick={() => setIsToolDropdownOpen(!isToolDropdownOpen)}
-                    className="focus:ring-opacity-20 relative w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-left text-sm text-[#4800b6] transition-colors duration-200 focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-[#7a58ff]"
+                    className="focus:ring-opacity-20 relative w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-left text-sm text-primary-dark transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-primary-medium"
                   >
                     <span
                       className={
@@ -606,7 +606,7 @@ onSubmit: async (values: AgentFormValues) => {
                   </button>
 
                   {isToolDropdownOpen && (
-                    <div className="absolute z-10 mt-2 w-full rounded-lg border border-[#bab9ff]/30 bg-white shadow-lg shadow-[#7a58ff]/10 dark:border-gray-600 dark:bg-gray-700">
+                    <div className="absolute z-10 mt-2 w-full rounded-lg border border-[#bab9ff]/30 bg-white shadow-lg shadow-primary-medium/10 dark:border-gray-600 dark:bg-gray-700">
                       <div className="max-h-60 overflow-y-auto p-2">
                         {availableTools.map((tool: Tool) => (
                           <label
@@ -617,7 +617,7 @@ onSubmit: async (values: AgentFormValues) => {
                               type="checkbox"
                               checked={formik.values.skills.includes(tool.id)}
                               onChange={() => handleToolToggle(tool.id)}
-                              className="h-4 w-4 rounded border-[#bab9ff]/30 text-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-500 dark:bg-gray-600 dark:focus:ring-[#7a58ff]"
+                              className="h-4 w-4 rounded border-[#bab9ff]/30 text-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-500 dark:bg-gray-600 dark:focus:ring-primary-medium"
                             />
                             <span className="ml-3 text-sm font-medium text-gray-900 dark:text-white">
                               {tool.name}
@@ -656,11 +656,11 @@ onSubmit: async (values: AgentFormValues) => {
     name="is_public"
     checked={formik.values.is_public}
     onChange={(e) => formik.setFieldValue("is_public", e.target.checked)}
-    className="h-5 w-5 rounded border-[#bab9ff]/30 text-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:focus:ring-[#7a58ff]"
+    className="h-5 w-5 rounded border-[#bab9ff]/30 text-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:focus:ring-primary-medium"
   />
     <label
     htmlFor="is_public"
-    className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300"
+    className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
   >
     Is Public
   </label>
@@ -670,7 +670,7 @@ onSubmit: async (values: AgentFormValues) => {
 <div className="space-y-2 lg:col-span-2">
   <label
     htmlFor="roles"
-    className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300"
+    className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
   >
     Roles (comma separated)
   </label>
@@ -681,13 +681,13 @@ onSubmit: async (values: AgentFormValues) => {
     value={rolesInput}
     onChange={(e) => setRolesInput(e.target.value)}
     placeholder="e.g., admin, editor, viewer"
-    className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-[#4800b6] placeholder-gray-500 transition-colors duration-200 focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-[#7a58ff]"
+    className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
   />
 </div>
 <div className="space-y-2 lg:col-span-2">
   <label
     htmlFor="roles"
-    className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300"
+    className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
   >
     ManagedBy 
   </label>
@@ -711,25 +711,25 @@ onSubmit: async (values: AgentFormValues) => {
           />
 </div>
           {/* Form Actions */}
-          <div className="flex items-center justify-end space-x-4 border-t border-[#bab9ff]/30 pt-6 dark:border-[#4800b6]/30">
+          <div className="flex items-center justify-end space-x-4 border-t border-[#bab9ff]/30 pt-6 dark:border-primary-dark/30">
             <button
               type="button"
               onClick={handleResetForm}
-              className="focus:ring-opacity-20 rounded-lg border border-[#7a58ff] bg-white px-6 py-3 text-sm font-medium text-[#7a58ff] transition-colors duration-200 hover:bg-[#7a58ff] hover:text-white focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+              className="focus:ring-opacity-20 rounded-lg border border-primary-medium bg-white px-6 py-3 text-sm font-medium text-primary-medium transition-colors duration-200 hover:bg-primary-medium hover:text-white focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
             >
               Reset Form
             </button>
             <button
               type="button"
               onClick={() => router.push("/chatbots/create")}
-              className="focus:ring-opacity-20 rounded-lg border border-[#bab9ff]/30 bg-white px-6 py-3 text-sm font-medium text-[#4800b6] transition-colors duration-200 hover:bg-[#bab9ff]/10 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+              className="focus:ring-opacity-20 rounded-lg border border-[#bab9ff]/30 bg-white px-6 py-3 text-sm font-medium text-primary-dark transition-colors duration-200 hover:bg-[#bab9ff]/10 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
             >
               Go to Chat Create
             </button>
             <button
               type="submit"
               disabled={!formik.isValid || isLoading}
-              className="focus:ring-opacity-20 inline-flex cursor-pointer items-center rounded-lg bg-[#7a58ff] px-8 py-3 text-sm font-medium text-white transition-all duration-200 hover:scale-105 hover:bg-[#4800b6] hover:shadow-lg hover:shadow-[#7a58ff]/25 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50"
+              className="focus:ring-opacity-20 inline-flex cursor-pointer items-center rounded-lg bg-primary-medium px-8 py-3 text-sm font-medium text-white transition-all duration-200 hover:scale-105 hover:bg-primary-dark hover:shadow-lg hover:shadow-primary-medium/25 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isLoading ? (
                 <>

@@ -324,21 +324,21 @@ useEffect(()=>{
     <div className="mx-auto max-w-5xl px-6">
       {/* Header */}
       <div className="mb-8 flex flex-col items-center justify-center">
-        <h1 className="mb-2 text-3xl font-bold text-[#4800b6] dark:text-white">
+        <h1 className="mb-2 text-3xl font-bold text-primary-dark dark:text-white">
           {skillData ? "Update" : "Create"} Tool
         </h1>
-        <p className="text-[#4800b6]/70 dark:text-gray-300">
+        <p className="text-primary-dark/70 dark:text-gray-300">
           Create a new AI agent skill with implementation code, usage examples,
           and behavioral configuration
         </p>
       </div>
 
       {/* Form Container */}
-      <div className="rounded-xl border border-[#bab9ff]/30 bg-white shadow-lg shadow-[#7a58ff]/10 dark:border-[#4800b6]/50 dark:bg-gray-800">
+      <div className="rounded-xl border border-[#bab9ff]/30 bg-white shadow-lg shadow-primary-medium/10 dark:border-primary-dark/50 dark:bg-gray-800">
         <form onSubmit={formik.handleSubmit} className="p-8">
           {/* Basic Information Section */}
           <div className="mb-8">
-            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-[#4800b6] dark:border-[#4800b6]/30 dark:text-white">
+            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-primary-dark dark:border-primary-dark/30 dark:text-white">
               Basic Information
             </h2>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -346,7 +346,7 @@ useEffect(()=>{
               <div className="space-y-2">
                 <label
                   htmlFor="name"
-                  className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300"
+                  className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
                 >
                   Tool Name <span className="text-red-500">*</span>
                 </label>
@@ -357,7 +357,7 @@ useEffect(()=>{
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.name}
-                  className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-[#4800b6] placeholder-gray-500 transition-colors duration-200 focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-[#7a58ff]"
+                  className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
                   placeholder="e.g., Arithmetic Calculator"
                 />
                 {formik.touched.name && formik.errors.name && (
@@ -382,7 +382,7 @@ useEffect(()=>{
               <div className="space-y-2">
                 <label
                   htmlFor="version"
-                  className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300"
+                  className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
                 >
                   Version <span className="text-red-500">*</span>
                 </label>
@@ -393,7 +393,7 @@ useEffect(()=>{
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.version}
-                  className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-[#4800b6] placeholder-gray-500 transition-colors duration-200 focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-[#7a58ff]"
+                  className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
                   placeholder="e.g., 1.0.0"
                 />
                 {formik.touched.version && formik.errors.version && (
@@ -418,7 +418,7 @@ useEffect(()=>{
               <div className="space-y-2">
                 <label
                   htmlFor="type"
-                  className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300"
+                  className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
                 >
                   Implementation Type <span className="text-red-500">*</span>
                 </label>
@@ -428,7 +428,7 @@ useEffect(()=>{
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.type}
-                  className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-[#4800b6] transition-colors duration-200 focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-[#7a58ff]"
+                  className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-primary-medium"
                 >
                   <option value="JS">JavaScript</option>
                   <option value="MCP">MCP</option>
@@ -457,7 +457,7 @@ useEffect(()=>{
               <div className="space-y-2 lg:col-span-2">
                 <label
                   htmlFor="description"
-                  className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300"
+                  className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
                 >
                   Description <span className="text-red-500">*</span>
                 </label>
@@ -468,7 +468,7 @@ useEffect(()=>{
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.description}
-                  className="focus:ring-opacity-20 block w-full resize-none rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-[#4800b6] placeholder-gray-500 transition-colors duration-200 focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-[#7a58ff]"
+                  className="focus:ring-opacity-20 block w-full resize-none rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
                   placeholder="Describe the functionality and purpose of this development tool..."
                 />
                 {formik.touched.description && formik.errors.description && (
@@ -493,13 +493,13 @@ useEffect(()=>{
 
           {/* Tags & Examples Section */}
           <div className="mb-8">
-            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-[#4800b6] dark:border-[#4800b6]/30 dark:text-white">
+            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-primary-dark dark:border-primary-dark/30 dark:text-white">
               Tags & Usage Examples
             </h2>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               {/* Tags Field */}
               <div className="space-y-2">
-                <label className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300">
+                <label className="block text-sm font-semibold text-primary-dark dark:text-gray-300">
                   Tags <span className="text-red-500">*</span>
                 </label>
                 <div className="flex gap-2">
@@ -508,13 +508,13 @@ useEffect(()=>{
                     value={tagInput}
                     onChange={(e) => setTagInput(e.target.value)}
                     onKeyPress={(e) => handleKeyPress(e, handleAddTag)}
-                    className="focus:ring-opacity-20 flex-1 rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-[#4800b6] placeholder-gray-500 transition-colors duration-200 focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-[#7a58ff]"
+                    className="focus:ring-opacity-20 flex-1 rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
                     placeholder="Enter tag and press Enter"
                   />
                   <button
                     type="button"
                     onClick={handleAddTag}
-                    className="focus:ring-opacity-20 rounded-lg bg-[#7a58ff] px-4 py-3 text-white transition-colors duration-200 hover:bg-[#4800b6] focus:ring-2 focus:ring-[#bab9ff]/50"
+                    className="focus:ring-opacity-20 rounded-lg bg-primary-medium px-4 py-3 text-white transition-colors duration-200 hover:bg-primary-dark focus:ring-2 focus:ring-[#bab9ff]/50"
                   >
                     Add
                   </button>
@@ -523,13 +523,13 @@ useEffect(()=>{
                   {formik.values.tags.map((tag, index) => (
                     <span
                       key={index}
-                      className="inline-flex items-center rounded-full bg-[#bab9ff]/30 px-3 py-1 text-xs font-medium text-[#4800b6] dark:bg-[#4800b6]/30 dark:text-[#bab9ff]"
+                      className="inline-flex items-center rounded-full bg-[#bab9ff]/30 px-3 py-1 text-xs font-medium text-primary-dark dark:bg-primary-dark/30 dark:text-[#bab9ff]"
                     >
                       {tag}
                       <button
                         type="button"
                         onClick={() => handleRemoveTag(tag)}
-                        className="ml-2 text-[#7a58ff] hover:text-[#4800b6] dark:text-[#bab9ff] dark:hover:text-white"
+                        className="ml-2 text-primary-medium hover:text-primary-dark dark:text-[#bab9ff] dark:hover:text-white"
                       >
                         ×
                       </button>
@@ -556,7 +556,7 @@ useEffect(()=>{
 
               {/* Examples Field */}
               <div className="space-y-2">
-                <label className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300">
+                <label className="block text-sm font-semibold text-primary-dark dark:text-gray-300">
                   Usage Examples <span className="text-red-500">*</span>
                 </label>
                 <div className="flex gap-2">
@@ -565,13 +565,13 @@ useEffect(()=>{
                     value={exampleInput}
                     onChange={(e) => setExampleInput(e.target.value)}
                     onKeyPress={(e) => handleKeyPress(e, handleAddExample)}
-                    className="focus:ring-opacity-20 flex-1 rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-[#4800b6] placeholder-gray-500 transition-colors duration-200 focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-[#7a58ff]"
+                    className="focus:ring-opacity-20 flex-1 rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
                     placeholder="Enter usage example and press Enter"
                   />
                   <button
                     type="button"
                     onClick={handleAddExample}
-                    className="focus:ring-opacity-20 rounded-lg bg-[#7a58ff] px-4 py-3 text-white transition-colors duration-200 hover:bg-[#4800b6] focus:ring-2 focus:ring-[#bab9ff]/50"
+                    className="focus:ring-opacity-20 rounded-lg bg-primary-medium px-4 py-3 text-white transition-colors duration-200 hover:bg-primary-dark focus:ring-2 focus:ring-[#bab9ff]/50"
                   >
                     Add
                   </button>
@@ -582,7 +582,7 @@ useEffect(()=>{
                       key={index}
                       className="flex items-center justify-between rounded-lg bg-[#bab9ff]/10 p-3 dark:bg-gray-700"
                     >
-                      <span className="font-mono text-sm text-[#4800b6] dark:text-gray-300">
+                      <span className="font-mono text-sm text-primary-dark dark:text-gray-300">
                         {example}
                       </span>
                       <button
@@ -617,13 +617,13 @@ useEffect(()=>{
 
           {/* Input/Output Configuration Section */}
           <div className="mb-8">
-            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-[#4800b6] dark:border-[#4800b6]/30 dark:text-white">
+            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-primary-dark dark:border-primary-dark/30 dark:text-white">
               Input & Output Configuration
             </h2>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               {/* Input Modes */}
               <div className="space-y-2">
-                <label className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300">
+                <label className="block text-sm font-semibold text-primary-dark dark:text-gray-300">
                   Supported Input Formats{" "}
                   <span className="text-red-500">*</span>
                 </label>
@@ -633,7 +633,7 @@ useEffect(()=>{
                     onClick={() =>
                       setIsInputModeDropdownOpen(!isInputModeDropdownOpen)
                     }
-                    className="focus:ring-opacity-20 relative w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-left text-sm text-[#4800b6] transition-colors duration-200 focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-[#7a58ff]"
+                    className="focus:ring-opacity-20 relative w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-left text-sm text-primary-dark transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-primary-medium"
                   >
                     <span
                       className={
@@ -665,7 +665,7 @@ useEffect(()=>{
                   </button>
 
                   {isInputModeDropdownOpen && (
-                    <div className="absolute z-10 mt-2 w-full rounded-lg border border-[#bab9ff]/30 bg-white shadow-lg shadow-[#7a58ff]/10 dark:border-gray-600 dark:bg-gray-700">
+                    <div className="absolute z-10 mt-2 w-full rounded-lg border border-[#bab9ff]/30 bg-white shadow-lg shadow-primary-medium/10 dark:border-gray-600 dark:bg-gray-700">
                       <div className="max-h-60 overflow-y-auto p-2">
                         {availableInputModes.map((mode) => (
                           <label
@@ -676,7 +676,7 @@ useEffect(()=>{
                               type="checkbox"
                               checked={formik.values.input_modes.includes(mode)}
                               onChange={() => handleModeToggle(mode, "input")}
-                              className="h-4 w-4 rounded border-[#bab9ff]/30 text-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-500 dark:bg-gray-600 dark:focus:ring-[#7a58ff]"
+                              className="h-4 w-4 rounded border-[#bab9ff]/30 text-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-500 dark:bg-gray-600 dark:focus:ring-primary-medium"
                             />
                             <span className="ml-3 text-sm font-medium text-gray-900 dark:text-white">
                               {mode}
@@ -707,7 +707,7 @@ useEffect(()=>{
 
               {/* Output Modes */}
               <div className="space-y-2">
-                <label className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300">
+                <label className="block text-sm font-semibold text-primary-dark dark:text-gray-300">
                   Supported Output Formats{" "}
                   <span className="text-red-500">*</span>
                 </label>
@@ -717,7 +717,7 @@ useEffect(()=>{
                     onClick={() =>
                       setIsOutputModeDropdownOpen(!isOutputModeDropdownOpen)
                     }
-                    className="focus:ring-opacity-20 relative w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-left text-sm text-[#4800b6] transition-colors duration-200 focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-[#7a58ff]"
+                    className="focus:ring-opacity-20 relative w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-left text-sm text-primary-dark transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-primary-medium"
                   >
                     <span
                       className={
@@ -749,7 +749,7 @@ useEffect(()=>{
                   </button>
 
                   {isOutputModeDropdownOpen && (
-                    <div className="absolute z-10 mt-2 w-full rounded-lg border border-[#bab9ff]/30 bg-white shadow-lg shadow-[#7a58ff]/10 dark:border-gray-600 dark:bg-gray-700">
+                    <div className="absolute z-10 mt-2 w-full rounded-lg border border-[#bab9ff]/30 bg-white shadow-lg shadow-primary-medium/10 dark:border-gray-600 dark:bg-gray-700">
                       <div className="max-h-60 overflow-y-auto p-2">
                         {availableOutputModes.map((mode) => (
                           <label
@@ -762,7 +762,7 @@ useEffect(()=>{
                                 mode,
                               )}
                               onChange={() => handleModeToggle(mode, "output")}
-                              className="h-4 w-4 rounded border-[#bab9ff]/30 text-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-500 dark:bg-gray-600 dark:focus:ring-[#7a58ff]"
+                              className="h-4 w-4 rounded border-[#bab9ff]/30 text-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-500 dark:bg-gray-600 dark:focus:ring-primary-medium"
                             />
                             <span className="ml-3 text-sm font-medium text-gray-900 dark:text-white">
                               {mode}
@@ -817,7 +817,7 @@ useEffect(()=>{
                 <button
                   type="button"
                   onClick={handleAddInstruction}
-                  className="focus:ring-opacity-20 rounded-lg bg-[#7a58ff] px-4 py-3 text-white transition-colors duration-200 hover:bg-[#4800b6] focus:ring-2 focus:ring-[#bab9ff]/50"
+                  className="focus:ring-opacity-20 rounded-lg bg-primary-medium px-4 py-3 text-white transition-colors duration-200 hover:bg-primary-dark focus:ring-2 focus:ring-[#bab9ff]/50"
                 >
                   Add
                 </button>
@@ -984,7 +984,7 @@ function subtract(a, b) {
           <div className="space-y-2 lg:col-span-2">
             <label
               htmlFor="roles"
-              className="block text-sm font-semibold text-[#4800b6] dark:text-gray-300"
+              className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
             >
               ManagedBy 
             </label>
@@ -1008,25 +1008,25 @@ function subtract(a, b) {
                      />
           </div>
           {/* Form Actions */}
-          <div className="flex items-center justify-end space-x-4 border-t border-[#bab9ff]/30 pt-6 dark:border-[#4800b6]/30">
+          <div className="flex items-center justify-end space-x-4 border-t border-[#bab9ff]/30 pt-6 dark:border-primary-dark/30">
             <button
               type="button"
               onClick={handleResetForm}
-              className="focus:ring-opacity-20 rounded-lg border border-[#bab9ff]/30 bg-white px-6 py-3 text-sm font-medium text-[#4800b6] transition-colors duration-200 hover:bg-[#bab9ff]/10 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+              className="focus:ring-opacity-20 rounded-lg border border-[#bab9ff]/30 bg-white px-6 py-3 text-sm font-medium text-primary-dark transition-colors duration-200 hover:bg-[#bab9ff]/10 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
             >
               Reset Form
             </button>
             <button
               type="button"
               onClick={() => router.push("/agent/create")}
-              className="focus:ring-opacity-20 rounded-lg border border-[#7a58ff] bg-white px-6 py-3 text-sm font-medium text-[#7a58ff] transition-colors duration-200 hover:bg-[#7a58ff] hover:text-white focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+              className="focus:ring-opacity-20 rounded-lg border border-primary-medium bg-white px-6 py-3 text-sm font-medium text-primary-medium transition-colors duration-200 hover:bg-primary-medium hover:text-white focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
             >
               Go To Agent Creation
             </button>
             <button
               type="submit"
               disabled={!formik.isValid || isLoading}
-              className="focus:ring-opacity-20 inline-flex cursor-pointer items-center rounded-lg bg-[#7a58ff] px-8 py-3 text-sm font-medium text-white transition-all duration-200 hover:scale-105 hover:bg-[#4800b6] hover:shadow-lg hover:shadow-[#7a58ff]/25 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50"
+              className="focus:ring-opacity-20 inline-flex cursor-pointer items-center rounded-lg bg-primary-medium px-8 py-3 text-sm font-medium text-white transition-all duration-200 hover:scale-105 hover:bg-primary-dark hover:shadow-lg hover:shadow-primary-medium/25 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isLoading ? (
                 <>

@@ -87,7 +87,7 @@ const MessageActions: React.FC<MessageActionsProps> = ({
         {/* Copy Button */}
         <button
           onClick={handleCopy}
-          className="rounded-lg border border-[#bab9ff]/30 p-1.5 text-[#7a58ff] transition-all duration-200 hover:scale-105 hover:border-[#7a58ff]/50 hover:bg-[#bab9ff]/10 dark:border-[#4800b6]/30 dark:hover:bg-[#4800b6]/10"
+          className="rounded-lg border border-[#bab9ff]/30 p-1.5 text-primary-medium transition-all duration-200 hover:scale-105 hover:border-primary-medium/50 hover:bg-[#bab9ff]/10 dark:border-primary-dark/30 dark:hover:bg-primary-dark/10"
           title="Copy message"
         >
           <svg
@@ -109,7 +109,7 @@ const MessageActions: React.FC<MessageActionsProps> = ({
         {/* {!isAssistant && onEdit && (
           <button
             onClick={handleEdit}
-            className="rounded-lg border border-[#bab9ff]/30 p-1.5 text-[#7a58ff] transition-all duration-200 hover:scale-105 hover:bg-[#bab9ff]/10 hover:border-[#7a58ff]/50 dark:border-[#4800b6]/30 dark:hover:bg-[#4800b6]/10"
+            className="rounded-lg border border-[#bab9ff]/30 p-1.5 text-primary-medium transition-all duration-200 hover:scale-105 hover:bg-[#bab9ff]/10 hover:border-primary-medium/50 dark:border-primary-dark/30 dark:hover:bg-primary-dark/10"
             title="Edit message"
           >
             <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -127,7 +127,7 @@ const MessageActions: React.FC<MessageActionsProps> = ({
         {/* {isAssistant && onRegenerate && (
           <button
             onClick={handleRegenerate}
-            className="rounded-lg border border-[#bab9ff]/30 p-1.5 text-[#7a58ff] transition-all duration-200 hover:scale-105 hover:border-[#7a58ff]/50 hover:bg-[#bab9ff]/10 dark:border-[#4800b6]/30 dark:hover:bg-[#4800b6]/10"
+            className="rounded-lg border border-[#bab9ff]/30 p-1.5 text-primary-medium transition-all duration-200 hover:scale-105 hover:border-primary-medium/50 hover:bg-[#bab9ff]/10 dark:border-primary-dark/30 dark:hover:bg-primary-dark/10"
             title="Regenerate response"
           >
             <svg
@@ -173,14 +173,14 @@ const MessageActions: React.FC<MessageActionsProps> = ({
       {/* Edit Modal */}
       {showEditModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-          <div className="mx-4 w-full max-w-2xl rounded-2xl border border-[#bab9ff]/30 bg-white/95 p-6 shadow-2xl backdrop-blur-md dark:border-[#4800b6]/30 dark:bg-gray-800/95">
+          <div className="mx-4 w-full max-w-2xl rounded-2xl border border-[#bab9ff]/30 bg-white/95 p-6 shadow-2xl backdrop-blur-md dark:border-primary-dark/30 dark:bg-gray-800/95">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-[#4800b6] dark:text-white">
+              <h3 className="text-lg font-semibold text-primary-dark dark:text-white">
                 Edit Message
               </h3>
               <button
                 onClick={() => setShowEditModal(false)}
-                className="rounded-lg p-1 text-[#7a58ff] transition-colors hover:bg-[#bab9ff]/10"
+                className="rounded-lg p-1 text-primary-medium transition-colors hover:bg-[#bab9ff]/10"
               >
                 <svg
                   className="h-5 w-5"
@@ -201,7 +201,7 @@ const MessageActions: React.FC<MessageActionsProps> = ({
             <textarea
               value={editContent}
               onChange={(e) => setEditContent(e.target.value)}
-              className="w-full resize-none rounded-xl border border-[#bab9ff]/30 bg-white/50 p-4 text-[#4800b6] placeholder-[#4800b6]/50 focus:border-[#7a58ff] focus:ring-2 focus:ring-[#bab9ff]/50 focus:outline-none dark:border-[#4800b6]/30 dark:bg-gray-700/50 dark:text-white dark:placeholder-gray-400 dark:focus:border-[#7a58ff]"
+              className="w-full resize-none rounded-xl border border-[#bab9ff]/30 bg-white/50 p-4 text-primary-dark placeholder-primary-dark/50 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 focus:outline-none dark:border-primary-dark/30 dark:bg-gray-700/50 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
               rows={6}
               placeholder="Edit your message..."
             />
@@ -209,14 +209,14 @@ const MessageActions: React.FC<MessageActionsProps> = ({
             <div className="mt-4 flex justify-end space-x-3">
               <button
                 onClick={() => setShowEditModal(false)}
-                className="rounded-xl border border-[#bab9ff]/30 px-4 py-2 text-[#4800b6] transition-colors hover:bg-[#bab9ff]/10 dark:border-[#4800b6]/30 dark:text-white"
+                className="rounded-xl border border-[#bab9ff]/30 px-4 py-2 text-primary-dark transition-colors hover:bg-[#bab9ff]/10 dark:border-primary-dark/30 dark:text-white"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSaveEdit}
                 disabled={!editContent.trim() || editContent === content}
-                className="rounded-xl bg-gradient-to-r from-[#7a58ff] to-[#4800b6] px-4 py-2 text-white transition-all duration-200 hover:scale-105 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+                className="rounded-xl bg-gradient-to-r from-primary-medium to-primary-dark px-4 py-2 text-white transition-all duration-200 hover:scale-105 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
               >
                 Save Changes
               </button>

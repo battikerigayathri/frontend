@@ -88,7 +88,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
 
             return (
               <code
-                className={`rounded-md bg-[#bab9ff]/20 px-1.5 py-0.5 font-mono text-sm text-[#4800b6] dark:bg-[#4800b6]/20 dark:text-[#bab9ff] ${className}`}
+                className={`rounded-md bg-[#bab9ff]/20 px-1.5 py-0.5 font-mono text-sm text-primary-dark dark:bg-primary-dark/20 dark:text-[#bab9ff] ${className}`}
                 {...props}
               >
                 {children}
@@ -96,62 +96,62 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
             );
           },
           h1: ({ children }) => (
-            <h1 className="mt-6 mb-4 text-2xl font-bold text-[#4800b6] dark:text-white">
+            <h1 className="mt-6 mb-4 text-2xl font-bold text-primary-dark dark:text-white">
               {children}
             </h1>
           ),
           h2: ({ children }) => (
-            <h2 className="mt-5 mb-3 text-xl font-bold text-[#4800b6] dark:text-white">
+            <h2 className="mt-5 mb-3 text-xl font-bold text-primary-dark dark:text-white">
               {children}
             </h2>
           ),
           h3: ({ children }) => (
-            <h3 className="mt-4 mb-2 text-lg font-semibold text-[#4800b6] dark:text-white">
+            <h3 className="mt-4 mb-2 text-lg font-semibold text-primary-dark dark:text-white">
               {children}
             </h3>
           ),
           p: ({ children }) => (
-            <p className="mb-3 leading-relaxed text-[#4800b6]/90 dark:text-gray-200">
+            <p className="mb-3 leading-relaxed text-primary-dark/90 dark:text-gray-200">
               {children}
             </p>
           ),
           ul: ({ children }) => (
-            <ul className="mb-3 ml-4 list-disc space-y-1 text-[#4800b6]/90 dark:text-gray-200">
+            <ul className="mb-3 ml-4 list-disc space-y-1 text-primary-dark/90 dark:text-gray-200">
               {children}
             </ul>
           ),
           ol: ({ children }) => (
-            <ol className="mb-3 ml-4 list-decimal space-y-1 text-[#4800b6]/90 dark:text-gray-200">
+            <ol className="mb-3 ml-4 list-decimal space-y-1 text-primary-dark/90 dark:text-gray-200">
               {children}
             </ol>
           ),
           li: ({ children }) => (
-            <li className="text-[#4800b6]/90 dark:text-gray-200">{children}</li>
+            <li className="text-primary-dark/90 dark:text-gray-200">{children}</li>
           ),
           blockquote: ({ children }) => (
-            <blockquote className="my-4 rounded-r-lg border-l-4 border-[#7a58ff] bg-[#bab9ff]/10 p-4 dark:bg-[#4800b6]/10">
+            <blockquote className="my-4 rounded-r-lg border-l-4 border-primary-medium bg-[#bab9ff]/10 p-4 dark:bg-primary-dark/10">
               {children}
             </blockquote>
           ),
           table: ({ children }) => (
             <div className="my-4 overflow-x-auto">
-              <table className="min-w-full overflow-hidden rounded-lg border border-[#bab9ff]/30 dark:border-[#4800b6]/30">
+              <table className="min-w-full overflow-hidden rounded-lg border border-[#bab9ff]/30 dark:border-primary-dark/30">
                 {children}
               </table>
             </div>
           ),
           thead: ({ children }) => (
-            <thead className="bg-gradient-to-r from-[#bab9ff]/20 to-[#7a58ff]/20">
+            <thead className="bg-gradient-to-r from-[#bab9ff]/20 to-primary-medium/20">
               {children}
             </thead>
           ),
           th: ({ children }) => (
-            <th className="border border-[#bab9ff]/30 px-4 py-2 text-left font-semibold text-[#4800b6] dark:border-[#4800b6]/30 dark:text-white">
+            <th className="border border-[#bab9ff]/30 px-4 py-2 text-left font-semibold text-primary-dark dark:border-primary-dark/30 dark:text-white">
               {children}
             </th>
           ),
           td: ({ children }) => (
-            <td className="border border-[#bab9ff]/30 px-4 py-2 text-[#4800b6]/90 dark:border-[#4800b6]/30 dark:text-gray-200">
+            <td className="border border-[#bab9ff]/30 px-4 py-2 text-primary-dark/90 dark:border-primary-dark/30 dark:text-gray-200">
               {children}
             </td>
           ),
@@ -160,23 +160,23 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#7a58ff] underline decoration-[#7a58ff]/30 underline-offset-2 transition-colors hover:text-[#4800b6] hover:decoration-[#4800b6]/50 dark:text-[#bab9ff] dark:hover:text-white"
+              className="text-primary-medium underline decoration-primary-medium/30 underline-offset-2 transition-colors hover:text-primary-dark hover:decoration-primary-dark/50 dark:text-[#bab9ff] dark:hover:text-white"
             >
               {children}
             </a>
           ),
           strong: ({ children }) => (
-            <strong className="font-bold text-[#4800b6] dark:text-white">
+            <strong className="font-bold text-primary-dark dark:text-white">
               {children}
             </strong>
           ),
           em: ({ children }) => (
-            <em className="text-[#4800b6]/90 italic dark:text-gray-200">
+            <em className="text-primary-dark/90 italic dark:text-gray-200">
               {children}
             </em>
           ),
           hr: () => (
-            <hr className="my-6 border-t border-[#bab9ff]/30 dark:border-[#4800b6]/30" />
+            <hr className="my-6 border-t border-[#bab9ff]/30 dark:border-primary-dark/30" />
           ),
         }}
       >

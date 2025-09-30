@@ -100,7 +100,7 @@ useEffect(() => {
         children={<div className="relative bg-white rounded-2xl shadow-sm dark:bg-gray-700">
               {/* Header */}
             <div className="flex flex-row items-center justify-between px-4 py-2 md:px-5 md:py-2  border-b rounded-t border-gray-200 dark:border-gray-600 gap-3">
-  <h3 className="text-lg font-semibold text-[#4800B6] dark:text-white">
+  <h3 className="text-lg font-semibold text-primary-dark dark:text-white">
     Select Agents
   </h3>
 
@@ -298,7 +298,7 @@ useEffect(() => {
                 
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="text-white bg-[#4800B6] hover:bg-[#BCABFF] focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-3 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+                  className="text-white bg-primary-dark hover:bg-[#BCABFF] focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-3 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
                 >
                   Done
                 </button>

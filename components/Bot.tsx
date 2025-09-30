@@ -9,7 +9,7 @@ const Bot = ({
   handleChatInterate,
   agents,
   icon=  <svg
-                className="h-6 w-6 text-[#7a58ff] dark:text-[#bab9ff]"
+                className="h-6 w-6 text-primary-medium dark:text-[#bab9ff]"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -56,7 +56,7 @@ const [open, setOpen] = useState(false);
     </p>
   </div>
   <div className="flex-shrink-0">
-    <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#bab9ff]/30 dark:bg-[#4800b6]/30">
+    <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#bab9ff]/30 dark:bg-primary-dark/30">
       {icon}
     </div>
   </div>
@@ -68,7 +68,7 @@ const [open, setOpen] = useState(false);
           <div className="mb-6">
             <div className="mb-3 flex items-center gap-2">
               <svg
-                className="h-4 w-4 text-[#7a58ff] dark:text-[#bab9ff]"
+                className="h-4 w-4 text-primary-medium dark:text-[#bab9ff]"
                 fill="currentColor"
                 viewBox="0 0 20 20"
               >
@@ -78,7 +78,7 @@ const [open, setOpen] = useState(false);
                   clipRule="evenodd"
                 />
               </svg>
-              <h6 className="text-sm font-semibold text-[#4800b6] dark:text-gray-300">
+              <h6 className="text-sm font-semibold text-primary-dark dark:text-gray-300">
                 Available Agents ({agents.length})
               </h6>
             </div>
@@ -87,12 +87,12 @@ const [open, setOpen] = useState(false);
                 <div
                   key={agent._id?.["$oid"] || agent.id}
                   onClick={() => handleAgentClick(agent.slug)}
-                  className="group cursor-pointer rounded-lg border border-[#bab9ff]/30 bg-[#bab9ff]/10 px-3 py-2 text-sm font-medium text-[#4800b6] transition-all duration-200 hover:border-[#7a58ff] hover:bg-[#7a58ff]/10 hover:text-[#4800b6] hover:shadow-sm dark:border-[#4800b6]/30 dark:bg-[#4800b6]/10 dark:text-gray-300 dark:hover:border-[#7a58ff] dark:hover:bg-[#7a58ff]/20 dark:hover:text-[#bab9ff]"
+                  className="group cursor-pointer rounded-lg border border-[#bab9ff]/30 bg-[#bab9ff]/10 px-3 py-2 text-sm font-medium text-primary-dark transition-all duration-200 hover:border-primary-medium hover:bg-primary-medium/10 hover:text-primary-dark hover:shadow-sm dark:border-primary-dark/30 dark:bg-primary-dark/10 dark:text-gray-300 dark:hover:border-primary-medium dark:hover:bg-primary-medium/20 dark:hover:text-[#bab9ff]"
                   title={`Click to view ${agent.name} configuration`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#bab9ff]/40 transition-colors duration-200 group-hover:bg-[#7a58ff]/40 dark:bg-[#4800b6]/40 dark:group-hover:bg-[#7a58ff]/60">
+                      <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#bab9ff]/40 transition-colors duration-200 group-hover:bg-primary-medium/40 dark:bg-primary-dark/40 dark:group-hover:bg-primary-medium/60">
                         <svg
                           className="h-3 w-3"
                           fill="currentColor"
@@ -108,7 +108,7 @@ const [open, setOpen] = useState(false);
                       <span className="truncate">{agent.name}</span>
                     </div>
                     <svg
-                      className="h-4 w-4 text-[#7a58ff] transition-colors duration-200 group-hover:text-[#4800b6]"
+                      className="h-4 w-4 text-primary-medium transition-colors duration-200 group-hover:text-primary-dark"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -132,7 +132,7 @@ const [open, setOpen] = useState(false);
         <button
           onClick={handleChatInterate}
           data-modal-target="sessions-modal"
-          className="inline-flex flex-1 items-center justify-center rounded-lg bg-[#7a58ff] px-4 py-3 text-center text-sm font-medium text-white transition-all duration-200 hover:scale-105 hover:bg-[#4800b6] hover:shadow-lg hover:shadow-[#7a58ff]/25 focus:ring-4 focus:ring-[#bab9ff] focus:outline-none"
+          className="inline-flex flex-1 items-center justify-center rounded-lg bg-primary-medium px-4 py-3 text-center text-sm font-medium text-white transition-all duration-200 hover:scale-105 hover:bg-primary-dark hover:shadow-lg hover:shadow-primary-medium/25 focus:ring-4 focus:ring-[#bab9ff] focus:outline-none"
         >
           <svg
             className="mr-2 h-4 w-4"
@@ -155,11 +155,11 @@ const [open, setOpen] = useState(false);
           <div className="bg-[#bab9ff]  rounded-full p-1 w-[27px] h-[27px] text-center items-center">
 
     <button
-      className="text-gray-500 hover:text-[#7a58ff] dark:hover:text-[#bab9ff] transition-colors cursor-pointer"
+      className="text-gray-500 hover:text-primary-medium dark:hover:text-[#bab9ff] transition-colors cursor-pointer"
       title="Edit"
       onClick={handleEdit}
     >
-   <MdEdit  className="text-[#7a58ff] w-4 h-4"/>
+   <MdEdit  className="text-primary-medium w-4 h-4"/>
     </button>
 </div>
   <div className="bg-[#bab9ff]  rounded-full p-1 w-[27px] h-[27px] text-center items-center">

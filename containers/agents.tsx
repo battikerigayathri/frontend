@@ -96,7 +96,7 @@ router.push(`/agent/${id}/edit`)
                   onClick={() => {
                     router.replace("/");
                   }}
-                  className="inline-flex items-center rounded-lg border border-[#7a58ff]/30 px-4 py-2 text-[#4800b6] transition-all duration-200 hover:border-[#7a58ff] hover:bg-[#7a58ff]/5"
+                  className="inline-flex items-center rounded-lg border border-primary-medium/30 px-4 py-2 text-primary-dark transition-all duration-200 hover:border-primary-medium hover:bg-primary-medium/5"
                 >
                   <svg
                     className="mr-2 h-4 w-4"
@@ -117,10 +117,10 @@ router.push(`/agent/${id}/edit`)
             </div>
          
             <div className="flex flex-col items-center justify-center">
-              <h1 className="mb-2 text-3xl font-bold text-[#4800b6] dark:text-white">
+              <h1 className="mb-2 text-3xl font-bold text-primary-dark dark:text-white">
                 Agents
               </h1>
-              {/* <p className="text-[#4800b6]/70 dark:text-gray-300">
+              {/* <p className="text-primary-dark/70 dark:text-gray-300">
                 Select a chat assistant to start interacting
               </p> */}
             </div>
@@ -128,7 +128,7 @@ router.push(`/agent/${id}/edit`)
 
             <button
               onClick={() => router.push("/agent/create")}
-              className="inline-flex cursor-pointer items-center rounded-lg bg-[#7a58ff] px-6 py-3 text-base font-medium text-white transition-colors duration-200 hover:bg-[#4800b6] focus:ring-4 focus:ring-[#bab9ff] focus:outline-none"
+              className="inline-flex cursor-pointer items-center rounded-lg bg-primary-medium px-6 py-3 text-base font-medium text-white transition-colors duration-200 hover:bg-primary-dark focus:ring-4 focus:ring-[#bab9ff] focus:outline-none"
             >
               <svg
                 className="mr-2 h-5 w-5"
@@ -184,10 +184,10 @@ managedBy={authCheckData?.roleAttribute?.some(
         ) : (
           /* Empty State */
           <div className="py-12 text-center">
-            <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#7a58ff]/30 bg-[#bab9ff]/30 dark:bg-[#4800b6]/30">
-              <FaUser  className=' h-10 w-10 text-[#7a58ff] dark:text-[#bab9ff]'/>
+            <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full border-2 border-primary-medium/30 bg-[#bab9ff]/30 dark:bg-primary-dark/30">
+              <FaUser  className=' h-10 w-10 text-primary-medium dark:text-[#bab9ff]'/>
             </div>
-            <h3 className="mb-2 text-xl font-semibold text-[#4800b6] dark:text-white">
+            <h3 className="mb-2 text-xl font-semibold text-primary-dark dark:text-white">
               No Agents Yet
             </h3>
 

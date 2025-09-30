@@ -159,9 +159,9 @@ const FileUpload: React.FC<FileUploadProps> = ({
       <div
         className={`relative rounded-2xl border-2 border-dashed p-6 text-center transition-all duration-300 ${
           dragActive
-            ? "border-[#7a58ff] bg-[#bab9ff]/20 scale-105"
-            : "border-[#bab9ff]/40 bg-[#bab9ff]/5 hover:border-[#7a58ff]/60 hover:bg-[#bab9ff]/10"
-        } ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"} dark:border-[#4800b6]/40 dark:bg-[#4800b6]/5`}
+            ? "border-primary-medium bg-[#bab9ff]/20 scale-105"
+            : "border-[#bab9ff]/40 bg-[#bab9ff]/5 hover:border-primary-medium/60 hover:bg-[#bab9ff]/10"
+        } ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"} dark:border-primary-dark/40 dark:bg-primary-dark/5`}
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
         onDragOver={handleDrag}
@@ -179,20 +179,20 @@ const FileUpload: React.FC<FileUploadProps> = ({
         />
 
         <div className="flex flex-col items-center space-y-3">
-          <div className="rounded-full bg-gradient-to-r from-[#bab9ff] to-[#7a58ff] p-3">
+          <div className="rounded-full bg-gradient-to-r from-[#bab9ff] to-primary-medium p-3">
             <svg className="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
             </svg>
           </div>
 
           <div>
-            <p className="text-lg font-medium text-[#4800b6] dark:text-white">
+            <p className="text-lg font-medium text-primary-dark dark:text-white">
               {dragActive ? "Drop files here" : "Drop files or click to upload"}
             </p>
-            <p className="text-sm text-[#4800b6]/60 dark:text-gray-400">
+            <p className="text-sm text-primary-dark/60 dark:text-gray-400">
               Support for {acceptedTypes.map(type => type.replace("/*", "")).join(", ")} files
             </p>
-            <p className="text-xs text-[#4800b6]/40 dark:text-gray-500">
+            <p className="text-xs text-primary-dark/40 dark:text-gray-500">
               Maximum {maxFiles} files, {maxSize}MB each
             </p>
           </div>
@@ -202,7 +202,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
       {/* Uploaded Files */}
       {uploadedFiles.length > 0 && (
         <div className="space-y-2">
-          <h4 className="text-sm font-medium text-[#4800b6] dark:text-white">
+          <h4 className="text-sm font-medium text-primary-dark dark:text-white">
             Uploaded Files ({uploadedFiles.length})
           </h4>
 
@@ -210,7 +210,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
             {uploadedFiles.map((uploadedFile) => (
               <div
                 key={uploadedFile.id}
-                className="flex items-center space-x-3 rounded-xl border border-[#bab9ff]/30 bg-white/50 p-3 transition-all duration-200 hover:bg-[#bab9ff]/10 dark:border-[#4800b6]/30 dark:bg-gray-800/50"
+                className="flex items-center space-x-3 rounded-xl border border-[#bab9ff]/30 bg-white/50 p-3 transition-all duration-200 hover:bg-[#bab9ff]/10 dark:border-primary-dark/30 dark:bg-gray-800/50"
               >
                 {/* File Preview/Icon */}
                 <div className="flex-shrink-0">
@@ -221,7 +221,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
                       className="h-10 w-10 rounded-lg object-cover"
                     />
                   ) : (
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#bab9ff]/20 text-[#7a58ff]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#bab9ff]/20 text-primary-medium">
                       {getFileIcon(uploadedFile.file)}
                     </div>
                   )}
@@ -229,10 +229,10 @@ const FileUpload: React.FC<FileUploadProps> = ({
 
                 {/* File Info */}
                 <div className="flex-1 min-w-0">
-                  <p className="truncate text-sm font-medium text-[#4800b6] dark:text-white">
+                  <p className="truncate text-sm font-medium text-primary-dark dark:text-white">
                     {uploadedFile.file.name}
                   </p>
-                  <p className="text-xs text-[#4800b6]/60 dark:text-gray-400">
+                  <p className="text-xs text-primary-dark/60 dark:text-gray-400">
                     {formatFileSize(uploadedFile.file.size)}
                   </p>
                 </div>
