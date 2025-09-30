@@ -1,0 +1,315 @@
+@import "tailwindcss";
+@plugin "flowbite-react/plugin/tailwindcss";
+@source "../.flowbite-react/class-list.json";
+
+@custom-variant dark (&:where(.dark, .dark *));
+@layer theme;
+@import "./theme.css" layer(theme);
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-ExtraLight.ttf")
+    format("truetype");
+  font-weight: 200;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-ExtraLightItalic.ttf")
+    format("truetype");
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-Light.ttf")
+    format("truetype");
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-LightItalic.ttf")
+    format("truetype");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "PlusJakartaSans";
+  src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-Regular.ttf")
+    format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-Italic.ttf")
+    format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "PlusJakartaSansMedium";
+  src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-Medium.ttf")
+    format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-MediumItalic.ttf")
+    format("truetype");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "PlusJakartaSansSemiBold";
+  src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-SemiBold.ttf")
+    format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-SemiBoldItalic.ttf")
+    format("truetype");
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "PlusJakartaSansBold";
+  src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-Bold.ttf")
+    format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-BoldItalic.ttf")
+    format("truetype");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-ExtraBold.ttf")
+    format("truetype");
+  font-weight: 800;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-ExtraBoldItalic.ttf")
+    format("truetype");
+  font-weight: 800;
+  font-style: italic;
+}
+
+/* Vastago Grotesk */
+
+@font-face {
+  font-family: "Vastago Grotesk";
+  src: url("/fonts/vastago-grotesk/VastagoGrotesk-Thin.otf") format("opentype");
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Vastago Grotesk";
+  src: url("/fonts/vastago-grotesk/VastagoGrotesk-ExtraLight.otf")
+    format("opentype");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Vastago Grotesk";
+  src: url("/fonts/vastago-grotesk/VastagoGrotesk-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "VastagoGrotesk";
+  src: url("/fonts/vastago-grotesk/VastagoGrotesk-Regular.otf")
+    format("opentype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "VastagoGroteskMedium";
+  src: url("/fonts/vastago-grotesk/VastagoGrotesk-Medium.otf")
+    format("opentype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "VastagoGroteskSemiBold";
+  src: url("/fonts/vastago-grotesk/VastagoGrotesk-SemiBold.otf")
+    format("opentype");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "VastagoGroteskBold";
+  src: url("/fonts/vastago-grotesk/VastagoGrotesk-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Vastago Grotesk";
+  src: url("/fonts/vastago-grotesk/VastagoGrotesk-Heavy.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Vastago Grotesk";
+  src: url("/fonts/vastago-grotesk/VastagoGrotesk-Black.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+}
+
+/* Purple Theme Custom Styles */
+:root {
+  --purple-light: #7a58ff;
+  --purple-medium: #bab9ff;
+  --purple-dark: #4800b6;
+  --purple-extra-dark: #4800b6;
+}
+
+/* Custom button animations */
+.btn-purple-primary {
+  @apply bg-[#7a58ff] text-white transition-all duration-200 hover:bg-[#4800b6];
+}
+
+.btn-purple-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(122, 88, 255, 0.25);
+}
+
+/* Custom gradient backgrounds */
+.bg-purple-gradient {
+  background: linear-gradient(135deg, #bab9ff 0%, #7a58ff 100%);
+}
+
+.bg-purple-gradient-dark {
+  background: linear-gradient(135deg, #4800b6 0%, #2a0066 100%);
+}
+
+/* Custom focus styles */
+.focus-purple:focus {
+  outline: none;
+  ring: 2px solid #bab9ff;
+  ring-opacity: 50%;
+}
+
+/* Custom shadow styles */
+.shadow-purple {
+  box-shadow: 0 4px 12px rgba(122, 88, 255, 0.15);
+}
+
+.shadow-purple-lg {
+  box-shadow: 0 8px 25px rgba(122, 88, 255, 0.25);
+}
+
+/* Loader Animations */
+@keyframes wave {
+  0%,
+  40%,
+  100% {
+    transform: scaleY(0.4);
+  }
+  20% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-wave {
+  animation: wave 1.2s ease-in-out infinite;
+}
+
+/* Enhanced pulse animation */
+@keyframes pulse-slow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Shimmer effect for skeletons */
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #f0f0f0 0px, #e0e0e0 40px, #f0f0f0 80px);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.dark .animate-shimmer {
+  background: linear-gradient(90deg, #374151 0px, #4b5563 40px, #374151 80px);
+  background-size: 200px 100%;
+}
+
+
+
+
+
+
+
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-angle-rotate {
+  from {
+    --border-angle: 0deg;
+  }
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.box-a {
+  --border-angle: 0deg;
+  @apply px-2.5 py-1.5  rounded-[100px] flex items-center justify-center text-sm shadow-md;
+  border: 2px solid transparent;
+  position: relative;
+  animation: border-angle-rotate 2s linear infinite;
+
+  background:
+    linear-gradient(white, white) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+       #006DFF, /* Blue */
+      #7957FF, /* Red */
+      #BC299B, /* Yellow */
+      #E6004A, /* Green */
+      #4285F4 /* Repeat for smooth loop */
+    ) border-box;
+}
