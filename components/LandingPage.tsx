@@ -14,7 +14,7 @@ import SideBarImage from "../public/assets/sideBarImage.png";
 import AgentsImage from "../public/assets/agents.png";
 import GardRailsImage from "../public/assets/guardRails.jpg";
 import { authCheck } from "@/utils/functions";
-
+import Logo from "../public/assets/Vithi-Logo.png"
 const LandingPage = () => {
   const router = useRouter();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -158,15 +158,19 @@ const LandingPage = () => {
       <nav className="relative z-10 px-6 py-4">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <div className="flex items-center space-x-2">
-            <div className="flex h-full w-full items-baseline justify-center gap-2">
-              <Image
-                src={
-                  "https://account.resmed.com/_next/static/media/ResMed-secondary.df4234b9.svg"
-                }
-                width={130}
-                height={80}
+            <div className="flex h-full w-full items-baseline justify-center gap-1">
+              {/* <div className="w-24 h-10 object-contain"> */}
+
+              <Image src={Logo}
+                // src={
+                //   "https://account.resmed.com/_next/static/media/ResMed-secondary.df4234b9.svg"
+                // }
+                width={10000}
+                height={1000}
                 alt="logo"
+                className="w-[65px] h-[27px] object-contain"
               />
+              {/* </div> */}
               <h4
                 className="relative text-3xl font-bold text-primary-dark"
                 style={{ fontFamily: "VastagoGroteskBold" }}
@@ -188,7 +192,7 @@ const LandingPage = () => {
                 color="gold"
               />
             </button>
-            {!isLoggedIn ? (
+            {/* {!isLoggedIn ? (
               <button
                 onClick={() => {
                   window.location.href = `${process.env.NEXT_PUBLIC_ROC_FRONTEND_URL}sso-login-redirect?redirect_url=pmpo&redirect_to=${process.env.NEXT_PUBLIC_RES_AI_URL}/session&sso=true`;
@@ -213,14 +217,14 @@ const LandingPage = () => {
               >
                 Logout
               </button>
-            )}
+            )} */}
 
-            {authCheckData?.roleAttribute.some(
+            {/* {authCheckData?.roleAttribute.some(
               (role: any) =>
                 (role?.roleAttributeConfigId?.slug === "RES_AI_ADMIN" ||
                   role?.roleAttributeConfigId?.slug === "RES_AI_SUPER_ADMIN") &&
                 role?.value?.type === "APPROVED",
-            ) && (
+            ) && ( */}
               <button
                 onClick={() => router.push("/chatbots")}
                 className="rounded-lg border border-primary-medium/30 px-4 py-2 text-primary-dark transition-all duration-200 hover:border-primary-medium hover:bg-primary-medium/5 cursor-pointer"
@@ -228,7 +232,7 @@ const LandingPage = () => {
               >
                 Chatbots
               </button>
-            )}
+            {/* )} */}
           </div>
         </div>
       </nav>
@@ -492,12 +496,15 @@ const LandingPage = () => {
             <div className="flex items-center space-x-2">
               <div className="flex h-full w-full items-baseline justify-center gap-2">
                 <Image
-                  src={
-                    "https://account.resmed.com/_next/static/media/ResMed-secondary.df4234b9.svg"
-                  }
-                  width={130}
-                  height={80}
+                  // src={
+                  //   "https://account.resmed.com/_next/static/media/ResMed-secondary.df4234b9.svg"
+                  // }
+                  src={Logo}
+                  width={1000}
+                  height={1000}
                   alt="logo"
+                className="w-[65px] h-[27px] object-contain"
+
                 />
               </div>
             </div>

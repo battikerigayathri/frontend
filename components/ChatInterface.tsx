@@ -61,10 +61,10 @@ interface ChatInterfaceProps {
 }
 
 const ChatInterface: React.FC<ChatInterfaceProps> = ({
-  chatTitle = "ResmedAI Assistant",
+  chatTitle = "VithiAI Assistant",
   initialMessages = [],
   isLoading = false,
-  placeholder = "Message ResmedAI...",
+  placeholder = "Message VithiAI...",
   chatSlug = "general-assistant",
   userId,
   teamRoles = [],
@@ -433,7 +433,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
     try {
       let response: any =
-        "I'm ResmedAI, your intelligent assistant. How can I help you today?";
+        "I'm VithiAI, your intelligent assistant. How can I help you today?";
 
       if (onSendMessage) {
         response = await onSendMessage(inputContent, userMessage.files);
@@ -1064,7 +1064,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                   </svg>
                 </div>
                 <h3 className="mb-2 text-xl font-semibold text-primary-dark dark:text-white">
-                  Welcome to ResAI
+                  Welcome to VithiAI
                 </h3>
                 <p className="max-w-md text-primary-dark/70 dark:text-gray-300">
                   I'm your intelligent assistant, ready to help with questions,

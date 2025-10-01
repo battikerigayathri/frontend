@@ -22,7 +22,7 @@ export default function Home() {
         fullScreen
         variant="spinner"
         size="xl"
-        text="ResAI — intelligent care, redefined."
+        text="VGen AI — intelligent care, redefined."
       />
     );
   }

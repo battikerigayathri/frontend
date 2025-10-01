@@ -76,7 +76,7 @@ export default function HubState() {
           fullScreen={true}
           size="md"
           variant="wave"
-          text="ResAI — intelligent care, redefined."
+          text="VGen AI — intelligent care, redefined."
         />
       ) : userId && roles.includes("RES_AI_TEAMS_APP") ? (
         <ChatInterface

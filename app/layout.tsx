@@ -14,8 +14,8 @@ import "./globals.css";
 // });
 
 export const metadata: Metadata = {
-  title: "Res AI",
-  description: "Resmed AI",
+  title: "VGen AI",
+  description: "Vithi AI",
 };
 
 export default function RootLayout({
