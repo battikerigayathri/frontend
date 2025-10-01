@@ -703,7 +703,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
     try {
       let response =
-        "I'm ResmedAI, your intelligent assistant. How can I help you today?";
+        "I'm VithiAI, your intelligent assistant. How can I help you today?";
 
       if (onSendMessage) {
         response = await onSendMessage(
