@@ -74,67 +74,7 @@ if(response?.error){
         ...values,
         sampleFilesBase64: base64Files,
       };
-const internalPayload={
-  "user": [ "Vikram.Bandlamudi@resmed.com.au",
-    "RoshanKumar.Gujarathi@resmed.com",],
-  "appId": process.env.NEXT_PUBLIC_ROC_APP_ID,
-  "templateName": "RES_AI_CONFIRMATION_INTERNAL",
-  "templateBody": {
-    "subject":"Gen AI Intake Request Received",
-    "useCase":values?.useCase,
-    "description":values?.description,
-    "businessBenefit":values?.businessBenefit,
-    "requestedBy":values?.requestedBy,
-    "businessStakeholder":values?.businessStakeholder,
-    "sourceData":values?.sourceData,
-    businessVertical:values?.businessVertical,
-    targetUsers:values?.targetUsers,
-    requestorName:values?.requestorName,
-    businessStakeholderName:values?.businessStakeholderName,
-    timelineOrDeadline:values?.timelineOrDeadline
-  },
-  "cc": [
-    
-    "Sanjana.Mamillapalli@resmed.co.in",
-    // "Abhishek.kamble@resmed.com.au",
-    // "praveen.vuddagiri@resmed.co.in",
-    // "KoduriGeeshmanth.SaiAvinash@resmed.co.in",
 
-  ],
-    "attachments": base64Files?.map((item)=>({content:item}))
-
-}
-const payload={
-  "user": [values?.requestedBy,values?.businessStakeholder],
-  "appId": process.env.NEXT_PUBLIC_ROC_APP_ID,
-  "templateName": "RES_AI_CONFIRMATION_REQUESTOR",
-  "templateBody": {
-    "subject":"Gen AI Intake Request Received",
-    "useCase":values?.useCase,
-    "description":values?.description,
-    "businessBenefit":values?.businessBenefit,
-    "requestedBy":values?.requestedBy,
-    "businessStakeholder":values?.businessStakeholder,
-    "sourceData":values?.sourceData,
-     businessVertical:values?.businessVertical,
-    targetUsers:values?.targetUsers,
-    requestorName:values?.requestorName,
-    businessStakeholderName:values?.businessStakeholderName,
-    timelineOrDeadline:values?.timelineOrDeadline
-  },
-  "cc": [
-     "Vikram.Bandlamudi@resmed.com.au",
-    "RoshanKumar.Gujarathi@resmed.com",
-    "Sanjana.Mamillapalli@resmed.co.in",
-    // "Abhishek.kamble@resmed.com.au",
-    // "praveen.vuddagiri@resmed.co.in",
-    // "KoduriGeeshmanth.SaiAvinash@resmed.co.in",
-
-  ],
-  "attachments": base64Files?.map((item)=>({content:item}))
-}
-await sendEmail(payload)
-await sendEmail(internalPayload)
 
       console.log('Updated values with base64 files:', updatedValues);
 
@@ -143,65 +83,7 @@ await sendEmail(internalPayload)
       console.error('Error converting files to base64:', err);
     }
   } else {
-    const payload={
-  "user": [values?.requestedBy,values?.businessStakeholder],
-  "appId": process.env.NEXT_PUBLIC_ROC_APP_ID,
-  "templateName": "RES_AI_CONFIRMATION_REQUESTOR",
-  "templateBody": {
-    "subject":"Gen AI Intake Request Received",
-    "useCase":values?.useCase,
-    "description":values?.description,
-    "businessBenefit":values?.businessBenefit,
-    "requestedBy":values?.requestedBy,
-    "businessStakeholder":values?.businessStakeholder,
-    "sourceData":values?.sourceData,
-     businessVertical:values?.businessVertical,
-    targetUsers:values?.targetUsers,
-    requestorName:values?.requestorName,
-    businessStakeholderName:values?.businessStakeholderName,
-    timelineOrDeadline:values?.timelineOrDeadline
-  },
-  "cc": [
-    "Vikram.Bandlamudi@resmed.com.au",
-    "RoshanKumar.Gujarathi@resmed.com",
-    "Sanjana.Mamillapalli@resmed.co.in"
-    // "Abhishek.kamble@resmed.com.au",
-    // "praveen.vuddagiri@resmed.co.in",
-    // "KoduriGeeshmanth.SaiAvinash@resmed.co.in",
 
-  ],
-  "attachments": []
-}
-    const internalPayload={
-  "user": [ "Vikram.Bandlamudi@resmed.com.au",
-    "RoshanKumar.Gujarathi@resmed.com"],
-  "appId": process.env.NEXT_PUBLIC_ROC_APP_ID,
-  "templateName": "RES_AI_CONFIRMATION_INTERNAL",
-  "templateBody": {
-    "subject":"Gen AI Intake Request Received",
-    "useCase":values?.useCase,
-    "description":values?.description,
-    "businessBenefit":values?.businessBenefit,
-    "requestedBy":values?.requestedBy,
-    "businessStakeholder":values?.businessStakeholder,
-    "sourceData":values?.sourceData,
-     businessVertical:values?.businessVertical,
-    targetUsers:values?.targetUsers,
-    requestorName:values?.requestorName,
-    businessStakeholderName:values?.businessStakeholderName,
-    timelineOrDeadline:values?.timelineOrDeadline
-  },
-  "cc": [
-    "Sanjana.Mamillapalli@resmed.co.in",
-    // "Abhishek.kamble@resmed.com.au",
-    // "praveen.vuddagiri@resmed.co.in",
-    // "KoduriGeeshmanth.SaiAvinash@resmed.co.in",
-
-  ],
-  "attachments": []
-}
-await sendEmail(payload)
-await sendEmail(internalPayload)
 
 
     console.log('No files provided');

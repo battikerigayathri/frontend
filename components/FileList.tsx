@@ -78,14 +78,14 @@ const FileList = ({
 
   const documents = [
     { name: "Quality Manual (Rev 22.0)", value: "A5234048" },
-    { name: "ResMed Global Quality Manual (GQM)", value: "A5221798" },
+    { name: "Vithi Global Quality Manual (GQM)", value: "A5221798" },
     // { name: "A5269862 - pptx", value: "A5269862" },
-    { name: "ResMed AQM5 Policy", value: "A5233852" },
+    { name: "Vithi AQM5 Policy", value: "A5233852" },
     { name: "Supplier Part Submission Warrant (SPSW)", value: "A5236163" },
-    { name: "ResMed CSP L2 Supplier Guide", value: "A5545310" },
-    { name: "ResMed Supplier Business Review Guide", value: "A5252982" },
-    { name: "ResMed Schweiz GmbH Qualitätshandbuch (CHQM)", value: "A5509226" },
-    { name: "ResMed Facility Policy (AQM5)", value: "A5233852" },
+    { name: "Vithi CSP L2 Supplier Guide", value: "A5545310" },
+    { name: "Vithi Supplier Business Review Guide", value: "A5252982" },
+    { name: "Vithi Schweiz GmbH Qualitätshandbuch (CHQM)", value: "A5509226" },
+    { name: "Vithi Facility Policy (AQM5)", value: "A5233852" },
     { name: "BR1QM: Quality Manual", value: "A5579289" },
   ];
 

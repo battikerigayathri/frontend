@@ -512,7 +512,7 @@ const LandingPage = () => {
               className="text-primary-dark/70"
               style={{ fontFamily: "PlusJakartaSans" }}
             >
-              © {new Date().getFullYear()} Resmed. All rights reserved.
+              © {new Date().getFullYear()} Vithi. All rights reserved.
             </div>
           </div>
         </div>
