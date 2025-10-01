@@ -17,7 +17,7 @@ import { LoaderFive } from "./acertinityComponents/loader";
 import { authCheck } from "@/utils/functions";
 import _, { set } from "lodash";
 import AdaptiveCardRenderer from "./AdaptiveCardRenderer";
-
+import LOGO_DOT from "../public/assets/Vithi-Logo-Dot.png"
 interface Message {
   id: string;
   content: string;
@@ -963,7 +963,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               </button>
 
               <div className="flex h-auto w-8 items-center justify-center rounded-full">
-                <Image src={resmedlogo.src} width={90} height={50} alt="logo" />
+                <Image src={LOGO_DOT} width={90} height={50} alt="logo" />
               </div>
               <div>
                 <h1 className="text-lg font-semibold text-primary-dark dark:text-white">
@@ -1102,7 +1102,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                       </svg>
                     ) : (
                       <Image
-                        src={resmedlogo.src}
+                        src={LOGO_DOT}
                         width={90}
                         height={50}
                         alt="logo"
@@ -1255,7 +1255,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               <div className="flex items-start space-x-3">
                 <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full">
                   <Image
-                    src={resmedlogo.src}
+                    src={LOGO_DOT}
                     width={90}
                     height={50}
                     alt="logo"
