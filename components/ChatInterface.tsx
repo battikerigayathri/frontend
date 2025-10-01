@@ -17,7 +17,7 @@ import { LoaderFive } from "./acertinityComponents/loader";
 import { authCheck } from "@/utils/functions";
 import _, { set } from "lodash";
 import AdaptiveCardRenderer from "./AdaptiveCardRenderer";
-import LOGO_DOT from "../public/assets/Vithi-Logo-Dot.png"
+import LOGO_DOT from "../public/assets/Vithi-AI.png"
 interface Message {
   id: string;
   content: string;
