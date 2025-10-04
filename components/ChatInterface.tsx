@@ -905,7 +905,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     //     />
     //   </div>
     // </div>
-    <LoaderFive text="Please wait... ResAI is working..." />
+    <LoaderFive text="Please wait... VithiAI is working..." />
   );
   // console.log(isRecording ,recordingRes,"dekjhbfubw")
   // if (isInitialLoading)
