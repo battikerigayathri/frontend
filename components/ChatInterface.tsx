@@ -136,7 +136,10 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
           documentQueries: [
             {
               collectionName: "agentConfig",
-              query: { is_public: true },
+              query: { 
+                // is_public: true 
+              },
+
               options: {},
             },
           ],

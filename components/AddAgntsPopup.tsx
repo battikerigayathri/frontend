@@ -291,9 +291,9 @@ useEffect(() => {
                 <div className="text-sm text-gray-600 dark:text-gray-300">
                   Selected: {selectedAgents.length || 'None'}
                 </div> */}
-                <Link href="/market-place" className="text-sm text-blue-600 hover:underline">
+                {/* <Link href="/market-place" className="text-sm text-blue-600 hover:underline">
                   View Market Place
-                </Link>
+                </Link> */}
                 </div>
                 
                 <button

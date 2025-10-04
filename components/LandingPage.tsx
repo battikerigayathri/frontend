@@ -597,13 +597,13 @@ export default function LandingPage() {
               Market Place
             </button> */}
 
-            <button
+            {/* <button
               onClick={() => router.push("/chat")}
               className="rounded-full bg-primary-medium px-4 py-2 text-white shadow hover:shadow-lg"
               style={{ fontFamily: "VastagoGroteskMedium" }}
             >
               Login
-            </button>
+            </button> */}
           </div>
         </div>
       </header>
@@ -644,19 +644,19 @@ export default function LandingPage() {
                   >
                     Start Chat
                   </button>
-                  <button
+                  {/* <button
                     onClick={() => router.push("/market-place")}
                     className="inline-flex items-center gap-2 rounded-xl border border-primary-medium/30 px-6 py-3 text-lg text-primary-dark bg-white/60"
                     style={{ fontFamily: "VastagoGroteskMedium" }}
                   >
                     Market Place
-                  </button>
+                  </button> */}
                 </div>
 
                 <div className="mt-4 flex flex-wrap items-center gap-4">
-                  <div className="flex items-center gap-2 rounded-full bg-white/60 px-3 py-2 text-sm backdrop-blur-sm">
+                  {/* <div className="flex items-center gap-2 rounded-full bg-white/60 px-3 py-2 text-sm backdrop-blur-sm">
                     <SiOpenai /> <span className="ml-2 text-primary-dark/80">Powered by OpenAI</span>
-                  </div>
+                  </div> */}
                   <div className="flex items-center gap-2 rounded-full bg-white/60 px-3 py-2 text-sm backdrop-blur-sm">
                     <FaRust /> <span className="ml-2 text-primary-dark/80">Runs on Rust</span>
                   </div>
@@ -693,7 +693,7 @@ export default function LandingPage() {
                   </div>
 
                   {/* Mini CTA strip */}
-                  <div className="mt-4 flex items-center justify-between rounded-lg bg-primary-medium/5 p-3">
+                  {/* <div className="mt-4 flex items-center justify-between rounded-lg bg-primary-medium/5 p-3">
                     <div className="text-sm text-primary-dark/80">Try creating your own agent</div>
                     <button
                       onClick={() => router.push('/agent/create')}
@@ -702,7 +702,7 @@ export default function LandingPage() {
                     >
                       Use Template
                     </button>
-                  </div>
+                  </div> */}
                 </motion.div>
               </div>
             </div>
@@ -746,7 +746,7 @@ export default function LandingPage() {
 
               <div className="flex flex-wrap gap-3">
                 <button onClick={() => router.push('/chat')} className="rounded-xl bg-primary-medium px-6 py-3 text-white shadow">Start Chat</button>
-                <button onClick={() => router.push('/market-place')} className="rounded-xl border border-primary-medium/30 px-6 py-3 text-primary-dark bg-white/40">Market Place</button>
+                {/* <button onClick={() => router.push('/market-place')} className="rounded-xl border border-primary-medium/30 px-6 py-3 text-primary-dark bg-white/40">Market Place</button> */}
               </div>
             </div>
           </div>
