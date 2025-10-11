@@ -97,7 +97,7 @@ export default function HubState() {
               You don’t have permission to access this App. Please{" "}
               <a
                 target="_blank"
-                href="https://outlook.office.com/mail/deeplink/compose?to=coegenai@groups.resmed.com&subject=Request%20for%20access%20to%20RES%20AI%20Teams%20bot&body=Reason%20for%20request%3A%0ATeam%3A%0A"
+                href="https://outlook.office.com/mail/deeplink/compose?to=info@vithiit.com&subject=Request%20for%20access%20to%20RES%20AI%20Teams%20bot&body=Reason%20for%20request%3A%0ATeam%3A%0A"
                 className="font-medium text-indigo-600 hover:underline"
               >
                 click here
