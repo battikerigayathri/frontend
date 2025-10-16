@@ -954,7 +954,16 @@ const ToggleButton = () => (
   className="flex items-center justify-center p-2  border border-gray-200 dark:border-[#2D007B] bg-transparent rounded-md cursor-pointer transition-all duration-300"
 >
   {darkMode ? (
-   <svg
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className="h-4 w-4 text-[#2D007B] transition-all duration-300 transform rotate-0"
+      fill="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" />
+    </svg>
+  ) : (
+    <svg
       xmlns="http://www.w3.org/2000/svg"
       className="h-4 w-4 text-[#482086] transition-all duration-300 transform rotate-0"
       fill="none"
@@ -968,16 +977,7 @@ const ToggleButton = () => (
         d="M12 3v1m0 16v1m8.485-8.485h-1M4.515 12h-1m15.364-4.95l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z"
       />
     </svg>
-  ) : (
     
-     <svg
-      xmlns="http://www.w3.org/2000/svg"
-      className="h-4 w-4 text-[#2D007B] transition-all duration-300 transform rotate-180"
-      fill="currentColor"
-      viewBox="0 0 24 24"
-    >
-      <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" />
-    </svg>
   )}
 </div>
 
@@ -1052,16 +1052,24 @@ const ToggleButton = () => (
               <div className="flex items-center space-x-2">
                 <ToggleButton />
               </div>
+ {chatSlug == "general-assistant" &&
+                selectedAgents?.length > 0 && (
+                  <AnimatedTooltip
+                    setIsOpen={setIsOpen}
+                    items={selectedAgents}
+                  />
+                )}
 
               {/* Add Agent button */}
-              {chatSlug == "general-assistant" && !selectedAgents?.length && (
+               {chatSlug == "general-assistant" && !selectedAgents?.length && (
                 <button
-                  className="px-3.5 py-1.5 rounded-[10px] shadow-md flex cursor-pointer items-center justify-center text-[13px] text-white bg-gradient-to-r from-[#482087] to-[#311360] hover:from-[#5a2aa3] hover:to-[#3f186f] transition-all"
+                  className=" flex cursor-pointer items-center justify-center text-sm bg-gradient-to-r from-[#482087] to-[#311360] hover:from-[#6b21a8] hover:to-[#a78bfa] text-white px-3 py-1.5 rounded-md shadow-md hover:scale-105 transition-transform"
                   onClick={() => setIsOpen(!isOpen)}
                 >
                   Add Agent
                 </button>
               )}
+
 
               {/* User Avatar / Menu */}
               <div className="relative" ref={userMenuRef}>
