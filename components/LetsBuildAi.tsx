@@ -40,8 +40,8 @@ export default function AIForm() {
   return (
     <div
       id="LetsBuild"
-      className="min-h-screen flex justify-center bg-[#0D0D14] px-4 sm:px-6 md:px-12 py-12 sm:py-16"
-    >
+      className="min-h-screen flex justify-center dark:bg-[#0D0D14] bg-white  px-4 sm:px-6 md:px-12 py-12 sm:py-16"
+    > 
       <motion.div
         ref={ref}
         variants={containerVariants}
@@ -51,14 +51,14 @@ export default function AIForm() {
       >
         {/* Heading */}
         <motion.div variants={itemVariants} className="text-center mb-10 sm:mb-12">
-          <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold font-funnel leading-tight">
+          <h1 className="text-3xl sm:text-4xl text-black dark:text-white md:text-6xl font-bold font-funnel leading-tight">
             Let&apos;s Build Your
             <br className="hidden sm:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-b from-white/50 via-white/70 to-[#9c5AF9]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-t from-[#AF7FF3] to-[#9C65EA] dark:bg-gradient-to-b dark:from-white/50 dark:via-white/70 dark:to-[#9c5AF9] ">
               AI Agent Solution
             </span>
           </h1>
-          <p className="mt-4 text-gray-400 text-sm sm:text-base md:text-lg font-funnel">
+          <p className="mt-4 text-[#424242] dark:text-gray-400 text-sm sm:text-base md:text-lg font-funnel">
             Tell us about your business needs and we&apos;ll create a tailored
             <br className="hidden sm:block" />
             AI agent solution that scales with you
@@ -72,7 +72,7 @@ export default function AIForm() {
         >
           {/* Left Column */}
           <motion.div variants={slideFromLeft} className="space-y-4 sm:space-y-6 w-full">
-            <h2 className="text-lg sm:text-xl font-semibold mb-2">Business Information</h2>
+            <h2 className="text-lg sm:text-xl font-semibold mb-2 text-black dark:text-white">Business Information</h2>
 
             {/* Row 1 */}
             <motion.div
@@ -81,11 +81,11 @@ export default function AIForm() {
             >
               {["Company Name", "Contact Name"].map((label) => (
                 <motion.div key={label} variants={itemVariants} className="flex flex-col w-full">
-                  <label className="mb-1 text-gray-300 text-sm sm:text-base">{label}</label>
+                  <label className="mb-1 text-black dark:text-gray-300 text-sm sm:text-base">{label}</label>
                   <input
                     type="text"
                     placeholder={label}
-                    className="w-full max-w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-[#1B1B26] border border-gray-700 text-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+                    className="w-full max-w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-[#D6D2F9] dark:bg-[#1B1B26] placeholder:text-[#6B7280] border border-[#A855F733] dark:border-gray-700 text-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
                   />
                 </motion.div>
               ))}
@@ -98,11 +98,11 @@ export default function AIForm() {
             >
               {["Business Email", "Phone Number"].map((label, i) => (
                 <motion.div key={label} variants={itemVariants} className="flex flex-col w-full">
-                  <label className="mb-1 text-gray-300 text-sm sm:text-base">{label}</label>
+                  <label className="mb-1 text-black dark:text-gray-300 text-sm sm:text-base">{label}</label>
                   <input
                     type={i === 0 ? "email" : "tel"}
                     placeholder={label}
-                    className="w-full max-w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-[#1B1B26] border border-gray-700 text-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+                    className="w-full max-w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-[#D6D2F9] dark:bg-[#1B1B26] placeholder:text-[#6B7280] border border-[#A855F733] dark:border-gray-700 text-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
                   />
                 </motion.div>
               ))}
@@ -110,9 +110,9 @@ export default function AIForm() {
 
             {/* Industry */}
             <motion.div variants={itemVariants} className="flex flex-col w-full">
-              <label className="mb-1 text-gray-300 text-sm sm:text-base">Industry</label>
-              <select className="w-full max-w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-[#1B1B26] border border-gray-700 text-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
-                <option value="">Select your industry</option>
+              <label className="mb-1 text-black dark:text-gray-300 text-sm sm:text-base">Industry</label>
+              <select className="w-full max-w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-[#D6D2F9] dark:bg-[#1B1B26] border border-[#A855F733] dark:border-gray-700 placeholder:text-[#6B7280] text-[#6B7280] text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
+                <option value="" className="">Select your industry</option>
                 <option value="tech">Technology</option>
                 <option value="finance">Finance</option>
                 <option value="healthcare">Healthcare</option>
@@ -122,9 +122,9 @@ export default function AIForm() {
 
           {/* Right Column */}
           <motion.div variants={slideFromRight} className="space-y-4 sm:space-y-6 w-full">
-            <h2 className="text-lg sm:text-xl font-semibold">AI Agent Requirements</h2>
+            <h2 className="text-lg sm:text-xl font-semibold text-black dark:text-white" >AI Agent Requirements</h2>
 
-            <motion.div variants={itemVariants} className="text-sm sm:text-base">
+            <motion.div variants={itemVariants} className="text-sm sm:text-base text-black dark:text-white">
               Project Scale
             </motion.div>
 
@@ -141,16 +141,16 @@ export default function AIForm() {
                   whileHover={{ scale: 1.05 }}
                   className={`flex-1 cursor-pointer p-4 text-center rounded-lg border ${
                     projectScale === scale
-                      ? "border-purple-400 bg-[#1B1B26]"
-                      : "border-gray-700"
+                      ? "dark:border-purple-400 bg-[#D9D5FA] dark:bg-[#1B1B26] border-[#A855F7]/60"
+                      : "border-[#A855F7]/60 dark:border-gray-700 "
                   } transition flex flex-col items-center w-full max-w-full`}
                 >
                   <img
                     src={`/assets/smallscale.png`}
                     alt={`${scale} scale`}
-                    className="w-12 h-12 sm:w-14 sm:h-14 mb-2 mx-auto"
+                    className="w-12 h-12 sm:w-14 sm:h-14 mb-2 mx-auto "
                   />
-                  <p className="text-gray-300 capitalize text-sm sm:text-base">{scale} scale</p>
+                  <p className="text-black dark:text-gray-300 capitalize text-sm sm:text-base">{scale} scale</p>
                   <p className="text-gray-500 text-xs sm:text-sm">
                     {scale === "small"
                       ? "1-5 agents"
@@ -164,7 +164,7 @@ export default function AIForm() {
 
             <motion.select
               variants={itemVariants}
-              className="w-full max-w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-[#1B1B26] border border-gray-700 text-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+              className="w-full max-w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-[#D6D2F9] dark:bg-[#1B1B26] border border-[#A855F733] dark:border-gray-700 text-black dark:text-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
             >
               <option value="">Select agent type</option>
               <option value="chatbot">Chatbot</option>
@@ -180,14 +180,14 @@ export default function AIForm() {
           >
             <motion.label
               variants={itemVariants}
-              className="mb-1 text-gray-300 text-sm sm:text-base"
+              className="mb-1 dark:text-gray-300 text-black text-sm sm:text-base"
             >
               Additional Information
             </motion.label>
             <motion.textarea
               variants={itemVariants}
               placeholder="Any extra details about your project..."
-              className="w-full max-w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-[#1B1B26] border border-gray-700 text-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-purple-500 transition h-24 sm:h-28 resize-none"
+              className="w-full max-w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-[#D6D2F9] dark:bg-[#1B1B26] border border-gray-700 text-[#6B7280] dark:text-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-purple-500 transition h-24 sm:h-28 resize-none"
             />
 
             {/* Submit Button */}
@@ -221,6 +221,6 @@ export default function AIForm() {
         </motion.form>
       </motion.div>
     </div>
-  );
+  );
 }
-  
+  

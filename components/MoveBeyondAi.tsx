@@ -44,7 +44,6 @@ export default function MoveBeyondAiSplit() {
     },
   };
 
-  // 💜 Soft glow pulse
   const glowPulse = {
     animate: {
       scale: [1, 1.05, 1],
@@ -69,7 +68,7 @@ export default function MoveBeyondAiSplit() {
 
   return (
     <div id="moveBeyondAi">
-            <div className="block md:hidden w-full h-screen flex items-center justify-center bg-black">
+            <div className="block md:hidden w-full h-screen items-center justify-center dark:bg-black bg-white">
         <motion.img
           src="/assets/mobilechatimg.png"
           alt="Mobile Chat"
@@ -84,21 +83,32 @@ export default function MoveBeyondAiSplit() {
         variants={fadeInUp}
         initial="hidden"
         animate={inView ? "visible" : "hidden"}
-        className="text-[55px] leading-[1.05] font-extrabold font-funnel drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] mb-10 flex items-center justify-center text-center"
+        className="text-[55px] leading-[1.05] font-extrabold font-funnel dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] mb-10 flex items-center justify-center text-center"
       >
-        <span className="text-transparent bg-clip-text bg-gradient-to-b from-white/50 via-white/70 to-[#9c5AF9] font-funnel">
+        <span className="dark:text-transparent text-[#9c5AF9] bg-clip-text bg-gradient-to-b from-white/50 via-white/70 to-[#9c5AF9] font-funnel">
           Move Beyond Generic AI<br /> Build Your Own Specialists.
         </span>
       </motion.h1>
 
       <div
         ref={ref}
-        className="relative w-full min-h-screen flex flex-col items-center justify-start bg-black py-12 overflow-hidden"
-      >
+  className="relative w-full min-h-screen flex flex-col items-center justify-start 
+  dark:bg-black bg-white py-12 overflow-hidden"
+        >
+            {/* Overlay */}
+  <div className="absolute inset-0 
+    dark:bg-gradient-to-b dark:from-black/70 dark:to-black/40 
+    bg-gradient-to-b from-white/90 to-white/100 
+    pointer-events-none z-0">
+  </div>
+
         {/* Main Container */}
         <motion.div
-          className="relative w-[75%] h-[90vh] bg-gradient-to-br from-[#1a0b2e] via-black to-black border-2 border-violet-500/50 rounded-2xl overflow-hidden flex flex-col items-center justify-center shadow-[0_0_50px_10px_rgba(124,58,237,0.6)]"
-          variants={staggerContainer}
+    className="relative z-10 w-[75%] h-[90vh] 
+      dark:bg-gradient-to-br dark:from-[#1a0b2e] dark:via-black dark:to-black 
+      bg-white border-2 border-violet-500/50 rounded-2xl overflow-hidden 
+      flex flex-col items-center justify-center shadow-[0_0_30px_10px_rgba(124,58,237,0.6)]"
+                variants={staggerContainer}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
           whileHover={{ scale: 1.01 }}
@@ -146,10 +156,10 @@ export default function MoveBeyondAiSplit() {
                 <motion.span
                   key={index}
                   variants={delayedFade(0.2 + index * 0.1)}
-                  className={`px-2 py-1 rounded-md font-medium shadow-md text-[10px] md:text-[10px] text-white ${
+                  className={`px-2 py-1 rounded-md font-medium shadow-md text-[10px] md:text-[10px] text-black dark:text-white ${
                     index === 0
                       ? "bg-violet-500 animate-pulse"
-                      : "bg-[#211433]/60"
+                      : "bg-transparent"
                   }`}
                   whileHover={{ scale: 1.08, x: 6 }}
                 >
@@ -158,14 +168,23 @@ export default function MoveBeyondAiSplit() {
               ))}
             </motion.div>
 
-{/* Left Image for Desktop */}
-<motion.img
-  src="/assets/HeaderSideBar.png"
-  alt="Left Sidebar"
-  className="hidden md:block h-full w-auto object-contain"
-  variants={floating}
-  animate="animate"
-/>
+  {/* Light mode image */}
+  <motion.img
+    src="/assets/WHeaderSideBar.png"
+    alt="Left Sidebar Light"
+    className="hidden md:block h-full w-auto object-contain dark:hidden"
+    variants={floating}
+    animate="animate"
+  />
+
+  {/* Dark mode image */}
+  <motion.img
+    src="/assets/HeaderSideBar.png"
+    alt="Left Sidebar Dark"
+    className="hidden md:block w-auto object-contain dark:block"
+    variants={floating}
+    animate="animate"
+  />
 
 {/* Left Image for Mobile */}
 <motion.img
@@ -191,7 +210,7 @@ export default function MoveBeyondAiSplit() {
                 src="/assets/Vlogo.png"
                 alt="Vlogo"
                 className="w-[60px] h-auto object-contain"
-                variants={glowPulse}
+                // variants={glowPulse}
                 animate="animate"
               />
             </motion.div>
@@ -208,7 +227,7 @@ export default function MoveBeyondAiSplit() {
                   How can I assist your
                 </span>
                 <br />
-                <span className="text-white text-[38px] md:text-[45px] font-extrabold leading-tight drop-shadow-[0_2px_10px_rgba(255,255,255,0.3)]">
+                <span className="dark:text-white text-black text-[38px] md:text-[45px] font-extrabold leading-tight drop-shadow-[0_2px_10px_rgba(255,255,255,0.3)]">
                   business today?
                 </span>
               </motion.div>
@@ -222,13 +241,23 @@ export default function MoveBeyondAiSplit() {
               whileHover={{ scale: 1.03 }}
               className="mb-10"
             >
-              <motion.img
-                src="/assets/middlepart.png"
-                alt="Middle Content"
-                className="w-auto h-auto max-w-2xl object-contain"
-                variants={floating}
-                animate="animate"
-              />
+  {/* Light mode image */}
+  <motion.img
+    src="/assets/Wmiddlepart.png"
+    alt="Middle Content Light"
+    className="w-auto h-auto max-w-2xl object-contain dark:hidden"
+    variants={floating}
+    animate="animate"
+  />
+
+  {/* Dark mode image */}
+  <motion.img
+    src="/assets/middlepart.png"
+    alt="Middle Content Dark"
+    className="w-auto h-auto max-w-2xl object-contain hidden dark:block"
+    variants={floating}
+    animate="animate"
+  />
             </motion.div>
 
             {/* Search Bar */}
@@ -239,11 +268,18 @@ export default function MoveBeyondAiSplit() {
               whileHover={{ scale: 1.03, y: -5 }}
               className="relative w-auto max-w-3xl mx-auto mt-18"
             >
-              <img
-                src="/assets/searchpartnew.png"
-                alt="Search Bar"
-                className="w-full h-auto object-contain"
-              />
+{/* Search Bar */}
+<img
+  src="/assets/Wsearchpartnew.png"  
+  alt="Search Bar Light"
+  className="w-full h-auto object-contain dark:hidden"
+/>
+<img
+  src="/assets/searchpartnew.png"    
+  alt="Search Bar Dark"
+  className="w-full h-auto object-contain hidden dark:block"
+/>
+
               <TypingInsideSearch
                 text="Ask anything about your business..."
                 inView={inView}
@@ -258,7 +294,7 @@ export default function MoveBeyondAiSplit() {
             animate={inView ? "visible" : "hidden"}
             className="absolute bottom-4 left-[55%] transform -translate-x-1/2 z-10 text-center"
           >
-            <p className="text-[#4A3768] text-sm md:text-[10px] font-medium">
+            <p className="dark:text-[#4A3768] text-black text-sm md:text-[10px] font-medium">
               By messaging VGen AI, you agree to our{" "}
               <span className="text-[#7C3AED]">Terms & Conditions</span> and{" "}
               <span className="text-[#7C3AED]">Privacy Policy</span>
@@ -272,7 +308,7 @@ export default function MoveBeyondAiSplit() {
         variants={fadeInUp}
         initial="hidden"
         animate={inView ? "visible" : "hidden"}
-        className="max-w-4xl mx-auto text-white flex items-center justify-center text-center px-4 mt-6"
+        className="max-w-4xl mx-auto dark:text-white text-black flex items-center justify-center text-center px-4 mt-6"
       >
         In today's competitive landscape, one-size-fits-all solutions fall short. VGen AI provides a robust framework to
         build purpose-driven AI agents that understand your unique business context, data, and processes.

@@ -23,17 +23,28 @@ export default function Home() {
   return (
     <div className="relative w-full h-screen overflow-hidden bg-black text-white home-page" >
       {/* Background Video */}
-      <video
-        className="absolute inset-0 w-full h-full object-cover"
-        src="/assets/Banner Video.mp4"
-        autoPlay
-        loop
-        muted
-        playsInline
-      />
+{/* Dark Mode Video */}
+<video
+  className="absolute inset-0 w-full h-full object-cover hidden dark:block"
+  src="/assets/Banner Video.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+/>
+
+{/* Light Mode Video */}
+<video
+  className="absolute inset-0 w-full h-full object-cover dark:hidden"
+  src="/assets/WBanner Video.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+/>
 
       {/* Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+      <div className="absolute inset-0 dark:bg-gradient-to-t dark:from-black/80 dark:via-transparent dark:to-transparent bg-gradient-to-t from-white/100 via-transparent to-transparent" />
 
       {/* Navbar */}
       <Navbar />
@@ -44,18 +55,18 @@ export default function Home() {
           className="
             text-[40px] sm:text-[55px] md:text-[70px] lg:text-[85px]
             leading-[1.1] font-extrabold
-            drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] 
+            dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] 
             mb-4 sm:mb-6
           "
         >
-          <span className="text-transparent bg-clip-text bg-gradient-to-b from-white/50 via-white/70 to-[#9c5AF9] font-funnel">
+          <span className="text-transparent bg-clip-text bg-gradient-to-b from-[#C29BF9] via-[#C29BF9] to-[#9c5AF9] font-funnel">
             Build Your Intelligent <br className="hidden sm:block" /> Enterprise
           </span>
         </h1>
 
         <p
           className="
-            text-gray-300 
+            dark:text-gray-300  text-black
             text-[14px] sm:text-[16px] md:text-[18px] 
             leading-relaxed 
             max-w-md sm:max-w-2xl md:max-w-3xl 
@@ -70,13 +81,13 @@ export default function Home() {
         {/* Buttons */}
         <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
           <a href="#LetsBuild">
-          <button className="bg-gradient-to-b from-[#3B0E96] to-[#9C5AF9] text-white px-6 sm:px-7 py-3 rounded-lg font-medium hover:opacity-90 flex items-center gap-2 text-[14px] sm:text-[16px] cursor-pointer">
+          <button className="border border-[#5D30BE] dark:bg-gradient-to-b dark:from-[#3B0E96] dark:to-[#9C5AF9] bg-gradient-to-b from-[#A98EE5] to-[#7B53D3] text-white px-6 sm:px-7 py-3 rounded-md font-medium hover:opacity-90 flex items-center gap-2 text-[14px] sm:text-[16px] cursor-pointer">
             Request a Demo
             <img src="/assets/arrow1.png" alt="arrow" className="w-5 h-auto" />
           </button>
 </a>
 <a href="#VgenCards">
-          <button id="#VgenCards" className="bg-gradient-to-b from-[#1F004A] to-[#0D0020] text-white px-6 sm:px-7 py-3 rounded-lg font-medium hover:opacity-90 flex items-center gap-2 text-[14px] sm:text-[16px] cursor-pointer">
+          <button id="#VgenCards" className="border border-[#5D30BE] dark:bg-gradient-to-b dark:from-[#1F004A] dark:to-[#0D0020] bg:transparent dark:text-white text-[#673CC3] px-6 sm:px-7 py-3 rounded-md font-medium hover:opacity-90 flex items-center gap-2 text-[14px] sm:text-[16px] cursor-pointer">
             <img src="/assets/arrow2.png" alt="arrow" className="w-5 h-auto" />
             Explore Features
           </button>
@@ -97,11 +108,12 @@ export default function Home() {
   className="
     fixed bottom-4 sm:bottom-8 right-4 sm:right-8
     flex items-center justify-center
-    bg-gradient-to-b from-[#040208] to-[#5C2BA1]
+    dark:bg-gradient-to-b dark:from-[#040208] dark:to-[#5C2BA1]
     text-white text-sm sm:text-base font-medium
     border border-[#3E2265]
     z-50 shadow-lg overflow-hidden
     hover:scale-105 active:scale-95 transition-transform duration-200
+    bg-gradient-to-b from-[#AD93E7] to-[#7C54D4]
   "
 >
   {/* Text hidden when scrolled */}
@@ -111,10 +123,18 @@ export default function Home() {
     </span>
   )}
 
+  {/* Light mode image */}
+  <motion.img
+    src="/assets/Wstartchatimg.png"
+    alt="Start Chat"
+    className="h-4 w-4 sm:h-5 sm:w-5 object-contain block dark:hidden"
+  />
+
+  {/* Dark mode image */}
   <motion.img
     src="/assets/startchatimg.png"
     alt="Start Chat"
-    className="h-4 w-4 sm:h-5 sm:w-5 object-contain"
+    className="h-4 w-4 sm:h-5 sm:w-5 object-contain hidden dark:block"
   />
 </motion.button>
 

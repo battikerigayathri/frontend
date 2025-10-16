@@ -1,118 +1,128 @@
 "use client";
-import { useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import Navbar from "../components/Navbar";
+import React, { useEffect } from "react";
+import { motion, useAnimation } from "framer-motion";
+import { useInView } from "react-intersection-observer";
 
-export default function Home() {
-  const router = useRouter();
-  const [scrolled, setScrolled] = useState(false);
+export default function HowItWorks({
+  gifSrc = "/assets/lightspeed.gif",
+  bgImage = "/assets/howitworksbgimg.png",
+  centerImage = "assets/gifimg.png",
+}) {
+  const steps = [
+    {
+      title: "Design Your Agent",
+      desc: "Use Creator Studio to define your AI agent's skills, connect code interfaces, data sources, and configure its behavior with our intuitive no-code interface.",
+      imgDark: "/assets/howitworksimg1.png",
+      imgLight: "/assets/Whowitworksimg1.png", 
+      bgLight: "#A6B9F84D",                  
+    },
+    {
+      title: "Integrate & Connect",
+      desc: "Seamlessly link to your databases and third-party tools.",
+      imgDark: "/assets/howitworksimg2.png",
+      imgLight: "/assets/Whowitworksimg2.png",
+      bgLight: "#A6B9F84D",  
+    },
+    {
+      title: "Deploy & Scale",
+      desc: "Launch your AI agents with enterprise-grade guardrails and future-proof your workflows.",
+      imgDark: "/assets/howitworksimg3.png",
+      imgLight: "/assets/Whowitworksimg3.png",
+      bgLight: "#A6B9F84D",
+    },
+  ];
 
-  const handleStartChat = () => {
-    console.log("Button clicked");
-    router.push("/login");
-  };
+  const controls = useAnimation();
+  const [ref, inView] = useInView({ triggerOnce: false, threshold: 0.2 });
 
   useEffect(() => {
-    // ✅ Scroll to top on page load or refresh
-    window.scrollTo(0, 0);
+    if (inView) controls.start("visible");
+    else controls.start("hidden");
+  }, [inView, controls]);
 
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const containerVariants = {
+    hidden: { opacity: 0, y: 50 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.8, ease: "easeOut", staggerChildren: 0.2 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
+  };
 
   return (
-    <div className="relative w-full h-screen overflow-hidden bg-black text-white">
-      {/* Background Video */}
-      <video
-        className="absolute inset-0 w-full h-full object-cover"
-        src="/assets/Banner Video.mp4"
-        autoPlay
-        loop
-        muted
-        playsInline
-      />
+    <section
+      className="w-full py-15 px-6 relative text-white"
+      style={{ backgroundImage: `url(${bgImage})`, backgroundSize: "cover", backgroundPosition: "center" }}
+    >
+      <div className="absolute inset-0 dark:bg-black/50 bg-white"></div>
 
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+      <div className="relative max-w-6xl mx-auto" ref={ref}>
+        {/* Heading Area */}
+        <motion.div variants={containerVariants} initial="hidden" animate={controls} className="text-center mb-16">
+          <motion.h2 variants={itemVariants} className="text-4xl md:text-6xl font-extrabold font-instrument text-black dark:text-white">
+            How It{" "}
+            <span className="dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-b dark:from-white/50 dark:via-white/70 dark:to-[#9c5AF9] text-[#7036DD]">
+              Works
+            </span>
+          </motion.h2>
+          <motion.p variants={itemVariants} className="dark:text-slate-300 text-black text-md mt-2 font-instrument font-normal">
+            Three simple steps to transform your business with AI.
+          </motion.p>
+        </motion.div>
 
-      {/* Navbar */}
-      <Navbar />
+        {/* GIF + Steps */}
+        <motion.div variants={containerVariants} initial="hidden" animate={controls} className="grid md:grid-cols-2 gap-10 items-start">
+          {/* Left — GIF */}
+          <motion.div variants={itemVariants} className="relative flex justify-center md:justify-start">
+            <img src={gifSrc} alt="How it works GIF" className="max-w-full rounded-xl shadow-xl" />
+            <img src={centerImage} alt="Center overlay" className="absolute top-1/2 right-44 -translate-x-1/2 -translate-y-1/2 w-32 h-32 pointer-events-none" />
+          </motion.div>
 
-      {/* Hero Section */}
-      <section className="relative z-10 flex flex-col items-center justify-center text-center h-full px-4 sm:px-6 md:px-12 lg:px-20 pt-16 sm:pt-12">
-        <h1
-          className="
-            text-[40px] sm:text-[55px] md:text-[70px] lg:text-[85px]
-            leading-[1.1] font-extrabold
-            drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] 
-            mb-4 sm:mb-6
-          "
-        >
-          <span className="text-transparent bg-clip-text bg-gradient-to-b from-white/50 via-white/70 to-[#9c5AF9]">
-            Build Your Intelligent <br className="hidden sm:block" /> Enterprise
-          </span>
-        </h1>
+          {/* Right — Step Cards */}
+          <div className="space-y-8">
+            {steps.map((s, i) => (
+              <motion.div key={i} variants={itemVariants} className="relative flex items-center gap-4">
+                {/* Numbered circle */}
+                <div className="relative z-10 flex-shrink-0 w-12 h-12 rounded-full dark:bg-[#281C39] bg-[#CECCF1] border border-[#8978BF] flex items-center justify-center text-white font-bold text-lg">
+                  {i + 1}
+                  <div className="absolute top-1/2 left-full w-4 h-[2px] dark:bg-gradient-to-r dark:from-[#9c5AF9] dark:to-transparent bg-gradient-to-r from-[#7B68B7] to-[#7B68B7]" style={{ transform: "translateY(-50%)" }}></div>
+                </div>
 
-        <p
-          className="
-            text-gray-300 
-            text-[14px] sm:text-[16px] md:text-[18px] 
-            leading-relaxed 
-            max-w-md sm:max-w-2xl md:max-w-3xl 
-            mt-2 sm:mt-4 mb-8 sm:mb-10
-          "
-        >
-          The ultimate platform to create, deploy, and scale specialized AI agents.
-          <br className="hidden sm:block" />
-          Automate complex workflows, enhance productivity, and redefine what’s possible.
-        </p>
+                {/* Card */}
+                <div className="flex-1 relative">
+                  {/* Top right image */}
+<div className="absolute -top-10 right-6 w-20 h-20 z-10">
+  <img
+    src={s.imgLight}
+    alt={s.title}
+    className="w-full h-full object-contain dark:hidden"
+  />
+  <img
+    src={s.imgDark}
+    alt={s.title}
+    className="w-full h-full object-contain hidden dark:block"
+  />
+</div>
 
-        {/* Buttons */}
-        <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
-          <a href="#LetsBuild">
-            <button className="bg-gradient-to-b from-[#3B0E96] to-[#9C5AF9] text-white px-6 sm:px-7 py-3 rounded-lg font-medium hover:opacity-90 flex items-center gap-2 text-[14px] sm:text-[16px]">
-              Request a Demo
-              <img src="/assets/arrow.png" alt="arrow" className="w-5 h-auto" />
-            </button>
-          </a>
-
-          <a href="#VgenCards">
-            <button className="bg-gradient-to-b from-[#1F004A] to-[#0D0020] text-white px-6 sm:px-7 py-3 rounded-lg font-medium hover:opacity-90 flex items-center gap-2 text-[14px] sm:text-[16px]">
-              <img src="/assets/arrow2.png" alt="arrow" className="w-5 h-auto" />
-              Explore Features
-            </button>
-          </a>
-        </div>
-      </section>
-
-      {/* Floating Chat Button */}
-      <motion.button
-        onClick={handleStartChat}
-        animate={{
-          width: scrolled ? 44 : 160,
-          height: 44,
-          padding: scrolled ? 0 : "0.75rem 1.25rem",
-          borderRadius: scrolled ? "9999px" : "0.75rem",
-        }}
-        transition={{ type: "spring", stiffness: 300, damping: 30 }}
-        className="
-          fixed bottom-6 sm:bottom-10 right-6 sm:right-10
-          flex items-center justify-center
-          bg-gradient-to-b from-[#040208] to-[#5C2BA1]
-          text-white text-sm sm:text-base font-medium
-          border border-[#3E2265]
-          z-50 shadow-lg overflow-hidden
-        "
-      >
-        {!scrolled && <span className="text-[14px] sm:text-[16px] mr-2">Start Chat</span>}
-        <motion.img
-          src="/assets/startchatimg.png"
-          alt="Start Chat"
-          className="h-5 w-5 sm:h-6 sm:w-6 object-contain"
-        />
-      </motion.button>
-    </div>
+                  {/* Card with dynamic bg */}
+                  <div
+                    className="pt-6 px-6 pb-6 rounded-xl border border-gray-700 backdrop-blur-sm"
+                    style={{ backgroundColor: s.bgLight }}
+                  >
+                    <h3 className="font-semibold text-xl mb-2 text-black dark:text-white">{s.title}</h3>
+                    <p className="dark:text-slate-300 text-sm leading-relaxed text-[#565656]">{s.desc}</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+    </section>
   );
 }

@@ -25,7 +25,7 @@ const TypingInsideSearch: React.FC<TypingInsideSearchProps> = ({
   }, [inView, text]);
 
   return (
-    <span className="absolute left-12 top-[48%] transform -translate-y-1/2 text-gray-400 pointer-events-none text-lg md:text-sm font-medium">
+    <span className="absolute dark:left-12 left-20 dark:top-[48%] top-[34%]  transform -translate-y-1/2 text-gray-400 pointer-events-none text-lg md:text-sm font-medium">
       {displayedText}
       <span className="animate-blink">|</span>
     </span>
