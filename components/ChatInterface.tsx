@@ -18,7 +18,7 @@ import { authCheck } from "@/utils/functions";
 import _, { set } from "lodash";
 import AdaptiveCardRenderer from "./AdaptiveCardRenderer";
 import LOGO_DOT from "../public/assets/Vithi-AI.png"
-import { Zap, BarChart3, Lightbulb, TrendingUp, Send, Mic, LogOutIcon, CogIcon } from "lucide-react";
+import { Zap, BarChart3, Lightbulb, TrendingUp, Send, Mic, LogOutIcon, CogIcon, Sun, Moon } from "lucide-react";
 interface Message {
   id: string;
   content: string;
@@ -104,7 +104,15 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [conversationLoading, setConversationLoading] = useState(false);
   const [authCheckData, setAuthCheckData] = useState<any>(null);
   const [isLightMode, setIsLightMode] = React.useState(true);
+ const [darkMode, setDarkMode] = useState(false);
 
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [darkMode]);
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView();
     // messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -283,9 +291,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         });
 
         setIsInitialLoading(false);
-        const authResponse = await authCheck();
-        setAuthCheckData(authResponse?.data?.me);
-        await getAllAgents(authResponse);
+        // const authResponse = await authCheck();
+        // setAuthCheckData(authResponse?.data?.me);
+        await getAllAgents({});
       } catch (error: any) {
         console.error(error?.message);
       } finally {
@@ -940,8 +948,44 @@ useEffect(() => {
   return () => document.removeEventListener("mousedown", handleClickOutside);
 }, []);
 
+const ToggleButton = () => (
+ <div
+  onClick={() => setDarkMode(!darkMode)}
+  className="flex items-center justify-center p-2  border border-gray-200 dark:border-[#2D007B] bg-transparent rounded-md cursor-pointer transition-all duration-300"
+>
+  {darkMode ? (
+   <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className="h-4 w-4 text-[#482086] transition-all duration-300 transform rotate-0"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M12 3v1m0 16v1m8.485-8.485h-1M4.515 12h-1m15.364-4.95l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z"
+      />
+    </svg>
+  ) : (
+    
+     <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className="h-4 w-4 text-[#2D007B] transition-all duration-300 transform rotate-180"
+      fill="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" />
+    </svg>
+  )}
+</div>
+
+
+  );
+
   return (
-    <div className="flex h-screen bg-gradient-to-br from-[#bab9ff]/5 to-primary-medium/10 dark:from-primary-dark/10 dark:to-gray-900">
+ <div className="flex h-screen bg-gradient-to-br from-[#bab9ff]/5 to-primary-medium/10 dark:from-gray-900 dark:to-gray-800">
       <Toaster position="top-center" />
 
       {/* Sidebar */}
@@ -961,13 +1005,13 @@ useEffect(() => {
 
       {/* Main Chat Area */}
       <div className="flex flex-1 flex-col">
-        {/* Header */}
-        <div className="border-b border-[#28065F] bg-[#0B0515] backdrop-blur-sm dark:border-primary-dark/30 dark:bg-gray-800/80">
-          <div className="flex items-center justify-between px-6 py-4">
+        {/* Header - Updated with proper dark mode colors */}
+        <div className="border-b border-gray-200 bg-white backdrop-blur-sm dark:border-[#2D007B] ">
+          <div className="flex items-center justify-between px-6 py-4 bg-white dark:bg-gradient-to-r from-[#110821] to-[#0B0515]">
             <div className="flex items-center space-x-3">
               <button
                 onClick={() => setIsSidebarOpen(true)}
-                className="rounded-lg p-2 text-primary-medium transition-colors hover:bg-[#bab9ff]/10 lg:hidden"
+                className="rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 lg:hidden"
               >
                 <svg
                   className="h-5 w-5"
@@ -984,216 +1028,162 @@ useEffect(() => {
                 </svg>
               </button>
 
-<div className="flex items-center space-x-3">
-  {/* Green status dot */}
-  <div className="h-3 w-3 rounded-full bg-green-500" />
+              <div className="flex items-center space-x-3">
+                {/* Green status dot */}
+                <div className="h-3 w-3 rounded-full bg-green-500" />
 
-  <div>
-    <h1 className="text-lg font-semibold text-primary-dark dark:text-white">
-      {selectedAgents?.length > 0
-        ? selectedAgents.length > 2
-          ? `${selectedAgents[0].name}, ${selectedAgents[1].name} +${selectedAgents.length - 2}`
-          : selectedAgents.map((item) => item.name).join(", ")
-        : chatConfig?.name}
-    </h1>
-    <p className="text-sm text-[#A37FDB] dark:text-gray-300">
-      Online • {messages?.length} messages
-    </p>
-  </div>
-</div>
-
+                <div>
+                  <h1 className="text-lg font-semibold text-gray-800 dark:text-white">
+                    {selectedAgents?.length > 0
+                      ? selectedAgents.length > 2
+                        ? `${selectedAgents[0].name}, ${selectedAgents[1].name} +${selectedAgents.length - 2}`
+                        : selectedAgents.map((item) => item.name).join(", ")
+                      : chatConfig?.name}
+                  </h1>
+                  <p className="text-sm text-gray-600 dark:text-gray-300">
+                    Online • {messages?.length} messages
+                  </p>
+                </div>
+              </div>
             </div>
 
-<div className="flex items-center space-x-2">
-  <button
-    onClick={() => setIsLightMode((prev) => !prev)}
-    className="flex h-8 w-8 items-center justify-center rounded-md bg-transparent text-white border-2 border-[#2D007B] transition-colors"
-    title={isLightMode ? "Switch to Dark Mode" : "Switch to Light Mode"}
-  >
-    {isLightMode ? (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        className="h-4 w-4"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        color="#fff"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M12 3v1m0 16v1m8.485-8.485h-1M4.515 12h-1m15.364-4.95l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z"
-          
-        />
-      </svg>
-    ) : (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        className="h-4 w-4"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        stroke="none"
-        color="#fff"
-      >
-        <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" />
-      </svg>
-    )}
-  </button>
+            <div className="flex items-center space-x-4">
+              {/* Dark/Light Mode Toggle */}
+              <div className="flex items-center space-x-2">
+                <ToggleButton />
+              </div>
 
-  {/* Add Agent button */}
-  {chatSlug == "general-assistant" && !selectedAgents?.length && (
-    <button
-      className="px-3.5 py-1.5 rounded-[10px] shadow-md flex cursor-pointer items-center justify-center text-[13px] text-white bg-gradient-to-r from-[#482087] to-[#311360]"
-      onClick={() => setIsOpen(!isOpen)}
-    >
-      Add Agent
-    </button>
-  )}
+              {/* Add Agent button */}
+              {chatSlug == "general-assistant" && !selectedAgents?.length && (
+                <button
+                  className="px-3.5 py-1.5 rounded-[10px] shadow-md flex cursor-pointer items-center justify-center text-[13px] text-white bg-gradient-to-r from-[#482087] to-[#311360] hover:from-[#5a2aa3] hover:to-[#3f186f] transition-all"
+                  onClick={() => setIsOpen(!isOpen)}
+                >
+                  Add Agent
+                </button>
+              )}
 
-  {/* User Avatar / Menu */}
-  <div className="relative" ref={userMenuRef}>
-    <button
-      onClick={() => setShowUserMenu((v) => !v)}
-      className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-[#44248D] to-[#6234C8] hover:scale-105 transition-transform"
-    >
-      <svg className="h-4 w-4 text-white" fill="currentColor" viewBox="0 0 20 20">
-        <path
-          fillRule="evenodd"
-          d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
-          clipRule="evenodd"
-        />
-      </svg>
-    </button>
+              {/* User Avatar / Menu */}
+              <div className="relative" ref={userMenuRef}>
+                <button
+                  onClick={() => setShowUserMenu((v) => !v)}
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-[#44248D] to-[#6234C8] hover:scale-105 transition-transform"
+                >
+                  <svg className="h-4 w-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <path
+                      fillRule="evenodd"
+                      d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </button>
 
-    {showUserMenu && (
-      <div className="absolute right-0 mt-2 w-40 rounded-lg border border-[#28065F] bg-[#110821] shadow-lg z-20">
-        <div className="py-1 text-sm text-white">
-          <button
-            onClick={() => {
-              setShowUserMenu(false);
-              toast("Settings coming soon!");
-            }}
-            className="w-full px-4 py-2 text-left hover:bg-white/10 flex items-center space-x-2"
-          >
-            <CogIcon className="h-4 w-4" />
-            <span>Settings</span>
-          </button>
+                {showUserMenu && (
+                  <div className="absolute right-0 mt-2 w-40 rounded-lg border border-gray-200 bg-white shadow-lg dark:border-gray-600 dark:bg-gray-800 z-20">
+                    <div className="py-1 text-sm text-gray-800 dark:text-white">
+                      <button
+                        onClick={() => {
+                          setShowUserMenu(false);
+                          toast("Settings coming soon!");
+                        }}
+                        className="w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center space-x-2"
+                      >
+                        <CogIcon className="h-4 w-4" />
+                        <span>Settings</span>
+                      </button>
 
-          <button
-            onClick={() => {
-              setShowUserMenu(false);
-              deleteCookie("userId");
-              deleteCookie("rocSid");
-              deleteCookie("res-ai-session");
-              router.push("/login"); 
-            }}
-            className="w-full px-4 py-2 text-left hover:bg-white/10 flex items-center space-x-2"
-          >
-            <LogOutIcon className="h-4 w-4" />
-            <span>Logout</span>
-          </button>
-        </div>
-      </div>
-    )}
-  </div>
-</div>
-
-
-
+                      <button
+                        onClick={() => {
+                          setShowUserMenu(false);
+                          deleteCookie("userId");
+                          deleteCookie("rocSid");
+                          deleteCookie("res-ai-session");
+                          router.push("/login"); 
+                        }}
+                        className="w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center space-x-2"
+                      >
+                        <LogOutIcon className="h-4 w-4" />
+                        <span>Logout</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Messages */}
-        <div className="flex-1 overflow-y-auto px-4 py-16 bg-black">
+        {/* Messages Area - Updated with proper dark mode */}
+        <div className="flex-1 overflow-y-auto px-4 py-16 bg-white dark:bg-black no-scrollbar">
           <div className="mx-auto max-w-6xl space-y-4">
-{messages?.length === 0 ? (
-  <div className="flex flex-col items-center justify-center text-center">
-    <div className="flex justify-center mb-4">
-      <img
-        src="/assets/Vlogo.png"
-        alt="Vlogo"
-        className="w-[60px] h-auto object-contain"
-      />
-    </div>
+            {messages?.length === 0 ? (
+              <div className="flex flex-col items-center justify-center text-center">
+                <div className="flex justify-center mb-4">
+                  <img
+                    src="/assets/Vlogo.png"
+                    alt="Vlogo"
+                    className="w-[60px] h-auto object-contain"
+                  />
+                </div>
 
-    <h1
-      className="
-        text-[20px] sm:text-[25px] md:text-[30px] lg:text-[40px]
-        leading-[0.9] font-extrabold
-        drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] 
-        mb-4 sm:mb-6
-      "
-    >
-      <span className="text-transparent bg-clip-text bg-gradient-to-b from-white/50 via-white/70 to-[#9c5AF9] font-funnel">
-        How can I assist your <br className="hidden sm:block" />
-        <span className="text-white">business today?</span>
-      </span>
-    </h1>
+                <h1 className="text-[20px] sm:text-[25px] md:text-[30px] lg:text-[40px] leading-[0.9] font-extrabold dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] mb-4 sm:mb-6">
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] to-[#CAACFF] dark:from-[#7C3AED]  dark:to-[#CAACFF] font-funnel">
+                    How can I assist your <br className="hidden sm:block" />
+                    <span className="text-gray-800 dark:text-white">business today?</span>
+                  </span>
+                </h1>
 
-    <p className="max-w-lg text-[#7F39ED] dark:text-gray-300 mb-4">
-      Choose a prompt below to get started, or type your own question
-    </p>
+                <p className="max-w-lg text-gray-600 dark:text-[#7F39ED] mb-4">
+                  Choose a prompt below to get started, or type your own question
+                </p>
 
-{/* 🟣 Prompt Cards Section */}
-<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3 max-w-4xl w-full">
-  {promptCards.map((card) => {
-    const Icon = card.icon;
-    return (
-      <div
-        key={card.id}
-        className={`
-          group relative flex items-center gap-3
-          rounded-lg p-3 cursor-pointer 
-          bg-[#110821]
-          shadow-md hover:scale-[1.02] transition-transform duration-300
-          border border-white/10
-        `}
-      >
-        {/* Image Section */}
-        <div className="flex items-center justify-center h-10 w-10 flex-shrink-0 overflow-hidden">
-          <Image
-            src={`${card.icon}.png`} 
-            alt={card.title}
-            width={36}
-            height={36}
-            className="object-cover rounded-md"
-          />
-        </div>
-
-        {/* Text Section */}
-        <div className="flex flex-col text-left">
-          <h3 className="text-base font-semibold text-white mb-0.5">
-            {card.title}
-          </h3>
-          <p className="text-xs text-gray-300 opacity-90">
-            {card.description}
-          </p>
-        </div>
-
-        {/* Hover Glow Effect */}
-        <div className="absolute inset-0 rounded-lg bg-white/10 opacity-0 group-hover:opacity-10 transition-opacity duration-300" />
-      </div>
-    );
-  })}
-</div>
-
-  </div>
-) : (
+                {/* Prompt Cards Section - Updated for dark mode */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3 max-w-4xl w-full">
+                  {promptCards.map((card) => (
+                    <div
+                      key={card.id}
+                      className="group relative flex items-center gap-3 rounded-lg p-3 cursor-pointer bg-white dark:bg-gray-800 shadow-md hover:scale-[1.02] transition-transform duration-300 border border-gray-200 dark:border-gray-600"
+                    >
+                      <div className="flex items-center justify-center h-10 w-10 flex-shrink-0 overflow-hidden">
+                        <Image
+                          src={`${card.icon}.png`}
+                          alt={card.title}
+                          width={36}
+                          height={36}
+                          className="object-cover rounded-md"
+                        />
+                      </div>
+                      <div className="flex flex-col text-left">
+                        <h3 className="text-base font-semibold text-gray-800 dark:text-white mb-0.5">
+                          {card.title}
+                        </h3>
+                        <p className="text-xs text-gray-600 dark:text-gray-300 opacity-90">
+                          {card.description}
+                        </p>
+                      </div>
+                      <div className="absolute inset-0 rounded-lg bg-gray-200 dark:bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              // Your existing messages rendering code...
               messages.map((message) => (
                 <div
                   key={message.id}
-                  className={`group flex items-start space-x-3 ${message.role === "user"
-                      ? "flex-row-reverse space-x-reverse"
-                      : ""
-                    }`}
+                  className={`group flex items-start space-x-3 ${
+                    message.role === "user" ? "flex-row-reverse space-x-reverse" : ""
+                  }`}
                   onMouseEnter={() => setHoveredMessageId(message.id)}
                   onMouseLeave={() => setHoveredMessageId(null)}
                 >
                   {/* Avatar */}
                   <div
-                    className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full ${message.role === "user" ? "bg-primary-dark" : ""
-                      }`}
+                    className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full ${
+                      message.role === "user" 
+                        ? "bg-gradient-to-r from-[#482087] to-[#311360]" 
+                        : "bg-gray-200 dark:bg-gray-700"
+                    }`}
                   >
                     {message.role === "user" ? (
                       <svg
@@ -1213,6 +1203,7 @@ useEffect(() => {
                         width={90}
                         height={50}
                         alt="logo"
+                        className="rounded-full"
                       />
                     )}
                   </div>
@@ -1222,10 +1213,11 @@ useEffect(() => {
                     className={`max-w-2xl ${message.role === "user" ? "text-right" : ""}`}
                   >
                     <div
-                      className={`relative rounded-2xl px-4 py-3 ${message.role === "user"
-                          ? "bg-primary-medium text-white"
-                          : "border border-[#28065F] bg-black dark:border-primary-dark/30 dark:bg-gray-800"
-                        }`}
+                      className={`relative rounded-2xl px-4 py-3 ${
+                        message.role === "user"
+                          ? "bg-gradient-to-r from-[#482087] to-[#311360] text-white"
+                          : "border border-gray-200 bg-gray-50 dark:border-gray-600 dark:bg-gray-800 text-gray-800 dark:text-gray-200"
+                      }`}
                     >
                       {message.role === "assistant" &&
                         message?.guardRailsReason && (
@@ -1293,18 +1285,17 @@ useEffect(() => {
                             />
                           )
                         ) : (
-                          <MarkdownRenderer
-                            content={message.content}
-                            className="text-primary-dark dark:text-gray-200"
-                          />
+                      
+                        <MarkdownRenderer
+                          content={message.content}
+                          className="text-gray-800 dark:text-gray-200"
+                        />
                         )
                       ) : (
                         <p className="w-full text-start break-words whitespace-pre-wrap">
                           {message.content}
                         </p>
-                      )}
-
-                      {/* File attachments */}
+                      )} 
                       {message.files && message.files.length > 0 && (
                         <div className="mt-3 space-y-2">
                           {message.files.map((file, index) => (
@@ -1360,17 +1351,18 @@ useEffect(() => {
             {/* Typing Indicator */}
             {isTyping && (
               <div className="flex items-start space-x-3">
-                <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full">
+                <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gray-200 dark:bg-gray-700">
                   <Image
                     src={LOGO_DOT}
                     width={90}
                     height={50}
                     alt="logo"
+                    className="rounded-full"
                   />
                 </div>
                 <div className="max-w-2xl">
-                  <div className="rounded-2xl border border-[#28065F] bg-black px-4 py-3 dark:border-primary-dark/30 dark:bg-gray-800">
-                    <TypingIndicator />
+                  <div className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-600 dark:bg-gray-800">
+                     <TypingIndicator />
                   </div>
                 </div>
               </div>
@@ -1379,9 +1371,7 @@ useEffect(() => {
             <div ref={messagesEndRef} />
           </div>
         </div>
-
-        {/* File Upload Area */}
-        {showFileUpload && (
+ {showFileUpload && (
           <div className="border-t border-[#28065F] bg-black p-4 backdrop-blur-sm dark:border-primary-dark/30 dark:bg-gray-800/80">
             <div className="mx-auto max-w-4xl">
               <FileUpload
@@ -1392,198 +1382,191 @@ useEffect(() => {
             </div>
           </div>
         )}
-
-{/* Input Area */}
-<div className="bg-black p-4 backdrop-blur-sm dark:border-primary-dark/30 dark:bg-gray-800/80">
-  <div className="mx-auto max-w-4xl bottom-4">
-    <div className="relative">
-
-      {/* Left Attachment Button */}
-      <button
-        onClick={() => setShowFileUpload(!showFileUpload)}
-        className={`absolute left-3 top-[42%] -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 hover:scale-105 ${
-          showFileUpload || selectedFiles.length > 0
-            ? "bg-primary-medium text-white"
-            : "bg-[#bab9ff]/20 text-primary-medium hover:bg-[#bab9ff]/30"
-        }`}
-        title="Attach files"
-      >
-        <svg
-          className="h-4 w-4"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"
-          />
-        </svg>
-        {selectedFiles.length > 0 && (
-          <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-xs text-white">
-            {selectedFiles.length}
-          </span>
-        )}
-      </button>
-
-      {/* Textarea input */}
-      <textarea
-        ref={textareaRef}
-        value={inputValue}
-        onChange={handleInputChange}
-        onKeyDown={handleKeyPress}
-        placeholder={placeholder} 
-        disabled={
-          isLoading ||
-          isTyping ||
-          isRecording ||
-          recordingRes ||
-          conversationLoading
-        }
-        className="w-full pl-14 pr-20 resize-none rounded-2xl border border-[#28065F] bg-black py-3 text-white placeholder-white transition-colors focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 focus:outline-none dark:border-primary-dark/30 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
-        style={{
-          height: "54px",
-          minHeight: "48px", 
-          maxHeight: "120px", 
-        }}
-      />
-
-      {/* Right buttons (Audio + Send) */}
-      <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center space-x-2">
-        {/* Audio button */}
-        <button
-          disabled={recordingRes}
-          onClick={() => {
-            isRecording
-              ? handleStopRecording()
-              : handleStartRecording(inputValue);
-          }}
-          className={`flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 hover:scale-105 disabled:cursor-not-allowed ${
-            showFileUpload || selectedFiles.length > 0
-              ? " text-white"
-              : " text-[#475569] hover:bg-[#bab9ff]/30"
-          }`}
-          title={isRecording ? "Stop Recording" : "Start Recording"}
-        >
-          {isRecording ? (
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="currentColor"
-              className="h-5 w-5 text-red-500"
-              viewBox="0 0 24 24"
-            >
-              <path d="M6 6h12v12H6z" />
-            </svg>
-          ) : (
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="currentColor"
-              className="h-6 w-6"
-              viewBox="0 0 24 24"
-            >
-              <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 14 0h-2Zm-5 8a7.001 7.001 0 0 0 6.938-6H18a5.001 5.001 0 0 1-9.9 0H5.062A7.001 7.001 0 0 0 12 20Z" />
-            </svg>
-          )}
-        </button>
-
-        {/* Send Button */}
-        <button
-          onClick={handleSend}
-          disabled={
-            (!inputValue.trim() && selectedFiles.length === 0) ||
-            isLoading ||
-            isRecording ||
-            recordingRes ||
-            conversationLoading
-          }
-          className="flex h-8 w-8 items-center justify-center text-center rounded-md bg-gradient-to-r from-[#311360] to-[#482087] text-white transition-all duration-200 hover:scale-105 hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
-        >
-          {isLoading ? (
-            <svg
-              className="h-4 w-4 animate-spin"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <circle
-                className="opacity-25"
-                cx="12"
-                cy="12"
-                r="10"
-                stroke="currentColor"
-                strokeWidth="4"
-              />
-              <path
-                className="opacity-75"
-                fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-              />
-            </svg>
-          ) : (
-            <div className="rotate-45">
-              <svg
-                className="h-4 w-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+        {/* Input Area - Updated for dark mode */}
+        <div className="bg-white dark:bg-black p-4 border-t border-gray-200 dark:border-gray-700">
+          <div className="mx-auto max-w-4xl bottom-4">
+            <div className="relative">
+              {/* Left Attachment Button */}
+              {/* <button
+                onClick={() => setShowFileUpload(!showFileUpload)}
+                className={`absolute left-3 top-[42%] -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 hover:scale-105 ${
+                  showFileUpload || selectedFiles.length > 0
+                    ? "bg-gradient-to-r from-[#482087] to-[#311360] text-white"
+                    : "bg-gray-200 text-gray-600 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+                }`}
+                title="Attach files"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
-                />
-              </svg>
+                <svg
+                  className="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"
+                  />
+                </svg>
+                {selectedFiles.length > 0 && (
+                  <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-xs text-white">
+                    {selectedFiles.length}
+                  </span>
+                )}
+              </button> */}
+
+              {/* Textarea input */}
+              <textarea
+                ref={textareaRef}
+                value={inputValue}
+                onChange={handleInputChange}
+                onKeyDown={handleKeyPress}
+                placeholder={placeholder}
+                disabled={isLoading || isTyping || isRecording || recordingRes || conversationLoading}
+                className="w-full pl-4 pr-20 resize-none rounded-2xl border border-gray-300  bg-white py-3  text-gray-800 placeholder-gray-500 transition-colors focus:border-[#7D3AED] focus:ring-2 focus:ring-[#bab9ff]/50 focus:outline-none dark:border-[#352551] dark:bg-transparent dark:text-white dark:placeholder-gray-400"
+                style={{
+                  height: "54px",
+                  minHeight: "48px",
+                  maxHeight: "120px",
+                }}
+              />
+
+              {/* Right buttons (Audio + Send) */}
+              <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center space-x-2">
+                {/* Audio button */}
+                <button
+                  disabled={recordingRes}
+                  onClick={() => {
+                    isRecording
+                      ? handleStopRecording()
+                      : handleStartRecording(inputValue);
+                  }}
+                  className={`flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 hover:scale-105 disabled:cursor-not-allowed ${
+                    isRecording
+                      ? "text-red-500 bg-red-100 dark:bg-red-900/20"
+                      : "text-gray-600 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-700"
+                  }`}
+                  title={isRecording ? "Stop Recording" : "Start Recording"}
+                >
+                  {isRecording ? (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="currentColor"
+                      className="h-5 w-5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M6 6h12v12H6z" />
+                    </svg>
+                  ) : (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="currentColor"
+                      className="h-6 w-6"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 14 0h-2Zm-5 8a7.001 7.001 0 0 0 6.938-6H18a5.001 5.001 0 0 1-9.9 0H5.062A7.001 7.001 0 0 0 12 20Z" />
+                    </svg>
+                  )}
+                </button>
+
+                {/* Send Button */}
+                <button
+                  onClick={handleSend}
+                  disabled={
+                    (!inputValue.trim() && selectedFiles.length === 0) ||
+                    isLoading ||
+                    isRecording ||
+                    recordingRes ||
+                    conversationLoading
+                  }
+                  className="flex h-8 w-8 items-center justify-center text-center rounded-md bg-gradient-to-b from-[#400E96] to-[#200056] text-white transition-all duration-200 hover:scale-105 hover:from-[#3f186f] hover:to-[#5a2aa3] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+                >
+                  {isLoading ? (
+                    <svg
+                      className="h-4 w-4 animate-spin"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      />
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                      />
+                    </svg>
+                  ) : (
+                    <div className="rotate-45">
+                      <svg
+                        className="h-4 w-4"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+                        />
+                      </svg>
+                    </div>
+                  )}
+                </button>
+              </div>
             </div>
-          )}
-        </button>
-      </div>
-    </div>
 
-    {/* Helper text */}
-    <div className="mt-2 flex items-center justify-between text-xs">
-      <div className="text-white dark:text-gray-400">
-        Press Enter to send, Shift + Enter for new line
-      </div>
-      {selectedFiles.length > 0 && (
-        <div className="text-primary-medium">
-          {selectedFiles.length} file
-          {selectedFiles.length > 1 ? "s" : ""} selected
-        </div>
-      )}
-    </div>
+            {/* Helper text */}
+            <div className="mt-2 flex items-center justify-between text-xs">
+              <div className="text-gray-600 dark:text-gray-400">
+                Press Enter to send, Shift + Enter for new line
+              </div>
+              {selectedFiles.length > 0 && (
+                <div className="text-[#7D3AED]">
+                  {selectedFiles.length} file
+                  {selectedFiles.length > 1 ? "s" : ""} selected
+                </div>
+              )}
+            </div>
 
-    {/* Terms & Privacy */}
-    <div className="mt-3 text-center text-[11px] text-gray-400 opacity-80">
-      By messaging <span className="text-[#7D3AED] font-medium">VGen AI</span>, you agree to our{" "}
-      <a
-        href="/terms"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="underline hover:text-gray-300 transition-colors"
-      >
-        Terms & Conditions
-      </a>{" "}
-      and{" "}
-      <a
-        href="/privacy"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="underline hover:text-gray-300 transition-colors"
-      >
-        Privacy Policy
-      </a>.
-    </div>
-
-    {/* File Upload Panel */}
-    {showFileUpload && (
+            {/* Terms & Privacy */}
+            <div className="mt-3 text-center text-[11px] text-gray-500 dark:text-gray-400 opacity-80">
+              By messaging <span className="text-[#7D3AED] font-medium">VGen AI</span>, you agree to our{" "}
+              <a
+                href="/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+              >
+                Terms & Conditions
+              </a>{" "}
+              and{" "}
+              <a
+                href="/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+              >
+                Privacy Policy
+              </a>.
+            </div>{showFileUpload && (
       <div className="mt-2 flex flex-col space-y-2 border border-[#bab9ff]/30 rounded-lg p-3 bg-gray-900 text-white">
         {/* Example: You can replace with actual file input */}
         <input
           type="file"
           multiple
-          onChange={(e) => setSelectedFiles([...selectedFiles, ...Array.from(e.target.files)])}
+          onChange={(e) => {
+            if (e.target.files) {
+              setSelectedFiles([...selectedFiles, ...Array.from(e.target.files)]);
+            }
+          }}
           className="text-sm text-white"
         />
         <div className="flex flex-wrap gap-2">
@@ -1601,6 +1584,7 @@ useEffect(() => {
 
 
       </div>
+
       <AddAgentPopup
         isOpen={isOpen}
         setIsOpen={setIsOpen}

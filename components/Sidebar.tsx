@@ -74,14 +74,14 @@ const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Sidebar */}
       <div
-        className={`fixed top-0 left-0 z-50 h-full w-70 transform bg-[#0A0413] backdrop-blur-md transition-transform duration-300 dark:bg-gray-900/95 ${
+        className={`fixed top-0 left-0 z-50 h-full w-70 transform bg-white dark:bg-[#110821] backdrop-blur-md transition-transform duration-300  ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         } lg:relative lg:translate-x-0`}
       >
         <div className="flex h-full flex-col border-r border-[#28065F] dark:border-primary-dark/30">
           {/* Header */}
-          <div className="flex items-center justify-between p-4 dark:border-primary-dark/30">
-            <div className="flex items-center space-x-3">
+          <div className="flex items-center justify-between p-4 dark:border-primary-dark/30 ">
+            <div className="flex items-center space-x-3 ">
             <div
               className="flex justify-center"
             >
@@ -143,11 +143,11 @@ const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           {/* New Chat Button */}
-          <div className="p-2 border-b border-[#28065F]">
+          <div className="p-2 border-b border-[#7F39ED40]">
             <button
               onClick={onNewConversation}
               disabled={isCreatingSession}
-              className="flex w-full items-center justify-center space-x-3 rounded-xl border border-[#28065F] bg-[#46008f] p-2 text-white transition-all duration-200 hover:scale-[1.02] hover:from-[#bab9ff]/20 hover:to-primary-medium/20 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 dark:border-primary-dark/30 dark:text-white"
+              className="flex w-full items-center justify-center space-x-3 rounded-xl border border-[#46008F] bg-transparent dark:bg-[#46008F] p-2 text-black dark:text-white transition-all duration-200 hover:scale-[1.02] hover:from-[#bab9ff]/20 hover:to-primary-medium/20 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 dark:border-primary-dark/30"
             >
               {isCreatingSession ? (
                 <svg
@@ -197,10 +197,10 @@ const Sidebar: React.FC<SidebarProps> = ({
       value={searchQuery}
       onChange={(e) => setSearchQuery(e.target.value)}
       placeholder="Search chats..."
-      className="w-full rounded-xl border border-[#28065F] bg-[#0B0515] p-3 pl-10 text-sm text-white placeholder:text-white focus:outline-none focus:ring-2 focus:ring-[#9133EA] focus:border-[#9133EA] dark:bg-gray-800/50 dark:text-white"
+      className="w-full rounded-xl border border-[#28065F] dark:bg-[#0B0515] p-3 pl-10 text-sm text-black bg-transparent placeholder:text-black dark:placeholder:text-white focus:outline-none focus:ring-2 focus:ring-[#9133EA] focus:border-[#9133EA]  dark:text-white"
     />
     {/* Search icon */}
-    <div className="absolute left-3 top-1/2 -translate-y-1/2 text-white">
+    <div className="absolute left-3 top-1/2 -translate-y-1/2 text-black dark:text-white">
       <svg
         className="h-4 w-4"
         fill="none"
@@ -221,7 +221,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
 
           {/* Conversations List */}
-          <div className="flex-1 overflow-y-auto px-4 pb-4 mt-4">
+          <div className="flex-1 overflow-y-auto px-4 pb-4 mt-4 no-scrollbar">
             <div className="space-y-2">
               {conversations.length === 0 && !isInitialLoading ? (
                 <div className="py-8 text-center">
@@ -254,7 +254,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     className={`group relative rounded-xl border transition-all duration-200 hover:scale-[1.02] ${
                       currentConversationId === conversation.id
                         ? " bg-gradient-to-r from-[#bab9ff]/20 to-primary-medium/20 shadow-lg"
-                        : " bg-white/50 hover:border-primary-medium/30 hover:bg-[#28065F]/10 dark:border-primary-dark/20 dark:bg-gray-800/50"
+                        : " bg-white/50 hover:border-primary-medium/30 hover:bg-[#28065F]/10 dark:border-primary-dark/20 dark:bg-gray-800/50 text-black"
                     }`}
                     onMouseEnter={() => setHoveredId(conversation.id)}
                     onMouseLeave={() => setHoveredId(null)}
@@ -268,7 +268,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                           <h3
                             className={`truncate text-sm font-medium ${
                               currentConversationId === conversation.id
-                                ? "text-white dark:text-white"
+                                ? "text-black dark:text-white"
                                 : "text-primary-dark/80 dark:text-gray-200"
                             }`}
                           >
@@ -277,7 +277,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                           <p
                             className={`mt-1 truncate text-xs ${
                               currentConversationId === conversation.id
-                                ? "text-white dark:text-gray-300"
+                                ? "text-black dark:text-gray-300"
                                 : "text-primary-medium/50 dark:text-gray-400"
                             }`}
                           >
@@ -287,7 +287,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                             <span
                               className={`text-xs ${
                                 currentConversationId === conversation.id
-                                  ? "text-white dark:text-[#bab9ff]"
+                                  ? "text-black dark:text-[#bab9ff]"
                                   : "text-primary-dark/40 dark:text-gray-500"
                               }`}
                             >
@@ -434,11 +434,11 @@ const Sidebar: React.FC<SidebarProps> = ({
 
           </div> */}
 {/* Footer */}
-<div className="border-t border-[#28065F] p-4 dark:border-primary-dark/30 bg-[#0B0515] ">
+<div className="border-t border-[#28065F] p-4 dark:border-primary-dark/30 bg-transparent dark:bg-[#110821]">
   <button
     type="button"
-    className="w-full flex items-center justify-center space-x-2 rounded-lg bg-gradient-to-b 
-               from-[#0B0515] to-[#290F53] px-4 py-2.5 text-sm font-semibold text-[#7D3AED]
+    className="w-full flex items-center justify-center space-x-2 rounded-lg dark:bg-gradient-to-b 
+               dark:from-[#0B0515] dark:to-[#290F53] px-4 py-2.5 text-sm font-semibold text-[#7D3AED]
                hover:from-[#0B0515] hover:to-[#290F53]
                focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 
                focus:ring-offset-[#0B0515] transition-all border border-[#3E1979] shadow-2xl cursor-pointer"
