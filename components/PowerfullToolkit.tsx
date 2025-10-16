@@ -1,0 +1,88 @@
+"use client";
+import React, { useEffect } from "react";
+import { motion, useAnimation } from "framer-motion";
+import { useInView } from "react-intersection-observer";
+
+export default function PowerfullToolkit() {
+  const controls = useAnimation();
+  const [ref, inView] = useInView({ triggerOnce: false, threshold: 0.2 });
+
+  useEffect(() => {
+    if (inView) {
+      controls.start("visible");
+    } else {
+      controls.start("hidden");
+    }
+  }, [inView, controls]);
+
+  const containerVariants = {
+    hidden: { opacity: 0, y: 50 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.8,
+        ease: "easeOut",
+        staggerChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.8, ease: "easeOut" },
+    },
+  };
+
+  return (
+    <div className="relative w-full h-screen overflow-hidden">
+      {/* Background Image */}
+      <img
+        src="/assets/transportedimg1.png"
+        alt="Background"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+
+      {/* Black Overlay */}
+      <div className="absolute inset-0 before:absolute before:inset-0 before:bg-black/60 before:z-10 after:absolute after:inset-0 after:bg-gradient-to-t after:from-black/40 after:to-transparent after:z-20"></div>
+
+      {/* Overlay Content */}
+      <div className="relative flex flex-col items-center justify-center text-center h-full z-30 px-4">
+        <motion.div
+          ref={ref}
+          variants={containerVariants}
+          initial="hidden"
+          animate={controls}
+          className="flex flex-col items-center justify-center"
+        >
+          {/* Heading */}
+          <motion.h1
+            variants={itemVariants}
+            className="text-[40px] sm:text-[50px] md:text-[60px] lg:text-[70px] leading-tight font-extrabold text-white mb-6 font-funnel drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)]"
+          >
+            A{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-b from-white/50 via-white/70 to-[#9c5AF9]">
+              Powerful
+            </span>{" "}
+            Toolkit for
+            <br />
+            Intelligent Automation
+          </motion.h1>
+
+          {/* Subtext */}
+          <motion.span
+            variants={itemVariants}
+            className="text-white text-base sm:text-lg md:text-xl max-w-3xl"
+          >
+            The ultimate platform to create, deploy, and scale specialized AI
+            agents. Automate complex workflows, enhance productivity, and
+            redefine what's possible.
+          </motion.span>
+        </motion.div>
+      </div>
+    </div>
+  );
+}

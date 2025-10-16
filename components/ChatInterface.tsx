@@ -18,6 +18,7 @@ import { authCheck } from "@/utils/functions";
 import _, { set } from "lodash";
 import AdaptiveCardRenderer from "./AdaptiveCardRenderer";
 import LOGO_DOT from "../public/assets/Vithi-AI.png"
+import { Zap, BarChart3, Lightbulb, TrendingUp, Send, Mic, LogOutIcon, CogIcon } from "lucide-react";
 interface Message {
   id: string;
   content: string;
@@ -59,6 +60,7 @@ interface ChatInterfaceProps {
   teamRoles?: any[];
   name?: string;
 }
+const promptCards = [ { id: 1, title: "Market Analysis", description: "Analyze market trends and competition", icon: "/assets/chatcard1", gradient: "from-purple-600 to-purple-800", }, { id: 2, title: "Business Plan", description: "Create a strategic business plan", icon: "/assets/chatcard2", gradient: "from-blue-600 to-purple-700", }, { id: 3, title: "Strategy Ideas", description: "Generate innovative strategy ideas", icon: "/assets/chatcard3", gradient: "from-pink-600 to-purple-700", }, { id: 4, title: "Data Insights", description: "Extract actionable data insights", icon: "/assets/chatcard4", gradient: "from-indigo-600 to-purple-800", }, ];
 
 const ChatInterface: React.FC<ChatInterfaceProps> = ({
   chatTitle = "VithiAI Assistant",
@@ -77,6 +79,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [isRecording, setIsRecording] = useState(false);
   const [recordingRes, setRecordingRes] = useState(false);
   const [isAdaptiveCard, setIsAdaptiveCard] = useState(false);
+  const [showUserMenu, setShowUserMenu] = useState(false);
+  const userMenuRef = useRef<HTMLDivElement>(null);
 
   const [currentConversationId, setCurrentConversationId] = useState<
     string | null
@@ -99,6 +103,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [isOpen, setIsOpen] = useState(false);
   const [conversationLoading, setConversationLoading] = useState(false);
   const [authCheckData, setAuthCheckData] = useState<any>(null);
+  const [isLightMode, setIsLightMode] = React.useState(true);
+
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView();
     // messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -921,6 +927,19 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   //     />
   //   );
 
+useEffect(() => {
+  const handleClickOutside = (e: MouseEvent) => {
+    if (
+      userMenuRef.current &&
+      !userMenuRef.current.contains(e.target as Node)
+    ) {
+      setShowUserMenu(false);
+    }
+  };
+  document.addEventListener("mousedown", handleClickOutside);
+  return () => document.removeEventListener("mousedown", handleClickOutside);
+}, []);
+
   return (
     <div className="flex h-screen bg-gradient-to-br from-[#bab9ff]/5 to-primary-medium/10 dark:from-primary-dark/10 dark:to-gray-900">
       <Toaster position="top-center" />
@@ -943,7 +962,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       {/* Main Chat Area */}
       <div className="flex flex-1 flex-col">
         {/* Header */}
-        <div className="border-b border-[#bab9ff]/20 bg-white/80 backdrop-blur-sm dark:border-primary-dark/30 dark:bg-gray-800/80">
+        <div className="border-b border-[#28065F] bg-[#0B0515] backdrop-blur-sm dark:border-primary-dark/30 dark:bg-gray-800/80">
           <div className="flex items-center justify-between px-6 py-4">
             <div className="flex items-center space-x-3">
               <button
@@ -965,117 +984,202 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 </svg>
               </button>
 
-              <div className="flex h-auto w-8 items-center justify-center rounded-full">
-                <Image src={LOGO_DOT} width={90} height={50} alt="logo" />
-              </div>
-              <div>
-                <h1 className="text-lg font-semibold text-primary-dark dark:text-white">
-                  {selectedAgents?.length > 0
-                    ? selectedAgents.length > 2
-                      ? `${selectedAgents[0].name}, ${selectedAgents[1].name} +${selectedAgents.length - 2}`
-                      : selectedAgents.map((item) => item.name).join(", ")
-                    : chatConfig?.name}                </h1>
-                <p className="text-sm text-primary-dark/70 dark:text-gray-300">
-                  Online • {messages?.length} messages
-                </p>
-              </div>
+<div className="flex items-center space-x-3">
+  {/* Green status dot */}
+  <div className="h-3 w-3 rounded-full bg-green-500" />
+
+  <div>
+    <h1 className="text-lg font-semibold text-primary-dark dark:text-white">
+      {selectedAgents?.length > 0
+        ? selectedAgents.length > 2
+          ? `${selectedAgents[0].name}, ${selectedAgents[1].name} +${selectedAgents.length - 2}`
+          : selectedAgents.map((item) => item.name).join(", ")
+        : chatConfig?.name}
+    </h1>
+    <p className="text-sm text-[#A37FDB] dark:text-gray-300">
+      Online • {messages?.length} messages
+    </p>
+  </div>
+</div>
+
             </div>
 
-            <div className="flex items-center space-x-2">
-              {chatSlug == "general-assistant" &&
-                selectedAgents?.length > 0 && (
-                  <AnimatedTooltip
-                    setIsOpen={setIsOpen}
-                    items={selectedAgents}
-                  />
-                )}
-              {chatSlug == "general-assistant" && !selectedAgents?.length && (
-                <button
-                  className="box-a flex cursor-pointer items-center justify-center text-sm text-primary-dark"
-                  onClick={() => setIsOpen(!isOpen)}
-                >
-                  Add Agent
-                </button>
-              )}
-              {/* <button
-                onClick={handleExportChat}
-                className="rounded-lg border border-[#bab9ff]/30 p-2 text-primary-medium transition-colors hover:bg-[#bab9ff]/10 dark:border-primary-dark/30"
-                title="Export chat"
-              >
-                <svg
-                  className="h-5 w-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                  />
-                </svg>
-              </button>
+<div className="flex items-center space-x-2">
+  <button
+    onClick={() => setIsLightMode((prev) => !prev)}
+    className="flex h-8 w-8 items-center justify-center rounded-md bg-transparent text-white border-2 border-[#2D007B] transition-colors"
+    title={isLightMode ? "Switch to Dark Mode" : "Switch to Light Mode"}
+  >
+    {isLightMode ? (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-4 w-4"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        color="#fff"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={2}
+          d="M12 3v1m0 16v1m8.485-8.485h-1M4.515 12h-1m15.364-4.95l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z"
+          
+        />
+      </svg>
+    ) : (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-4 w-4"
+        fill="currentColor"
+        viewBox="0 0 24 24"
+        stroke="none"
+        color="#fff"
+      >
+        <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" />
+      </svg>
+    )}
+  </button>
 
-              <button
-                onClick={() => {
-                  handleDeleteConversation(currentConversationId as string);
-                  setMessages([]);
-                  if (currentConversationId) {
-                    updateCurrentConversation([]);
-                  }
-                }}
-                className="rounded-lg border border-[#bab9ff]/30 p-2 text-primary-medium transition-colors hover:bg-[#bab9ff]/10 dark:border-primary-dark/30"
-                title="Clear chat"
-              >
-                <svg
-                  className="h-5 w-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                  />
-                </svg>
-              </button> */}
-            </div>
+  {/* Add Agent button */}
+  {chatSlug == "general-assistant" && !selectedAgents?.length && (
+    <button
+      className="px-3.5 py-1.5 rounded-[10px] shadow-md flex cursor-pointer items-center justify-center text-[13px] text-white bg-gradient-to-r from-[#482087] to-[#311360]"
+      onClick={() => setIsOpen(!isOpen)}
+    >
+      Add Agent
+    </button>
+  )}
+
+  {/* User Avatar / Menu */}
+  <div className="relative" ref={userMenuRef}>
+    <button
+      onClick={() => setShowUserMenu((v) => !v)}
+      className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-[#44248D] to-[#6234C8] hover:scale-105 transition-transform"
+    >
+      <svg className="h-4 w-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+        <path
+          fillRule="evenodd"
+          d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
+          clipRule="evenodd"
+        />
+      </svg>
+    </button>
+
+    {showUserMenu && (
+      <div className="absolute right-0 mt-2 w-40 rounded-lg border border-[#28065F] bg-[#110821] shadow-lg z-20">
+        <div className="py-1 text-sm text-white">
+          <button
+            onClick={() => {
+              setShowUserMenu(false);
+              toast("Settings coming soon!");
+            }}
+            className="w-full px-4 py-2 text-left hover:bg-white/10 flex items-center space-x-2"
+          >
+            <CogIcon className="h-4 w-4" />
+            <span>Settings</span>
+          </button>
+
+          <button
+            onClick={() => {
+              setShowUserMenu(false);
+              deleteCookie("userId");
+              deleteCookie("rocSid");
+              deleteCookie("res-ai-session");
+              router.push("/login"); 
+            }}
+            className="w-full px-4 py-2 text-left hover:bg-white/10 flex items-center space-x-2"
+          >
+            <LogOutIcon className="h-4 w-4" />
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    )}
+  </div>
+</div>
+
+
+
           </div>
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto px-4 py-6">
-          <div className="mx-auto max-w-4xl space-y-6">
-            {messages?.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-20 text-center">
-                <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-[#bab9ff]/20 to-primary-medium/20">
-                  <svg
-                    className="h-12 w-12 text-primary-medium"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-                    />
-                  </svg>
-                </div>
-                <h3 className="mb-2 text-xl font-semibold text-primary-dark dark:text-white">
-                  Welcome to VithiAI
-                </h3>
-                <p className="max-w-md text-primary-dark/70 dark:text-gray-300">
-                  I'm your intelligent assistant, ready to help with questions,
-                  provide information, and assist with various tasks. You can
-                  also upload files to get help with documents!
-                </p>
-              </div>
-            ) : (
+        <div className="flex-1 overflow-y-auto px-4 py-16 bg-black">
+          <div className="mx-auto max-w-6xl space-y-4">
+{messages?.length === 0 ? (
+  <div className="flex flex-col items-center justify-center text-center">
+    <div className="flex justify-center mb-4">
+      <img
+        src="/assets/Vlogo.png"
+        alt="Vlogo"
+        className="w-[60px] h-auto object-contain"
+      />
+    </div>
+
+    <h1
+      className="
+        text-[20px] sm:text-[25px] md:text-[30px] lg:text-[40px]
+        leading-[0.9] font-extrabold
+        drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] 
+        mb-4 sm:mb-6
+      "
+    >
+      <span className="text-transparent bg-clip-text bg-gradient-to-b from-white/50 via-white/70 to-[#9c5AF9] font-funnel">
+        How can I assist your <br className="hidden sm:block" />
+        <span className="text-white">business today?</span>
+      </span>
+    </h1>
+
+    <p className="max-w-lg text-[#7F39ED] dark:text-gray-300 mb-4">
+      Choose a prompt below to get started, or type your own question
+    </p>
+
+{/* 🟣 Prompt Cards Section */}
+<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3 max-w-4xl w-full">
+  {promptCards.map((card) => {
+    const Icon = card.icon;
+    return (
+      <div
+        key={card.id}
+        className={`
+          group relative flex items-center gap-3
+          rounded-lg p-3 cursor-pointer 
+          bg-[#110821]
+          shadow-md hover:scale-[1.02] transition-transform duration-300
+          border border-white/10
+        `}
+      >
+        {/* Image Section */}
+        <div className="flex items-center justify-center h-10 w-10 flex-shrink-0 overflow-hidden">
+          <Image
+            src={`${card.icon}.png`} 
+            alt={card.title}
+            width={36}
+            height={36}
+            className="object-cover rounded-md"
+          />
+        </div>
+
+        {/* Text Section */}
+        <div className="flex flex-col text-left">
+          <h3 className="text-base font-semibold text-white mb-0.5">
+            {card.title}
+          </h3>
+          <p className="text-xs text-gray-300 opacity-90">
+            {card.description}
+          </p>
+        </div>
+
+        {/* Hover Glow Effect */}
+        <div className="absolute inset-0 rounded-lg bg-white/10 opacity-0 group-hover:opacity-10 transition-opacity duration-300" />
+      </div>
+    );
+  })}
+</div>
+
+  </div>
+) : (
               messages.map((message) => (
                 <div
                   key={message.id}
@@ -1120,7 +1224,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                     <div
                       className={`relative rounded-2xl px-4 py-3 ${message.role === "user"
                           ? "bg-primary-medium text-white"
-                          : "border border-[#bab9ff]/30 bg-white dark:border-primary-dark/30 dark:bg-gray-800"
+                          : "border border-[#28065F] bg-black dark:border-primary-dark/30 dark:bg-gray-800"
                         }`}
                     >
                       {message.role === "assistant" &&
@@ -1206,7 +1310,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                           {message.files.map((file, index) => (
                             <div
                               key={index}
-                              className="flex items-center space-x-2 rounded-lg bg-white/10 p-2"
+                              className="flex items-center space-x-2 rounded-lg bg-black p-2"
                             >
                               <svg
                                 className="h-4 w-4"
@@ -1265,7 +1369,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                   />
                 </div>
                 <div className="max-w-2xl">
-                  <div className="rounded-2xl border border-[#bab9ff]/30 bg-white px-4 py-3 dark:border-primary-dark/30 dark:bg-gray-800">
+                  <div className="rounded-2xl border border-[#28065F] bg-black px-4 py-3 dark:border-primary-dark/30 dark:bg-gray-800">
                     <TypingIndicator />
                   </div>
                 </div>
@@ -1278,7 +1382,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
         {/* File Upload Area */}
         {showFileUpload && (
-          <div className="border-t border-[#bab9ff]/20 bg-white/80 p-4 backdrop-blur-sm dark:border-primary-dark/30 dark:bg-gray-800/80">
+          <div className="border-t border-[#28065F] bg-black p-4 backdrop-blur-sm dark:border-primary-dark/30 dark:bg-gray-800/80">
             <div className="mx-auto max-w-4xl">
               <FileUpload
                 onFileSelect={setSelectedFiles}
@@ -1289,188 +1393,213 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
           </div>
         )}
 
-        {/* Input Area */}
-        <div className="border-t border-[#bab9ff]/20 bg-white/80 p-4 backdrop-blur-sm dark:border-primary-dark/30 dark:bg-gray-800/80">
-          <div className="mx-auto max-w-4xl">
-            <div className="relative">
-              <textarea
-                ref={textareaRef}
-                value={inputValue}
-                onChange={handleInputChange}
-                onKeyDown={handleKeyPress}
-                placeholder={placeholder}
-                disabled={
-                  isLoading ||
-                  isTyping ||
-                  isRecording ||
-                  recordingRes ||
-                  conversationLoading
-                }
-                className="w-full resize-none rounded-2xl border border-[#bab9ff]/30 bg-white py-3 pr-20 pl-4 text-primary-dark placeholder-primary-dark/50 transition-colors focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 focus:outline-none dark:border-primary-dark/30 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
-                style={{
-                  height: "auto",
-                  minHeight: "48px",
-                  maxHeight: "120px",
-                }}
+{/* Input Area */}
+<div className="bg-black p-4 backdrop-blur-sm dark:border-primary-dark/30 dark:bg-gray-800/80">
+  <div className="mx-auto max-w-4xl bottom-4">
+    <div className="relative">
+
+      {/* Left Attachment Button */}
+      <button
+        onClick={() => setShowFileUpload(!showFileUpload)}
+        className={`absolute left-3 top-[42%] -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 hover:scale-105 ${
+          showFileUpload || selectedFiles.length > 0
+            ? "bg-primary-medium text-white"
+            : "bg-[#bab9ff]/20 text-primary-medium hover:bg-[#bab9ff]/30"
+        }`}
+        title="Attach files"
+      >
+        <svg
+          className="h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"
+          />
+        </svg>
+        {selectedFiles.length > 0 && (
+          <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-xs text-white">
+            {selectedFiles.length}
+          </span>
+        )}
+      </button>
+
+      {/* Textarea input */}
+      <textarea
+        ref={textareaRef}
+        value={inputValue}
+        onChange={handleInputChange}
+        onKeyDown={handleKeyPress}
+        placeholder={placeholder} 
+        disabled={
+          isLoading ||
+          isTyping ||
+          isRecording ||
+          recordingRes ||
+          conversationLoading
+        }
+        className="w-full pl-14 pr-20 resize-none rounded-2xl border border-[#28065F] bg-black py-3 text-white placeholder-white transition-colors focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 focus:outline-none dark:border-primary-dark/30 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
+        style={{
+          height: "54px",
+          minHeight: "48px", 
+          maxHeight: "120px", 
+        }}
+      />
+
+      {/* Right buttons (Audio + Send) */}
+      <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center space-x-2">
+        {/* Audio button */}
+        <button
+          disabled={recordingRes}
+          onClick={() => {
+            isRecording
+              ? handleStopRecording()
+              : handleStartRecording(inputValue);
+          }}
+          className={`flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 hover:scale-105 disabled:cursor-not-allowed ${
+            showFileUpload || selectedFiles.length > 0
+              ? " text-white"
+              : " text-[#475569] hover:bg-[#bab9ff]/30"
+          }`}
+          title={isRecording ? "Stop Recording" : "Start Recording"}
+        >
+          {isRecording ? (
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="currentColor"
+              className="h-5 w-5 text-red-500"
+              viewBox="0 0 24 24"
+            >
+              <path d="M6 6h12v12H6z" />
+            </svg>
+          ) : (
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="currentColor"
+              className="h-6 w-6"
+              viewBox="0 0 24 24"
+            >
+              <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 14 0h-2Zm-5 8a7.001 7.001 0 0 0 6.938-6H18a5.001 5.001 0 0 1-9.9 0H5.062A7.001 7.001 0 0 0 12 20Z" />
+            </svg>
+          )}
+        </button>
+
+        {/* Send Button */}
+        <button
+          onClick={handleSend}
+          disabled={
+            (!inputValue.trim() && selectedFiles.length === 0) ||
+            isLoading ||
+            isRecording ||
+            recordingRes ||
+            conversationLoading
+          }
+          className="flex h-8 w-8 items-center justify-center text-center rounded-md bg-gradient-to-r from-[#311360] to-[#482087] text-white transition-all duration-200 hover:scale-105 hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+        >
+          {isLoading ? (
+            <svg
+              className="h-4 w-4 animate-spin"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                className="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                strokeWidth="4"
               />
-
-              <div className="absolute right-3 bottom-4 flex items-center space-x-2">
-                {/* Add agent */}
-                {/* {chatSlug == "general-assistant" && 
-                <button
-                  onClick={() => setIsOpen(!isOpen)}
-                  className={`flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 hover:scale-105 ${showFileUpload || selectedFiles.length > 0
-                      ? "bg-primary-medium text-white"
-                      : "bg-[#bab9ff]/20 text-primary-medium hover:bg-[#bab9ff]/30"
-                    }`}
-                >
-                  <svg
-                    className="h-4 w-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M12 4v16m8-8H4"
-                    />
-                  </svg>
-
-
-                </button>} */}
-                {/* File Upload Button */}
-                {/* <button
-                  onClick={() => setShowFileUpload(!showFileUpload)}
-                  className={`flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 hover:scale-105 ${
-                    showFileUpload || selectedFiles.length > 0
-                      ? "bg-primary-medium text-white"
-                      : "bg-[#bab9ff]/20 text-primary-medium hover:bg-[#bab9ff]/30"
-                  }`}
-                  title="Attach files"
-                >
-                  <svg
-                    className="h-4 w-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"
-                    />
-                  </svg>
-                  {selectedFiles.length > 0 && (
-                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-xs text-white">
-                      {selectedFiles.length}
-                    </span>
-                  )}
-                </button> */}
-                {/* audio button */}
-                <button
-                  disabled={recordingRes}
-                  onClick={() => {
-                    isRecording
-                      ? handleStopRecording()
-                      : handleStartRecording(inputValue);
-                  }}
-                  className={`flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 hover:scale-105 disabled:cursor-not-allowed ${showFileUpload || selectedFiles.length > 0
-                      ? "bg-primary-medium text-white"
-                      : "bg-[#bab9ff]/20 text-primary-medium hover:bg-[#bab9ff]/30"
-                    }`}
-                  title={isRecording ? "Stop Recording" : "Start Recording"}
-                >
-                  {isRecording ? (
-                    // ⏹ Stop Icon
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="currentColor"
-                      className="h-5 w-5 text-red-500"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M6 6h12v12H6z" />
-                    </svg>
-                  ) : (
-                    // 🎤 Mic Icon
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="currentColor"
-                      className="h-6 w-6"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 14 0h-2Zm-5 8a7.001 7.001 0 0 0 6.938-6H18a5.001 5.001 0 0 1-9.9 0H5.062A7.001 7.001 0 0 0 12 20Z" />
-                    </svg>
-                  )}
-                </button>
-                {/* Send Button */}
-                <button
-                  onClick={handleSend}
-                  disabled={
-                    (!inputValue.trim() && selectedFiles.length === 0) ||
-                    isLoading ||
-                    isRecording ||
-                    recordingRes ||
-                    conversationLoading
-                  }
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-medium text-white transition-all duration-200 hover:scale-105 hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
-                >
-                  {isLoading ? (
-                    <svg
-                      className="h-4 w-4 animate-spin"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                    >
-                      <circle
-                        className="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        strokeWidth="4"
-                      />
-                      <path
-                        className="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                      />
-                    </svg>
-                  ) : (
-                    <div className="rotate-45">
-                      <svg
-                        className="h-4 w-4"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
-                        />
-                      </svg>
-                    </div>
-                  )}
-                </button>
-              </div>
+              <path
+                className="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+              />
+            </svg>
+          ) : (
+            <div className="rotate-45">
+              <svg
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+                />
+              </svg>
             </div>
+          )}
+        </button>
+      </div>
+    </div>
 
-            <div className="mt-2 flex items-center justify-between text-xs">
-              <div className="text-primary-dark/50 dark:text-gray-400">
-                Press Enter to send, Shift + Enter for new line
-              </div>
-              {selectedFiles.length > 0 && (
-                <div className="text-primary-medium">
-                  {selectedFiles.length} file
-                  {selectedFiles.length > 1 ? "s" : ""} selected
-                </div>
-              )}
-            </div>
-          </div>
+    {/* Helper text */}
+    <div className="mt-2 flex items-center justify-between text-xs">
+      <div className="text-white dark:text-gray-400">
+        Press Enter to send, Shift + Enter for new line
+      </div>
+      {selectedFiles.length > 0 && (
+        <div className="text-primary-medium">
+          {selectedFiles.length} file
+          {selectedFiles.length > 1 ? "s" : ""} selected
         </div>
+      )}
+    </div>
+
+    {/* Terms & Privacy */}
+    <div className="mt-3 text-center text-[11px] text-gray-400 opacity-80">
+      By messaging <span className="text-[#7D3AED] font-medium">VGen AI</span>, you agree to our{" "}
+      <a
+        href="/terms"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="underline hover:text-gray-300 transition-colors"
+      >
+        Terms & Conditions
+      </a>{" "}
+      and{" "}
+      <a
+        href="/privacy"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="underline hover:text-gray-300 transition-colors"
+      >
+        Privacy Policy
+      </a>.
+    </div>
+
+    {/* File Upload Panel */}
+    {showFileUpload && (
+      <div className="mt-2 flex flex-col space-y-2 border border-[#bab9ff]/30 rounded-lg p-3 bg-gray-900 text-white">
+        {/* Example: You can replace with actual file input */}
+        <input
+          type="file"
+          multiple
+          onChange={(e) => setSelectedFiles([...selectedFiles, ...Array.from(e.target.files)])}
+          className="text-sm text-white"
+        />
+        <div className="flex flex-wrap gap-2">
+          {selectedFiles.map((file, index) => (
+            <div key={index} className="bg-[#311360] px-2 py-1 rounded text-xs">
+              {file.name}
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</div>
+
+
+
       </div>
       <AddAgentPopup
         isOpen={isOpen}

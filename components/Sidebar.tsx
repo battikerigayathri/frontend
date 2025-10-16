@@ -40,6 +40,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState("");
 
   const formatRelativeTime = (date: Date) => {
     const now = new Date();
@@ -73,45 +74,41 @@ const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Sidebar */}
       <div
-        className={`fixed top-0 left-0 z-50 h-full w-80 transform bg-white/95 backdrop-blur-md transition-transform duration-300 dark:bg-gray-900/95 ${
+        className={`fixed top-0 left-0 z-50 h-full w-70 transform bg-[#0A0413] backdrop-blur-md transition-transform duration-300 dark:bg-gray-900/95 ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         } lg:relative lg:translate-x-0`}
       >
-        <div className="flex h-full flex-col border-r border-[#bab9ff]/20 dark:border-primary-dark/30">
+        <div className="flex h-full flex-col border-r border-[#28065F] dark:border-primary-dark/30">
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-[#bab9ff]/20 p-4 dark:border-primary-dark/30">
+          <div className="flex items-center justify-between p-4 dark:border-primary-dark/30">
             <div className="flex items-center space-x-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-r from-primary-medium to-primary-dark">
-                <svg
-                  className="h-5 w-5 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-                  />
-                </svg>
-              </div>
-              <h2 className="text-lg font-semibold text-primary-dark dark:text-white">
-                Chats
+            <div
+              className="flex justify-center"
+            >
+              <img
+                src="/assets/Vlogo.png"
+                alt="Vlogo"
+                className="w-[32px] h-auto object-contain border border-[#8E5BFF] rounded-md"
+              />
+            </div>
+            <a href="/">
+              <h2 className="text-lg font-semibold text-[#9133EA] dark:text-white">
+                VGen AI
                 {isInitialLoading && (
                   <span className="ml-2 inline-block h-3 w-3 animate-spin rounded-full border-2 border-primary-medium border-t-transparent"></span>
                 )}
               </h2>
+              </a>
             </div>
-
+{/* 
             <div className="flex flex-row gap-3">
               <button
                 onClick={() => router.push("/")}
-                className="rounded-lg border border-[#bab9ff]/30 p-2 text-primary-medium transition-colors hover:bg-[#bab9ff]/10 dark:border-primary-dark/30"
+                className="rounded-lg border border-[#28065F] p-2 text-primary-medium transition-colors hover:bg-[#28065F]/10 dark:border-primary-dark/30"
                 title="Home"
               >
                 <svg
-                  className="h-5 w-5"
+                  className="h-8 w-8"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -142,15 +139,15 @@ const Sidebar: React.FC<SidebarProps> = ({
                   />
                 </svg>
               </button>
-            </div>
+            </div> */}
           </div>
 
           {/* New Chat Button */}
-          <div className="p-4">
+          <div className="p-2 border-b border-[#28065F]">
             <button
               onClick={onNewConversation}
               disabled={isCreatingSession}
-              className="flex w-full items-center space-x-3 rounded-xl border border-[#bab9ff]/30 bg-gradient-to-r from-[#bab9ff]/10 to-primary-medium/10 p-3 text-primary-dark transition-all duration-200 hover:scale-[1.02] hover:from-[#bab9ff]/20 hover:to-primary-medium/20 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 dark:border-primary-dark/30 dark:text-white"
+              className="flex w-full items-center justify-center space-x-3 rounded-xl border border-[#28065F] bg-[#46008f] p-2 text-white transition-all duration-200 hover:scale-[1.02] hover:from-[#bab9ff]/20 hover:to-primary-medium/20 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 dark:border-primary-dark/30 dark:text-white"
             >
               {isCreatingSession ? (
                 <svg
@@ -193,14 +190,44 @@ const Sidebar: React.FC<SidebarProps> = ({
             </button>
           </div>
 
+<div className="p-4 border-b border-[#28065F]">
+  <div className="relative">
+    <input
+      type="text"
+      value={searchQuery}
+      onChange={(e) => setSearchQuery(e.target.value)}
+      placeholder="Search chats..."
+      className="w-full rounded-xl border border-[#28065F] bg-[#0B0515] p-3 pl-10 text-sm text-white placeholder:text-white focus:outline-none focus:ring-2 focus:ring-[#9133EA] focus:border-[#9133EA] dark:bg-gray-800/50 dark:text-white"
+    />
+    {/* Search icon */}
+    <div className="absolute left-3 top-1/2 -translate-y-1/2 text-white">
+      <svg
+        className="h-4 w-4"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2"
+          d="M21 21l-4.35-4.35M5 11a6 6 0 1112 0 6 6 0 01-12 0z"
+        />
+      </svg>
+    </div>
+  </div>
+</div>
+
+
+
           {/* Conversations List */}
-          <div className="flex-1 overflow-y-auto px-4 pb-4">
+          <div className="flex-1 overflow-y-auto px-4 pb-4 mt-4">
             <div className="space-y-2">
               {conversations.length === 0 && !isInitialLoading ? (
                 <div className="py-8 text-center">
                   <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#bab9ff]/20">
                     <svg
-                      className="h-6 w-6 text-primary-medium"
+                      className="h-6 w-6 text-[#28065F]"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -213,7 +240,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                       />
                     </svg>
                   </div>
-                  <p className="text-sm text-primary-dark/60 dark:text-gray-400">
+                  <p className="text-sm text-white dark:text-gray-400">
                     No conversations yet.
                     <br />
                     Start a new chat to begin!
@@ -226,8 +253,8 @@ const Sidebar: React.FC<SidebarProps> = ({
                     key={conversation.id}
                     className={`group relative rounded-xl border transition-all duration-200 hover:scale-[1.02] ${
                       currentConversationId === conversation.id
-                        ? "border-primary-medium/50 bg-gradient-to-r from-[#bab9ff]/20 to-primary-medium/20 shadow-lg"
-                        : "border-[#bab9ff]/20 bg-white/50 hover:border-primary-medium/30 hover:bg-[#bab9ff]/10 dark:border-primary-dark/20 dark:bg-gray-800/50"
+                        ? " bg-gradient-to-r from-[#bab9ff]/20 to-primary-medium/20 shadow-lg"
+                        : " bg-white/50 hover:border-primary-medium/30 hover:bg-[#28065F]/10 dark:border-primary-dark/20 dark:bg-gray-800/50"
                     }`}
                     onMouseEnter={() => setHoveredId(conversation.id)}
                     onMouseLeave={() => setHoveredId(null)}
@@ -241,7 +268,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                           <h3
                             className={`truncate text-sm font-medium ${
                               currentConversationId === conversation.id
-                                ? "text-primary-dark dark:text-white"
+                                ? "text-white dark:text-white"
                                 : "text-primary-dark/80 dark:text-gray-200"
                             }`}
                           >
@@ -250,7 +277,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                           <p
                             className={`mt-1 truncate text-xs ${
                               currentConversationId === conversation.id
-                                ? "text-primary-medium/70 dark:text-gray-300"
+                                ? "text-white dark:text-gray-300"
                                 : "text-primary-medium/50 dark:text-gray-400"
                             }`}
                           >
@@ -260,7 +287,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                             <span
                               className={`text-xs ${
                                 currentConversationId === conversation.id
-                                  ? "text-primary-medium dark:text-[#bab9ff]"
+                                  ? "text-white dark:text-[#bab9ff]"
                                   : "text-primary-dark/40 dark:text-gray-500"
                               }`}
                             >
@@ -352,7 +379,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     {[...Array(3)].map((_, i) => (
                       <div
                         key={i}
-                        className="h-16 rounded-xl border border-[#bab9ff]/20 bg-white/50 dark:border-primary-dark/20 dark:bg-gray-800/50"
+                        className="h-16 rounded-xl border border-[#28065F] bg-white/50 dark:border-primary-dark/20 dark:bg-gray-800/50"
                       >
                         <div className="h-full w-full p-3">
                           <div className="mb-2 h-4 w-1/2 rounded bg-[#bab9ff]/30 dark:bg-primary-dark/30" />
@@ -373,61 +400,58 @@ const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           {/* Footer */}
-          <div className="border-t border-[#bab9ff]/20 p-4 dark:border-primary-dark/30">
-            <div className="flex items-center space-x-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-r from-primary-medium to-primary-dark">
-                <svg
-                  className="h-4 w-4 text-white"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium text-primary-dark dark:text-white">
-                  {name ? name : getCookie("username")?? "User"}
-                </p>
-                <p className="text-xs text-primary-dark/60 dark:text-gray-400">
-                  {conversations.filter((conv) => conv.id !== "NEW").length}{" "}
-                  conversation
-                  {conversations.filter((conv) => conv.id !== "NEW").length !==
-                  1
-                    ? "s"
-                    : ""}
-                </p>
-              </div>
-              {/* <button
-                onClick={() => router.push("/settings")}
-                className="rounded-lg p-1.5 text-primary-medium transition-colors hover:bg-[#bab9ff]/10"
-                title="Settings"
-              >
-                <svg
-                  className="h-4 w-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                </svg>
-              </button> */}
-            </div>
-          </div>
+          {/* <div className="border-t border-[#28065F] p-4 dark:border-primary-dark/30 bg-[#0B0515]">
+<div className="flex items-center space-x-3 
+                bg-gradient-to-r from-[#0B0515] to-[#1C0B2B] 
+                border border-[#3E1979] p-2 rounded-md shadow-md 
+                transition-transform duration-300 ease-in-out 
+                hover:scale-[1.03] hover:shadow-lg cursor-pointer">
+  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-r from-[#7C3AED] to-[#C084FC] transition-transform duration-300 ease-in-out group-hover:scale-110">
+    <svg
+      className="h-4 w-4 text-white"
+      fill="currentColor"
+      viewBox="0 0 20 20" 
+    >
+      <path
+        fillRule="evenodd"
+        d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
+        clipRule="evenodd"
+      />
+    </svg>
+  </div>
+  <div className="min-w-0 flex-1">
+    <p className="text-sm font-medium text-[#7C3AED] dark:text-white">
+      {name ? name : getCookie("username") ?? "User"}
+    </p>
+    <p className="text-xs text-[#7C3AED] dark:text-gray-400">
+      {conversations.filter((conv) => conv.id !== "NEW").length}{" "}
+      conversation
+      {conversations.filter((conv) => conv.id !== "NEW").length !== 1 ? "s" : ""}
+    </p>
+  </div>
+</div>
+
+
+          </div> */}
+{/* Footer */}
+<div className="border-t border-[#28065F] p-4 dark:border-primary-dark/30 bg-[#0B0515] ">
+  <button
+    type="button"
+    className="w-full flex items-center justify-center space-x-2 rounded-lg bg-gradient-to-b 
+               from-[#0B0515] to-[#290F53] px-4 py-2.5 text-sm font-semibold text-[#7D3AED]
+               hover:from-[#0B0515] hover:to-[#290F53]
+               focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 
+               focus:ring-offset-[#0B0515] transition-all border border-[#3E1979] shadow-2xl cursor-pointer"
+  >
+    <img
+      src="/assets/getbusinesspro.png" 
+      alt="Pro Icon"
+      className="h-5 w-5"
+    />
+    <span>Get Business Pro</span>
+  </button>
+</div>
+
         </div>
       </div>
     </>

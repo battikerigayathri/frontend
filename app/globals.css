@@ -274,12 +274,6 @@
   background-size: 200px 100%;
 }
 
-
-
-
-
-
-
 @property --border-angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -312,4 +306,29 @@
       #E6004A, /* Green */
       #4285F4 /* Repeat for smooth loop */
     ) border-box;
+}
+
+
+.font-funnel {
+  font-family: var(--font-funnel-display);
+}
+
+.font-instrument {
+  font-family: var(--font-instrument-sans);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+    font-family: var(--font-instrument-sans);
+.home-page {
+  cursor: url("/assets/Cursor.png"), auto;
+}}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none; 
+  scrollbar-width: none;     
 }
