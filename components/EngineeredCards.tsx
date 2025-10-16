@@ -6,7 +6,7 @@ export default function PerformanceSection() {
   const cards = [
     {
       id: 1,
-      title: "Vithi Velocity Architecture",
+      title: "Vgen Velocity Architecture",
       description:
         "Built on a high-performance event-driven core, our platform delivers lightning-fast responses. Ensure a smooth and instantaneous user experience, even when handling complex queries at large-scale deployments.",
     },
@@ -25,7 +25,7 @@ export default function PerformanceSection() {
   ];
 
   return (
-    <section className="w-full py-20 px-6 bg-gradient-to-b from-[#0a0a0f] to-[#1a0a2e] text-white">
+    <section className="w-full py-20 px-6 dark:bg-gradient-to-b dark:from-[#0a0a0f] dark:to-[#1a0a2e] dark:text-white text-black bg-white">
       <div className="max-w-7xl mx-auto">
         {/* Heading */}
         <motion.h2
@@ -54,11 +54,20 @@ export default function PerformanceSection() {
     // backgroundSize: "cover",
     backgroundPosition: "center",
   }}
-  className="relative h-[500px] rounded-3xl border border-purple-500/20 overflow-hidden cursor-pointer p-8 flex flex-col justify-between transition-all duration-300 group"
-  style={{
-    background:
-      "linear-gradient(100deg, rgba(40, 28, 57, 0.4) 0%, rgba(20, 10, 30, 0.6) 100%)",
-  }}
+  className="
+    h-[500px] 
+    rounded-3xl 
+    border border-purple-500/20 
+    overflow-hidden 
+    cursor-pointer 
+    p-8 
+    flex flex-col justify-between 
+    transition-all duration-300 
+    group 
+    bg-white 
+    dark:relative 
+    dark:[background:linear-gradient(100deg,rgba(40,28,57,0.4)_0%,rgba(20,10,30,0.6)_100%)]
+  "
 >
   <motion.h3
     className="text-2xl md:text-3xl font-bold leading-tight font-funnel"
@@ -68,14 +77,14 @@ export default function PerformanceSection() {
   </motion.h3>
 
   <motion.p
-    className="text-slate-300 text-sm md:text-base leading-relaxed"
+    className="dark:text-slate-300 text-gray-800 text-sm md:text-base leading-relaxed"
     transition={{ duration: 0.3 }}
   >
     {card.description}
   </motion.p>
 
   {/* Optional: Gradient overlay on top of the image for readability */}
-  <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-30 pointer-events-none" />
+  <div className="absolute hidden dark:block inset-0 bg-gradient-to-b from-transparent to-black opacity-30 pointer-events-none" />
 </motion.div>
 
           ))}

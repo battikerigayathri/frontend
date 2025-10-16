@@ -47,7 +47,16 @@ export default function PowerfullToolkit() {
       />
 
       {/* Black Overlay */}
-      <div className="absolute inset-0 before:absolute before:inset-0 before:bg-black/60 before:z-10 after:absolute after:inset-0 after:bg-gradient-to-t after:from-black/40 after:to-transparent after:z-20"></div>
+<div
+  className="
+    absolute inset-0 
+    before:absolute before:inset-0 before:z-10 
+    after:absolute after:inset-0 after:z-20 
+    hidden sm:block
+    dark:before:bg-black/60 dark:after:bg-gradient-to-t dark:after:from-black/40 dark:after:to-transparent
+    before:bg-white/60 after:bg-gradient-to-t after:from-white/40 after:to-transparent
+  "
+></div>
 
       {/* Overlay Content */}
       <div className="relative flex flex-col items-center justify-center text-center h-full z-30 px-4">
@@ -61,10 +70,10 @@ export default function PowerfullToolkit() {
           {/* Heading */}
           <motion.h1
             variants={itemVariants}
-            className="text-[40px] sm:text-[50px] md:text-[60px] lg:text-[70px] leading-tight font-extrabold text-white mb-6 font-funnel drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)]"
+            className="text-[40px] sm:text-[50px] md:text-[60px] lg:text-[70px] leading-tight font-extrabold dark:text-white text-black mb-6 font-funnel dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)]"
           >
             A{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-b from-white/50 via-white/70 to-[#9c5AF9]">
+            <span className="dark:text-transparent text-[#9c5AF9] bg-clip-text bg-gradient-to-b from-white/50 via-white/70 to-[#9c5AF9]">
               Powerful
             </span>{" "}
             Toolkit for
@@ -75,7 +84,7 @@ export default function PowerfullToolkit() {
           {/* Subtext */}
           <motion.span
             variants={itemVariants}
-            className="text-white text-base sm:text-lg md:text-xl max-w-3xl"
+            className="dark:text-white text-gray-500 text-base sm:text-lg md:text-xl max-w-3xl"
           >
             The ultimate platform to create, deploy, and scale specialized AI
             agents. Automate complex workflows, enhance productivity, and
