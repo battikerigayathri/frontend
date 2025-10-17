@@ -277,9 +277,10 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         });
 
         setIsInitialLoading(false);
-        const authResponse = await authCheck();
-        setAuthCheckData(authResponse?.data?.me);
-        await getAllAgents(authResponse);
+        // const authResponse = await authCheck();
+        // setAuthCheckData(authResponse?.data?.me);
+        // await getAllAgents(authResponse);
+        await getAllAgents({});
       } catch (error: any) {
         console.error(error?.message);
       } finally {
