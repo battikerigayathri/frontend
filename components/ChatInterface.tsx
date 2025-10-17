@@ -1432,7 +1432,7 @@ const ToggleButton = () => (
                 onKeyDown={handleKeyPress}
                 placeholder={placeholder}
                 disabled={isLoading || isTyping || isRecording || recordingRes || conversationLoading}
-                className="w-full pl-4 pr-20 resize-none rounded-2xl border border-gray-300  bg-white py-3  text-gray-800 placeholder-gray-500 transition-colors focus:border-[#7D3AED] focus:ring-2 focus:ring-[#bab9ff]/50 focus:outline-none dark:border-[#352551] dark:bg-transparent dark:text-white dark:placeholder-gray-400"
+                className="w-full pl-4 pr-20 resize-none rounded-2xl border border-gray-300  bg-white py-3  text-gray-800 placeholder-gray-500 transition-colors focus:border-[#7D3AED] focus:ring-2 focus:ring-[#bab9ff]/50 focus:outline-none dark:border-[#352551] dark:bg-transparent dark:text-white dark:placeholder-gray-400 no-scrollbar"
                 style={{
                   height: "54px",
                   minHeight: "48px",
