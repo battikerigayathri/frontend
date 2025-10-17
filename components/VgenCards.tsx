@@ -40,12 +40,12 @@ export default function ThreeLeftImageTwoRight({
       iconSrc: "/assets/card5.png",
     },
   ],
-  darkImageSrc = "/assets/cardsimg.png",
+   darkImageSrc = "/assets/cardsimg.png",
   imageSrc = "/assets/Wcardsimg.png",
   alt = "center image",
 }) {
   return (
-    <section className="w-full pb-10 dark:bg-black bg-white dark:text-white text-black relative overflow-hidden" id="VgenCards">
+    <section className="w-full pb-10 bg-white dark:bg-black text-white relative overflow-hidden" id="VgenCards">
       {/* Stars Background */}
       <Stars count={50} />
 
@@ -56,7 +56,7 @@ export default function ThreeLeftImageTwoRight({
         {/* LEFT — 3 cards */}
         <div className="flex flex-col gap-16">
           {leftCards.map((c, i) => (
-            <Card key={i} {...c} borderColor="blue" index={i} direction="left"  />
+            <Card key={i} {...c} borderColor="blue" index={i} direction="left" />
           ))}
         </div>
 
@@ -77,16 +77,16 @@ export default function ThreeLeftImageTwoRight({
           initial={{ opacity: 0 }}
           className="flex justify-center"
         >
-          <img
+           <img
     src={imageSrc}
     alt={alt}
-    className="w-full max-w-xs rounded-2xl shadow-2xl object-cover block dark:hidden"
+    className="w-full max-w-xs  object-cover block dark:hidden"
   />
 
   <img
     src={darkImageSrc}
     alt={alt}
-    className="w-full max-w-xs rounded-2xl shadow-2xl object-cover hidden dark:block"
+    className="w-full max-w-xs rounded-2xl shadow-2xl object-cover hidden dark:block "
   />
         </motion.div>
 
@@ -128,27 +128,22 @@ function Card({
         rotate: direction === "left" ? 1 : -1,
       }}
     >
-      <div className="dark:bg-gray-900/50 bg-gradient-to-br from-[#FFFFFF] to-[#A6B9F8] rounded-2xl p-6 shadow-lg backdrop-blur-sm border border-none dark:border-[#1B1D22]">
+      <div className="dark:bg-gray-900/50 bg-gradient-to-br from-[#2563EB33] to-[#7C3AED33] rounded-2xl p-6 shadow-lg backdrop-blur-sm border border-none dark:border-[#1B1D22]">
         {/* Icon */}
         <motion.div
           className="flex items-center justify-start mb-4"
           whileHover={{ scale: 1.15, y: -2 }}
           transition={{ type: "spring", stiffness: 180 }}
         >
-         <div
-  className={`w-14 h-14 rounded-md flex items-center justify-center overflow-hidden ${bgColor}`}
->
-  <img
-    src={iconSrc}
-    alt={title}
-    className="w-6 h-6 object-contain block dark:hidden"
-  />
-</div>
-
+          <div
+            className={`w-14 h-14 rounded-md flex items-center justify-center overflow-hidden ${bgColor}`}
+          >
+            <img src={iconSrc} alt={title} className="w-6 h-6 object-contain" />
+          </div>
         </motion.div>
 
-        <h3 className="text-2xl font-semibold text-black dark:text-white  mb-6 font-funnel">{title}</h3>
-        <p className="dark:text-gray-300 text-[#363636] text-sm leading-relaxed">{content}</p>
+        <h3 className="text-2xl font-semibold text-black dark:text-white mb-6 font-funnel">{title}</h3>
+        <p className="text-[#363636] dark:text-gray-300 text-sm leading-relaxed">{content}</p>
       </div>
     </motion.div>
   );
@@ -191,5 +186,5 @@ function Stars({ count = 100 }) {
         />
       ))}
     </div>
-  );
+  );
 }
