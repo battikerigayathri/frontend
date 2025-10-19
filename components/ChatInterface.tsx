@@ -61,10 +61,10 @@ interface ChatInterfaceProps {
 }
 
 const ChatInterface: React.FC<ChatInterfaceProps> = ({
-  chatTitle = "VithiAI Assistant",
+  chatTitle = "VgenAI Assistant",
   initialMessages = [],
   isLoading = false,
-  placeholder = "Message VithiAI...",
+  placeholder = "Message VgenAI...",
   chatSlug = "general-assistant",
   userId,
   teamRoles = [],
@@ -437,7 +437,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
     try {
       let response: any =
-        "I'm VithiAI, your intelligent assistant. How can I help you today?";
+        "I'm VgenAI, your intelligent assistant. How can I help you today?";
 
       if (onSendMessage) {
         response = await onSendMessage(inputContent, userMessage.files);
@@ -707,7 +707,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
     try {
       let response =
-        "I'm VithiAI, your intelligent assistant. How can I help you today?";
+        "I'm VgenAI, your intelligent assistant. How can I help you today?";
 
       if (onSendMessage) {
         response = await onSendMessage(
@@ -909,7 +909,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     //     />
     //   </div>
     // </div>
-    <LoaderFive text="Please wait... VithiAI is working..." />
+    <LoaderFive text="Please wait... VgenAI is working..." />
   );
   // console.log(isRecording ,recordingRes,"dekjhbfubw")
   // if (isInitialLoading)
@@ -1068,7 +1068,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                   </svg>
                 </div>
                 <h3 className="mb-2 text-xl font-semibold text-primary-dark dark:text-white">
-                  Welcome to VithiAI
+                  Welcome to VgenAI
                 </h3>
                 <p className="max-w-md text-primary-dark/70 dark:text-gray-300">
                   I'm your intelligent assistant, ready to help with questions,
