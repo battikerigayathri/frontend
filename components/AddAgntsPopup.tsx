@@ -1,10 +1,11 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GridItem } from './acertinityComponents/border-animation-card';
 import { BiSearch } from 'react-icons/bi';
 import Link from 'next/link';
+import { set } from 'lodash';
 
 type Agent = {
   id: string;
@@ -25,6 +26,8 @@ export default function AddAgentPopup({
   selectedAgents?:Agent[]; setSelectedAgents?:any;conversationId?:any,loading?:boolean
 }) {
 const [viewType, setViewType] = useState<'tab' | 'card'>('card');
+const previousConversationIdRef =  useRef<string | null>(null);
+const agentBeforeRef = useRef<Agent[] | null>([]);
 
 //  useEffect(() => {
 //     console.log('Selected Agents:', selectedAgents);
@@ -48,7 +51,8 @@ const [hydratedConversationId, setHydratedConversationId] = useState<string | nu
 
 // Load selectedAgents on first load of each conversation
 useEffect(() => {
-  if (conversationId && conversationId !== hydratedConversationId) {
+  if (conversationId && conversationId !== previousConversationIdRef.current) {
+    agentBeforeRef.current = selectedAgents || [];
     const saved = localStorage.getItem(conversationId);
     console.log("Hydrating from storage for:", conversationId, saved);
     if (saved) {
@@ -56,33 +60,30 @@ useEffect(() => {
         setSelectedAgents(JSON.parse(saved));
       } catch (e) {
         // console.error("Error parsing agents from storage", e);
-        setSelectedAgents([]);
+        setSelectedAgents(agentBeforeRef.current);
       }
     } else {
-      setSelectedAgents([]);
+      if(agentBeforeRef.current.length > 0){
+        setSelectedAgents(agentBeforeRef.current);
+        localStorage.setItem(conversationId, JSON.stringify(agentBeforeRef.current));
+      }
     }
-    setHydratedConversationId(conversationId); // Mark this conversation as hydrated
+    previousConversationIdRef.current = conversationId;
   }
-}, [conversationId, hydratedConversationId]);
+}, [conversationId, setSelectedAgents]);
 
 // Save selectedAgents ONLY after hydration and when they change
 useEffect(() => {
-  if (conversationId && hydratedConversationId === conversationId) {
-    const existing = localStorage.getItem(conversationId);
-    const current = JSON.stringify(selectedAgents);
-
-    if (existing !== current) {
-      localStorage.setItem(conversationId, current);
-      // console.log("Saved to localStorage for:", conversationId, selectedAgents);
-    }
-  }
-}, [selectedAgents, conversationId, hydratedConversationId]);
+ if(conversationId && selectedAgents && selectedAgents.length  >=0){
+  localStorage.setItem(conversationId,JSON.stringify(selectedAgents))
+ }
+}, [selectedAgents, conversationId]);
 
   const isAgentSelected = (agent: Agent) =>
-    selectedAgents.some((a) => a.id === agent.id);
+    selectedAgents?.some((a) => a.id === agent.id);
 
   const handleAgentToggle = (agent: Agent) => {
-    setSelectedAgents((prev) =>
+    setSelectedAgents((prev:Agent[]) =>
       isAgentSelected(agent)
         ? prev.filter((a) => a.id !== agent.id)
         : [...prev, agent]
