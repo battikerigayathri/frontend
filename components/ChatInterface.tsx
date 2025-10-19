@@ -61,10 +61,10 @@ interface ChatInterfaceProps {
 }
 
 const ChatInterface: React.FC<ChatInterfaceProps> = ({
-  chatTitle = "VgenAI Assistant",
+  chatTitle = "VGenAI Assistant",
   initialMessages = [],
   isLoading = false,
-  placeholder = "Message VgenAI...",
+  placeholder = "Message VGenAI...",
   chatSlug = "general-assistant",
   userId,
   teamRoles = [],
@@ -437,7 +437,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
     try {
       let response: any =
-        "I'm VgenAI, your intelligent assistant. How can I help you today?";
+        "I'm VGenAI, your intelligent assistant. How can I help you today?";
 
       if (onSendMessage) {
         response = await onSendMessage(inputContent, userMessage.files);
@@ -707,7 +707,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
     try {
       let response =
-        "I'm VgenAI, your intelligent assistant. How can I help you today?";
+        "I'm VGenAI, your intelligent assistant. How can I help you today?";
 
       if (onSendMessage) {
         response = await onSendMessage(
@@ -872,6 +872,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       // If NEW conversation exists, just select it
       setCurrentConversationId("NEW");
       setMessages([]);
+      setSelectedAgents([]);
       setConversationCreated(true);
       return;
     }
@@ -888,6 +889,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
     setConversations((prev) => [newConversation, ...prev]);
     setMessages([]);
+    setSelectedAgents([]);
     setCurrentConversationId("NEW");
   };
   const TypingIndicator = () => (
@@ -909,7 +911,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     //     />
     //   </div>
     // </div>
-    <LoaderFive text="Please wait... VgenAI is working..." />
+    <LoaderFive text="Please wait... VGenAI is working..." />
   );
   // console.log(isRecording ,recordingRes,"dekjhbfubw")
   // if (isInitialLoading)
@@ -1068,7 +1070,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                   </svg>
                 </div>
                 <h3 className="mb-2 text-xl font-semibold text-primary-dark dark:text-white">
-                  Welcome to VgenAI
+                  Welcome to VGenAI
                 </h3>
                 <p className="max-w-md text-primary-dark/70 dark:text-gray-300">
                   I'm your intelligent assistant, ready to help with questions,
