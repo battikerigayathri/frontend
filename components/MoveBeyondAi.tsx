@@ -85,7 +85,7 @@ export default function MoveBeyondAiSplit() {
         animate={inView ? "visible" : "hidden"}
         className="text-[55px] leading-[1.05] font-extrabold font-funnel dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] mb-10 flex items-center justify-center text-center"
       >
-        <span className="dark:text-transparent text-[#9c5AF9] bg-clip-text bg-gradient-to-b from-white/50 via-white/70 to-[#9c5AF9] font-funnel">
+        <span className="dark:text-transparent text-[#5B4098] bg-clip-text bg-gradient-to-b from-white/50 via-white/70 to-[#9c5AF9] font-funnel">
           Move Beyond Generic AI<br /> Build Your Own Specialists.
         </span>
       </motion.h1>

@@ -66,9 +66,10 @@ export default function HowItWorks({
         <motion.div variants={containerVariants} initial="hidden" animate={controls} className="text-center mb-16">
           <motion.h2 variants={itemVariants} className="text-4xl md:text-6xl font-extrabold font-instrument text-black dark:text-white">
             How It{" "}
-            <span className="dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-b dark:from-white/50 dark:via-white/70 dark:to-[#9c5AF9] text-[#7036DD]">
-              Works
-            </span>
+<span className="text-[#5B4098] dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-b dark:from-white/50 dark:via-white/70 dark:to-[#9C5AF9]">
+  Works
+</span>
+
           </motion.h2>
           <motion.p variants={itemVariants} className="dark:text-slate-300 text-black text-md mt-2 font-instrument font-normal">
             Three simple steps to transform your business with AI.

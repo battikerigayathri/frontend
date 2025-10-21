@@ -73,7 +73,7 @@ export default function PowerfullToolkit() {
             className="text-[40px] sm:text-[50px] md:text-[60px] lg:text-[70px] leading-tight font-extrabold dark:text-white text-black mb-6 font-funnel dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)]"
           >
             A{" "}
-            <span className="dark:text-transparent text-[#9c5AF9] bg-clip-text bg-gradient-to-b from-white/50 via-white/70 to-[#9c5AF9]">
+            <span className="dark:text-transparent text-[#5B4098] bg-clip-text bg-gradient-to-b from-white/50 via-white/70 to-[#9c5AF9]">
               Powerful
             </span>{" "}
             Toolkit for

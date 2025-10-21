@@ -59,7 +59,7 @@ export default function Home() {
             mb-4 sm:mb-6
           "
         >
-          <span className="text-transparent bg-clip-text bg-gradient-to-b from-[#C29BF9] via-[#C29BF9] to-[#9c5AF9] font-funnel">
+          <span className="dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-b dark:from-[#916CE4] dark:via-[#C29BF9] dark:to-[#9c5AF9] text-[#5B4098] font-funnel">
             Build Your Intelligent <br className="hidden sm:block" /> Enterprise
           </span>
         </h1>
@@ -81,16 +81,43 @@ export default function Home() {
         {/* Buttons */}
         <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
           <a href="#LetsBuild">
-          <button className="border border-[#5D30BE] dark:bg-gradient-to-b dark:from-[#3B0E96] dark:to-[#9C5AF9] bg-gradient-to-b from-[#A98EE5] to-[#7B53D3] text-white px-6 sm:px-7 py-3 rounded-md font-medium hover:opacity-90 flex items-center gap-2 text-[14px] sm:text-[16px] cursor-pointer">
-            Request a Demo
-            <img src="/assets/arrow1.png" alt="arrow" className="w-5 h-auto" />
-          </button>
+<button className="border border-[#5D30BE] 
+  bg-gradient-to-b from-[#543A8E] to-[#8E69DF] 
+  dark:bg-gradient-to-b dark:from-[#3B0E96] dark:to-[#9C5AF9] 
+  text-white px-6 sm:px-7 py-3 rounded-md font-medium 
+  hover:opacity-90 flex items-center gap-2 text-[14px] sm:text-[16px] cursor-pointer"
+>
+  Request a Demo
+  <img 
+    src="/assets/Warrow1.png" 
+    alt="arrow" 
+    className="w-5 h-auto dark:hidden" 
+  />
+  <img 
+    src="/assets/arrow1.png" 
+    alt="arrow" 
+    className="w-5 h-auto hidden dark:block" 
+  />
+</button>
+
 </a>
 <a href="#VgenCards">
-          <button id="#VgenCards" className="border border-[#5D30BE] dark:bg-gradient-to-b dark:from-[#1F004A] dark:to-[#0D0020] bg:transparent dark:text-white text-[#673CC3] px-6 sm:px-7 py-3 rounded-md font-medium hover:opacity-90 flex items-center gap-2 text-[14px] sm:text-[16px] cursor-pointer">
-            <img src="/assets/arrow2.png" alt="arrow" className="w-5 h-auto" />
-            Explore Features
-          </button>
+<button
+  id="#VgenCards"
+  className="border border-[#5D30BE] 
+             bg-transparent text-[#673CC3] 
+             dark:bg-gradient-to-b dark:from-[#1F004A] dark:to-[#0D0020] dark:text-white 
+             px-6 sm:px-7 py-3 rounded-md font-medium 
+             hover:opacity-90 flex items-center gap-2 text-[14px] sm:text-[16px] cursor-pointer"
+>
+  {/* Light mode image */}
+  <img src="/assets/Warrow2.png" alt="arrow" className="w-5 h-auto dark:hidden" />
+  {/* Dark mode image */}
+  <img src="/assets/arrow2.png" alt="arrow" className="w-5 h-auto hidden dark:block" />
+
+  Explore Features
+</button>
+
           </a>
         </div>
       </section>
@@ -108,12 +135,12 @@ export default function Home() {
   className="
     fixed bottom-4 sm:bottom-8 right-4 sm:right-8
     flex items-center justify-center
+    bg-gradient-to-b from-[#543A8E] to-[#8E69DF] 
     dark:bg-gradient-to-b dark:from-[#040208] dark:to-[#5C2BA1]
     text-white text-sm sm:text-base font-medium
     border border-[#3E2265]
     z-50 shadow-lg overflow-hidden
     hover:scale-105 active:scale-95 transition-transform duration-200
-    bg-gradient-to-b from-[#AD93E7] to-[#7C54D4]
   "
 >
   {/* Text hidden when scrolled */}
@@ -123,20 +150,20 @@ export default function Home() {
     </span>
   )}
 
-  {/* Light mode image */}
+  {/* Images remain unchanged */}
   <motion.img
     src="/assets/Wstartchatimg.png"
     alt="Start Chat"
     className="h-4 w-4 sm:h-5 sm:w-5 object-contain block dark:hidden"
   />
 
-  {/* Dark mode image */}
   <motion.img
     src="/assets/startchatimg.png"
     alt="Start Chat"
     className="h-4 w-4 sm:h-5 sm:w-5 object-contain hidden dark:block"
   />
 </motion.button>
+
 
     </div>
   );

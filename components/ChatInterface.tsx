@@ -17,7 +17,7 @@ import { LoaderFive } from "./acertinityComponents/loader";
 import { authCheck } from "@/utils/functions";
 import _, { set } from "lodash";
 import AdaptiveCardRenderer from "./AdaptiveCardRenderer";
-import LOGO_DOT from "../public/assets/Vithi-AI.png"
+import LOGO_DOT from "../public/assets/NewVithi-AI.png"
 import { Zap, BarChart3, Lightbulb, TrendingUp, Send, Mic, LogOutIcon, CogIcon, Sun, Moon } from "lucide-react";
 interface Message {
   id: string;
@@ -105,6 +105,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [authCheckData, setAuthCheckData] = useState<any>(null);
   const [isLightMode, setIsLightMode] = React.useState(true);
  const [darkMode, setDarkMode] = useState(false);
+ 
 
   useEffect(() => {
     if (darkMode) {
@@ -1190,7 +1191,7 @@ const ToggleButton = () => (
                     className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full ${
                       message.role === "user" 
                         ? "bg-gradient-to-r from-[#482087] to-[#311360]" 
-                        : "bg-gray-200 dark:bg-gray-700"
+                        : ""
                     }`}
                   >
                     {message.role === "user" ? (
@@ -1208,10 +1209,10 @@ const ToggleButton = () => (
                     ) : (
                       <Image
                         src={LOGO_DOT}
-                        width={90}
-                        height={50}
+                        // width={90}
+                        // height={50}
                         alt="logo"
-                        className="rounded-full"
+                        // className="rounded-full" 
                       />
                     )}
                   </div>
@@ -1391,7 +1392,7 @@ const ToggleButton = () => (
           </div>
         )}
         {/* Input Area - Updated for dark mode */}
-        <div className="bg-white dark:bg-black p-4 border-t border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-black p-4">
           <div className="mx-auto max-w-4xl bottom-4">
             <div className="relative">
               {/* Left Attachment Button */}

@@ -138,12 +138,13 @@ export default function BuildYourAI() {
 </div>
 
                   {/* Title & Description */}
-                  <h3 className="font-semibold dark:text-white text-black text-sm sm:text-base transition-colors duration-300 group-hover:text-[#E0DDFC] text-left">
-                    {feature.title}
-                  </h3>
-                  <p className="dark:text-slate-300 text-[#444444] text-xs sm:text-sm transition-colors duration-300 group-hover:text-[#C7C2F7] text-left">
-                    {feature.description}
-                  </p>
+<h3 className="font-semibold text-black dark:text-white text-sm sm:text-base transition-colors duration-300 group-hover:text-black dark:group-hover:text-white text-left">
+  {feature.title}
+</h3>
+<p className="text-[#444444] dark:text-slate-300 text-xs sm:text-sm transition-colors duration-300 group-hover:text-black dark:group-hover:text-white text-left">
+  {feature.description}
+</p>
+
 
                   {/* Hover background gradient */}
                   <div

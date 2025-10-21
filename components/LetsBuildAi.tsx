@@ -54,9 +54,16 @@ export default function AIForm() {
           <h1 className="text-3xl sm:text-4xl text-black dark:text-white md:text-6xl font-bold font-funnel leading-tight">
             Let&apos;s Build Your
             <br className="hidden sm:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-t from-[#AF7FF3] to-[#9C65EA] dark:bg-gradient-to-b dark:from-white/50 dark:via-white/70 dark:to-[#9c5AF9] ">
-              AI Agent Solution
-            </span>
+<span
+  className="
+    text-[#5B4098] 
+    dark:text-transparent dark:bg-clip-text 
+    dark:bg-gradient-to-b dark:from-white/50 dark:via-white/70 dark:to-[#9C5AF9]
+  "
+>
+  AI Agent Solution
+</span>
+
           </h1>
           <p className="mt-4 text-[#424242] dark:text-gray-400 text-sm sm:text-base md:text-lg font-funnel">
             Tell us about your business needs and we&apos;ll create a tailored
