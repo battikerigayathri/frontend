@@ -237,6 +237,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 query: {
                   chatId,
                   userId: userId ? userId : getCookie("userId"),
+                  _id: {"$in": ( JSON.parse(localStorage.getItem("chat_sessions") || "[]") )},
                 },
                 options: {
                   sortBy: {
@@ -561,38 +562,48 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     textarea.style.height = `${newHeight}px`;
   };
 
-  const handleNewConversation = async (question: string) => {
-    setIsCreatingSession(true);
-    try {
-      const response = await serverFetch(
-        "/create-record",
-        {
-          collectionName: "session",
-          payload: {
-            chatId: chatId,
-            user: {
-              name: getCookie("username")|| "User",
-              email: getCookie("rocEmail")|| "user@gmail.com",
+    const handleNewConversation = async (question: string) => {
+      setIsCreatingSession(true);
+      try {
+        const response = await serverFetch(
+          "/create-record",
+          {
+            collectionName: "session",
+            payload: {
+              chatId: chatId,
+              user: {
+                name: getCookie("username")|| "User",
+                email: getCookie("rocEmail")|| "user@gmail.com",
+              },
+              userId: userId ? userId : getCookie("userId")??"123",
+              startedAt: {
+                $date: new Date().toISOString(),
+              },
+              endedAt: null,
+              status: "active",
+              sessionMetadata: {
+                device: "web",
+                location: "Hyderabad, India",
+                ipAddress: "203.0.113.42",
+              },
+              title: question,
+              description: "New Chat Conversation",
             },
-            userId: userId ? userId : getCookie("userId")??"123",
-            startedAt: {
-              $date: new Date().toISOString(),
-            },
-            endedAt: null,
-            status: "active",
-            sessionMetadata: {
-              device: "web",
-              location: "Hyderabad, India",
-              ipAddress: "203.0.113.42",
-            },
-            title: question,
-            description: "New Chat Conversation",
           },
-        },
-        {
-          cache: "no-store",
-        },
-      );
+          {
+            cache: "no-store",
+          },
+        );
+
+        const newSessionId = response.data["_id"]?.["$oid"];
+  if (!newSessionId) throw new Error("Session ID missing");
+
+const raw = localStorage.getItem("chat_sessions");
+const sessionArray: string[] = raw ? JSON.parse(raw) : []; 
+sessionArray.push(newSessionId);
+localStorage.setItem("chat_sessions", JSON.stringify(sessionArray)); 
+console.log("Updated session IDs:", sessionArray);
+
 
       // Don't create userMessage here - it should be handled by handleSend
       const newConversation: Conversation = {
