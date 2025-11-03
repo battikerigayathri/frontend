@@ -1,34 +1,26 @@
-# Base image with Node.js
-FROM node:22.14.0-alpine
+# 1. Base image with Node.js
+FROM node:22-alpine
 
-# Create app group and user
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup
-
-# Set working directory
+# 2. Set working directory
 WORKDIR /app
 
-# Copy dependency files and install dependencies
-COPY package.json yarn.lock ./
+# 3. Copy dependencies separately to leverage Docker cache
+COPY package.json ./
+
+# 4. Install dependencies
 RUN yarn install
 
-# Copy application code
+# 5. Copy all files
 COPY . .
 
-# Change ownership to appuser
-RUN chown -R appuser:appgroup /app
+# 6. Build the Next.js app
+RUN yarn build
 
-# Set environment variables
 ENV NODE_ENV=production
 ENV PORT=3000
 
-# Expose port
+# 7. Expose port
 EXPOSE 3000
 
-# Switch to non-root user
-USER appuser
-
-# Build the Next.js app
-RUN yarn build
-
-# Start the app
+# 8. Start the app
 CMD ["yarn", "start"]
