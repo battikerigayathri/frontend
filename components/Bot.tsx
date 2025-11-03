@@ -5,6 +5,7 @@ import { MdDelete, MdEdit } from "react-icons/md";
 import ConfirmationModal from "./deleteConfirmationPopup";
 const Bot = ({
   name,
+  role,
   description,
   handleChatInterate,
   agents,
@@ -27,6 +28,7 @@ const Bot = ({
               managedBy =false
 }: {
   name: string;
+  role: any;
   description: string;
   handleChatInterate?: () => void;
   agents?: any[];
@@ -43,20 +45,51 @@ const Bot = ({
     window.open(url, "_blank");
   };
 const [open, setOpen] = useState(false);
+const [isExpanded, setIsExpanded] = useState(false);
+const toggleDescription = () => setIsExpanded((prev) => !prev);
+
   return (
-    <div className="group relative flex max-w-lg flex-col justify-between rounded-xl border border-gray-200 bg-white p-6 shadow-lg transition-shadow duration-300 hover:shadow-xl dark:border-gray-700 dark:bg-gray-800">
+    <div className="group relative flex max-w-lg flex-col justify-between rounded-2xl border border-gray-200 bg-white p-6 transition-shadow duration-300 dark:border-gray-700 dark:bg-gray-800">
       <div className="flex flex-col justify-start">
        <div className="mb-4 flex items-start justify-between gap-4">
   <div className="flex-1 min-w-0">
     <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white break-words">
       {name}
     </h5>
-    <p className="font-normal text-gray-700 dark:text-gray-400">
-      {description}
-    </p>
+              {role && role.length > 0 && (
+            <div className="flex flex-wrap gap-2 mt-1">
+              {role.map((r: string, index: number) => (
+                <span
+                  key={index}
+                  className="text-[10px] bg-gray-100 dark:bg-gray-700 text-gray-500 px-2 py-0.5 rounded-full mb-2"
+                >
+                  {r}
+                </span>
+              ))}
+            </div>
+          )}
+<div className="font-normal text-gray-700 dark:text-gray-400">
+  <p
+    className={`transition-all duration-300 text-[14px] ${
+      isExpanded ? "line-clamp-none" : "line-clamp-3"
+    }`}
+  >
+    {description}
+  </p>
+  {description?.length > 100 && (
+    <button
+      onClick={toggleDescription}
+      className="mt-1 text-[12px] font-medium text-[#D55AF1] hover:text-[#D55AF1] dark:text-[#bab9ff] dark:hover:text-white transition-colors"
+    >
+      {isExpanded ? "Show Less" : "Show More"}
+    </button>
+  )}
+</div>
+
+
   </div>
   <div className="flex-shrink-0">
-    <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#bab9ff]/30 dark:bg-primary-dark/30">
+    <div className="flex h-18 w-18 items-center justify-center rounded-lg bg-[#FAF4FB] dark:bg-primary-dark/30">
       {icon}
     </div>
   </div>
@@ -68,7 +101,7 @@ const [open, setOpen] = useState(false);
           <div className="mb-6">
             <div className="mb-3 flex items-center gap-2">
               <svg
-                className="h-4 w-4 text-primary-medium dark:text-[#bab9ff]"
+                className="h-4 w-4 text-[#7C3AED] dark:text-[#bab9ff]"
                 fill="currentColor"
                 viewBox="0 0 20 20"
               >
@@ -78,7 +111,7 @@ const [open, setOpen] = useState(false);
                   clipRule="evenodd"
                 />
               </svg>
-              <h6 className="text-sm font-semibold text-primary-dark dark:text-gray-300">
+              <h6 className="text-sm font-semibold text-[#7C3AED] dark:text-gray-300">
                 Available Agents ({agents.length})
               </h6>
             </div>
@@ -87,12 +120,12 @@ const [open, setOpen] = useState(false);
                 <div
                   key={agent._id?.["$oid"] || agent.id}
                   onClick={() => handleAgentClick(agent.slug)}
-                  className="group cursor-pointer rounded-lg border border-[#bab9ff]/30 bg-[#bab9ff]/10 px-3 py-2 text-sm font-medium text-primary-dark transition-all duration-200 hover:border-primary-medium hover:bg-primary-medium/10 hover:text-primary-dark hover:shadow-sm dark:border-primary-dark/30 dark:bg-primary-dark/10 dark:text-gray-300 dark:hover:border-primary-medium dark:hover:bg-primary-medium/20 dark:hover:text-[#bab9ff]"
+                  className="group cursor-pointer rounded-lg border border-[#bab9ff]/30 bg-[#FAF4FB] px-3 py-2 text-sm font-medium text-[#7C3AED] transition-all duration-200 hover:border-[#7C3AED] hover:bg-primary-medium/10 hover:text-[#7C3AED] hover:shadow-sm dark:border-primary-dark/30 dark:bg-primary-dark/10 dark:text-gray-300 dark:hover:border-[#7C3AED] dark:hover:bg-primary-medium/20 dark:hover:text-[#bab9ff]"
                   title={`Click to view ${agent.name} configuration`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#bab9ff]/40 transition-colors duration-200 group-hover:bg-primary-medium/40 dark:bg-primary-dark/40 dark:group-hover:bg-primary-medium/60">
+                      <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FAF4FB] transition-colors duration-200 group-hover:bg-primary-medium/40 dark:bg-primary-dark/40 dark:group-hover:bg-primary-medium/60">
                         <svg
                           className="h-3 w-3"
                           fill="currentColor"
@@ -132,7 +165,12 @@ const [open, setOpen] = useState(false);
         <button
           onClick={handleChatInterate}
           data-modal-target="sessions-modal"
-          className="inline-flex flex-1 items-center justify-center rounded-lg bg-primary-medium px-4 py-3 text-center text-sm font-medium text-white transition-all duration-200 hover:scale-105 hover:bg-primary-dark hover:shadow-lg hover:shadow-primary-medium/25 focus:ring-4 focus:ring-[#bab9ff] focus:outline-none"
+className="inline-flex flex-1 items-center justify-center gap-2 
+rounded-lg bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] 
+px-4 py-3 text-center text-base font-medium text-white 
+transition-all duration-300 hover:opacity-90 hover:scale-105 
+hover:shadow-lg hover:shadow-primary-medium/25 
+focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20 focus:outline-none"
         >
           <svg
             className="mr-2 h-4 w-4"

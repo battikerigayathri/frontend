@@ -6,6 +6,8 @@ import Multiselect from "multiselect-react-dropdown";
 import { serverSideAction } from "@/utils/server-action";
 import { getCookie } from "cookies-next";
 import { rocserverSideAction } from "@/utils/roc-backend";
+import { IoArrowBack } from "react-icons/io5";
+
 
 interface Agent {
   id: string;
@@ -256,29 +258,46 @@ const options = [
   return (
     <div className="max-w-8xl mx-auto px-6">
       {/* Header */}
-      <div className="mb-8 flex flex-col items-center justify-center">
-        <h1 className="mb-2 text-3xl font-bold text-primary-dark dark:text-white">
-          {chatData?"Update":"Create"} Chat Assistant
-        </h1>
-        <p className="text-primary-dark/70 dark:text-gray-300">
-          Configure your new AI assistant with the required settings and agents
-        </p>
-      </div>
+<div className="mb-8 flex flex-col items-start justify-start text-center">
+  <div className="flex items-center justify-center gap-3">
+    {/* 🔙 Back Arrow */}
+  <button
+    onClick={() => window.history.back()}
+    className="flex items-center text-black dark:text-white hover:text-primary transition-colors"
+  >
+    <IoArrowBack size={26} />
+  </button>
+
+
+    {/* ✨ Gradient Title */}
+    <h1 className="text-3xl font-normal bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] bg-clip-text text-black">
+      {chatData ? "Update" : "Create"} Chat Assistant
+    </h1>
+  </div>
+
+  {/* 💬 Subtitle */}
+  {/* <p className="mt-2 text-primary-dark/70 dark:text-gray-300">
+    Configure your new AI assistant with the required settings and agents
+  </p> */}
+</div>
 
       {/* Form Container */}
-      <div className="rounded-xl border border-[#bab9ff]/30 bg-white shadow-lg shadow-primary-medium/10 dark:border-primary-dark/50 dark:bg-gray-800">
+      <div className="">
         <form onSubmit={formik.handleSubmit} className="p-8">
           {/* Basic Information Section */}
           <div className="mb-8">
-            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-primary-dark dark:border-primary-dark/30 dark:text-white">
-              Basic Information
+<h2
+  className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-normal 
+             bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] bg-clip-text text-transparent 
+             dark:border-primary-dark/30"
+>              Basic Information
             </h2>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               {/* Name Field */}
               <div className="space-y-2">
                 <label
                   htmlFor="name"
-                  className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
+                  className="block text-sm font-normal text-black dark:text-gray-300"
                 >
                   Name <span className="text-red-500">*</span>
                 </label>
@@ -289,7 +308,7 @@ const options = [
                   name="name"
                   onBlur={formik.handleBlur}
                   value={formik.values.name}
-                  className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
+                  className="focus:ring-opacity-20 block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
                   placeholder="e.g., Math Tutor Assistant"
                 />
                 {formik.touched.name && formik.errors.name && (
@@ -314,7 +333,7 @@ const options = [
               <div className="space-y-2">
                 <label
                   htmlFor="slug"
-                  className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
+                  className="block text-sm font-normal text-black dark:text-gray-300"
                 >
                   Slug <span className="text-red-500">*</span>
                 </label>
@@ -326,7 +345,7 @@ const options = [
                   onBlur={formik.handleBlur}
                   disabled
                   value={formik.values.slug}
-                  className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
+                  className="focus:ring-opacity-20 block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
                   placeholder="e.g., Math Tutor Assistant"
                 />
                 {formik.touched.slug && formik.errors.slug && (
@@ -351,7 +370,7 @@ const options = [
               <div className="space-y-2">
                 <label
                   htmlFor="type"
-                  className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
+                  className="block text-sm font-normal text-black dark:text-gray-300"
                 >
                   Type <span className="text-red-500">*</span>
                 </label>
@@ -361,7 +380,7 @@ const options = [
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.type}
-                  className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
+                  className="focus:ring-opacity-20 block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-black transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
                 >
                   <option value="assistant">Assistant</option>
                   <option value="chatbot">Chatbot</option>
@@ -389,7 +408,7 @@ const options = [
               <div className="space-y-2 lg:col-span-2">
                 <label
                   htmlFor="description"
-                  className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
+                  className="block text-sm font-normal text-black dark:text-gray-300"
                 >
                   Description <span className="text-red-500">*</span>
                 </label>
@@ -400,7 +419,7 @@ const options = [
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.description}
-                  className="focus:ring-opacity-20 block w-full resize-none rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
+                  className="focus:ring-opacity-20 block w-full resize-none rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
                   placeholder="Provide a brief description of what this assistant does..."
                 />
                 {formik.touched.description && formik.errors.description && (
@@ -425,15 +444,18 @@ const options = [
 
           {/* Configuration Section */}
           <div className="mb-8">
-            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-primary-dark dark:border-primary-dark/30 dark:text-white">
-              Configuration
+<h2
+  className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-normal 
+             bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] bg-clip-text text-transparent 
+             dark:border-primary-dark/30"
+>              Configuration
             </h2>
             <div className="space-y-6">
               {/* System Context Field */}
               <div className="space-y-2">
                 <label
                   htmlFor="systemContext"
-                  className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
+                  className="block text-sm font-normal text-black dark:text-gray-300"
                 >
                   System Context <span className="text-red-500">*</span>
                 </label>
@@ -444,7 +466,7 @@ const options = [
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.systemContext}
-                  className="focus:ring-opacity-20 relative w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-left text-sm text-primary-dark transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-primary-medium"
+                  className="focus:ring-opacity-20 relative w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-left text-sm text-primary-dark transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-primary-medium"
                   placeholder="Define the system context and instructions for the assistant..."
                 />
                 {formik.touched.systemContext &&
@@ -471,7 +493,7 @@ const options = [
                 <div className="space-y-2">
                   <label
                     htmlFor="status"
-                    className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
+                    className="block text-sm font-normal text-black dark:text-gray-300"
                   >
                     Status <span className="text-red-500">*</span>
                   </label>
@@ -481,7 +503,7 @@ const options = [
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     value={formik.values.status}
-                    className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-primary-medium"
+                    className="focus:ring-opacity-20 block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-black transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-primary-medium"
                   >
                     <option value="active">Active</option>
                     <option value="inactive">Inactive</option>
@@ -509,7 +531,7 @@ const options = [
                 <div className="space-y-2">
                   <label
                     htmlFor="visibility"
-                    className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
+                    className="block text-sm font-normal text-black dark:text-gray-300"
                   >
                     Visibility <span className="text-red-500">*</span>
                   </label>
@@ -519,7 +541,7 @@ const options = [
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     value={formik.values.visibility}
-                    className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-primary-medium"
+                    className="focus:ring-opacity-20 block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-black transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-primary-medium"
                   >
                     <option value="private">Private</option>
                     <option value="public">Public</option>
@@ -547,7 +569,7 @@ const options = [
                 <div className="space-y-2">
                   <label
                     htmlFor="owner"
-                    className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
+                    className="block text-sm font-normal text-black dark:text-gray-300"
                   >
                     Owner
                   </label>
@@ -558,7 +580,7 @@ const options = [
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     value={formik.values.owner}
-                    className="focus:ring-opacity-20 block w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
+                    className="focus:ring-opacity-20 block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
                     placeholder="Owner or team name"
                   />
                   {formik.touched.owner && formik.errors.owner && (
@@ -585,18 +607,21 @@ const options = [
           {/* Agents Section */}
           {/* Agent Selection Section */}
           <div className="mb-8">
-            <h2 className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-semibold text-primary-dark dark:border-primary-dark/30 dark:text-white">
-              Agent Selection
+<h2
+  className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-normal 
+             bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] bg-clip-text text-transparent 
+             dark:border-primary-dark/30"
+>              Agent Selection
             </h2>
             <div className="space-y-2">
-              <label className="block text-sm font-semibold text-primary-dark dark:text-gray-300">
+              <label className="block text-sm font-normal text-black dark:text-gray-300">
                 Available Agents
               </label>
               <div className="relative">
                 <button
                   type="button"
                   onClick={handleDropdownToggle}
-                  className="focus:ring-opacity-20 relative w-full rounded-lg border border-[#bab9ff]/30 bg-white px-4 py-3 text-left text-sm text-primary-dark transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-primary-medium"
+                  className="focus:ring-opacity-20 relative w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-left text-sm text-black transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-primary-medium"
                 >
                   <span
                     className={
@@ -671,7 +696,7 @@ const options = [
 <div className="space-y-2 lg:col-span-2">
   <label
     htmlFor="roles"
-    className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
+    className="block text-sm font-normal text-black dark:text-gray-300"
   >
     ManagedBy 
   </label>
@@ -692,6 +717,7 @@ const options = [
               }
             }}
             placeholder="Search and select users..."
+            className="bg-white rounded-md"
           />
 </div>
           {/* Form Actions */}
@@ -699,15 +725,21 @@ const options = [
             <button
               type="button"
               onClick={handleResetForm}
-              className="focus:ring-opacity-20 rounded-lg border border-[#bab9ff]/30 bg-white px-6 py-3 text-sm font-medium text-primary-dark transition-colors duration-200 hover:bg-[#bab9ff]/10 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
-            >
+className="block rounded-lg bg-white px-6 py-3 text-sm font-semibold text-transparent 
+                   bg-clip-text bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] 
+                   dark:bg-gray-700 border-2 border-[#D946EF]/30"
+                               >
               Reset Form
             </button>
             <button
               type="submit"
               disabled={!formik.isValid}
-              className="focus:ring-opacity-20 cursor-pointer rounded-lg bg-primary-medium px-8 py-3 text-sm font-medium text-white transition-all duration-200 hover:scale-105 hover:bg-primary-dark hover:shadow-lg hover:shadow-primary-medium/25 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50"
-            >
+  className="flex items-center gap-2 rounded-lg 
+             bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF]
+             px-4 py-3 text-white font-medium
+             transition-all duration-300 hover:opacity-90 
+             focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20"
+                         >
               {chatData?"Update Chat Assistant":"Create Chat Assistant"}
             </button>
           </div>

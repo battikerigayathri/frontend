@@ -91,61 +91,78 @@ router.push(`/agent/${id}/edit`)
         <div className="mb-8">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <div className="text-center sm:text-left">
-              <div className="flex items-center gap-4">
-                <button
-                  onClick={() => {
-                    router.replace("/");
-                  }}
-                  className="inline-flex items-center rounded-lg border border-primary-medium/30 px-4 py-2 text-primary-dark transition-all duration-200 hover:border-primary-medium hover:bg-primary-medium/5"
-                >
-                  <svg
-                    className="mr-2 h-4 w-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M15 19l-7-7 7-7"
-                    />
-                  </svg>
-                  Back to Home
-                </button>
-              </div>
+<div className="flex items-center gap-3">
+  <button
+    onClick={() => {
+      router.replace("/");
+    }}
+    className="flex items-center text-[#000] transition-all duration-200 hover:text-primary-dark/80"
+  >
+    {/* Circular bordered icon */}
+    <span
+      className="mr-2 flex h-8 w-8 items-center justify-center rounded-full border border-primary-medium/40 
+                 transition-all duration-200 hover:border-primary-medium hover:bg-primary-medium/10"
+    >
+      <svg
+        className="h-4 w-4"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2"
+          d="M15 19l-7-7 7-7"
+        />
+      </svg>
+    </span>
+    <span className="text-sm font-medium">Back to Home</span>
+  </button>
+</div>
+
             </div>
          
             <div className="flex flex-col items-center justify-center">
-              <h1 className="mb-2 text-3xl font-bold text-primary-dark dark:text-white">
-                Agents
-              </h1>
+<h1
+  className="mb-2 text-3xl font-bold bg-clip-text text-transparent 
+             bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] 
+             dark:bg-gray-700"
+>
+  Agents
+</h1>
+
               {/* <p className="text-primary-dark/70 dark:text-gray-300">
                 Select a chat assistant to start interacting
               </p> */}
             </div>
-            <div className="flex flex-row gap-2">
+<div className="flex flex-row gap-2">
+  <button
+    onClick={() => router.push("/agent/create")}
+    className="inline-flex cursor-pointer items-center rounded-lg 
+               bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] 
+               px-6 py-3 text-base font-medium text-white 
+               transition-all duration-300 
+               hover:opacity-90 hover:shadow-lg 
+               focus:outline-none focus:ring-4 focus:ring-[#D946EF]/30"
+  >
+    <svg
+      className="mr-2 h-5 w-5"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+      />
+    </svg>
+    Create New
+  </button>
+</div>
 
-            <button
-              onClick={() => router.push("/agent/create")}
-              className="inline-flex cursor-pointer items-center rounded-lg bg-primary-medium px-6 py-3 text-base font-medium text-white transition-colors duration-200 hover:bg-primary-dark focus:ring-4 focus:ring-[#bab9ff] focus:outline-none"
-            >
-              <svg
-                className="mr-2 h-5 w-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-                />
-              </svg>
-              Create
-            </button>
-            </div>
           </div>
         </div>
 
@@ -157,11 +174,12 @@ router.push(`/agent/${id}/edit`)
             ))}
           </div>
         ) : agents && agents.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 text-sm">
             {agents.map((agent) => (
               <Bot
                 key={agent._id["$oid"]}
                 name={agent.name}
+                role={agent.roles}
                 description={agent.description}
                 handleEdit={()=>handleEdit(agent._id["$oid"])}
                 handleDelete={()=>handleDelete(agent._id["$oid"])}
@@ -184,10 +202,10 @@ managedBy={authCheckData?.roleAttribute?.some(
         ) : (
           /* Empty State */
           <div className="py-12 text-center">
-            <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full border-2 border-primary-medium/30 bg-[#bab9ff]/30 dark:bg-primary-dark/30">
-              <FaUser  className=' h-10 w-10 text-primary-medium dark:text-[#bab9ff]'/>
+            <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#D55AF1] bg-[#bab9ff]/30 dark:bg-primary-dark/30">
+              <FaUser  className=' h-10 w-10 text-[#D55AF1] dark:text-[#bab9ff]'/>
             </div>
-            <h3 className="mb-2 text-xl font-semibold text-primary-dark dark:text-white">
+            <h3 className="mb-2 text-xl font-semibold text-[#D55AF1] dark:text-white">
               No Agents Yet
             </h3>
 
@@ -208,3 +226,61 @@ managedBy={authCheckData?.roleAttribute?.some(
 }
 
 export default AgentsContainer
+
+
+
+{/* Empty State */}
+<div className="flex min-h-[400px] items-center justify-center">
+  <div className="w-[357px] h-[428px] rounded-2xl bg-white dark:bg-gray-800 shadow-[0_10px_30px_rgba(139,92,246,0.1)] p-8 flex flex-col items-center justify-center text-center">
+    {/* Plus Icon */}
+    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-[#8B5CF6]/10 via-[#A855F7]/10 to-[#D946EF]/10 mb-6">
+      <svg
+        className="h-8 w-8 text-primary-medium dark:text-[#bab9ff]"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2"
+          d="M12 6v12m6-6H6"
+        />
+      </svg>
+    </div>
+
+    {/* Text */}
+    <h3 className="mb-2 text-lg font-semibold text-gray-900 dark:text-white">
+      No Agents Yet
+    </h3>
+    <p className="mb-8 text-sm text-gray-600 dark:text-gray-300 max-w-[260px]">
+      Start by creating your first intelligent agent. Once created, you can
+      configure tools, publish to the marketplace, and interact via chat.
+    </p>
+
+    {/* Button */}
+    <button
+      onClick={() => router.push("/agent")}
+      className="inline-flex items-center justify-center gap-2 rounded-lg
+      bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF]
+      px-6 py-3 text-sm font-medium text-white
+      transition-all duration-300 hover:opacity-90
+      focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20 focus:outline-none shadow-md"
+    >
+      <svg
+        className="h-4 w-4"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2"
+          d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+        />
+      </svg>
+      Create New Agent
+    </button>
+  </div>
+</div>
