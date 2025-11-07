@@ -36,21 +36,21 @@ const AdminAuthCheck = async () => {
   const data = await response.json();
 
   if (!data?.data?.me?.id) {
-    return redirect(`${process.env.NEXT_PUBLIC_ROC_FRONTEND_URL}sso-login-redirect?redirect_url=pmpo&redirect_to=${process.env.NEXT_PUBLIC_RES_AI_URL}/session&sso=true`);
+    return redirect(`${process.env.NEXT_PUBLIC_ROC_FRONTEND_URL}en-in?redirect_to=${process.env.NEXT_PUBLIC_RES_AI_URL}/session`);
   }
   if (data?.data?.me?.roleAttribute?.length > 0) {
     // console.log("user role", data?.data?.me?.roleAttribute);
     const isValidAdmin = data?.data?.me?.roleAttribute.some(
       (role: any) =>
-      (role?.roleAttributeConfigId?.slug === "RES_AI_ADMIN" ||
-        role?.roleAttributeConfigId?.slug === "RES_AI_SUPER_ADMIN") &&
+        (role?.roleAttributeConfigId?.slug === "VGEN_AI_ADMIN" ||
+          role?.roleAttributeConfigId?.slug === "VGEN_AI_SUPER_ADMIN") &&
         role?.value?.type === "APPROVED"
     );
     if (!isValidAdmin) {
       return redirect("/")
-  //     return(
-  // //  <UnAuthorizedPopup/>
-  //     )
+      // return (
+      //   <UnAuthorizedPopup />
+      // )
       // return redirect(`${process.env.NEXT_PUBLIC_ROC_FRONTEND_URL}sso-login-redirect?redirect_url=pmpo&redirect_to=${process.env.NEXT_PUBLIC_RES_AI_URL}/session&sso=true`);
     }
   }

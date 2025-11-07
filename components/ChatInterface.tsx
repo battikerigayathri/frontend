@@ -63,10 +63,10 @@ interface ChatInterfaceProps {
 const promptCards = [ { id: 1, title: "Market Analysis", description: "Analyze market trends and competition", icon: "/assets/chatcard1", gradient: "from-purple-600 to-purple-800", }, { id: 2, title: "Business Plan", description: "Create a strategic business plan", icon: "/assets/chatcard2", gradient: "from-blue-600 to-purple-700", }, { id: 3, title: "Strategy Ideas", description: "Generate innovative strategy ideas", icon: "/assets/chatcard3", gradient: "from-pink-600 to-purple-700", }, { id: 4, title: "Data Insights", description: "Extract actionable data insights", icon: "/assets/chatcard4", gradient: "from-indigo-600 to-purple-800", }, ];
 
 const ChatInterface: React.FC<ChatInterfaceProps> = ({
-  chatTitle = "VithiAI Assistant",
+  chatTitle = "VgenAI Assistant",
   initialMessages = [],
   isLoading = false,
-  placeholder = "Message VithiAI...",
+  placeholder = "Message VgenAI...",
   chatSlug = "general-assistant",
   userId,
   teamRoles = [],
@@ -451,7 +451,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
     try {
       let response: any =
-        "I'm VithiAI, your intelligent assistant. How can I help you today?";
+        "I'm VgenAI, your intelligent assistant. How can I help you today?";
 
       if (onSendMessage) {
         response = await onSendMessage(inputContent, userMessage.files);
@@ -575,7 +575,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     textarea.style.height = `${newHeight}px`;
   };
 
-  const handleNewConversation = async (question: string) => {
+const handleNewConversation = async (question: string) => {
     setIsCreatingSession(true);
     try {
       const response = await serverFetch(
@@ -585,10 +585,10 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
           payload: {
             chatId: chatId,
             user: {
-              name: getCookie("username")|| "User",
-              email: getCookie("rocEmail")|| "user@gmail.com",
+              name: getCookie("username"),
+              email: getCookie("rocEmail"),
             },
-            userId: userId ? userId : getCookie("userId")??"123",
+            userId: userId ? userId : getCookie("userId"),
             startedAt: {
               $date: new Date().toISOString(),
             },
@@ -618,9 +618,39 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         messages: [], // Start empty, handleSend will add messages
       };
 
-      setConversations((prev) =>
-        prev.map((item) => (item.id === "NEW" ? newConversation : item)),
-      );
+      // setConversations((prev) =>
+      //   prev.map((item) => (item.id === "NEW" ? newConversation : item)),
+      // );
+      const conversationId = response.data["_id"]?.["$oid"];
+
+setConversations((prev) => {
+  // Check if any conversation has id === "NEW"
+  const hasNew = prev.some((item) => item.id === "NEW");
+console.log(hasNew, "hasNew");
+  if (hasNew) {
+    // Check and update localStorage key
+    const newData = localStorage.getItem("NEW");
+    if (newData) {
+      localStorage.setItem(conversationId, newData);
+      localStorage.removeItem("NEW");
+    }
+  }
+
+  // Replace the "NEW" conversation in state
+  return prev.map((item) =>
+    item.id === "NEW"
+      ? {
+          ...item,
+          id: conversationId,
+          title: question,
+          description: "New Chat Conversation",
+          timestamp: new Date(),
+          messageCount: 0,
+          messages: [],
+        }
+      : item
+  );
+});
       // setCurrentConversationId(newConversation.id);
       setIsSidebarOpen(false);
       setConversationCreated(false); // Reset the flag
@@ -629,8 +659,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       toast.error("Failed to create new session");
     } finally {
       setIsCreatingSession(false);
-    }
-  };
+    }
+  };
+
 
   const handleSelectConversation = (id: string) => {
     const conversation = conversations.find((c) => c.id === id);
@@ -721,7 +752,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
     try {
       let response =
-        "I'm VithiAI, your intelligent assistant. How can I help you today?";
+        "I'm VgenAI, your intelligent assistant. How can I help you today?";
 
       if (onSendMessage) {
         response = await onSendMessage(
@@ -923,7 +954,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     //     />
     //   </div>
     // </div>
-    <LoaderFive text="Please wait... VithiAI is working..." />
+    <LoaderFive text="Please wait... VgenAI is working..." />
   );
   // console.log(isRecording ,recordingRes,"dekjhbfubw")
   // if (isInitialLoading)

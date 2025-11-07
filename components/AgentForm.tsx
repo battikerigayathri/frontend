@@ -24,6 +24,8 @@ interface AgentFormValues {
   is_public: boolean;
   roles: string[];
   managedBy: string[];
+    admins: string[];
+
 }
 
 interface AgentFormProps {
@@ -49,6 +51,8 @@ const AgentForm: React.FC<AgentFormProps> = ({
   agentData
 }) => {
   const [instructionInput, setInstructionInput] = useState<string>("");
+    const [adminOptions, setAdminOptions] = useState([]);
+
   const [isToolDropdownOpen, setIsToolDropdownOpen] = useState<boolean>(false);
   const router = useRouter();
 const [rolesInput, setRolesInput] = useState<string>(
@@ -56,6 +60,7 @@ const [rolesInput, setRolesInput] = useState<string>(
 );
 useEffect(()=>{
   setRolesInput((agentData?.roles && agentData.roles.join(", ")) || "");
+  console.log(agentData,"agentData in useeffect")
  if (agentData?.managedBy?.length > 0) {
     const fetchUsers = async () => {
       try {
@@ -101,6 +106,59 @@ useEffect(()=>{
         })) || [];
 
         formik.setFieldValue("managedBy", managedUser);
+      } catch (err) {
+        console.error("❌ Failed to fetch managed users:", err);
+      }
+    };
+
+    fetchUsers();
+  }
+   if (agentData?.admins?.length > 0) {
+    const fetchUsers = async () => {
+      try {
+        const response = await rocserverSideAction(
+          `query ListUsers($where: whereUserInput) {
+            listUsers(where: $where) {
+              docs {
+                id
+                email
+                firstName
+                lastName
+                role
+                roleAttribute {
+                  id
+                  appId {
+                    id
+                    slug
+                  }
+                  roleAttributeConfigId {
+                    slug
+                  }
+                  value {
+                    value
+                  }
+                }
+              }
+            }
+          }`,
+          {
+            where: {
+              id: {
+                in: agentData?.admins?.map((item) => item?.id?.$oid) || [],
+              },
+            },
+          }
+        );
+
+        console.log("✅ managed user response", response);
+
+        const managedUser = response?.listUsers?.docs?.map((user: any) => ({
+          name: `${user.firstName} ${user.lastName}`,
+          id: user.id,
+          email: user.email,
+        })) || [];
+
+        formik.setFieldValue("admins", managedUser);
       } catch (err) {
         console.error("❌ Failed to fetch managed users:", err);
       }
@@ -157,12 +215,23 @@ onSubmit: async (values: AgentFormValues) => {
     const managedByIds = await Promise.all(
       values?.managedBy?.map(async (user) => user.id) || []
     );
+ const adminByIds = await Promise.all(
+      values?.admins?.map( (user:any) => {
+        console.log(user,"admin user")
+        return{
+          id: user.id,
+          email: user.email,
+          name: user.name
+        }
+      }) || []
+    );
 
     const submitValues = {
       ...values,
       roles: rolesArray,
-      createdBy: getCookie("userId")??"123",
+createdBy: getCookie("userId") ?? "system",
       managedBy: managedByIds,
+      admins: adminByIds,
     };
 
     if (onSubmit) {
@@ -246,7 +315,7 @@ onSubmit: async (values: AgentFormValues) => {
     }
   };
   const [userOptions, setUserOptions] = useState([]);
-  const fetchUsers = async (query: string) => {
+  const fetchUsers = async (query: string,type?:string) => {
       const response = await rocserverSideAction(`query ListUsers($where: whereUserInput) {
   listUsers(where: $where) {
     docs {
@@ -278,18 +347,32 @@ onSubmit: async (values: AgentFormValues) => {
   }
 })
     console.log(response,"list user response")
-    return response?.listUsers?.docs
-  ?.filter((user: any) =>
-    user?.roleAttribute?.some(
-      (attr: any) =>
-        attr?.roleAttributeConfigId?.slug === "RES_AI_ADMIN" &&
-        attr?.value?.value === "APPROVED"
+    if(type =="managedBy"){
+
+      return response?.listUsers?.docs
+    ?.filter((user: any) =>
+      user?.roleAttribute?.some(
+        (attr: any) =>
+          attr?.roleAttributeConfigId?.slug === "RES_AI_ADMIN" &&
+          attr?.value?.value === "APPROVED"
+      )
     )
-  )
-  ?.map((user: any) => ({
-    name: `${user.firstName} ${user.lastName}`,
-    id: user.id,
-  }));
+    ?.map((user: any) => ({
+      name: `${user.firstName} ${user.lastName}`,
+      id: user.id,
+      email: user.email,
+    }));
+    }else if(type =="admins"){
+           return response?.listUsers?.docs
+    ?.filter((user: any) =>
+      user?.role =="ADMIN"
+    )
+    ?.map((user: any) => ({
+      name: `${user.firstName} ${user.lastName}`,
+      id: user.id,
+      email: user.email,
+    }));
+    }
   // Replace this with your actual API call
   // const response = await fetch(`/api/users?search=${query}`);
   // const data = await response.json();
@@ -731,12 +814,38 @@ onSubmit: async (values: AgentFormValues) => {
             displayValue="name"
             onSearch={async (query) => {
               if (query.length >= 2) {
-                const results = await fetchUsers(query);
+const results = await fetchUsers(query, "managedBy");
                 setUserOptions(results);
               }
             }}
             placeholder="Search and select users..."
             className="bg-white rounded-md"
+          />
+</div>
+<div className="space-y-2 lg:col-span-2">
+  <label
+    htmlFor="roles"
+    className="block text-sm font-semibold text-primary-dark dark:text-gray-300"
+  >
+    Admins 
+  </label>
+  <Multiselect
+            options={adminOptions}
+            selectedValues={formik.values.admins}
+            onSelect={(selectedList) =>
+              formik.setFieldValue('admins', selectedList)
+            }
+            onRemove={(selectedList) =>
+              formik.setFieldValue('admins', selectedList)
+            }
+            displayValue="name"
+            onSearch={async (query) => {
+              if (query.length >= 2) {
+                const results = await fetchUsers(query,"admins");
+                setAdminOptions(results);
+              }
+            }}
+            placeholder="Search and select users..."
           />
 </div>
           {/* Form Actions */}

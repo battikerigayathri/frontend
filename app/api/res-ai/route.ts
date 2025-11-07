@@ -7,8 +7,8 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { endPoint, options, payload, method = "POST" } = body;
   const cookieStore = cookies();
-  // const rocSid = (await cookieStore).get("rocSid");
-// console.log(rocSid, "rocSid from cookie");
+  const rocSid = (await cookieStore).get("rocSid");
+console.log(rocSid, "rocSid from cookie");
     const data = await fetch(
       `${process.env.NEXT_PUBLIC_RES_AI_BACKEND_URL}${endPoint}`,
       {
@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
           "content-type": "application/json",
           "x-api-key": process.env.X_API_KEY,
           Authorization: getAuthorizationHeader(),
-          // "roc-session": rocSid?.value || undefined,
+          "roc-session": rocSid?.value || undefined,
 
         },
         body: method === "GET" ? undefined : JSON.stringify(payload),

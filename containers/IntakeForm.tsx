@@ -31,35 +31,35 @@ if(response?.error){
 }else{
   toast.success("Your request has been submitted successfully.")
 }
-//     try {
-//     const response = await fetch(process.env.NEXT_PUBLIC_ROC_BACKEND_URL!, {
-//       method: 'POST',
-//       headers: {
-//         'Content-Type': 'application/json',
-//           session: typeof rocSid === "string" ? rocSid : "",
-//       "x-api-key": "121",
-//       },
-//       body: JSON.stringify({
-//         query: `mutation SendEmailWithTemplate($user: JSON, $appId: String, $templateName: String, $templateBody: JSON, $cc: JSON, $attachments: [AttachmentInput]) {
-//   sendEmailWithTemplate(user: $user, appId: $appId, templateName: $templateName, templateBody: $templateBody, cc: $cc, attachments: $attachments)
-// }`,
-//         variables: values,
-//       }),
-//     });
+    try {
+    const response = await fetch(process.env.NEXT_PUBLIC_ROC_BACKEND_URL!, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+          session: typeof rocSid === "string" ? rocSid : "",
+      "x-api-key": "121",
+      },
+      body: JSON.stringify({
+        query: `mutation SendEmailWithTemplate($user: JSON, $appId: String, $templateName: String, $templateBody: JSON, $cc: JSON, $attachments: [AttachmentInput]) {
+  sendEmailWithTemplate(user: $user, appId: $appId, templateName: $templateName, templateBody: $templateBody, cc: $cc, attachments: $attachments)
+}`,
+        variables: values,
+      }),
+    });
 
-//     const result = await response.json();
-//     console.log('GraphQL response:', result);
+    const result = await response.json();
+    console.log('GraphQL response:', result);
 
-//     if (result.errors?.length) {
-//       console.error('Submission failed:', result.errors || result.data);
-//       alert('Something went wrong');
+    if (result.errors?.length) {
+      console.error('Submission failed:', result.errors || result.data);
+      alert('Something went wrong');
 
-//     } else {
-//       alert('Request submitted successfully!');
-//     }
-//   } catch (err) {
-//     console.error('Network or GraphQL error:', err);
-//   }
+    } else {
+      alert('Request submitted successfully!');
+    }
+  } catch (err) {
+    console.error('Network or GraphQL error:', err);
+  }
 }
    const onSubmit = async (values: any) => {
   console.log('Form values before Base64:', values);

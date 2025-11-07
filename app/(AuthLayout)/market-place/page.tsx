@@ -349,7 +349,7 @@ export default function Home() {
     <div className="min-h-screen bg-gray-50 font-sans">
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <h1 className="text-3xl font-bold text-gray-900">Agent Marketplace</h1>
+          <h1 className="text-3xl font-bold text-gray-900">Agent Store</h1>
           <p className="mt-2 text-md text-gray-500">Discover and deploy AI agents to automate your business processes.</p>
         </div>
       </div>
