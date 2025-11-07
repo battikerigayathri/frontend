@@ -30,7 +30,7 @@ interface ToolFormProps {
   onSubmit?: (values: ToolFormValues) => void;
   initialValues?: Partial<ToolFormValues>;
   isLoading?: boolean;
-  skillData?:any
+  skillData?: any
 }
 
 const ToolForm: React.FC<ToolFormProps> = ({
@@ -89,10 +89,11 @@ const ToolForm: React.FC<ToolFormProps> = ({
       .required("Type is required"),
     code: Yup.string().required("Code is required"),
     arguments: Yup.string(),
-    
+
   });
-useEffect(()=>{
-   if (skillData?.managedBy?.length > 0) {
+  useEffect(() => {
+    if (skillData?.managedBy?.length > 0) {
+      
       const fetchUsers = async () => {
         try {
           const response = await rocserverSideAction(
@@ -123,58 +124,58 @@ useEffect(()=>{
             {
               where: {
                 id: {
-                  in: skillData?.managedBy?.map((item) => item?.$oid) || [],
+                  in: skillData?.managedBy?.map((item: any) => item?.$oid) || [],
                 },
               },
             }
           );
-  
+
           console.log("✅ managed user response", response);
-  
+
           const managedUser = response?.listUsers?.docs?.map((user: any) => ({
             name: `${user.firstName} ${user.lastName}`,
             id: user.id,
           })) || [];
-  
+
           formik.setFieldValue("managedBy", managedUser);
         } catch (err) {
           console.error("❌ Failed to fetch managed users:", err);
         }
       };
-  
+
       fetchUsers();
     }
-},[skillData])
+  }, [skillData])
   const formik = useFormik<ToolFormValues>({
     initialValues: {
-      name: skillData?.name ||"",
-      description: skillData?.description||"",
-      tags: skillData?.tags||[],
-      examples: skillData?.examples||[],
-      input_modes: skillData?.input_modes||[],
-      output_modes: skillData?.output_modes||[],
-      systemInstructions: skillData?.systemInstructions||[],
-      version:skillData?.version|| "1.0.0",
-      type: skillData?.type||"JS",
-      code: skillData?.code||"",
-      arguments: JSON.stringify(skillData?.arguments,null,2)||"",
+      name: skillData?.name || "",
+      description: skillData?.description || "",
+      tags: skillData?.tags || [],
+      examples: skillData?.examples || [],
+      input_modes: skillData?.input_modes || [],
+      output_modes: skillData?.output_modes || [],
+      systemInstructions: skillData?.systemInstructions || [],
+      version: skillData?.version || "1.0.0",
+      type: skillData?.type || "JS",
+      code: skillData?.code || "",
+      arguments: JSON.stringify(skillData?.arguments, null, 2) || "",
 
       ...initialValues,
     },
     validationSchema,
-    enableReinitialize:true,
+    enableReinitialize: true,
     onSubmit: async (values: ToolFormValues) => {
 
-       const managedByIds = await Promise.all(
-      values?.managedBy?.map(async (user) => user.id) || []
-    );
-        const submitValues = {
-            ...values,
-            arguments: JSON.parse(values.arguments) ,
-            createdBy: getCookie("userId") || "123",
-            managedBy: managedByIds,
-          };
-      
+      const managedByIds = await Promise.all(
+        values?.managedBy?.map(async (user) => user.id) || []
+      );
+      const submitValues = {
+        ...values,
+        arguments: JSON.parse(values.arguments),
+        createdBy: getCookie("userId") || "123",
+        managedBy: managedByIds,
+      };
+
       if (onSubmit) {
         await onSubmit(submitValues);
       } else {
@@ -272,9 +273,9 @@ useEffect(()=>{
   };
 
 
- const [userOptions, setUserOptions] = useState([]);
+  const [userOptions, setUserOptions] = useState([]);
   const fetchUsers = async (query: string) => {
-      const response = await rocserverSideAction(`query ListUsers($where: whereUserInput) {
+    const response = await rocserverSideAction(`query ListUsers($where: whereUserInput) {
   listUsers(where: $where) {
     docs {
        id
@@ -297,47 +298,62 @@ useEffect(()=>{
     }
     }
   }
-}`,{
-  "where": {
-    "firstName": {
-      "contains": query
-    }
-  }
-})
-    console.log(response,"list user response")
+}`, {
+      "where": {
+        "OR": [
+          {
+            "firstName": {
+              "contains": query
+            }
+          },
+          {
+            "lastName": {
+              "contains": query
+            }
+          },
+          {
+            "email": {
+              "contains": query
+            }
+          }
+        ]
+      }
+    })
+    console.log(response, "list user response")
     return response?.listUsers?.docs
-  ?.filter((user: any) =>
-    user?.roleAttribute?.some(
-      (attr: any) =>
-        attr?.roleAttributeConfigId?.slug === "RES_AI_ADMIN" &&
-        attr?.value?.value === "APPROVED"
-    )
-  )
-  ?.map((user: any) => ({
-    name: `${user.firstName} ${user.lastName}`,
-    id: user.id,
-  }));
-  // Replace this with your actual API call
-  // const response = await fetch(`/api/users?search=${query}`);
-  // const data = await response.json();
-  // return data.users; // assume each user is { name: string, id: string }
-};
+      ?.filter((user: any) =>
+        user?.roleAttribute?.some(
+          (attr: any) =>
+            attr?.roleAttributeConfigId?.slug === "VGEN_AI_ADMIN" &&
+            attr?.value?.value === "APPROVED"
+        )
+      )
+      ?.map((user: any) => ({
+        name: `${user.firstName} ${user.lastName}`,
+        id: user.id,
+      }));
+    // Replace this with your actual API call
+    // const response = await fetch(`/api/users?search=${query}`);
+    // const data = await response.json();
+    // return data.users; // assume each user is { name: string, id: string }
+  };
+
   return (
     <div className="mx-auto max-w-5xl px-6">
       {/* Header */}
-<div className="mb-8 flex items-center justify-start gap-3">
-  {/* 🔙 Back Arrow */}
-  <button
-    onClick={() => window.history.back()}
-    className="flex items-center text-black dark:text-white hover:text-primary transition-colors"
-  >
-    <IoArrowBack size={26} />
-  </button>
+      <div className="mb-8 flex items-center justify-start gap-3">
+        {/* 🔙 Back Arrow */}
+        <button
+          onClick={() => window.history.back()}
+          className="flex items-center text-black dark:text-white hover:text-primary transition-colors"
+        >
+          <IoArrowBack size={26} />
+        </button>
 
-  <h1 className="text-3xl font-normal text-black">
-    {skillData ? "Update" : "Create New"} Tool
-  </h1>
-</div>
+        <h1 className="text-3xl font-normal text-black">
+          {skillData ? "Update" : "Create New"} Tool
+        </h1>
+      </div>
 
 
       {/* Form Container */}
@@ -522,16 +538,16 @@ useEffect(()=>{
                     className="focus:ring-opacity-20 flex-1 rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
                     placeholder="Enter tag and press Enter"
                   />
-<button
-  type="button"
-  onClick={handleAddTag}
-  className="rounded-md bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF]
+                  <button
+                    type="button"
+                    onClick={handleAddTag}
+                    className="rounded-md bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF]
              px-4 py-3 text-white font-medium
              transition-all duration-300 hover:opacity-90 
              focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20 focus:outline-none"
->
-  Add
-</button>
+                  >
+                    Add
+                  </button>
 
                 </div>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -668,9 +684,8 @@ useEffect(()=>{
                     </span>
                     <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4">
                       <svg
-                        className={`h-5 w-5 text-gray-400 transition-transform duration-200 ${
-                          isInputModeDropdownOpen ? "rotate-180" : ""
-                        }`}
+                        className={`h-5 w-5 text-gray-400 transition-transform duration-200 ${isInputModeDropdownOpen ? "rotate-180" : ""
+                          }`}
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 20 20"
                         fill="currentColor"
@@ -752,9 +767,8 @@ useEffect(()=>{
                     </span>
                     <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4">
                       <svg
-                        className={`h-5 w-5 text-gray-400 transition-transform duration-200 ${
-                          isOutputModeDropdownOpen ? "rotate-180" : ""
-                        }`}
+                        className={`h-5 w-5 text-gray-400 transition-transform duration-200 ${isOutputModeDropdownOpen ? "rotate-180" : ""
+                          }`}
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 20 20"
                         fill="currentColor"
@@ -1013,27 +1027,27 @@ function subtract(a, b) {
               htmlFor="roles"
               className="block text-sm font-semibold text-black dark:text-gray-300 "
             >
-              ManagedBy 
+              ManagedBy
             </label>
-             <Multiselect
-                       options={userOptions}
-                       selectedValues={formik.values.managedBy}
-                       onSelect={(selectedList) =>
-                         formik.setFieldValue('managedBy', selectedList)
-                       }
-                       onRemove={(selectedList) =>
-                         formik.setFieldValue('managedBy', selectedList)
-                       }
-                       displayValue="name"
-                       onSearch={async (query) => {
-                         if (query.length >= 2) {
-                           const results = await fetchUsers(query);
-                           setUserOptions(results);
-                         }
-                       }}
-                       placeholder="Search and select users..."
-                       className="bg-white"
-                     />
+            <Multiselect
+              options={userOptions}
+              selectedValues={formik.values.managedBy}
+              onSelect={(selectedList) =>
+                formik.setFieldValue('managedBy', selectedList)
+              }
+              onRemove={(selectedList) =>
+                formik.setFieldValue('managedBy', selectedList)
+              }
+              displayValue="name"
+              onSearch={async (query) => {
+                
+                const results = await fetchUsers(query);
+                setUserOptions(results);
+              }}
+              placeholder="Search and select users..."
+              className="bg-white"
+              emptyRecordMsg="Type to search users"
+            />
           </div>
           {/* Form Actions */}
           <div className="flex items-center justify-end space-x-4 border-t border-[#bab9ff]/30 pt-6 dark:border-primary-dark/30">
@@ -1053,14 +1067,14 @@ function subtract(a, b) {
              transition-all duration-200 hover:bg-[#bab9ff]/10 focus:ring-2 focus:ring-[#bab9ff]/50 
              dark:border-gray-600 dark:bg-gray-700 dark:hover:bg-gray-600"
             >
-               <span className="bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] bg-clip-text text-transparent">
-    Go to Ageent Create
-  </span>
+              <span className="bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] bg-clip-text text-transparent">
+                Go to Ageent Create
+              </span>
             </button>
             <button
               type="submit"
               disabled={!formik.isValid || isLoading}
-  className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg 
+              className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg 
               bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] 
               px-8 py-3 text-sm font-medium text-white 
               transition-all duration-300 hover:scale-105 hover:opacity-90 
@@ -1088,10 +1102,10 @@ function subtract(a, b) {
                       d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                     />
                   </svg>
-                 {skillData?"Updating...":"Creating..."} 
+                  {skillData ? "Updating..." : "Creating..."}
                 </>
               ) : (
-               skillData?"Update Tool": "Create Tool"
+                skillData ? "Update Tool" : "Create Tool"
               )}
             </button>
           </div>

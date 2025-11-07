@@ -353,7 +353,7 @@ createdBy: getCookie("userId") ?? "system",
     ?.filter((user: any) =>
       user?.roleAttribute?.some(
         (attr: any) =>
-          attr?.roleAttributeConfigId?.slug === "RES_AI_ADMIN" &&
+          attr?.roleAttributeConfigId?.slug === "VGEN_AI_ADMIN" &&
           attr?.value?.value === "APPROVED"
       )
     )

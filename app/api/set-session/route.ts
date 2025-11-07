@@ -29,7 +29,7 @@ export async function GET(request: NextRequest) {
   const data = await res.json();
   const currentUrl = process.env.NEXT_PUBLIC_RES_AI_URL;
 
-  if (data?.data?.me?.id && data?.data?.me?.email.includes("@vithi.")) {
+  if (data?.data?.me?.id) {
     const response = NextResponse.redirect(new URL(redirectTo, currentUrl));
 
     // Set the cookie on the response
