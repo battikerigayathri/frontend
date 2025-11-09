@@ -185,7 +185,7 @@ router.push(`/agent/${id}/edit`)
                 handleDelete={()=>handleDelete(agent._id["$oid"])}
 managedBy={authCheckData?.roleAttribute?.some(
     (role: any) =>
-      role?.roleAttributeConfigId?.slug === "RES_AI_SUPER_ADMIN" &&
+      role?.roleAttributeConfigId?.slug === "VGEN_AI_SUPER_ADMIN" &&
       role?.value?.type === "APPROVED"
   ) ||
   agent?.managedBy?.some(

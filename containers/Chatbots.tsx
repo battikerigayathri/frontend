@@ -49,16 +49,16 @@ const Chatbots = () => {
 
     fetchChatBots();
   }, [withLoading]);
-          const [authCheckData, setAuthCheckData] = useState<any>(null);
+  const [authCheckData, setAuthCheckData] = useState<any>(null);
 
-      useEffect(() => {
-        const checkAuth = async () => {
-          const authResponse = await authCheck();
-          console.log(authResponse,"auth check")
-          setAuthCheckData(authResponse?.data?.me);
-        };
-        checkAuth();
-      }, []);
+  useEffect(() => {
+    const checkAuth = async () => {
+      const authResponse = await authCheck();
+      console.log(authResponse, "auth check");
+      setAuthCheckData(authResponse?.data?.me);
+    };
+    checkAuth();
+  }, []);
   useEffect(() => {
     if (!currentChat) return;
 
@@ -85,36 +85,33 @@ const Chatbots = () => {
 
     fetchSessions();
   }, [currentChat, withLoading]);
-      const handleDelete=async(id:string)=>{
-        try {
-                   const response = await serverFetch(
-                "/delete-record",
-                {
-                  collectionName: "chat",
-                  recordId: id,
-                },
-                {
-                  cache: "no-store",
-                },
-              );
+  const handleDelete = async (id: string) => {
+    try {
+      const response = await serverFetch(
+        "/delete-record",
+        {
+          collectionName: "chat",
+          recordId: id,
+        },
+        {
+          cache: "no-store",
+        },
+      );
 
-                if (response.data) {
+      if (response.data) {
         setChatBots((prev) => prev.filter((c) => c._id["$oid"] !== id));
-
       } else {
         toast.error("Something went wrong");
       }
-        } catch (error) {
+    } catch (error) {
       toast.error("Failed to delete session");
     } finally {
       // setIsDeletingAgent(false);
     }
- 
-      }
-          const handleEdit=(id:string)=>{
-router.push(`/chatbots/${id}/edit`)
- 
-      }
+  };
+  const handleEdit = (id: string) => {
+    router.push(`/chatbots/${id}/edit`);
+  };
   return (
     <div className="min-h-screen bg-gray-50 py-8 dark:bg-gray-900">
       <div className="mx-auto max-w-7xl px-6">
@@ -122,42 +119,36 @@ router.push(`/chatbots/${id}/edit`)
         <div className="mb-8">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <div className="text-center sm:text-left">
-<div className="flex items-center gap-3">
-  <button
-    onClick={() => {
-      router.replace("/");
-    }}
-    className="flex items-center text-[#000] transition-all duration-200 hover:text-primary-dark/80"
-  >
-    {/* Circular bordered icon */}
-    <span
-      className="mr-2 flex h-8 w-8 items-center justify-center rounded-full border border-primary-medium/40 
-                 transition-all duration-200 hover:border-primary-medium hover:bg-primary-medium/10"
-    >
-      <svg
-        className="h-4 w-4"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="2"
-          d="M15 19l-7-7 7-7"
-        />
-      </svg>
-    </span>
-    <span className="text-sm font-medium">Back to Home</span>
-  </button>
-</div>
-
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => {
+                    router.replace("/");
+                  }}
+                  className="hover:text-primary-dark/80 flex items-center text-[#000] transition-all duration-200"
+                >
+                  {/* Circular bordered icon */}
+                  <span className="border-primary-medium/40 hover:border-primary-medium hover:bg-primary-medium/10 mr-2 flex h-8 w-8 items-center justify-center rounded-full border transition-all duration-200">
+                    <svg
+                      className="h-4 w-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M15 19l-7-7 7-7"
+                      />
+                    </svg>
+                  </span>
+                  <span className="text-sm font-medium">Back to Home</span>
+                </button>
+              </div>
             </div>
-         
+
             <div className="flex flex-col items-center justify-center">
-              <h1 className="mb-2 text-3xl font-bold bg-clip-text text-transparent 
-             bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] 
-             dark:bg-gray-700">
+              <h1 className="mb-2 bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] bg-clip-text text-3xl font-bold text-transparent dark:bg-gray-700">
                 Chat Assistant
               </h1>
               {/* <p className="text-primary-dark/70 dark:text-gray-300">
@@ -165,8 +156,7 @@ router.push(`/chatbots/${id}/edit`)
               </p> */}
             </div>
             <div className="flex flex-row gap-2">
-
-               <button
+              {/* <button
               onClick={() => router.push("/agent")}
 className="inline-flex items-center gap-2 cursor-pointer rounded-lg 
 bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] 
@@ -174,7 +164,7 @@ px-4 py-3 text-base font-medium text-white
 transition-all duration-300 hover:opacity-90 
 focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20 focus:outline-none"
             >
-                {/* <svg
+                <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 64 64"
     width="20"
@@ -199,11 +189,11 @@ focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20 focus:outline-none"
     />
     
     <ellipse cx="32" cy="58" rx="16" ry="3" fill="#ccc" opacity="0.5" />
-  </svg> */}
+  </svg>
 
               Agents
-            </button>
-            <button
+            </button> */}
+              {/* <button
               onClick={() => router.push("/skill")}
 className="inline-flex items-center gap-2 cursor-pointer rounded-lg 
 bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] 
@@ -213,30 +203,26 @@ focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20 focus:outline-none"
             >
              
               Tools
-            </button>
-            <button
-              onClick={() => router.push("/skill/create")}
-className="inline-flex items-center gap-2 cursor-pointer rounded-lg 
-bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] 
-px-4 py-3 text-base font-medium text-white 
-transition-all duration-300 hover:opacity-90 
-focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20 focus:outline-none"
-            >
-              <svg
-                className="mr-2 h-5 w-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+            </button> */}
+              <button
+                onClick={() => router.push("/chatbots/create")}
+                className="focus:ring-opacity-20 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] px-4 py-3 text-base font-medium text-white transition-all duration-300 hover:opacity-90 focus:ring-2 focus:ring-[#bab9ff]/50 focus:outline-none"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-                />
-              </svg>
-              Create New
-            </button>
+                <svg
+                  className="mr-2 h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                  />
+                </svg>
+                Create New
+              </button>
             </div>
           </div>
         </div>
@@ -258,67 +244,65 @@ focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20 focus:outline-none"
                 handleChatInterate={() => {
                   setCurrentChat(chatBot._id["$oid"]);
                 }}
-                managedBy={authCheckData?.roleAttribute?.some(
-    (role: any) =>
-      role?.roleAttributeConfigId?.slug === "RES_AI_SUPER_ADMIN" &&
-      role?.value?.type === "APPROVED"
-  ) ||
-  chatBot?.managedBy?.some(
-    (item: any) => item?.$oid === getCookie("userId") || true
-  )}
+                managedBy={
+                  authCheckData?.roleAttribute?.some(
+                    (role: any) =>
+                      role?.roleAttributeConfigId?.slug ===
+                        "VGEN_AI_SUPER_ADMIN" &&
+                      role?.value?.type === "APPROVED",
+                  ) ||
+                  chatBot?.managedBy?.some(
+                    (item: any) => item?.$oid === getCookie("userId") || true,
+                  )
+                }
                 agents={chatBot.agents}
-                handleEdit={()=>handleEdit(chatBot._id["$oid"])}
-                handleDelete={()=>handleDelete(chatBot._id["$oid"])}
-                iconsPosition="top-20 right-3"
+                handleEdit={() => handleEdit(chatBot._id["$oid"])}
+                handleDelete={() => handleDelete(chatBot._id["$oid"])}
+                
               />
             ))}
           </div>
         ) : (
-/* Empty State */
-<div className="flex min-h-[400px] items-center justify-center">
-  <div className="w-[357px] h-[350px] rounded-2xl bg-white dark:bg-gray-800 shadow-[0_10px_30px_rgba(139,92,246,0.1)] p-8 flex flex-col items-center justify-center text-center">
-    
-    {/* Icon */}
-    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-[#8B5CF6]/10 via-[#A855F7]/10 to-[#D946EF]/10 mb-6">
-      <MdAdd className="text-[#A855F7] text-3xl" />
-    </div>
+          /* Empty State */
+          <div className="flex min-h-[400px] items-center justify-center">
+            <div className="flex h-[350px] w-[357px] flex-col items-center justify-center rounded-2xl bg-white p-8 text-center shadow-[0_10px_30px_rgba(139,92,246,0.1)] dark:bg-gray-800">
+              {/* Icon */}
+              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-[#8B5CF6]/10 via-[#A855F7]/10 to-[#D946EF]/10">
+                <MdAdd className="text-3xl text-[#A855F7]" />
+              </div>
 
-    {/* Title & Description */}
-    <h3 className="mb-2 text-lg font-semibold text-gray-900 dark:text-white">
-      No Assistants Yet
-    </h3>
-    <p className="mb-8 text-sm text-gray-600 dark:text-gray-300 max-w-[260px]">
-      You haven’t created any chat assistants yet. Start by creating your first
-      AI assistant to help users with conversations and queries.
-    </p>
+              {/* Title & Description */}
+              <h3 className="mb-2 text-lg font-semibold text-gray-900 dark:text-white">
+                No Assistants Yet
+              </h3>
+              <p className="mb-8 max-w-[260px] text-sm text-gray-600 dark:text-gray-300">
+                You haven’t created any chat assistants yet. Start by creating
+                your first AI assistant to help users with conversations and
+                queries.
+              </p>
 
-    {/* Create Button */}
-    <button
-      onClick={() => router.push("/skill/create")}
-      className="inline-flex items-center justify-center gap-2 rounded-lg 
-      bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF]
-      px-6 py-3 text-sm font-medium text-white 
-      transition-all duration-300 hover:opacity-90 
-      focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20 focus:outline-none shadow-md"
-    >
-      <svg
-        className="h-4 w-4"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="2"
-          d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-        />
-      </svg>
-      Create New Assistant
-    </button>
-  </div>
-</div>
-
+              {/* Create Button */}
+              <button
+                onClick={() => router.push("/skill/create")}
+                className="focus:ring-opacity-20 inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] px-6 py-3 text-sm font-medium text-white shadow-md transition-all duration-300 hover:opacity-90 focus:ring-2 focus:ring-[#bab9ff]/50 focus:outline-none"
+              >
+                <svg
+                  className="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                  />
+                </svg>
+                Create New Assistant
+              </button>
+            </div>
+          </div>
         )}
 
         {/* Chat Sessions Modal/Component */}

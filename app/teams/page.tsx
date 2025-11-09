@@ -35,8 +35,8 @@ export default function HubState() {
           reason: app.FailedReason.Other,
           message: err.message || "Unknown error",
         });
-        setIsLoading(false);
       } finally {
+        setIsLoading(false);
       }
     };
 
@@ -54,6 +54,7 @@ export default function HubState() {
         // console.log(response, "response")
         if (response?.getUser?.id) {
           setUserId(response.getUser.id);
+          localStorage.setItem("userId", response.getUser.id);
           setUserName(
             `${response.getUser.firstName} ${response.getUser.lastName}`,
           );
@@ -78,37 +79,36 @@ export default function HubState() {
           variant="wave"
           text="VGen AI — intelligent care, redefined."
         />
-      ) : userId && roles.includes("RES_AI_TEAMS_APP") ? (
+      ) : userId ? (
         <ChatInterface
-          userId={userId}
+          userId={userId || undefined}
           teamRoles={roles}
           name={userName as string}
         />
-      ) : (
-        <div className="flex min-h-screen items-center justify-center p-6 text-center">
-          <div className="flex flex-col items-center space-y-4">
-            <div className="rounded-full bg-red-100 p-3">
-              <FaShield className="h-8 w-8 text-red-600" />
+      )
+        : (
+          <div className="flex min-h-screen items-center justify-center p-6 text-center">
+            <div className="flex flex-col items-center space-y-4">
+              <div className="rounded-full bg-red-100 p-3">
+                <FaShield className="h-8 w-8 text-red-600" />
+              </div>
+              <h2 className="text-xl font-semibold text-gray-800">
+                Access Restricted
+              </h2>
+              <p className="text-gray-600">
+                You don’t have permission to access this App. Please{" "}
+                <a
+                  target="_blank"
+                  href="https://outlook.office.com/mail/deeplink/compose?to=info@vithiit.com&subject=Request%20for%20access%20to%20VGEN%20AI%20Teams%20bot&body=Reason%20for%20request%3A%0ATeam%3A%0A"
+                  className="font-medium text-indigo-600 hover:underline"
+                >
+                  click here
+                </a>{" "}
+                for further assistance.
+              </p>
             </div>
-            <h2 className="text-xl font-semibold text-gray-800">
-              Access Restricted
-            </h2>
-            <p className="text-gray-600">
-              You don’t have permission to access this App. Please{" "}
-              <a
-                target="_blank"
-                href="https://outlook.office.com/mail/deeplink/compose?to=info@vithiit.com&subject=Request%20for%20access%20to%20RES%20AI%20Teams%20bot&body=Reason%20for%20request%3A%0ATeam%3A%0A"
-                className="font-medium text-indigo-600 hover:underline"
-              >
-                click here
-              </a>{" "}
-              for further assistance.
-            </p>
           </div>
-        </div>
-      )}
+        )}
     </div>
-  );
-}
-
- 
+  )
+};

@@ -9,7 +9,7 @@ const layout = async ({ children }: { children: ReactNode }) => {
         <div className="w-[20%]">
           <Sidebar />
         </div>
-=
+
       {/* Main content - 70% width */}
       <main
         className="bg-gray-50 overflow-y-auto w-[80%]"

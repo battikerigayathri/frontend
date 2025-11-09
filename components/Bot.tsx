@@ -28,7 +28,7 @@ const Bot = ({
               managedBy =false
 }: {
   name: string;
-  role: any;
+  role?: any;
   description: string;
   handleChatInterate?: () => void;
   agents?: any[];
@@ -160,7 +160,7 @@ const toggleDescription = () => setIsExpanded((prev) => !prev);
           </div>
         )}
       </div>
-{handleChatInterate && 
+{/* {handleChatInterate && 
       <div className="mt-6 flex gap-3">
         <button
           onClick={handleChatInterate}
@@ -187,7 +187,7 @@ focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20 focus:outline-none"
           </svg>
           Start Chat
         </button>
-      </div>}
+      </div>} */}
 
        {managedBy&&<div className={`absolute ${iconsPosition?iconsPosition:"bottom-3 right-3"}  hidden gap-2 group-hover:flex transition-opacity duration-200`}>
           <div className="bg-[#bab9ff]  rounded-full p-1 w-[27px] h-[27px] text-center items-center">

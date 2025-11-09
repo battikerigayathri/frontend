@@ -176,7 +176,7 @@ router.push(`/skill/${id}/edit`)
                 handleDelete={()=>handleDelete(tools._id["$oid"])}
 managedBy={authCheckData?.roleAttribute?.some(
     (role: any) =>
-      role?.roleAttributeConfigId?.slug === "RES_AI_SUPER_ADMIN" &&
+      role?.roleAttributeConfigId?.slug === "VGEN_AI_SUPER_ADMIN" &&
       role?.value?.type === "APPROVED"
   ) ||
   tools?.managedBy?.some(

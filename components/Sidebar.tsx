@@ -78,7 +78,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           isOpen ? "translate-x-0" : "-translate-x-full"
         } lg:relative lg:translate-x-0`}
       >
-        <div className="flex h-full flex-col border-r border-[#28065F] dark:border-primary-dark/30">
+        <div className="flex h-full flex-col border-r border-gray-200 dark:border-primary-dark/30">
           {/* Header */}
           <div className="flex items-center justify-between p-4 dark:border-primary-dark/30 ">
             <div className="flex items-center space-x-3 ">
@@ -147,7 +147,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             <button
               onClick={onNewConversation}
               disabled={isCreatingSession}
-              className="flex w-full items-center justify-center space-x-3 rounded-xl border border-[#46008F] bg-transparent dark:bg-[#46008F] p-2 text-black dark:text-white transition-all duration-200 hover:scale-[1.02] hover:from-[#bab9ff]/20 hover:to-primary-medium/20 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 dark:border-primary-dark/30"
+              className="flex w-full items-center justify-center space-x-3 rounded-xl border border-gray-200 bg-gray-50 dark:bg-[#46008F] p-2 text-black dark:text-white transition-all duration-200 hover:scale-[1.02] hover:from-[#bab9ff]/20 hover:to-primary-medium/20 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 dark:border-primary-dark/30"
             >
               {isCreatingSession ? (
                 <svg
@@ -190,14 +190,14 @@ const Sidebar: React.FC<SidebarProps> = ({
             </button>
           </div>
 
-<div className="p-4 border-b border-[#28065F]">
+<div className="p-4 dark:border-b dark:border-[#28065F] border-b border-gray-200">
   <div className="relative">
     <input
       type="text"
       value={searchQuery}
       onChange={(e) => setSearchQuery(e.target.value)}
       placeholder="Search chats..."
-      className="w-full rounded-xl border border-[#28065F] dark:bg-[#0B0515] p-3 pl-10 text-sm text-black bg-transparent placeholder:text-black dark:placeholder:text-white focus:outline-none focus:ring-2 focus:ring-[#9133EA] focus:border-[#9133EA]  dark:text-white"
+      className="w-full rounded-xl border border-gray-200 dark:border dark:border-[#28065F] dark:bg-[#0B0515] p-3 pl-10 text-sm text-black bg-transparent placeholder:text-black dark:placeholder:text-white focus:outline-none focus:ring-2 focus:ring-[#9133EA] focus:border-[#9133EA]  dark:text-white"
     />
     {/* Search icon */}
     <div className="absolute left-3 top-1/2 -translate-y-1/2 text-black dark:text-white">
@@ -441,7 +441,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                dark:from-[#0B0515] dark:to-[#290F53] px-4 py-2.5 text-sm font-semibold text-[#7D3AED]
                hover:from-[#0B0515] hover:to-[#290F53]
                focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 
-               focus:ring-offset-[#0B0515] transition-all border border-[#3E1979] shadow-2xl cursor-pointer"
+               focus:ring-offset-[#0B0515] transition-all dark:border dark:border-[#3E1979] border border-gray-200 shadow-2xl cursor-pointer"
   >
     <img
       src="/assets/getbusinesspro.png" 

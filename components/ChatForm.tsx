@@ -207,7 +207,7 @@ const options = [
 
  const [userOptions, setUserOptions] = useState([]);
   const fetchUsers = async (query: string) => {
-      const response = await rocserverSideAction(`query ListUsers($where: whereUserInput) {
+    const response = await rocserverSideAction(`query ListUsers($where: whereUserInput) {
   listUsers(where: $where) {
     docs {
        id
@@ -230,31 +230,45 @@ const options = [
     }
     }
   }
-}`,{
-  "where": {
-    "firstName": {
-      "contains": query
-    }
-  }
-})
-    console.log(response,"list user response")
+}`, {
+      "where": {
+        "OR": [
+          {
+            "firstName": {
+              "contains": query
+            }
+          },
+          {
+            "lastName": {
+              "contains": query
+            }
+          },
+          {
+            "email": {
+              "contains": query
+            }
+          }
+        ]
+      }
+    })
+    console.log(response, "list user response")
     return response?.listUsers?.docs
-  ?.filter((user: any) =>
-    user?.roleAttribute?.some(
-      (attr: any) =>
-        attr?.roleAttributeConfigId?.slug === "RES_AI_ADMIN" &&
-        attr?.value?.value === "APPROVED"
-    )
-  )
-  ?.map((user: any) => ({
-    name: `${user.firstName} ${user.lastName}`,
-    id: user.id,
-  }));
-  // Replace this with your actual API call
-  // const response = await fetch(`/api/users?search=${query}`);
-  // const data = await response.json();
-  // return data.users; // assume each user is { name: string, id: string }
-};
+      ?.filter((user: any) =>
+        user?.roleAttribute?.some(
+          (attr: any) =>
+            attr?.roleAttributeConfigId?.slug === "VGEN_AI_ADMIN" &&
+            attr?.value?.value === "APPROVED"
+        )
+      )
+      ?.map((user: any) => ({
+        name: `${user.firstName} ${user.lastName}`,
+        id: user.id,
+      }));
+    // Replace this with your actual API call
+    // const response = await fetch(`/api/users?search=${query}`);
+    // const data = await response.json();
+    // return data.users; // assume each user is { name: string, id: string }
+  };
   return (
     <div className="max-w-8xl mx-auto px-6">
       {/* Header */}
@@ -718,6 +732,7 @@ const options = [
             }}
             placeholder="Search and select users..."
             className="bg-white rounded-md"
+            emptyRecordMsg="Type to search users"
           />
 </div>
           {/* Form Actions */}

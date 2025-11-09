@@ -315,8 +315,8 @@ createdBy: getCookie("userId") ?? "system",
     }
   };
   const [userOptions, setUserOptions] = useState([]);
-  const fetchUsers = async (query: string,type?:string) => {
-      const response = await rocserverSideAction(`query ListUsers($where: whereUserInput) {
+  const fetchUsers = async (query: string) => {
+    const response = await rocserverSideAction(`query ListUsers($where: whereUserInput) {
   listUsers(where: $where) {
     docs {
        id
@@ -339,45 +339,45 @@ createdBy: getCookie("userId") ?? "system",
     }
     }
   }
-}`,{
-  "where": {
-    "firstName": {
-      "contains": query
-    }
-  }
-})
-    console.log(response,"list user response")
-    if(type =="managedBy"){
-
-      return response?.listUsers?.docs
-    ?.filter((user: any) =>
-      user?.roleAttribute?.some(
-        (attr: any) =>
-          attr?.roleAttributeConfigId?.slug === "VGEN_AI_ADMIN" &&
-          attr?.value?.value === "APPROVED"
+}`, {
+      "where": {
+        "OR": [
+          {
+            "firstName": {
+              "contains": query
+            }
+          },
+          {
+            "lastName": {
+              "contains": query
+            }
+          },
+          {
+            "email": {
+              "contains": query
+            }
+          }
+        ]
+      }
+    })
+    console.log(response, "list user response")
+    return response?.listUsers?.docs
+      ?.filter((user: any) =>
+        user?.roleAttribute?.some(
+          (attr: any) =>
+            attr?.roleAttributeConfigId?.slug === "VGEN_AI_ADMIN" &&
+            attr?.value?.value === "APPROVED"
+        )
       )
-    )
-    ?.map((user: any) => ({
-      name: `${user.firstName} ${user.lastName}`,
-      id: user.id,
-      email: user.email,
-    }));
-    }else if(type =="admins"){
-           return response?.listUsers?.docs
-    ?.filter((user: any) =>
-      user?.role =="ADMIN"
-    )
-    ?.map((user: any) => ({
-      name: `${user.firstName} ${user.lastName}`,
-      id: user.id,
-      email: user.email,
-    }));
-    }
-  // Replace this with your actual API call
-  // const response = await fetch(`/api/users?search=${query}`);
-  // const data = await response.json();
-  // return data.users; // assume each user is { name: string, id: string }
-};
+      ?.map((user: any) => ({
+        name: `${user.firstName} ${user.lastName}`,
+        id: user.id,
+      }));
+    // Replace this with your actual API call
+    // const response = await fetch(`/api/users?search=${query}`);
+    // const data = await response.json();
+    // return data.users; // assume each user is { name: string, id: string }
+  };
 // console.log(formik.values.managedBy,"managedBy")
   return (
     <div className="mx-auto max-w-5xl px-6">
@@ -820,6 +820,7 @@ const results = await fetchUsers(query, "managedBy");
             }}
             placeholder="Search and select users..."
             className="bg-white rounded-md"
+            emptyRecordMsg="Type to search users"
           />
 </div>
 <div className="space-y-2 lg:col-span-2">
@@ -846,6 +847,7 @@ const results = await fetchUsers(query, "managedBy");
               }
             }}
             placeholder="Search and select users..."
+            emptyRecordMsg="Type to search users"
           />
 </div>
           {/* Form Actions */}

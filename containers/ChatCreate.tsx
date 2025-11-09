@@ -76,7 +76,8 @@ router.back()
       );
       if (!_.isEmpty(response.data)) {
         toast.success("Chatbot created successfully");
-        router.push(`/chatbots/${response.data._id.$oid}/session/create`);
+        router.push("/chatbots")
+        // router.push(`/chatbots/${response.data._id.$oid}/session/create`);
       } else {
         toast.error("Something went wrong");
       }

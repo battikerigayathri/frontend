@@ -1,14 +1,13 @@
 "use client";
+
 import { BackgroundBeams } from "@/components/acertinityComponents/background-beam";
 import LandingPage from "@/components/LandingPage";
-import Loader from "@/components/Loader";
 import { useState, useEffect } from "react";
 
 export default function Home() {
   const [isInitialLoading, setIsInitialLoading] = useState(true);
 
   useEffect(() => {
-    // Simulate initial app loading
     const timer = setTimeout(() => {
       setIsInitialLoading(false);
     }, 2000);
@@ -18,19 +17,24 @@ export default function Home() {
 
   if (isInitialLoading) {
     return (
-      <Loader
-        fullScreen
-        variant="spinner"
-        size="xl"
-        text="VGen AI — intelligent care, redefined."
-      />
+      <div className="flex flex-col items-center justify-center min-h-screen bg-white">
+        <img
+          src="/assets/VGen Logo.gif"
+          alt="VGen AI Logo Animation"
+          className="w-32 h-32 object-contain mb-6"
+        />
+
+        <p className="text-lg text-gray-700 font-medium text-center px-4">
+          VGen AI — intelligent care, redefined.
+        </p>
+      </div>
     );
   }
 
   return (
     <div>
       <LandingPage />
-      <BackgroundBeams className="-z-10"/>
+      <BackgroundBeams className="-z-10" />
     </div>
   );
 }
