@@ -1,7 +1,7 @@
 export async function serverFetch(endPoint: string, body: any, options: any,method?:string) {
   try {
     const data = await fetch(
-      `${process.env.NEXT_PUBLIC_RES_AI_URL}/api/res-ai`,
+      `${process.env.NEXT_PUBLIC_RES_AI_URL}/api/vgen-ai`,
       {
         method: "POST",
         body: JSON.stringify({

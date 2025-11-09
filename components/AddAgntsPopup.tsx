@@ -51,8 +51,7 @@ const [hydratedConversationId, setHydratedConversationId] = useState<string | nu
 
 // Load selectedAgents on first load of each conversation
 useEffect(() => {
-  if (conversationId && conversationId !== previousConversationIdRef.current) {
-    agentBeforeRef.current = selectedAgents || [];
+  if (conversationId && conversationId !== hydratedConversationId) {
     const saved = localStorage.getItem(conversationId);
     console.log("Hydrating from storage for:", conversationId, saved);
     if (saved) {
@@ -60,24 +59,27 @@ useEffect(() => {
         setSelectedAgents(JSON.parse(saved));
       } catch (e) {
         // console.error("Error parsing agents from storage", e);
-        setSelectedAgents(agentBeforeRef.current);
+        setSelectedAgents([]);
       }
     } else {
-      if(agentBeforeRef.current.length > 0){
-        setSelectedAgents(agentBeforeRef.current);
-        localStorage.setItem(conversationId, JSON.stringify(agentBeforeRef.current));
-      }
+      setSelectedAgents([]);
     }
-    previousConversationIdRef.current = conversationId;
+    setHydratedConversationId(conversationId); // Mark this conversation as hydrated
   }
-}, [conversationId, setSelectedAgents]);
+}, [conversationId, hydratedConversationId]);
 
 // Save selectedAgents ONLY after hydration and when they change
 useEffect(() => {
- if(conversationId && selectedAgents && selectedAgents.length  >=0){
-  localStorage.setItem(conversationId,JSON.stringify(selectedAgents))
- }
-}, [selectedAgents, conversationId]);
+  if (conversationId && hydratedConversationId === conversationId) {
+    const existing = localStorage.getItem(conversationId);
+    const current = JSON.stringify(selectedAgents);
+
+    if (existing !== current) {
+      localStorage.setItem(conversationId, current);
+      // console.log("Saved to localStorage for:", conversationId, selectedAgents);
+    }
+  }
+}, [selectedAgents, conversationId, hydratedConversationId]);
 
   const isAgentSelected = (agent: Agent) =>
     selectedAgents?.some((a) => a.id === agent.id);
