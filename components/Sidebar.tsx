@@ -254,7 +254,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     className={`group relative rounded-xl border transition-all duration-200 hover:scale-[1.02] ${
                       currentConversationId === conversation.id
                         ? " bg-gradient-to-r from-[#bab9ff]/20 to-primary-medium/20 shadow-lg"
-                        : " bg-white/50 hover:border-primary-medium/30 hover:bg-[#28065F]/10 dark:border-primary-dark/20 dark:bg-gray-800/50 text-black"
+                        : " bg-white/50 hover:border-primary-medium/30 hover:bg-[#28065F]/10 border-gray-200 dark:border-primary-dark/20 dark:bg-gray-800/50 text-black"
                     }`}
                     onMouseEnter={() => setHoveredId(conversation.id)}
                     onMouseLeave={() => setHoveredId(null)}
@@ -434,7 +434,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
           </div> */}
 {/* Footer */}
-<div className="border-t border-[#28065F] p-4 dark:border-primary-dark/30 bg-transparent dark:bg-[#110821]">
+<div className="border-t border-gray-200 p-4 dark:border-primary-dark/30 bg-transparent dark:bg-[#110821]">
   <button
     type="button"
     className="w-full flex items-center justify-center space-x-2 rounded-lg dark:bg-gradient-to-b 

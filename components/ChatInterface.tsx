@@ -60,7 +60,40 @@ interface ChatInterfaceProps {
   teamRoles?: any[];
   name?: string;
 }
-const promptCards = [ { id: 1, title: "Market Analysis", description: "Analyze market trends and competition", icon: "/assets/chatcard1", gradient: "from-purple-600 to-purple-800", }, { id: 2, title: "Business Plan", description: "Create a strategic business plan", icon: "/assets/chatcard2", gradient: "from-blue-600 to-purple-700", }, { id: 3, title: "Strategy Ideas", description: "Generate innovative strategy ideas", icon: "/assets/chatcard3", gradient: "from-pink-600 to-purple-700", }, { id: 4, title: "Data Insights", description: "Extract actionable data insights", icon: "/assets/chatcard4", gradient: "from-indigo-600 to-purple-800", }, ];
+const promptCards = [
+  {
+    id: 1,
+    title: "Market Analysis",
+    description: "Analyze market trends and competition",
+    iconDark: "/assets/chatcard1.png",
+    iconLight: "/assets/chatcard1-light.png",
+    gradient: "from-purple-600 to-purple-800",
+  },
+  {
+    id: 2,
+    title: "Business Plan",
+    description: "Create a strategic business plan",
+    iconDark: "/assets/chatcard2.png",
+    iconLight: "/assets/chatcard2-light.png",
+    gradient: "from-blue-600 to-purple-700",
+  },
+  {
+    id: 3,
+    title: "Strategy Ideas",
+    description: "Generate innovative strategy ideas",
+    iconDark: "/assets/chatcard3.png",
+    iconLight: "/assets/chatcard3-light.png",
+    gradient: "from-pink-600 to-purple-700",
+  },
+  {
+    id: 4,
+    title: "Data Insights",
+    description: "Extract actionable data insights",
+    iconDark: "/assets/chatcard4.png",
+    iconLight: "/assets/chatcard4-light.png",
+    gradient: "from-indigo-600 to-purple-800",
+  },
+];
 
 const ChatInterface: React.FC<ChatInterfaceProps> = ({
   chatTitle = "VgenAI Assistant",
@@ -1095,7 +1128,7 @@ const ToggleButton = () => (
               {/* Add Agent button */}
                {chatSlug == "general-assistant" && !selectedAgents?.length && (
                 <button
-                  className=" flex cursor-pointer items-center justify-center text-sm bg-gradient-to-r from-[#482087] to-[#311360] hover:from-[#6b21a8] hover:to-[#a78bfa] text-white px-3 py-1.5 rounded-md shadow-md hover:scale-105 transition-transform"
+                  className=" flex cursor-pointer items-center justify-center text-sm dark:bg-gradient-to-r dark:from-[#482087] dark:to-[#311360] dark:hover:from-[#6b21a8] dark:hover:to-[#a78bfa] text-white px-3 py-1.5 rounded-md shadow-md hover:scale-105 transition-transform bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] hover:from-[#6b21a8] hover:to-[#a78bfa]"
                   onClick={() => setIsOpen(!isOpen)}
                 >
                   Add Agent
@@ -1107,7 +1140,7 @@ const ToggleButton = () => (
               <div className="relative" ref={userMenuRef}>
                 <button
                   onClick={() => setShowUserMenu((v) => !v)}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-[#44248D] to-[#6234C8] hover:scale-105 transition-transform"
+                  className="flex h-10 w-10 items-center justify-center rounded-full dark:bg-gradient-to-r dark:from-[#44248D] dark:to-[#6234C8] bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] hover:scale-105 transition-transform"
                 >
                   <svg className="h-4 w-4 text-white" fill="currentColor" viewBox="0 0 20 20">
                     <path
@@ -1159,11 +1192,14 @@ const ToggleButton = () => (
             {messages?.length === 0 ? (
               <div className="flex flex-col items-center justify-center text-center">
                 <div className="flex justify-center mb-4">
-                  <img
-                    src="/assets/Vlogo.png"
-                    alt="Vlogo"
-                    className="w-[60px] h-auto object-contain"
-                  />
+<Image
+  src={darkMode ? "/assets/Vlogo.png" : "/assets/WVlogo.png"}
+  alt="Vlogo"
+  width={60}
+  height={60}
+  className="object-contain transition-all duration-300"
+/>
+
                 </div>
 
                 <h1 className="text-[20px] sm:text-[25px] md:text-[30px] lg:text-[40px] leading-[0.9] font-extrabold dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] mb-4 sm:mb-6">
@@ -1184,15 +1220,16 @@ const ToggleButton = () => (
                       key={card.id}
                       className="group relative flex items-center gap-3 rounded-lg p-3 cursor-pointer bg-white dark:bg-gray-800 shadow-md hover:scale-[1.02] transition-transform duration-300 border border-gray-200 dark:border-gray-600"
                     >
-                      <div className="flex items-center justify-center h-10 w-10 flex-shrink-0 overflow-hidden">
-                        <Image
-                          src={`${card.icon}.png`}
-                          alt={card.title}
-                          width={36}
-                          height={36}
-                          className="object-cover rounded-md"
-                        />
-                      </div>
+<div className="flex items-center justify-center h-10 w-10 flex-shrink-0 overflow-hidden">
+  <Image
+    src={darkMode ? card.iconDark : card.iconLight}
+    alt={card.title}
+    width={36}
+    height={36}
+    className="object-cover rounded-md transition-all duration-300"
+  />
+</div>
+
                       <div className="flex flex-col text-left">
                         <h3 className="text-base font-semibold text-gray-800 dark:text-white mb-0.5">
                           {card.title}

@@ -30,12 +30,15 @@ const Sidebar = () => {
     }`;
 
   return (
-    <aside
+    <div
       className="
-        fixed top-0 left-0
-        h-screen
-         bg-white
+        fixed top-0 left-0 
+        h-screen w-[20%]
+        bg-white 
         flex flex-col justify-between
+        border-r border-gray-200
+        overflow-hidden
+        select-none
         z-50
       "
     >
@@ -83,7 +86,7 @@ const Sidebar = () => {
           ⚡ Get Business Pro
         </button>
       </div>
-    </aside>
+    </div>
   );
 };
 

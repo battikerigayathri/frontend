@@ -192,20 +192,38 @@ export default function Home() {
           )} */}
 
           {/* Optional Dashboard (Admin/SuperAdmin) */}
-          {isAdminOrSuperAdmin && (
-            <a href="/agent">
-              <button
-                id="#VgenCards"
-                className="border border-[#5D30BE] 
-                bg-transparent text-[#673CC3] 
-                dark:bg-gradient-to-b dark:from-[#1F004A] dark:to-[#0D0020] dark:text-white 
-                px-6 sm:px-7 py-3 rounded-md font-medium 
-                hover:opacity-90 flex items-center gap-2 text-[14px] sm:text-[16px] cursor-pointer"
-              >
-                Dashboard
-              </button>
-            </a>
-          )}
+{isAdminOrSuperAdmin && (
+  <a href="/agent">
+    <button
+      id="#VgenCards"
+      className="border border-[#5D30BE] 
+      bg-transparent text-[#673CC3] 
+      dark:bg-gradient-to-b dark:from-[#1F004A] dark:to-[#0D0020] dark:text-white 
+      px-6 sm:px-7 py-3 rounded-md font-medium 
+      hover:opacity-90 flex items-center gap-2 text-[14px] sm:text-[16px] cursor-pointer
+      transition-all duration-300"
+    >
+      {/* 🏠 Home Icon */}
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-4 w-4 text-[#673CC3] dark:text-white transition-all duration-300"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        strokeWidth={2}
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M3 9.75L12 3l9 6.75V21a1 1 0 01-1 1h-5.25a.75.75 0 01-.75-.75V15a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75v6.25a.75.75 0 01-.75.75H4a1 1 0 01-1-1V9.75z"
+        />
+      </svg>
+
+      Dashboard
+    </button>
+  </a>
+)}
+
         </div>
       </section>
 
