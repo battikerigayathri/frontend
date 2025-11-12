@@ -108,7 +108,7 @@ export default function MoveBeyondAiSplit() {
       dark:bg-gradient-to-br dark:from-[#1a0b2e] dark:via-black dark:to-black 
       bg-white border-2 border-violet-500/50 rounded-2xl overflow-hidden 
       flex flex-col items-center justify-center shadow-[0_0_30px_10px_rgba(124,58,237,0.6)]"
-                variants={staggerContainer}
+          variants={staggerContainer}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
           whileHover={{ scale: 1.01 }}
@@ -156,7 +156,7 @@ export default function MoveBeyondAiSplit() {
                 <motion.span
                   key={index}
                   variants={delayedFade(0.2 + index * 0.1)}
-                  className={`px-2 py-1 rounded-md font-medium shadow-md text-[10px] md:text-[10px] text-black dark:text-white ${
+                  className={`px-2 py-1 rounded-md font-medium shadow-md text-[10px] md:text-[10px] lg:text-[8px] text-black dark:text-white ${
                     index === 0
                       ? "bg-violet-500 animate-pulse"
                       : "bg-transparent"

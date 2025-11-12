@@ -87,25 +87,27 @@ export default function Navbar() {
   return (
     <>
       <Toaster />
-      <header
-        className={`fixed top-6 left-1/2 -translate-x-1/2 w-[90%] sm:w-[70%] md:w-[40%]
-          bg-[#DEDAF7] dark:bg-gray-900/70 rounded-xl px-6 py-3 shadow-lg z-50 flex items-center justify-between
-          backdrop-blur-md transition-transform duration-500 ${
-            showNavbar ? "translate-y-0 opacity-100" : "-translate-y-20 opacity-0"
-          }`}
-      >
+<header
+  className={`fixed top-6 left-1/2 -translate-x-1/2 
+  w-[92%] sm:w-[80%] md:w-[65%] lg:w-[50%] xl:w-[40%]
+  bg-[#DEDAF7] dark:bg-gray-900/70 rounded-2xl px-5 py-3 shadow-lg z-50 flex items-center justify-between
+  backdrop-blur-md transition-transform duration-500 ${
+    showNavbar ? "translate-y-0 opacity-100" : "-translate-y-20 opacity-0"
+  }`}
+>
+
         {/* Logo */}
         <a href="/">
           <div className="flex items-center">
-            <img src="/assets/Vlogo.png" alt="V" className="h-8 w-8 object-contain" />
-            <span className="ml-2 font-bold text-lg bg-clip-text dark:bg-gradient-to-b from-white/50 via-white/70 to-[#9c5AF9] text-[#7036DD]">
+            <img src="/assets/Vlogo.png" alt="V" className="h-6 w-6 object-contain" />
+            <span className="ml-2 font-semibold text-[14px] bg-clip-text dark:bg-gradient-to-b from-white/50 via-white/70 to-[#9c5AF9] text-[#7036DD]">
               VGen AI
             </span>
           </div>
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-5 text-[12px] dark:text-white text-[#7036DD]">
+        <nav className="hidden md:flex items-center gap-4 text-[11px] dark:text-white text-[#7036DD]">
           <a href="#moveBeyondAi" className="hover:text-purple-400 transition-colors">
             Overview
           </a>
@@ -123,14 +125,14 @@ export default function Navbar() {
           {!isLoggedIn ? (
             <button
               onClick={handleLogin}
-              className="hover:text-purple-400 transition-colors cursor-pointer"
+              className="hover:text-purple-400 transition-colors cursor-pointer text-[11px]"
             >
               Login
             </button>
           ) : (
             <button
               onClick={handleLogout}
-              className="hover:text-red-400 transition-colors cursor-pointer"
+              className="hover:text-red-400 transition-colors cursor-pointer text-[11px]"
             >
               Logout
             </button>
@@ -139,34 +141,34 @@ export default function Navbar() {
           {/* 🌗 Theme Toggle Button */}
           <button
             onClick={toggleTheme}
-            className="ml-2 p-1 rounded-md border dark:border-white/20 border:black hover:border-purple-400 transition-colors"
+            className="ml-2 p-[3px] rounded-md border dark:border-white/20 border-black/20 hover:border-purple-400 transition-colors"
             title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
           >
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+            {theme === "dark" ? <Sun size={13} /> : <Moon size={13} />}
           </button>
         </nav>
 
         {/* Hamburger Icon (Mobile) */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden text-white focus:outline-none"
+          className="md:hidden text-[#7036DD] dark:text-white focus:outline-none"
         >
-          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
 
         {/* ✅ Mobile Dropdown Menu */}
         {menuOpen && (
-          <div className="absolute top-[70px] right-0 w-full bg-[#302361]/95 dark:bg-gray-900/95 rounded-b-xl flex flex-col items-center text-white py-4 space-y-3 md:hidden shadow-lg backdrop-blur-md animate-fadeIn">
-            <a href="#moveBeyondAi" onClick={() => setMenuOpen(false)} className="hover:text-purple-400 transition-colors">
+          <div className="absolute top-[60px] right-0 w-full bg-[#302361]/95 dark:bg-gray-900/95 rounded-b-xl flex flex-col items-center text-white py-3 space-y-2 md:hidden shadow-lg backdrop-blur-md animate-fadeIn">
+            <a href="#moveBeyondAi" onClick={() => setMenuOpen(false)} className="text-[12px] hover:text-purple-400 transition-colors">
               Overview
             </a>
-            <a href="#VgenCards" onClick={() => setMenuOpen(false)} className="hover:text-purple-400 transition-colors">
+            <a href="#VgenCards" onClick={() => setMenuOpen(false)} className="text-[12px] hover:text-purple-400 transition-colors">
               Features
             </a>
-            <a href="#HowItWorks" onClick={() => setMenuOpen(false)} className="hover:text-purple-400 transition-colors">
+            <a href="#HowItWorks" onClick={() => setMenuOpen(false)} className="text-[12px] hover:text-purple-400 transition-colors">
               How it Works
             </a>
-            <a href="#LetsBuild" onClick={() => setMenuOpen(false)} className="hover:text-purple-400 transition-colors">
+            <a href="#LetsBuild" onClick={() => setMenuOpen(false)} className="text-[12px] hover:text-purple-400 transition-colors">
               Pricing
             </a>
 
@@ -177,7 +179,7 @@ export default function Navbar() {
                   handleLogin();
                   setMenuOpen(false);
                 }}
-                className="hover:text-purple-400 transition-colors"
+                className="text-[12px] hover:text-purple-400 transition-colors"
               >
                 Login
               </button>
@@ -187,7 +189,7 @@ export default function Navbar() {
                   handleLogout();
                   setMenuOpen(false);
                 }}
-                className="hover:text-red-400 transition-colors"
+                className="text-[12px] hover:text-red-400 transition-colors"
               >
                 Logout
               </button>
@@ -199,9 +201,9 @@ export default function Navbar() {
                 toggleTheme();
                 setMenuOpen(false);
               }}
-              className="mt-2 flex items-center gap-2 border border-white/20 px-3 py-1 rounded-md hover:border-purple-400 transition-colors"
+              className="mt-2 flex items-center gap-2 border border-white/20 px-2 py-[3px] rounded-md hover:border-purple-400 transition-colors text-[11px]"
             >
-              {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+              {theme === "dark" ? <Sun size={12} /> : <Moon size={12} />}
               <span>{theme === "dark" ? "Light Mode" : "Dark Mode"}</span>
             </button>
           </div>
