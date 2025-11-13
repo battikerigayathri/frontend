@@ -204,7 +204,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               collectionName: "agentConfig",
               query: {
                 is_public: false,
-                roles: { $in: teamRoles ? teamRoles : roles },
+                roles: { $in: teamRoles?.length ? teamRoles : roles },
               },
               options: {},
             },
