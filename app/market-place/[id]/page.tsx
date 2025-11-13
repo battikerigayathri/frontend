@@ -12,13 +12,13 @@ import MarketplaceMarkdownRenderer from '@/components/market-place-mdxRender';
 
 
 const StatusButton = ({ status, onAction }: {
-  status: 'available' | 'requested' | 'PENDING' | 'APPROVED'| 'loading' | "REJECTED";
+  status: 'available' | 'requested' | 'PENDING' | 'APPROVED' | 'loading' | "REJECTED";
   onAction: () => void;
 }) => {
   console.log(status, "status in button");
   const getButtonProps = () => {
     switch (status) {
-         case 'loading':
+      case 'loading':
         return {
           text: 'Loading...',
           className: 'bg-gray-100 text-gray-800 border-gray-200 cursor-default',
@@ -44,7 +44,7 @@ const StatusButton = ({ status, onAction }: {
           isButton: false,
         };
       case 'available':
-        case 'REJECTED':
+      case 'REJECTED':
       default:
         return {
           text: 'Request',
@@ -120,7 +120,7 @@ const AdminInfo = ({ admins }: { admins: any[] }) => {
     <div className="flex items-center text-sm text-gray-600">
       <User className="w-4 h-4 mr-1 text-gray-500" />
       <span className="font-medium">      {admins?.length > 0 && admins[0]?.name}
-</span>
+      </span>
     </div>
   );
 };
@@ -129,20 +129,20 @@ const AdminInfo = ({ admins }: { admins: any[] }) => {
 export default function AgentDetailsPage({ params }: { params: { id: string } }) {
   // const {id} = params;
   // console.log(id, "id from params");
-const router = useRouter();
-const [agent,setAgent] = useState<any>(null);
+  const router = useRouter();
+  const [agent, setAgent] = useState<any>(null);
   const [loading, setLoading] = useState(false);
-  const [Reqloading, setReqLoading] = useState<string|null>(null);
+  const [Reqloading, setReqLoading] = useState<string | null>(null);
 
-useEffect(() => {
-  console.log("fetching single agent details");
-  (async () => {
+  useEffect(() => {
+    console.log("fetching single agent details");
+    (async () => {
       try {
         setLoading(true);
-      const userId = await getCookie("userId");
-
+        const userId = await getCookie("userId");
+        const teamsUserId = localStorage.getItem("userId");
         const response = await serverFetch(
-          `/get-agent-details/${params?.id}/${userId}`,
+          `/get-agent-details/${params?.id}/${userId && userId != "undefined" ? userId : teamsUserId}`,
           {
           },
           {
@@ -155,94 +155,94 @@ useEffect(() => {
           throw new Error(response.error.message);
         }
         setAgent(response?.data?.agents[0][0] || null);
-  console.log(response, "single marketplace agents");
-          setLoading(false);
+        console.log(response, "single marketplace agents");
+        setLoading(false);
 
-  // setAgents(response?.data?.agents[0] || []);
+        // setAgents(response?.data?.agents[0] || []);
         return response;
       } catch (error: any) {
         console.log(error, "error");
-          setLoading(false);
+        setLoading(false);
 
         throw new Error(error.message);
       }
-  })();
+    })();
 
-}, []);
-useEffect(()=>{
-console.log(agent, "agent details");
-},[agent])
+  }, []);
+  useEffect(() => {
+    console.log(agent, "agent details");
+  }, [agent])
 
- const handleStatusAction = async(accessSlug: number) => {
-console.log(`Action triggered for access slug: ${accessSlug}`);
+  const handleStatusAction = async (accessSlug: number) => {
+    console.log(`Action triggered for access slug: ${accessSlug}`);
 
-     try {
-        // setLoading(true);
-        setReqLoading(accessSlug);
+    try {
+      // setLoading(true);
+      setReqLoading(accessSlug);
       const userId = await getCookie("userId");
+      const teamsUserId = localStorage.getItem("userId");
+      const response = await serverFetch(
+        `/create-agent-access-request`,
+        {
+          "slug": accessSlug,
+          "user": userId && userId != "undefined" ? userId : teamsUserId
+        },
+        {
+          cache: "no-store",
+        },
 
-        const response = await serverFetch(
-          `/create-agent-access-request`,
-         {
-    "slug":accessSlug,
-    "user": userId
-},
-          {
-            cache: "no-store",
-          },
-         
-        );
-        if (response.error) {
-          // setLoading(false);
+      );
+      if (response.error) {
+        // setLoading(false);
         setReqLoading(null);
 
-          throw new Error(response.error.message);
-        }
-  console.log(response, "request marketplace agents");
-          // setLoading(false);
-
-
-setAgent(prevAgent => {
-  // Check if prevAgent exists and has the access property
-  if (!prevAgent || !prevAgent.access) {
-    return prevAgent;
-  }
-
-  return {
-    ...prevAgent,
-    access: {
-      ...prevAgent.access,
-      value: "PENDING"
-    }
-  };
-});        setReqLoading(null);
-
-        return response;
-      } catch (error: any) {
-        console.log(error, "error");
-          // setLoading(false);
-        setReqLoading(null);
-
-
-        // throw new Error(error.message);
+        throw new Error(response.error.message);
       }
-  
+      console.log(response, "request marketplace agents");
+      // setLoading(false);
+
+
+      setAgent(prevAgent => {
+        // Check if prevAgent exists and has the access property
+        if (!prevAgent || !prevAgent.access) {
+          return prevAgent;
+        }
+
+        return {
+          ...prevAgent,
+          access: {
+            ...prevAgent.access,
+            value: "PENDING"
+          }
+        };
+      }); setReqLoading(null);
+
+      return response;
+    } catch (error: any) {
+      console.log(error, "error");
+      // setLoading(false);
+      setReqLoading(null);
+
+
+      // throw new Error(error.message);
+    }
+
   };
 
-if(loading){
-  return     <Loader
-          fullScreen={true}
-          size="md"
-          variant="wave"
-          text="Loading..."
-        />
-}
+  if (loading) {
+    return <Loader
+      fullScreen={true}
+      size="md"
+      variant="wave"
+      text="Loading..."
+    />
+  }
 
 
   return (
     <div className="bg-gray-50 min-h-screen font-sans antialiased">
       <div className="sticky top-0 z-20 bg-white bg-opacity-90 backdrop-blur-sm border-b border-gray-200 py-4 px-6 md:px-8 flex items-center">
-        <button onClick={() => router.back()}  className="flex items-center text-gray-600 hover:text-gray-800 transition-colors duration-200 cursor-pointer">
+        <button onClick={() => router.back()} className="flex items-center text-gray-600 hover:text-gray-800 transition-colors duration-200 cursor-pointer">
           <ChevronLeft className="w-6 h-6 mr-1" />
           <span className="text-lg font-medium">Back</span>
         </button>
@@ -266,8 +266,8 @@ if(loading){
             <p className="text-lg text-gray-600 mt-1">Version {agent?.version} · <TypeBadge type={agent?.is_public ? "Public" : "Restricted"} /> </p>
             <div className="flex items-center justify-center md:justify-start gap-4 mt-4">
               <StatusButton
-status={agent?.is_public ? 'APPROVED' : (Reqloading && Reqloading === agent?.access?.slug ? 'loading' : agent?.access?.value ?? 'available')}
-                      onAction={() => handleStatusAction(agent?.access?.slug)}
+                status={agent?.is_public ? 'APPROVED' : (Reqloading && Reqloading === agent?.access?.slug ? 'loading' : agent?.access?.value ?? 'available')}
+                onAction={() => handleStatusAction(agent?.access?.slug)}
               />
               {/* <a
                 href={agent?.confluenceLink}
@@ -288,7 +288,7 @@ status={agent?.is_public ? 'APPROVED' : (Reqloading && Reqloading === agent?.acc
         <div className="mb-8">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">About This Agent</h2>
           {/* <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">{agent?.description}</p> */}
-          <MarketplaceMarkdownRenderer content={agent?.description}/>
+          <MarketplaceMarkdownRenderer content={agent?.description} />
         </div>
         {/* {agent?.skills && agent?.skills.length > 0 && (
           <div className="mb-8">
@@ -325,37 +325,36 @@ status={agent?.is_public ? 'APPROVED' : (Reqloading && Reqloading === agent?.acc
           </div>
         </div> */}
         {agent?.admins?.length > 0 &&
-<div className="mb-8">
-  <h2 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2 group relative w-max">
-    <span>Approvers</span>
-    <Info className="w-4 h-4 text-gray-400 cursor-pointer" />
-    
-    {/* Tooltip on hover */}
-    <div className="absolute hidden group-hover:block top-full left-1/2 transform -translate-x-1/2 mt-2 z-10 w-max max-w-[200px] rounded-md bg-gray-800 p-2 text-xs text-white shadow-lg opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-      If you have any queries, please contact the approvers for assistance.
-    </div>
-  </h2>
-  
-  {/* Conditional grid container based on admin count */}
-  <div className={`grid ${agent?.admins?.length > 1 ? 'md:grid-cols-2 gap-4' : 'grid-cols-1'}`}>
-    {agent?.admins?.map((admin, index) => (
-      <div key={index} className="flex items-center gap-4 p-2 rounded-xl border border-gray-200 ">
-        <User className="w-5 h-5" />
-        <div className="flex-1 min-w-0">
-          <p className="font-semibold text-lg text-gray-900 flex items-center gap-1">
-            <span>{admin.name}</span>
-          </p>
-          <p className="text-sm flex items-center gap-1 text-gray-600">
-            <span>{admin.email}</span>
-          </p>
-        </div>
-      </div>
-    ))}
-  </div>
-</div>}
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2 group relative w-max">
+              <span>Approvers</span>
+              <Info className="w-4 h-4 text-gray-400 cursor-pointer" />
+
+              {/* Tooltip on hover */}
+              <div className="absolute hidden group-hover:block top-full left-1/2 transform -translate-x-1/2 mt-2 z-10 w-max max-w-[200px] rounded-md bg-gray-800 p-2 text-xs text-white shadow-lg opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                If you have any queries, please contact the approvers for assistance.
+              </div>
+            </h2>
+
+            {/* Conditional grid container based on admin count */}
+            <div className={`grid ${agent?.admins?.length > 1 ? 'md:grid-cols-2 gap-4' : 'grid-cols-1'}`}>
+              {agent?.admins?.map((admin, index) => (
+                <div key={index} className="flex items-center gap-4 p-2 rounded-xl border border-gray-200 ">
+                  <User className="w-5 h-5" />
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-lg text-gray-900 flex items-center gap-1">
+                      <span>{admin.name}</span>
+                    </p>
+                    <p className="text-sm flex items-center gap-1 text-gray-600">
+                      <span>{admin.email}</span>
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>}
       </div>
     </div>
     // <div>dd</div>
   );
 }
-
