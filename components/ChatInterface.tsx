@@ -177,7 +177,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       const roles = data?.data?.me?.roleAttribute
         ?.filter((role: any) => role?.value?.type === "APPROVED")
         ?.map((role: any) => role?.roleAttributeConfigId?.slug);
-      // console.log(roles,"roles")
+      console.log(roles,"roles")
       const publicResponse = await serverFetch(
         "/query-records",
         {
@@ -325,9 +325,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         });
 
         setIsInitialLoading(false);
-        // const authResponse = await authCheck();
-        // setAuthCheckData(authResponse?.data?.me);
-        await getAllAgents({});
+        const authResponse = await authCheck();
+        setAuthCheckData(authResponse?.data?.me);
+        await getAllAgents(authResponse);
       } catch (error: any) {
         console.error(error?.message);
       } finally {
