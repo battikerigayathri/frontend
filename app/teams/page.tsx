@@ -31,12 +31,12 @@ export default function HubState() {
 
         app.notifySuccess();
       } catch (err: any) {
+        setIsLoading(false);
         app.notifyFailure({
           reason: app.FailedReason.Other,
           message: err.message || "Unknown error",
         });
       } finally {
-        setIsLoading(false);
       }
     };
 
