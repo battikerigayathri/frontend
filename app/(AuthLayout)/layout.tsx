@@ -25,11 +25,11 @@ const layout = async ({ children }: { children: ReactNode }) => {
 
   console.log(data, "layout data");
 
-  // if (!data?.data?.me?.id) {
-  //   return redirect(
-  //     `${process.env.NEXT_PUBLIC_ROC_FRONTEND_URL}en-in?redirect_to=${process.env.NEXT_PUBLIC_RES_AI_URL}/session`,
-  //   );
-  // }
+  if (!data?.data?.me?.id) {
+    return redirect(
+      `${process.env.NEXT_PUBLIC_ROC_FRONTEND_URL}en-in?redirect_to=${process.env.NEXT_PUBLIC_RES_AI_URL}/session`,
+    );
+  }
 
   return <>{children}</>;
 };
