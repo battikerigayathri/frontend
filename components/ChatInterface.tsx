@@ -1098,14 +1098,14 @@ const ToggleButton = () => (
                 <div className="h-3 w-3 rounded-full bg-green-500" />
 
                 <div>
-                  <h1 className="text-lg font-semibold text-gray-800 dark:text-white">
+                  <h1 className="lg:text-lg text-[12px] font-semibold text-gray-800 dark:text-white">
                     {selectedAgents?.length > 0
                       ? selectedAgents.length > 2
                         ? `${selectedAgents[0].name}, ${selectedAgents[1].name} +${selectedAgents.length - 2}`
                         : selectedAgents.map((item) => item.name).join(", ")
                       : chatConfig?.name}
                   </h1>
-                  <p className="text-sm text-gray-600 dark:text-gray-300">
+                  <p className="lg:text-sm text-[10px] text-gray-600 dark:text-gray-300">
                     Online • {messages?.length} messages
                   </p>
                 </div>
@@ -1202,14 +1202,14 @@ const ToggleButton = () => (
 
                 </div>
 
-                <h1 className="text-[20px] sm:text-[25px] md:text-[30px] lg:text-[40px] leading-[0.9] font-extrabold dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] mb-4 sm:mb-6">
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] to-[#CAACFF] dark:from-[#7C3AED]  dark:to-[#CAACFF] font-funnel">
+                <h1 className="text-[20px] md:text-[30px] lg:text-[36px] leading-[0.9] font-extrabold dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] mb-4 sm:mb-6">
+                  <span className="text-transparent  bg-clip-text bg-gradient-to-r from-[#7C3AED] to-[#CAACFF] dark:from-[#7C3AED]  dark:to-[#CAACFF] font-funnel">
                     How can I assist your <br className="hidden sm:block" />
                     <span className="text-gray-800 dark:text-white">business today?</span>
                   </span>
                 </h1>
 
-                <p className="max-w-lg text-gray-600 dark:text-[#7F39ED] mb-4">
+                <p className="max-w-lg text-[12px] text-gray-600 dark:text-[#7F39ED] mb-4">
                   Choose a prompt below to get started, or type your own question
                 </p>
 
@@ -1231,10 +1231,10 @@ const ToggleButton = () => (
 </div>
 
                       <div className="flex flex-col text-left">
-                        <h3 className="text-base font-semibold text-gray-800 dark:text-white mb-0.5">
+                        <h3 className="text-base text-[12px] font-semibold text-gray-800 dark:text-white mb-0.5">
                           {card.title}
                         </h3>
-                        <p className="text-xs text-gray-600 dark:text-gray-300 opacity-90">
+                        <p className="text-xs text-gray-600 text-[10px] dark:text-gray-300 opacity-90">
                           {card.description}
                         </p>
                       </div>
@@ -1501,7 +1501,7 @@ const ToggleButton = () => (
                 onKeyDown={handleKeyPress}
                 placeholder={placeholder}
                 disabled={isLoading || isTyping || isRecording || recordingRes || conversationLoading}
-                className="w-full pl-4 pr-20 resize-none rounded-2xl border border-gray-300  bg-white py-3  text-gray-800 placeholder-gray-500 transition-colors focus:border-[#7D3AED] focus:ring-2 focus:ring-[#bab9ff]/50 focus:outline-none dark:border-[#352551] dark:bg-transparent dark:text-white dark:placeholder-gray-400 no-scrollbar"
+                className="w-full pl-4 pr-20 resize-none rounded-2xl border border-gray-300  bg-white py-3  text-gray-800 placeholder-gray-500 transition-colors focus:border-[#7D3AED] focus:ring-2 focus:ring-[#bab9ff]/50 focus:outline-none dark:border-[#352551] dark:bg-transparent dark:text-white dark:placeholder-gray-400 no-scrollbar placeholder:text-[14px]"
                 style={{
                   height: "54px",
                   minHeight: "48px",
