@@ -358,7 +358,7 @@ export default function Home() {
             />
             <span className="text-sm font-semibold">Go Back</span>
           </button>
-          <h1 className="text-3xl font-bold text-gray-900">Agent Marketplace</h1>
+          <h1 className="text-3xl font-bold text-gray-900">Agent Store</h1>
           <p className="mt-2 text-md text-gray-500">Discover and deploy AI agents to automate your business processes.</p>
         </div>
       </div>
