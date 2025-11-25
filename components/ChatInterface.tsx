@@ -1181,7 +1181,7 @@ const ToggleButton = () => (
                             domain: process.env.NEXT_PUBLIC_RES_AI_URL?.split("/")[2].split(":")[0] || "",
                           });
                           toast.success("Logged out!");
-                          window.location.reload();
+                          router.replace('/');
                         }}
                         className="w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center space-x-2"
                       >
