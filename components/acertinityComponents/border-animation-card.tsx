@@ -198,13 +198,13 @@ export const GridItem = ({ area ,children}: GridItemProps) => {
     <li className={` list-none ${area}`}>
       <div className="relative h-full rounded-2xl  ">
         <GlowingEffect
-          blur={0}
-          borderWidth={3}
-          spread={80}
-          glow={true}
-          disabled={false}
-          proximity={64}
-          inactiveZone={0.01}
+          // blur={0}
+          // borderWidth={3}
+          // spread={80}
+          // glow={true}
+          // disabled={false}
+          // proximity={64}
+          // inactiveZone={0.01}
         />
         {children}
 

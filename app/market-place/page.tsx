@@ -336,12 +336,17 @@ export default function Home() {
   }, []);
 
   if (loading) {
-    return <Loader
-      fullScreen={true}
-      size="md"
-      variant="wave"
-      text="Smart agents on the way..."
-    />
+    return <div className="flex flex-col items-center justify-center min-h-screen bg-white">
+      <img
+        src="/assets/VGen Logo.gif"
+        alt="VGen AI Logo Animation"
+        className="w-32 h-32 object-contain mb-6"
+      />
+
+      <p className="text-lg text-gray-700 font-medium text-center px-4">
+        Smart agents on the way...
+      </p>
+    </div>
   }
 
   return (

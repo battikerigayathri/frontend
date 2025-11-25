@@ -8,7 +8,7 @@ export async function GET(request: NextRequest) {
   if (!sessionId) {
     return NextResponse.redirect(new URL("/chatbots", request.url));
   }
-
+  
   const res = await fetch(process.env.NEXT_PUBLIC_ROC_BACKEND_URL!, {
     method: "POST",
     body: JSON.stringify({

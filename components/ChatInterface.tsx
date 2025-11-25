@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useRef, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
 import toast, { Toaster } from "react-hot-toast";
 import Sidebar from "./Sidebar";
 import MessageActions from "./MessageActions";
@@ -138,6 +138,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [authCheckData, setAuthCheckData] = useState<any>(null);
   const [isLightMode, setIsLightMode] = React.useState(true);
  const [darkMode, setDarkMode] = useState(false);
+ const [userRoles, setUserRoles] = useState<string[]>([]);
  
 
   useEffect(() => {
@@ -172,12 +173,17 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     return words.join(" ") + (firstMessage.split(" ").length > 6 ? "..." : "");
   };
   const getAllAgents = async (data?: any) => {
-    console.log("enter", data);
     try {
       const roles = data?.data?.me?.roleAttribute
         ?.filter((role: any) => role?.value?.type === "APPROVED")
         ?.map((role: any) => role?.roleAttributeConfigId?.slug);
-      console.log(roles,"roles")
+
+      if(teamRoles?.length){
+        setUserRoles(teamRoles);
+      }
+      else{
+        setUserRoles(roles);
+      }
       const publicResponse = await serverFetch(
         "/query-records",
         {
@@ -1156,22 +1162,26 @@ const ToggleButton = () => (
                     <div className="py-1 text-sm text-gray-800 dark:text-white">
                       <button
                         onClick={() => {
-                          setShowUserMenu(false);
-                          toast("Settings coming soon!");
+                          if(userRoles?.includes("VGEN_AI_SUPER_ADMIN") || userRoles?.includes("VGEN_AI_ADMIN")){
+                            router.push(`${process.env.NEXT_PUBLIC_RES_AI_URL}/agent`);
+                          }
+                          else{
+                            toast.error("You do not have access to Dashboard");
+                          }
                         }}
                         className="w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center space-x-2"
                       >
                         <CogIcon className="h-4 w-4" />
-                        <span>Settings</span>
-                      </button>
-
+                        <span>Dashboard</span>
+                      </button>        
+                      
                       <button
                         onClick={() => {
-                          setShowUserMenu(false);
-                          deleteCookie("userId");
-                          deleteCookie("rocSid");
-                          deleteCookie("res-ai-session");
-                          router.push("/login"); 
+                          deleteCookie("res-ai-session", {
+                            domain: process.env.NEXT_PUBLIC_RES_AI_URL?.split("/")[2].split(":")[0] || "",
+                          });
+                          toast.success("Logged out!");
+                          window.location.reload();
                         }}
                         className="w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center space-x-2"
                       >
@@ -1192,7 +1202,7 @@ const ToggleButton = () => (
             {messages?.length === 0 ? (
               <div className="flex flex-col items-center justify-center text-center">
                 <div className="flex justify-center mb-4">
-<Image
+                  <Image
   src={darkMode ? "/assets/Vlogo.png" : "/assets/WVlogo.png"}
   alt="Vlogo"
   width={60}
