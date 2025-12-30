@@ -8,7 +8,6 @@ import { getCookie } from "cookies-next";
 import { rocserverSideAction } from "@/utils/roc-backend";
 import { IoArrowBack } from "react-icons/io5";
 
-
 interface Agent {
   id: string;
   name: string;
@@ -24,15 +23,14 @@ interface ChatFormValues {
   type: "assistant" | "chatbot" | "agent";
   agents: string[];
   slug: string;
-    managedBy: string[];
-
+  managedBy: string[];
 }
 
 interface ChatFormProps {
   onSubmit?: (values: ChatFormValues) => void;
   availableAgents?: Agent[];
   initialValues?: Partial<ChatFormValues>;
-  chatData?:any
+  chatData?: any;
 }
 
 const ChatForm: React.FC<ChatFormProps> = ({
@@ -44,7 +42,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
     { id: "68380691d4b6902a0dc2c414", name: "Research Agent" },
   ],
   initialValues = {},
-  chatData
+  chatData,
 }) => {
   const [isAgentDropdownOpen, setIsAgentDropdownOpen] =
     useState<boolean>(false);
@@ -70,10 +68,9 @@ const ChatForm: React.FC<ChatFormProps> = ({
       .oneOf(["assistant", "chatbot", "agent"])
       .required("Type is required"),
     agents: Yup.array().of(Yup.string()),
-
   });
-useEffect(()=>{
-   if (chatData?.managedBy?.length > 0) {
+  useEffect(() => {
+    if (chatData?.managedBy?.length > 0) {
       const fetchUsers = async () => {
         try {
           const response = await rocserverSideAction(
@@ -107,52 +104,53 @@ useEffect(()=>{
                   in: chatData?.managedBy?.map((item) => item?.$oid) || [],
                 },
               },
-            }
+            },
           );
-  
+
           console.log("✅ managed user response", response);
-  
-          const managedUser = response?.listUsers?.docs?.map((user: any) => ({
-            name: `${user.firstName} ${user.lastName}`,
-            id: user.id,
-          })) || [];
-  
+
+          const managedUser =
+            response?.listUsers?.docs?.map((user: any) => ({
+              name: `${user.firstName} ${user.lastName}`,
+              id: user.id,
+            })) || [];
+
           formik.setFieldValue("managedBy", managedUser);
         } catch (err) {
           console.error("❌ Failed to fetch managed users:", err);
         }
       };
-  
+
       fetchUsers();
     }
-},[chatData])
+  }, [chatData]);
   const formik = useFormik<ChatFormValues>({
     initialValues: {
-      name: chatData?.name||"",
-      slug: chatData?.slug||"",
-      description: chatData?.description||"",
-      systemContext:chatData?.systemContext|| "",
-      status:chatData?.status|| "active",
-      visibility: chatData?.visibility||"private",
-      owner: chatData?.owner||"",
-      type: chatData?.type||"assistant",
-      agents:chatData?.agents.map((item)=>item?.$oid)|| [],
-        managedBy: chatData?.managedBy || [],
+      name: chatData?.name || "",
+      slug: chatData?.slug || "",
+      description: chatData?.description || "",
+      systemContext: chatData?.systemContext || "",
+      status: chatData?.status || "active",
+      visibility: chatData?.visibility || "private",
+      owner: chatData?.owner || "",
+      type: chatData?.type || "assistant",
+      agents: chatData?.agents.map((item) => item?.$oid) || [],
+      managedBy: chatData?.managedBy || [],
 
       ...initialValues,
     },
     validationSchema,
-    enableReinitialize:true,
-    onSubmit: async(values: ChatFormValues) => {
-       const managedByIds = await Promise.all(
-      values?.managedBy?.map(async (user) => user.id) || []
-    );
+    enableReinitialize: true,
+    onSubmit: async (values: ChatFormValues) => {
+      const managedByIds = await Promise.all(
+        values?.managedBy?.map(async (user) => user.id) || [],
+      );
 
-        const submitValues = {
-                ...values,
-                createdBy: getCookie("userId")??"123",
-                managedBy: managedByIds,
-              };
+      const submitValues = {
+        ...values,
+        createdBy: getCookie("userId") ?? "123",
+        managedBy: managedByIds,
+      };
       if (onSubmit) {
         onSubmit(submitValues);
       } else {
@@ -200,14 +198,15 @@ useEffect(()=>{
     formik.resetForm();
     setIsAgentDropdownOpen(false);
   };
-const options = [
-  { name: 'Option 1️⃣', id: 1 },
-  { name: 'Option 2️⃣', id: 2 },
-];
+  const options = [
+    { name: "Option 1️⃣", id: 1 },
+    { name: "Option 2️⃣", id: 2 },
+  ];
 
- const [userOptions, setUserOptions] = useState([]);
+  const [userOptions, setUserOptions] = useState([]);
   const fetchUsers = async (query: string) => {
-    const response = await rocserverSideAction(`query ListUsers($where: whereUserInput) {
+    const response = await rocserverSideAction(
+      `query ListUsers($where: whereUserInput) {
   listUsers(where: $where) {
     docs {
        id
@@ -230,35 +229,37 @@ const options = [
     }
     }
   }
-}`, {
-      "where": {
-        "OR": [
-          {
-            "firstName": {
-              "contains": query
-            }
-          },
-          {
-            "lastName": {
-              "contains": query
-            }
-          },
-          {
-            "email": {
-              "contains": query
-            }
-          }
-        ]
-      }
-    })
-    console.log(response, "list user response")
+}`,
+      {
+        where: {
+          OR: [
+            {
+              firstName: {
+                contains: query,
+              },
+            },
+            {
+              lastName: {
+                contains: query,
+              },
+            },
+            {
+              email: {
+                contains: query,
+              },
+            },
+          ],
+        },
+      },
+    );
+    console.log(response, "list user response");
     return response?.listUsers?.docs
       ?.filter((user: any) =>
         user?.roleAttribute?.some(
           (attr: any) =>
             attr?.roleAttributeConfigId?.slug === "VGEN_AI_ADMIN" &&
-            attr?.value?.value === "APPROVED"
-        )
+            attr?.value?.value === "APPROVED",
+        ),
       )
       ?.map((user: any) => ({
         name: `${user.firstName} ${user.lastName}`,
@@ -272,39 +273,36 @@ const options = [
   return (
     <div className="max-w-8xl mx-auto px-6">
       {/* Header */}
-<div className="mb-8 flex flex-col items-start justify-start text-center">
-  <div className="flex items-center justify-center gap-3">
-    {/* 🔙 Back Arrow */}
-  <button
-    onClick={() => window.history.back()}
-    className="flex items-center text-black dark:text-white hover:text-primary transition-colors"
-  >
-    <IoArrowBack size={26} />
-  </button>
+      <div className="mb-8 flex flex-col items-start justify-start text-center">
+        <div className="flex items-center justify-center gap-3">
+          {/* 🔙 Back Arrow */}
+          <button
+            onClick={() => window.history.back()}
+            className="hover:text-primary flex items-center text-black transition-colors dark:text-white"
+          >
+            <IoArrowBack size={26} />
+          </button>
 
+          {/* ✨ Gradient Title */}
+          <h1 className="bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] bg-clip-text text-3xl font-normal text-black">
+            {chatData ? "Update" : "Create"} Chat Assistant
+          </h1>
+        </div>
 
-    {/* ✨ Gradient Title */}
-    <h1 className="text-3xl font-normal bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] bg-clip-text text-black">
-      {chatData ? "Update" : "Create"} Chat Assistant
-    </h1>
-  </div>
-
-  {/* 💬 Subtitle */}
-  {/* <p className="mt-2 text-primary-dark/70 dark:text-gray-300">
+        {/* 💬 Subtitle */}
+        {/* <p className="mt-2 text-primary-dark/70 dark:text-gray-300">
     Configure your new AI assistant with the required settings and agents
   </p> */}
-</div>
+      </div>
 
       {/* Form Container */}
       <div className="">
         <form onSubmit={formik.handleSubmit} className="p-8">
           {/* Basic Information Section */}
           <div className="mb-8">
-<h2
-  className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-normal 
-             bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] bg-clip-text text-transparent 
-             dark:border-primary-dark/30"
->              Basic Information
+            <h2 className="dark:border-primary-dark/30 mb-6 border-b border-[#bab9ff]/30 bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] bg-clip-text pb-3 text-xl font-normal text-transparent">
+              {" "}
+              Basic Information
             </h2>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               {/* Name Field */}
@@ -322,7 +320,7 @@ const options = [
                   name="name"
                   onBlur={formik.handleBlur}
                   value={formik.values.name}
-                  className="focus:ring-opacity-20 block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
+                  className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm placeholder-gray-500 transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
                   placeholder="e.g., Math Tutor Assistant"
                 />
                 {formik.touched.name && formik.errors.name && (
@@ -359,7 +357,7 @@ const options = [
                   onBlur={formik.handleBlur}
                   disabled
                   value={formik.values.slug}
-                  className="focus:ring-opacity-20 block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
+                  className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm placeholder-gray-500 transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
                   placeholder="e.g., Math Tutor Assistant"
                 />
                 {formik.touched.slug && formik.errors.slug && (
@@ -394,7 +392,7 @@ const options = [
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.type}
-                  className="focus:ring-opacity-20 block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-black transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
+                  className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-black transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
                 >
                   <option value="assistant">Assistant</option>
                   <option value="chatbot">Chatbot</option>
@@ -433,7 +431,7 @@ const options = [
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.description}
-                  className="focus:ring-opacity-20 block w-full resize-none rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
+                  className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full resize-none rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm placeholder-gray-500 transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
                   placeholder="Provide a brief description of what this assistant does..."
                 />
                 {formik.touched.description && formik.errors.description && (
@@ -458,11 +456,9 @@ const options = [
 
           {/* Configuration Section */}
           <div className="mb-8">
-<h2
-  className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-normal 
-             bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] bg-clip-text text-transparent 
-             dark:border-primary-dark/30"
->              Configuration
+            <h2 className="dark:border-primary-dark/30 mb-6 border-b border-[#bab9ff]/30 bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] bg-clip-text pb-3 text-xl font-normal text-transparent">
+              {" "}
+              Configuration
             </h2>
             <div className="space-y-6">
               {/* System Context Field */}
@@ -480,7 +476,7 @@ const options = [
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.systemContext}
-                  className="focus:ring-opacity-20 relative w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-left text-sm text-primary-dark transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-primary-medium"
+                  className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium relative w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-left text-sm transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
                   placeholder="Define the system context and instructions for the assistant..."
                 />
                 {formik.touched.systemContext &&
@@ -517,7 +513,7 @@ const options = [
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     value={formik.values.status}
-                    className="focus:ring-opacity-20 block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-black transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-primary-medium"
+                    className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-black transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
                   >
                     <option value="active">Active</option>
                     <option value="inactive">Inactive</option>
@@ -555,7 +551,7 @@ const options = [
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     value={formik.values.visibility}
-                    className="focus:ring-opacity-20 block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-black transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-primary-medium"
+                    className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-black transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
                   >
                     <option value="private">Private</option>
                     <option value="public">Public</option>
@@ -594,7 +590,7 @@ const options = [
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     value={formik.values.owner}
-                    className="focus:ring-opacity-20 block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-primary-dark placeholder-gray-500 transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-medium"
+                    className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm placeholder-gray-500 transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
                     placeholder="Owner or team name"
                   />
                   {formik.touched.owner && formik.errors.owner && (
@@ -621,11 +617,9 @@ const options = [
           {/* Agents Section */}
           {/* Agent Selection Section */}
           <div className="mb-8">
-<h2
-  className="mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-normal 
-             bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] bg-clip-text text-transparent 
-             dark:border-primary-dark/30"
->              Agent Selection
+            <h2 className="dark:border-primary-dark/30 mb-6 border-b border-[#bab9ff]/30 bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] bg-clip-text pb-3 text-xl font-normal text-transparent">
+              {" "}
+              Agent Selection
             </h2>
             <div className="space-y-2">
               <label className="block text-sm font-normal text-black dark:text-gray-300">
@@ -635,7 +629,7 @@ const options = [
                 <button
                   type="button"
                   onClick={handleDropdownToggle}
-                  className="focus:ring-opacity-20 relative w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-left text-sm text-black transition-colors duration-200 focus:border-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-primary-medium"
+                  className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium relative w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-left text-sm text-black transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
                 >
                   <span
                     className={
@@ -667,7 +661,7 @@ const options = [
                 </button>
 
                 {isAgentDropdownOpen && (
-                  <div className="absolute z-10 mt-2 w-full rounded-lg border border-[#bab9ff]/30 bg-white shadow-lg shadow-primary-medium/10 dark:border-gray-600 dark:bg-gray-700">
+                  <div className="shadow-primary-medium/10 absolute z-10 mt-2 w-full rounded-lg border border-[#bab9ff]/30 bg-white shadow-lg dark:border-gray-600 dark:bg-gray-700">
                     <div className="max-h-60 overflow-y-auto p-2">
                       {availableAgents.map((agent: Agent) => (
                         <label
@@ -678,7 +672,7 @@ const options = [
                             type="checkbox"
                             checked={formik.values.agents.includes(agent.id)}
                             onChange={() => handleAgentToggle(agent.id)}
-                            className="h-4 w-4 rounded border-[#bab9ff]/30 text-primary-medium focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-500 dark:bg-gray-600 dark:focus:ring-primary-medium"
+                            className="text-primary-medium dark:focus:ring-primary-medium h-4 w-4 rounded border-[#bab9ff]/30 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-500 dark:bg-gray-600"
                           />
                           <span className="ml-3 text-sm font-medium text-gray-900 dark:text-white">
                             {agent.name}
@@ -707,55 +701,49 @@ const options = [
               )}
             </div>
           </div>
-<div className="space-y-2 lg:col-span-2">
-  <label
-    htmlFor="roles"
-    className="block text-sm font-normal text-black dark:text-gray-300"
-  >
-    ManagedBy 
-  </label>
-  <Multiselect
-            options={userOptions}
-            selectedValues={formik.values.managedBy}
-            onSelect={(selectedList) =>
-              formik.setFieldValue('managedBy', selectedList)
-            }
-            onRemove={(selectedList) =>
-              formik.setFieldValue('managedBy', selectedList)
-            }
-            displayValue="name"
-            onSearch={async (query) => {
-              if (query.length >= 2) {
-                const results = await fetchUsers(query);
-                setUserOptions(results);
+          <div className="space-y-2 lg:col-span-2">
+            <label
+              htmlFor="roles"
+              className="block text-sm font-normal text-black dark:text-gray-300"
+            >
+              ManagedBy
+            </label>
+            <Multiselect
+              options={userOptions}
+              selectedValues={formik.values.managedBy}
+              onSelect={(selectedList) =>
+                formik.setFieldValue("managedBy", selectedList)
               }
-            }}
-            placeholder="Search and select users..."
-            className="bg-white rounded-md"
-            emptyRecordMsg="Type to search users"
-          />
-</div>
+              onRemove={(selectedList) =>
+                formik.setFieldValue("managedBy", selectedList)
+              }
+              displayValue="name"
+              onSearch={async (query) => {
+                if (query.length >= 2) {
+                  const results = await fetchUsers(query);
+                  setUserOptions(results);
+                }
+              }}
+              placeholder="Search and select users..."
+              className="rounded-md bg-white"
+              emptyRecordMsg="Type to search users"
+            />
+          </div>
           {/* Form Actions */}
-          <div className="flex items-center justify-end space-x-4 border-t border-[#bab9ff]/30 pt-6 dark:border-primary-dark/30">
+          <div className="dark:border-primary-dark/30 flex items-center justify-end space-x-4 border-t border-[#bab9ff]/30 pt-6">
             <button
               type="button"
               onClick={handleResetForm}
-className="block rounded-lg bg-white px-6 py-3 text-sm font-semibold text-transparent 
-                   bg-clip-text bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] 
-                   dark:bg-gray-700 border-2 border-[#D946EF]/30"
-                               >
+              className="block rounded-lg border-2 border-[#D946EF]/30 bg-white bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] bg-clip-text px-6 py-3 text-sm font-semibold text-transparent dark:bg-gray-700"
+            >
               Reset Form
             </button>
             <button
               type="submit"
               disabled={!formik.isValid}
-  className="flex items-center gap-2 rounded-lg 
-             bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF]
-             px-4 py-3 text-white font-medium
-             transition-all duration-300 hover:opacity-90 
-             focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20"
-                         >
-              {chatData?"Update Chat Assistant":"Create Chat Assistant"}
+              className="focus:ring-opacity-20 flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] px-4 py-3 font-medium text-white transition-all duration-300 hover:opacity-90 focus:ring-2 focus:ring-[#bab9ff]/50"
+            >
+              {chatData ? "Update Chat Assistant" : "Create Chat Assistant"}
             </button>
           </div>
         </form>
