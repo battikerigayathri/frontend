@@ -7,6 +7,7 @@ import { serverSideAction } from "@/utils/server-action";
 import { getCookie } from "cookies-next";
 import { rocserverSideAction } from "@/utils/roc-backend";
 import { IoArrowBack } from "react-icons/io5";
+import { FiArrowRight } from "react-icons/fi";
 
 interface Agent {
   id: string;
@@ -271,7 +272,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
     // return data.users; // assume each user is { name: string, id: string }
   };
   return (
-    <div className="max-w-8xl mx-auto px-6">
+    <div className="px-6 py-8">
       {/* Header */}
       <div className="mb-8 flex flex-col items-start justify-start text-center">
         <div className="flex items-center justify-center gap-3">
@@ -280,13 +281,13 @@ const ChatForm: React.FC<ChatFormProps> = ({
             onClick={() => window.history.back()}
             className="hover:text-primary flex items-center text-black transition-colors dark:text-white"
           >
-            <IoArrowBack size={26} />
+            <div className="flex items-center gap-1">
+              <IoArrowBack size={22} color="#AB85FF" />
+              <p className="text-[#AB85FF]">Create New Agent</p>
+            </div>
           </button>
 
           {/* ✨ Gradient Title */}
-          <h1 className="bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] bg-clip-text text-3xl font-normal text-black">
-            {chatData ? "Update" : "Create"} Chat Assistant
-          </h1>
         </div>
 
         {/* 💬 Subtitle */}
@@ -296,457 +297,472 @@ const ChatForm: React.FC<ChatFormProps> = ({
       </div>
 
       {/* Form Container */}
-      <div className="">
-        <form onSubmit={formik.handleSubmit} className="p-8">
-          {/* Basic Information Section */}
-          <div className="mb-8">
-            <h2 className="dark:border-primary-dark/30 mb-6 border-b border-[#bab9ff]/30 bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] bg-clip-text pb-3 text-xl font-normal text-transparent">
-              {" "}
-              Basic Information
-            </h2>
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              {/* Name Field */}
-              <div className="space-y-2">
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-normal text-black dark:text-gray-300"
-                >
-                  Name <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  onChange={handleNameChange}
-                  name="name"
-                  onBlur={formik.handleBlur}
-                  value={formik.values.name}
-                  className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm placeholder-gray-500 transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
-                  placeholder="e.g., Math Tutor Assistant"
-                />
-                {formik.touched.name && formik.errors.name && (
-                  <p className="flex items-center gap-1 text-sm text-red-600">
-                    <svg
-                      className="h-4 w-4"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
+      <div className="rounded-2xl border border-[#F2ECFF] bg-[#FFFFFF] shadow-[0px_10px_20px_-4px_#7E43FF0F] dark:bg-black">
+        <div className="flex items-center justify-between border-b border-[#F2ECFF] px-8 py-4">
+          <h1 className="text-3xl font-normal text-[#4C2899]">
+            {chatData ? "Update" : "Create"} Chat Assistant
+          </h1>
+          <button
+            type="button"
+            onClick={handleResetForm}
+            className="block text-sm font-normal text-[#AB85FF] underline dark:bg-gray-700"
+          >
+            Reset Form
+          </button>
+        </div>
+        <form onSubmit={formik.handleSubmit} className="px-8 pt-4 pb-8">
+          <div className="flex gap-8">
+            <div className="flex-1">
+              {/* Basic Information Section */}
+              <div className="">
+                <h2 className="dark:border-primary-dark/30 mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-normal text-[#AB85FF]">
+                  {" "}
+                  Basic Information
+                </h2>
+                <div className="flex flex-col gap-6">
+                  {/* Name Field */}
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="name"
+                      className="block text-sm font-normal text-[#201140] dark:text-gray-300"
                     >
-                      <path
-                        fillRule="evenodd"
-                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    {formik.errors.name}
-                  </p>
-                )}
-              </div>
-
-              {/* slug field */}
-              <div className="space-y-2">
-                <label
-                  htmlFor="slug"
-                  className="block text-sm font-normal text-black dark:text-gray-300"
-                >
-                  Slug <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="slug"
-                  name="slug"
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  disabled
-                  value={formik.values.slug}
-                  className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm placeholder-gray-500 transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
-                  placeholder="e.g., Math Tutor Assistant"
-                />
-                {formik.touched.slug && formik.errors.slug && (
-                  <p className="flex items-center gap-1 text-sm text-red-600">
-                    <svg
-                      className="h-4 w-4"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    {formik.errors.slug}
-                  </p>
-                )}
-              </div>
-
-              {/* Type Field */}
-              <div className="space-y-2">
-                <label
-                  htmlFor="type"
-                  className="block text-sm font-normal text-black dark:text-gray-300"
-                >
-                  Type <span className="text-red-500">*</span>
-                </label>
-                <select
-                  id="type"
-                  name="type"
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  value={formik.values.type}
-                  className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-black transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
-                >
-                  <option value="assistant">Assistant</option>
-                  <option value="chatbot">Chatbot</option>
-                  <option value="agent">Agent</option>
-                </select>
-                {formik.touched.type && formik.errors.type && (
-                  <p className="flex items-center gap-1 text-sm text-red-600">
-                    <svg
-                      className="h-4 w-4"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    {formik.errors.type}
-                  </p>
-                )}
-              </div>
-
-              {/* Description Field */}
-              <div className="space-y-2 lg:col-span-2">
-                <label
-                  htmlFor="description"
-                  className="block text-sm font-normal text-black dark:text-gray-300"
-                >
-                  Description <span className="text-red-500">*</span>
-                </label>
-                <textarea
-                  id="description"
-                  name="description"
-                  rows={3}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  value={formik.values.description}
-                  className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full resize-none rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm placeholder-gray-500 transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
-                  placeholder="Provide a brief description of what this assistant does..."
-                />
-                {formik.touched.description && formik.errors.description && (
-                  <p className="flex items-center gap-1 text-sm text-red-600">
-                    <svg
-                      className="h-4 w-4"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    {formik.errors.description}
-                  </p>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Configuration Section */}
-          <div className="mb-8">
-            <h2 className="dark:border-primary-dark/30 mb-6 border-b border-[#bab9ff]/30 bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] bg-clip-text pb-3 text-xl font-normal text-transparent">
-              {" "}
-              Configuration
-            </h2>
-            <div className="space-y-6">
-              {/* System Context Field */}
-              <div className="space-y-2">
-                <label
-                  htmlFor="systemContext"
-                  className="block text-sm font-normal text-black dark:text-gray-300"
-                >
-                  System Context <span className="text-red-500">*</span>
-                </label>
-                <textarea
-                  id="systemContext"
-                  name="systemContext"
-                  rows={5}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  value={formik.values.systemContext}
-                  className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium relative w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-left text-sm transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-                  placeholder="Define the system context and instructions for the assistant..."
-                />
-                {formik.touched.systemContext &&
-                  formik.errors.systemContext && (
-                    <p className="flex items-center gap-1 text-sm text-red-600">
-                      <svg
-                        className="h-4 w-4"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                      {formik.errors.systemContext}
-                    </p>
-                  )}
-              </div>
-
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-                {/* Status Field */}
-                <div className="space-y-2">
-                  <label
-                    htmlFor="status"
-                    className="block text-sm font-normal text-black dark:text-gray-300"
-                  >
-                    Status <span className="text-red-500">*</span>
-                  </label>
-                  <select
-                    id="status"
-                    name="status"
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    value={formik.values.status}
-                    className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-black transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-                  >
-                    <option value="active">Active</option>
-                    <option value="inactive">Inactive</option>
-                    <option value="draft">Draft</option>
-                  </select>
-                  {formik.touched.status && formik.errors.status && (
-                    <p className="flex items-center gap-1 text-sm text-red-600">
-                      <svg
-                        className="h-4 w-4"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                      {formik.errors.status}
-                    </p>
-                  )}
-                </div>
-
-                {/* Visibility Field */}
-                <div className="space-y-2">
-                  <label
-                    htmlFor="visibility"
-                    className="block text-sm font-normal text-black dark:text-gray-300"
-                  >
-                    Visibility <span className="text-red-500">*</span>
-                  </label>
-                  <select
-                    id="visibility"
-                    name="visibility"
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    value={formik.values.visibility}
-                    className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm text-black transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-                  >
-                    <option value="private">Private</option>
-                    <option value="public">Public</option>
-                    <option value="team">Team</option>
-                  </select>
-                  {formik.touched.visibility && formik.errors.visibility && (
-                    <p className="flex items-center gap-1 text-sm text-red-600">
-                      <svg
-                        className="h-4 w-4"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                      {formik.errors.visibility}
-                    </p>
-                  )}
-                </div>
-
-                {/* Owner Field */}
-                <div className="space-y-2">
-                  <label
-                    htmlFor="owner"
-                    className="block text-sm font-normal text-black dark:text-gray-300"
-                  >
-                    Owner
-                  </label>
-                  <input
-                    type="text"
-                    id="owner"
-                    name="owner"
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    value={formik.values.owner}
-                    className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm placeholder-gray-500 transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
-                    placeholder="Owner or team name"
-                  />
-                  {formik.touched.owner && formik.errors.owner && (
-                    <p className="flex items-center gap-1 text-sm text-red-600">
-                      <svg
-                        className="h-4 w-4"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                      {formik.errors.owner}
-                    </p>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Agents Section */}
-          {/* Agent Selection Section */}
-          <div className="mb-8">
-            <h2 className="dark:border-primary-dark/30 mb-6 border-b border-[#bab9ff]/30 bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] bg-clip-text pb-3 text-xl font-normal text-transparent">
-              {" "}
-              Agent Selection
-            </h2>
-            <div className="space-y-2">
-              <label className="block text-sm font-normal text-black dark:text-gray-300">
-                Available Agents
-              </label>
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={handleDropdownToggle}
-                  className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium relative w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-left text-sm text-black transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-                >
-                  <span
-                    className={
-                      formik.values.agents.length === 0
-                        ? "text-gray-500 dark:text-gray-400"
-                        : ""
-                    }
-                  >
-                    {formik.values.agents.length === 0
-                      ? "Select agents for this assistant..."
-                      : `${formik.values.agents.length} agent(s) selected: ${getSelectedAgentNames()}`}
-                  </span>
-                  <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4">
-                    <svg
-                      className={`h-5 w-5 text-gray-400 transition-transform duration-200 ${
-                        isAgentDropdownOpen ? "rotate-180" : ""
-                      }`}
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  </span>
-                </button>
-
-                {isAgentDropdownOpen && (
-                  <div className="shadow-primary-medium/10 absolute z-10 mt-2 w-full rounded-lg border border-[#bab9ff]/30 bg-white shadow-lg dark:border-gray-600 dark:bg-gray-700">
-                    <div className="max-h-60 overflow-y-auto p-2">
-                      {availableAgents.map((agent: Agent) => (
-                        <label
-                          key={agent.id}
-                          className="flex cursor-pointer items-center rounded-md px-3 py-2 transition-colors duration-150 hover:bg-[#bab9ff]/10 dark:hover:bg-gray-600"
+                      Name <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      onChange={handleNameChange}
+                      name="name"
+                      onBlur={formik.handleBlur}
+                      value={formik.values.name}
+                      className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-sm placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+                      placeholder="e.g., Math Tutor Assistant"
+                    />
+                    {formik.touched.name && formik.errors.name && (
+                      <p className="flex items-center gap-1 text-sm text-red-600">
+                        <svg
+                          className="h-4 w-4"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
                         >
-                          <input
-                            type="checkbox"
-                            checked={formik.values.agents.includes(agent.id)}
-                            onChange={() => handleAgentToggle(agent.id)}
-                            className="text-primary-medium dark:focus:ring-primary-medium h-4 w-4 rounded border-[#bab9ff]/30 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-500 dark:bg-gray-600"
+                          <path
+                            fillRule="evenodd"
+                            d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                            clipRule="evenodd"
                           />
-                          <span className="ml-3 text-sm font-medium text-gray-900 dark:text-white">
-                            {agent.name}
-                          </span>
-                        </label>
-                      ))}
+                        </svg>
+                        {formik.errors.name}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* slug field */}
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="slug"
+                      className="block text-sm font-normal text-[#201140] dark:text-gray-300"
+                    >
+                      Slug <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="slug"
+                      name="slug"
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      disabled
+                      value={formik.values.slug}
+                      className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-sm placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+                      placeholder="e.g., Math Tutor Assistant"
+                    />
+                    {formik.touched.slug && formik.errors.slug && (
+                      <p className="flex items-center gap-1 text-sm text-red-600">
+                        <svg
+                          className="h-4 w-4"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                            clipRule="evenodd"
+                          />
+                        </svg>
+                        {formik.errors.slug}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Type Field */}
+                  <div className="space-y-2">
+                    <label
+                      htmlFor="type"
+                      className="block text-sm font-normal text-[#201140] dark:text-gray-300"
+                    >
+                      Type <span className="text-red-500">*</span>
+                    </label>
+                    <select
+                      id="type"
+                      name="type"
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      value={formik.values.type}
+                      className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-sm text-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+                    >
+                      <option value="assistant">Assistant</option>
+                      <option value="chatbot">Chatbot</option>
+                      <option value="agent">Agent</option>
+                    </select>
+                    {formik.touched.type && formik.errors.type && (
+                      <p className="flex items-center gap-1 text-sm text-red-600">
+                        <svg
+                          className="h-4 w-4"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                            clipRule="evenodd"
+                          />
+                        </svg>
+                        {formik.errors.type}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Description Field */}
+                  <div className="space-y-2 lg:col-span-2">
+                    <label
+                      htmlFor="description"
+                      className="block text-sm font-normal text-[#201140] dark:text-gray-300"
+                    >
+                      Description <span className="text-red-500">*</span>
+                    </label>
+                    <textarea
+                      id="description"
+                      name="description"
+                      rows={3}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      value={formik.values.description}
+                      className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full resize-none rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-sm placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+                      placeholder="Provide a brief description of what this assistant does..."
+                    />
+                    {formik.touched.description &&
+                      formik.errors.description && (
+                        <p className="flex items-center gap-1 text-sm text-red-600">
+                          <svg
+                            className="h-4 w-4"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              fillRule="evenodd"
+                              d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                              clipRule="evenodd"
+                            />
+                          </svg>
+                          {formik.errors.description}
+                        </p>
+                      )}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="flex-1">
+              {/* Configuration Section */}
+              <div className="mb-4">
+                <h2 className="dark:border-primary-dark/30 mb-3 border-b border-[#E0E3EA] pb-3 text-xl font-normal text-[#AB85FF]">
+                  {" "}
+                  Configuration
+                </h2>
+                <div className="">
+                  {/* System Context Field */}
+                  <div className="mb-4 space-y-1">
+                    <label
+                      htmlFor="systemContext"
+                      className="block text-sm font-normal text-[#201140] dark:text-gray-300"
+                    >
+                      System Context <span className="text-red-500">*</span>
+                    </label>
+                    <textarea
+                      id="systemContext"
+                      name="systemContext"
+                      rows={3}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      value={formik.values.systemContext}
+                      className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium relative w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-left text-sm placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                      placeholder="Define the system context and instructions for the assistant..."
+                    />
+                    {formik.touched.systemContext &&
+                      formik.errors.systemContext && (
+                        <p className="flex items-center gap-1 text-sm text-red-600">
+                          <svg
+                            className="h-4 w-4"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              fillRule="evenodd"
+                              d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                              clipRule="evenodd"
+                            />
+                          </svg>
+                          {formik.errors.systemContext}
+                        </p>
+                      )}
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                    {/* Status Field */}
+                    <div className="space-y-2">
+                      <label
+                        htmlFor="status"
+                        className="block text-sm font-normal text-[#201140] dark:text-gray-300"
+                      >
+                        Status <span className="text-red-500">*</span>
+                      </label>
+                      <select
+                        id="status"
+                        name="status"
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        value={formik.values.status}
+                        className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-sm text-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                      >
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="draft">Draft</option>
+                      </select>
+                      {formik.touched.status && formik.errors.status && (
+                        <p className="flex items-center gap-1 text-sm text-red-600">
+                          <svg
+                            className="h-4 w-4"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              fillRule="evenodd"
+                              d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                              clipRule="evenodd"
+                            />
+                          </svg>
+                          {formik.errors.status}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Visibility Field */}
+                    <div className="space-y-2">
+                      <label
+                        htmlFor="visibility"
+                        className="block text-sm font-normal text-[#201140] dark:text-gray-300"
+                      >
+                        Visibility <span className="text-red-500">*</span>
+                      </label>
+                      <select
+                        id="visibility"
+                        name="visibility"
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        value={formik.values.visibility}
+                        className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-sm text-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                      >
+                        <option value="private">Private</option>
+                        <option value="public">Public</option>
+                        <option value="team">Team</option>
+                      </select>
+                      {formik.touched.visibility &&
+                        formik.errors.visibility && (
+                          <p className="flex items-center gap-1 text-sm text-red-600">
+                            <svg
+                              className="h-4 w-4"
+                              fill="currentColor"
+                              viewBox="0 0 20 20"
+                            >
+                              <path
+                                fillRule="evenodd"
+                                d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                                clipRule="evenodd"
+                              />
+                            </svg>
+                            {formik.errors.visibility}
+                          </p>
+                        )}
+                    </div>
+
+                    {/* Owner Field */}
+                    <div className="space-y-2">
+                      <label
+                        htmlFor="owner"
+                        className="block text-sm font-normal text-[#201140] dark:text-gray-300"
+                      >
+                        Owner
+                      </label>
+                      <input
+                        type="text"
+                        id="owner"
+                        name="owner"
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        value={formik.values.owner}
+                        className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-sm placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+                        placeholder="Owner or team name"
+                      />
+                      {formik.touched.owner && formik.errors.owner && (
+                        <p className="flex items-center gap-1 text-sm text-red-600">
+                          <svg
+                            className="h-4 w-4"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              fillRule="evenodd"
+                              d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                              clipRule="evenodd"
+                            />
+                          </svg>
+                          {formik.errors.owner}
+                        </p>
+                      )}
                     </div>
                   </div>
-                )}
+                </div>
               </div>
-              {formik.touched.agents && formik.errors.agents && (
-                <p className="flex items-center gap-1 text-sm text-red-600">
-                  <svg
-                    className="h-4 w-4"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                  {formik.errors.agents}
-                </p>
-              )}
+
+              {/* Agents Section */}
+              {/* Agent Selection Section */}
+              <div className="mb-4">
+                <h2 className="dark:border-primary-dark/30 mb-4 border-b border-[#E0E3EA] pb-1 text-xl font-normal text-[#AB85FF]">
+                  {" "}
+                  Agent Selection
+                </h2>
+                <div className="space-y-3">
+                  <label className="block text-sm font-normal text-[#201140] dark:text-gray-300">
+                    Available Agents
+                  </label>
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={handleDropdownToggle}
+                      className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium relative w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-left text-sm text-black transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                    >
+                      <span
+                        className={
+                          formik.values.agents.length === 0
+                            ? "text-[#A894D1] dark:text-gray-400"
+                            : ""
+                        }
+                      >
+                        {formik.values.agents.length === 0
+                          ? "Select agents for this assistant..."
+                          : `${formik.values.agents.length} agent(s) selected: ${getSelectedAgentNames()}`}
+                      </span>
+                      <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4">
+                        <svg
+                          className={`h-5 w-5 text-[#A894D1] transition-transform duration-200 ${
+                            isAgentDropdownOpen ? "rotate-180" : ""
+                          }`}
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                            clipRule="evenodd"
+                          />
+                        </svg>
+                      </span>
+                    </button>
+
+                    {isAgentDropdownOpen && (
+                      <div className="shadow-primary-medium/10 absolute z-10 mt-2 w-full rounded-lg border border-[#bab9ff]/30 bg-white shadow-lg dark:border-gray-600 dark:bg-gray-700">
+                        <div className="max-h-60 overflow-y-auto p-2">
+                          {availableAgents.map((agent: Agent) => (
+                            <label
+                              key={agent.id}
+                              className="flex cursor-pointer items-center rounded-md px-3 py-2 transition-colors duration-150 hover:bg-[#bab9ff]/10 dark:hover:bg-gray-600"
+                            >
+                              <input
+                                type="checkbox"
+                                checked={formik.values.agents.includes(
+                                  agent.id,
+                                )}
+                                onChange={() => handleAgentToggle(agent.id)}
+                                className="dark:focus:ring-primary-medium h-4 w-4 rounded border-[#bab9ff]/30 text-[#A894D1] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-500 dark:bg-gray-600"
+                              />
+                              <span className="ml-3 text-sm font-medium text-[#A894D1] dark:text-white">
+                                {agent.name}
+                              </span>
+                            </label>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                  {formik.touched.agents && formik.errors.agents && (
+                    <p className="flex items-center gap-1 text-sm text-red-600">
+                      <svg
+                        className="h-4 w-4"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                      {formik.errors.agents}
+                    </p>
+                  )}
+                </div>
+              </div>
+              <div className="space-y-3 lg:col-span-2">
+                <label
+                  htmlFor="roles"
+                  className="block text-sm font-normal text-[#201140] dark:text-gray-300"
+                >
+                  ManagedBy
+                </label>
+                <Multiselect
+                  options={userOptions}
+                  selectedValues={formik.values.managedBy}
+                  onSelect={(selectedList) =>
+                    formik.setFieldValue("managedBy", selectedList)
+                  }
+                  onRemove={(selectedList) =>
+                    formik.setFieldValue("managedBy", selectedList)
+                  }
+                  displayValue="name"
+                  onSearch={async (query) => {
+                    if (query.length >= 2) {
+                      const results = await fetchUsers(query);
+                      setUserOptions(results);
+                    }
+                  }}
+                  placeholder="Search and select users..."
+                  className="rounded-md bg-white text-[#A894D1]"
+                  emptyRecordMsg="Type to search users"
+                />
+              </div>
             </div>
           </div>
-          <div className="space-y-2 lg:col-span-2">
-            <label
-              htmlFor="roles"
-              className="block text-sm font-normal text-black dark:text-gray-300"
-            >
-              ManagedBy
-            </label>
-            <Multiselect
-              options={userOptions}
-              selectedValues={formik.values.managedBy}
-              onSelect={(selectedList) =>
-                formik.setFieldValue("managedBy", selectedList)
-              }
-              onRemove={(selectedList) =>
-                formik.setFieldValue("managedBy", selectedList)
-              }
-              displayValue="name"
-              onSearch={async (query) => {
-                if (query.length >= 2) {
-                  const results = await fetchUsers(query);
-                  setUserOptions(results);
-                }
-              }}
-              placeholder="Search and select users..."
-              className="rounded-md bg-white"
-              emptyRecordMsg="Type to search users"
-            />
-          </div>
-          {/* Form Actions */}
-          <div className="dark:border-primary-dark/30 flex items-center justify-end space-x-4 border-t border-[#bab9ff]/30 pt-6">
-            <button
-              type="button"
-              onClick={handleResetForm}
-              className="block rounded-lg border-2 border-[#D946EF]/30 bg-white bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] bg-clip-text px-6 py-3 text-sm font-semibold text-transparent dark:bg-gray-700"
-            >
-              Reset Form
-            </button>
-            <button
-              type="submit"
-              disabled={!formik.isValid}
-              className="focus:ring-opacity-20 flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] px-4 py-3 font-medium text-white transition-all duration-300 hover:opacity-90 focus:ring-2 focus:ring-[#bab9ff]/50"
-            >
-              {chatData ? "Update Chat Assistant" : "Create Chat Assistant"}
-            </button>
-          </div>
         </form>
+      </div>
+      {/* Form Actions */}
+      <div className="flex items-center justify-start space-x-4 pt-6">
+        <button
+          type="submit"
+          disabled={!formik.isValid}
+          className="focus:ring-opacity-20 flex cursor-pointer items-center gap-2 rounded-lg bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-3 font-medium text-white shadow-[0px_3.34px_5px_-3.34px_#7E43FF66,_0px_8.34px_12.51px_-2.5px_#7E43FF66] transition-all duration-300 hover:opacity-90 focus:ring-2 focus:ring-[#bab9ff]/50"
+        >
+          {chatData ? "Update Chat Assistant" : "Create Chat Assistant"}
+          <FiArrowRight className="h-4 w-4" />
+        </button>
       </div>
     </div>
   );
