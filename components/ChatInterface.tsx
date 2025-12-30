@@ -18,7 +18,8 @@ import { authCheck } from "@/utils/functions";
 import _, { set } from "lodash";
 import AdaptiveCardRenderer from "./AdaptiveCardRenderer";
 import LOGO_DOT from "../public/assets/NewVithi-AI.png"
-import { Zap, BarChart3, Lightbulb, TrendingUp, Send, Mic, LogOutIcon, CogIcon, Sun, Moon } from "lucide-react";
+import { Zap, BarChart3, Lightbulb, TrendingUp, Send, Mic, LogOutIcon, CogIcon, Sun, Moon, Upload, PencilLine, Cloud, HardDriveDownload, Plus } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 interface Message {
   id: string;
   content: string;
@@ -66,7 +67,7 @@ const promptCards = [
     title: "Market Analysis",
     description: "Analyze market trends and competition",
     iconDark: "/assets/chatcard1.png",
-    iconLight: "/assets/chatcard1-light.png",
+    iconLight: "/assets/chatinterfaceImg-1.png",
     gradient: "from-purple-600 to-purple-800",
   },
   {
@@ -74,7 +75,7 @@ const promptCards = [
     title: "Business Plan",
     description: "Create a strategic business plan",
     iconDark: "/assets/chatcard2.png",
-    iconLight: "/assets/chatcard2-light.png",
+    iconLight: "/assets/chatinterfaceImg-2.png",
     gradient: "from-blue-600 to-purple-700",
   },
   {
@@ -82,7 +83,7 @@ const promptCards = [
     title: "Strategy Ideas",
     description: "Generate innovative strategy ideas",
     iconDark: "/assets/chatcard3.png",
-    iconLight: "/assets/chatcard3-light.png",
+    iconLight: "/assets/chatinterfaceImg-3.png",
     gradient: "from-pink-600 to-purple-700",
   },
   {
@@ -90,7 +91,7 @@ const promptCards = [
     title: "Data Insights",
     description: "Extract actionable data insights",
     iconDark: "/assets/chatcard4.png",
-    iconLight: "/assets/chatcard4-light.png",
+    iconLight: "/assets/chatinterfaceImg-4.png",
     gradient: "from-indigo-600 to-purple-800",
   },
 ];
@@ -114,6 +115,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [isAdaptiveCard, setIsAdaptiveCard] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
+  const [showAutoMenu, setShowAutoMenu] = useState(false);
+  const [showPlusMenu, setShowPlusMenu] = useState(false);
+
 
   const [currentConversationId, setCurrentConversationId] = useState<
     string | null
@@ -122,6 +126,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isDesktopSidebarOpen, setIsDesktopSidebarOpen] = useState(true);
   const [hoveredMessageId, setHoveredMessageId] = useState<string | null>(null);
   const [showFileUpload, setShowFileUpload] = useState(false);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
@@ -137,9 +142,33 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [conversationLoading, setConversationLoading] = useState(false);
   const [authCheckData, setAuthCheckData] = useState<any>(null);
   const [isLightMode, setIsLightMode] = React.useState(true);
- const [darkMode, setDarkMode] = useState(false);
- const [userRoles, setUserRoles] = useState<string[]>([]);
- 
+  const [darkMode, setDarkMode] = useState(false);
+  const [userRoles, setUserRoles] = useState<string[]>([]);
+
+
+  function MenuItem({
+    icon,
+    label,
+  }: {
+    icon?: React.ReactNode;
+    label: string;
+  }) {
+    return (
+      <button
+        className="
+        flex items-center gap-3
+        w-full px-4 py-2
+        text-[12px] text-gray-700
+        hover:bg-[#F3EDFF]
+        transition
+      "
+      >
+        <span className="text-[#7D3AED]">{icon}</span>
+        {label}
+      </button>
+    );
+  }
+
 
   useEffect(() => {
     if (darkMode) {
@@ -178,10 +207,10 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         ?.filter((role: any) => role?.value?.type === "APPROVED")
         ?.map((role: any) => role?.roleAttributeConfigId?.slug);
 
-      if(teamRoles?.length){
+      if (teamRoles?.length) {
         setUserRoles(teamRoles);
       }
-      else{
+      else {
         setUserRoles(roles);
       }
       const publicResponse = await serverFetch(
@@ -190,8 +219,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
           documentQueries: [
             {
               collectionName: "agentConfig",
-              query: { 
-                is_public: true 
+              query: {
+                is_public: true
               },
 
               options: {},
@@ -614,7 +643,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     textarea.style.height = `${newHeight}px`;
   };
 
-const handleNewConversation = async (question: string) => {
+  const handleNewConversation = async (question: string) => {
     setIsCreatingSession(true);
     try {
       const response = await serverFetch(
@@ -662,34 +691,34 @@ const handleNewConversation = async (question: string) => {
       // );
       const conversationId = response.data["_id"]?.["$oid"];
 
-setConversations((prev) => {
-  // Check if any conversation has id === "NEW"
-  const hasNew = prev.some((item) => item.id === "NEW");
-console.log(hasNew, "hasNew");
-  if (hasNew) {
-    // Check and update localStorage key
-    const newData = localStorage.getItem("NEW");
-    if (newData) {
-      localStorage.setItem(conversationId, newData);
-      localStorage.removeItem("NEW");
-    }
-  }
-
-  // Replace the "NEW" conversation in state
-  return prev.map((item) =>
-    item.id === "NEW"
-      ? {
-          ...item,
-          id: conversationId,
-          title: question,
-          description: "New Chat Conversation",
-          timestamp: new Date(),
-          messageCount: 0,
-          messages: [],
+      setConversations((prev) => {
+        // Check if any conversation has id === "NEW"
+        const hasNew = prev.some((item) => item.id === "NEW");
+        console.log(hasNew, "hasNew");
+        if (hasNew) {
+          // Check and update localStorage key
+          const newData = localStorage.getItem("NEW");
+          if (newData) {
+            localStorage.setItem(conversationId, newData);
+            localStorage.removeItem("NEW");
+          }
         }
-      : item
-  );
-});
+
+        // Replace the "NEW" conversation in state
+        return prev.map((item) =>
+          item.id === "NEW"
+            ? {
+              ...item,
+              id: conversationId,
+              title: question,
+              description: "New Chat Conversation",
+              timestamp: new Date(),
+              messageCount: 0,
+              messages: [],
+            }
+            : item
+        );
+      });
       // setCurrentConversationId(newConversation.id);
       setIsSidebarOpen(false);
       setConversationCreated(false); // Reset the flag
@@ -698,8 +727,8 @@ console.log(hasNew, "hasNew");
       toast.error("Failed to create new session");
     } finally {
       setIsCreatingSession(false);
-    }
-  };
+    }
+  };
 
 
   const handleSelectConversation = (id: string) => {
@@ -1006,57 +1035,57 @@ console.log(hasNew, "hasNew");
   //     />
   //   );
 
-useEffect(() => {
-  const handleClickOutside = (e: MouseEvent) => {
-    if (
-      userMenuRef.current &&
-      !userMenuRef.current.contains(e.target as Node)
-    ) {
-      setShowUserMenu(false);
-    }
-  };
-  document.addEventListener("mousedown", handleClickOutside);
-  return () => document.removeEventListener("mousedown", handleClickOutside);
-}, []);
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        userMenuRef.current &&
+        !userMenuRef.current.contains(e.target as Node)
+      ) {
+        setShowUserMenu(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
-const ToggleButton = () => (
- <div
-  onClick={() => setDarkMode(!darkMode)}
-  className="flex items-center justify-center p-2  border border-gray-200 dark:border-[#2D007B] bg-transparent rounded-md cursor-pointer transition-all duration-300"
->
-  {darkMode ? (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      className="h-4 w-4 text-[#2D007B] transition-all duration-300 transform rotate-0"
-      fill="currentColor"
-      viewBox="0 0 24 24"
+  const ToggleButton = () => (
+    <div
+      onClick={() => setDarkMode(!darkMode)}
+      className="flex items-center justify-center p-2  border border-gray-200 dark:border-[#2D007B] bg-transparent rounded-md cursor-pointer transition-all duration-300"
     >
-      <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" />
-    </svg>
-  ) : (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      className="h-4 w-4 text-[#482086] transition-all duration-300 transform rotate-0"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M12 3v1m0 16v1m8.485-8.485h-1M4.515 12h-1m15.364-4.95l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z"
-      />
-    </svg>
-    
-  )}
-</div>
+      {darkMode ? (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-4 w-4 text-[#2D007B] transition-all duration-300 transform rotate-0"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" />
+        </svg>
+      ) : (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-4 w-4 text-[#482086] transition-all duration-300 transform rotate-0"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M12 3v1m0 16v1m8.485-8.485h-1M4.515 12h-1m15.364-4.95l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z"
+          />
+        </svg>
+
+      )}
+    </div>
 
 
   );
 
   return (
- <div className="flex h-screen bg-gradient-to-br from-[#bab9ff]/5 to-primary-medium/10 dark:from-gray-900 dark:to-gray-800">
+    <div className="flex h-screen bg-gradient-to-br from-[#bab9ff]/5 to-primary-medium/10 dark:from-gray-900 dark:to-gray-800">
       <Toaster position="top-center" />
 
       {/* Sidebar */}
@@ -1072,6 +1101,8 @@ const ToggleButton = () => (
         isDeletingSession={isDeletingSession}
         name={name}
         isInitialLoading={isInitialLoading}
+        isDesktopOpen={isDesktopSidebarOpen}
+        onToggleDesktop={() => setIsDesktopSidebarOpen(!isDesktopSidebarOpen)}
       />
 
       {/* Main Chat Area */}
@@ -1081,8 +1112,14 @@ const ToggleButton = () => (
           <div className="flex items-center justify-between px-6 py-4 bg-white dark:bg-gradient-to-r from-[#110821] to-[#0B0515]">
             <div className="flex items-center space-x-3">
               <button
-                onClick={() => setIsSidebarOpen(true)}
-                className="rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 lg:hidden"
+                onClick={() => {
+                  if (window.innerWidth >= 1024) {
+                    setIsDesktopSidebarOpen(true);
+                  } else {
+                    setIsSidebarOpen(true);
+                  }
+                }}
+                className={`rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 ${isDesktopSidebarOpen ? "lg:hidden" : "lg:block"}`}
               >
                 <svg
                   className="h-5 w-5"
@@ -1123,7 +1160,7 @@ const ToggleButton = () => (
               <div className="flex items-center space-x-2">
                 <ToggleButton />
               </div>
- {chatSlug == "general-assistant" &&
+              {chatSlug == "general-assistant" &&
                 selectedAgents?.length > 0 && (
                   <AnimatedTooltip
                     setIsOpen={setIsOpen}
@@ -1132,9 +1169,9 @@ const ToggleButton = () => (
                 )}
 
               {/* Add Agent button */}
-               {chatSlug == "general-assistant" && !selectedAgents?.length && (
+              {chatSlug == "general-assistant" && !selectedAgents?.length && (
                 <button
-                  className=" flex cursor-pointer items-center justify-center text-sm dark:bg-gradient-to-r dark:from-[#482087] dark:to-[#311360] dark:hover:from-[#6b21a8] dark:hover:to-[#a78bfa] text-white px-3 py-1.5 rounded-md shadow-md hover:scale-105 transition-transform bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] hover:from-[#6b21a8] hover:to-[#a78bfa]"
+                  className=" flex cursor-pointer items-center justify-center text-sm dark:bg-gradient-to-r dark:from-[#482087] dark:to-[#311360] dark:hover:from-[#6b21a8] dark:hover:to-[#a78bfa] text-white px-3 py-1.5 rounded-md shadow-md hover:scale-105 transition-transform bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] hover:from-[#6b21a8] hover:to-[#a78bfa]"
                   onClick={() => setIsOpen(!isOpen)}
                 >
                   Add Agent
@@ -1146,7 +1183,7 @@ const ToggleButton = () => (
               <div className="relative" ref={userMenuRef}>
                 <button
                   onClick={() => setShowUserMenu((v) => !v)}
-                  className="flex h-10 w-10 items-center justify-center rounded-full dark:bg-gradient-to-r dark:from-[#44248D] dark:to-[#6234C8] bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] hover:scale-105 transition-transform"
+                  className="flex h-10 w-10 items-center justify-center rounded-full dark:bg-gradient-to-r dark:from-[#44248D] dark:to-[#6234C8] bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] hover:scale-105 transition-transform"
                 >
                   <svg className="h-4 w-4 text-white" fill="currentColor" viewBox="0 0 20 20">
                     <path
@@ -1162,10 +1199,10 @@ const ToggleButton = () => (
                     <div className="py-1 text-sm text-gray-800 dark:text-white">
                       <button
                         onClick={() => {
-                          if(userRoles?.includes("VGEN_AI_SUPER_ADMIN") || userRoles?.includes("VGEN_AI_ADMIN")){
+                          if (userRoles?.includes("VGEN_AI_SUPER_ADMIN") || userRoles?.includes("VGEN_AI_ADMIN")) {
                             router.push(`${process.env.NEXT_PUBLIC_RES_AI_URL}/agent`);
                           }
-                          else{
+                          else {
                             toast.error("You do not have access to Dashboard");
                           }
                         }}
@@ -1173,8 +1210,8 @@ const ToggleButton = () => (
                       >
                         <CogIcon className="h-4 w-4" />
                         <span>Dashboard</span>
-                      </button>        
-                      
+                      </button>
+
                       <button
                         onClick={() => {
                           deleteCookie("res-ai-session", {
@@ -1203,23 +1240,22 @@ const ToggleButton = () => (
               <div className="flex flex-col items-center justify-center text-center">
                 <div className="flex justify-center mb-4">
                   <Image
-  src={darkMode ? "/assets/Vlogo.png" : "/assets/WVlogo.png"}
-  alt="Vlogo"
-  width={60}
-  height={60}
-  className="object-contain transition-all duration-300"
-/>
+                    src={darkMode ? "/assets/Vlogo.png" : "/assets/WVlogo.png"}
+                    alt="Vlogo"
+                    width={60}
+                    height={60}
+                    className="object-contain transition-all duration-300"
+                  />
 
                 </div>
 
-                <h1 className="text-[20px] md:text-[30px] lg:text-[36px] leading-[0.9] font-extrabold dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] mb-4 sm:mb-6">
-                  <span className="text-transparent  bg-clip-text bg-gradient-to-r from-[#7C3AED] to-[#CAACFF] dark:from-[#7C3AED]  dark:to-[#CAACFF] font-funnel">
-                    How can I assist your <br className="hidden sm:block" />
-                    <span className="text-gray-800 dark:text-white">business today?</span>
+                <h1 className="text-[20px] md:text-[30px] lg:text-[40px] leading-[0.9] font-medium dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] mb-4 sm:mb-6">
+                  <span className="text-transparent  bg-clip-text bg-[#4C2899] font-funnel">
+                    How can I assist your business today?
                   </span>
                 </h1>
 
-                <p className="max-w-lg text-[12px] text-gray-600 dark:text-[#7F39ED] mb-4">
+                <p className="max-w-lg text-[12px] text-[#A894D1] dark:text-[#7F39ED] mb-4">
                   Choose a prompt below to get started, or type your own question
                 </p>
 
@@ -1228,23 +1264,23 @@ const ToggleButton = () => (
                   {promptCards.map((card) => (
                     <div
                       key={card.id}
-                      className="group relative flex items-center gap-3 rounded-lg p-3 cursor-pointer bg-white dark:bg-gray-800 shadow-md hover:scale-[1.02] transition-transform duration-300 border border-gray-200 dark:border-gray-600"
+                      className="group relative flex items-center gap-3 rounded-lg p-3 cursor-pointer bg-white dark:bg-gray-800  hover:scale-[1.02] transition-transform duration-300 border border-[#F2ECFF] dark:border-gray-600"
                     >
-<div className="flex items-center justify-center h-10 w-10 flex-shrink-0 overflow-hidden">
-  <Image
-    src={darkMode ? card.iconDark : card.iconLight}
-    alt={card.title}
-    width={36}
-    height={36}
-    className="object-cover rounded-md transition-all duration-300"
-  />
-</div>
+                      <div className="flex items-center justify-center  bg-[#F2ECFF] p-2 rounded-[9px] flex-shrink-0 overflow-hidden">
+                        <Image
+                          src={darkMode ? card.iconDark : card.iconLight}
+                          alt={card.title}
+                          width={20}
+                          height={20}
+                          className="object-cover rounded-md transition-all duration-300"
+                        />
+                      </div>
 
                       <div className="flex flex-col text-left">
-                        <h3 className="text-base text-[12px] font-semibold text-gray-800 dark:text-white mb-0.5">
+                        <h3 className="text-base text-[12px] font-semibold font-medium text-[#4C2899] dark:text-white mb-0.5">
                           {card.title}
                         </h3>
-                        <p className="text-xs text-gray-600 text-[10px] dark:text-gray-300 opacity-90">
+                        <p className="text-xs text-[#A894D1]  text-[10px] dark:text-gray-300 opacity-90">
                           {card.description}
                         </p>
                       </div>
@@ -1258,19 +1294,17 @@ const ToggleButton = () => (
               messages.map((message) => (
                 <div
                   key={message.id}
-                  className={`group flex items-start space-x-3 ${
-                    message.role === "user" ? "flex-row-reverse space-x-reverse" : ""
-                  }`}
+                  className={`group flex items-start space-x-3 ${message.role === "user" ? "flex-row-reverse space-x-reverse" : ""
+                    }`}
                   onMouseEnter={() => setHoveredMessageId(message.id)}
                   onMouseLeave={() => setHoveredMessageId(null)}
                 >
                   {/* Avatar */}
                   <div
-                    className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full ${
-                      message.role === "user" 
-                        ? "bg-gradient-to-r from-[#482087] to-[#311360]" 
-                        : ""
-                    }`}
+                    className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full ${message.role === "user"
+                      ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF]"
+                      : ""
+                      }`}
                   >
                     {message.role === "user" ? (
                       <svg
@@ -1290,7 +1324,7 @@ const ToggleButton = () => (
                         // width={90}
                         // height={50}
                         alt="logo"
-                        // className="rounded-full" 
+                      // className="rounded-full" 
                       />
                     )}
                   </div>
@@ -1300,11 +1334,10 @@ const ToggleButton = () => (
                     className={`max-w-2xl ${message.role === "user" ? "text-right" : ""}`}
                   >
                     <div
-                      className={`relative rounded-2xl px-4 py-3 ${
-                        message.role === "user"
-                          ? "bg-gradient-to-r from-[#482087] to-[#311360] text-white"
-                          : "border border-gray-200 bg-gray-50 dark:border-gray-600 dark:bg-gray-800 text-gray-800 dark:text-gray-200"
-                      }`}
+                      className={`relative rounded-2xl px-4 py-3 ${message.role === "user"
+                        ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] text-white"
+                        : "border border-gray-200 bg-gray-50 dark:border-gray-600 dark:bg-gray-800 text-gray-800 dark:text-gray-200"
+                        }`}
                     >
                       {message.role === "assistant" &&
                         message?.guardRailsReason && (
@@ -1372,17 +1405,17 @@ const ToggleButton = () => (
                             />
                           )
                         ) : (
-                      
-                        <MarkdownRenderer
-                          content={message.content}
-                          className="text-gray-800 dark:text-gray-200"
-                        />
+
+                          <MarkdownRenderer
+                            content={message.content}
+                            className="text-gray-800 dark:text-gray-200"
+                          />
                         )
                       ) : (
                         <p className="w-full text-start break-words whitespace-pre-wrap">
                           {message.content}
                         </p>
-                      )} 
+                      )}
                       {message.files && message.files.length > 0 && (
                         <div className="mt-3 space-y-2">
                           {message.files.map((file, index) => (
@@ -1449,7 +1482,7 @@ const ToggleButton = () => (
                 </div>
                 <div className="max-w-2xl">
                   <div className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-600 dark:bg-gray-800">
-                     <TypingIndicator />
+                    <TypingIndicator />
                   </div>
                 </div>
               </div>
@@ -1458,7 +1491,7 @@ const ToggleButton = () => (
             <div ref={messagesEndRef} />
           </div>
         </div>
- {showFileUpload && (
+        {showFileUpload && (
           <div className="border-t border-[#28065F] bg-black p-4 backdrop-blur-sm dark:border-primary-dark/30 dark:bg-gray-800/80">
             <div className="mx-auto max-w-4xl">
               <FileUpload
@@ -1504,117 +1537,251 @@ const ToggleButton = () => (
               </button> */}
 
               {/* Textarea input */}
-              <textarea
-                ref={textareaRef}
-                value={inputValue}
-                onChange={handleInputChange}
-                onKeyDown={handleKeyPress}
-                placeholder={placeholder}
-                disabled={isLoading || isTyping || isRecording || recordingRes || conversationLoading}
-                className="w-full pl-4 pr-20 resize-none rounded-2xl border border-gray-300  bg-white py-3  text-gray-800 placeholder-gray-500 transition-colors focus:border-[#7D3AED] focus:ring-2 focus:ring-[#bab9ff]/50 focus:outline-none dark:border-[#352551] dark:bg-transparent dark:text-white dark:placeholder-gray-400 no-scrollbar placeholder:text-[14px]"
-                style={{
-                  height: "54px",
-                  minHeight: "48px",
-                  maxHeight: "120px",
-                }}
-              />
+              <div className="relative">
+                {/* Glowing Background */}
+                <div
+                  className="gradient-glow absolute -inset-[2px] rounded-3xl z-0"
+                />
 
-              {/* Right buttons (Audio + Send) */}
-              <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center space-x-2">
-                {/* Audio button */}
-                <button
-                  disabled={recordingRes}
-                  onClick={() => {
-                    isRecording
-                      ? handleStopRecording()
-                      : handleStartRecording(inputValue);
-                  }}
-                  className={`flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 hover:scale-105 disabled:cursor-not-allowed ${
-                    isRecording
-                      ? "text-red-500 bg-red-100 dark:bg-red-900/20"
-                      : "text-gray-600 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-700"
-                  }`}
-                  title={isRecording ? "Stop Recording" : "Start Recording"}
+                <div
+                  className="
+                    relative z-10
+                    flex items-center
+                    w-full h-[64px]
+                    rounded-3xl
+                    border border-[#ECE3FF]
+                    bg-white
+                    px-4
+                    gap-3
+                    shadow-sm
+                    focus-within:border-[#7D3AED]
+                    focus-within:ring-2
+                    focus-within:ring-[#bab9ff]/50
+                  "
                 >
-                  {isRecording ? (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="currentColor"
-                      className="h-5 w-5"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M6 6h12v12H6z" />
-                    </svg>
-                  ) : (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="currentColor"
-                      className="h-6 w-6"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 14 0h-2Zm-5 8a7.001 7.001 0 0 0 6.938-6H18a5.001 5.001 0 0 1-9.9 0H5.062A7.001 7.001 0 0 0 12 20Z" />
-                    </svg>
-                  )}
-                </button>
+                  {/* Plus Button */}
+                  <button
+                    onClick={() => setShowPlusMenu((v) => !v)}
+                    className="
+        flex h-9 w-9
+        items-center justify-center
+        rounded-xl
+        bg-[#F3EDFF]
+        text-[#7D3AED]
+        text-lg
+        font-medium
+        hover:bg-[#E6DAFF]
+        transition
+      "
+                  >
+                    +
+                  </button>
+                  <AnimatePresence>
+                    {showPlusMenu && (
+                      <>
+                        {/* Click outside */}
+                        <div
+                          className="fixed inset-0 z-10"
+                          onClick={() => setShowPlusMenu(false)}
+                        />
 
-                {/* Send Button */}
-                <button
-                  onClick={handleSend}
-                  disabled={
-                    (!inputValue.trim() && selectedFiles.length === 0) ||
-                    isLoading ||
-                    isRecording ||
-                    recordingRes ||
-                    conversationLoading
-                  }
-                  className="flex h-8 w-8 items-center justify-center text-center rounded-md bg-gradient-to-b from-[#400E96] to-[#200056] text-white transition-all duration-200 hover:scale-105 hover:from-[#3f186f] hover:to-[#5a2aa3] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
-                >
-                  {isLoading ? (
-                    <svg
-                      className="h-4 w-4 animate-spin"
-                      fill="none"
-                      viewBox="0 0 24 24"
+                        <motion.div
+                          initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                          transition={{ duration: 0.15, ease: "easeOut" }}
+                          className="
+        absolute bottom-16 left-0 z-20
+        w-64
+        rounded-xl
+        bg-white
+        border border-[#ECE3FF]
+        shadow-xl
+        py-2
+      "
+                        >
+                          <MenuItem icon={<Upload size={14} />} label="Upload a file" />
+                          <MenuItem icon={<PencilLine size={14} />} label="Add text content" />
+                          <MenuItem icon={<HardDriveDownload size={14} />} label="Connect Google Drive" />
+                          <MenuItem icon={<Cloud size={14} />} label="Connect Microsoft OneDrive" />
+                        </motion.div>
+                      </>)}
+                  </AnimatePresence>
+
+                  {/* Textarea */}
+                  <textarea
+                    ref={textareaRef}
+                    value={inputValue}
+                    onChange={handleInputChange}
+                    onKeyDown={handleKeyPress}
+                    placeholder="Ask anything about your business..."
+                    disabled={
+                      isLoading ||
+                      isTyping ||
+                      isRecording ||
+                      recordingRes ||
+                      conversationLoading
+                    }
+                    rows={1}
+                    className="
+        flex-1
+        resize-none
+        bg-transparent
+        text-[14px]
+        text-gray-800
+        placeholder:text-gray-400
+        outline-none
+        leading-[22px]
+        no-scrollbar
+      "
+                  />
+
+                  {/* Auto */}
+                  <div className="relative">
+                    <button
+                      onClick={() => setShowAutoMenu((v) => !v)}
+                      className="
+      flex items-center gap-1
+      text-[#7D3AED]
+      text-sm font-medium
+      px-2 py-1
+      rounded-md
+      hover:bg-[#F3EDFF]
+      transition
+    "
                     >
-                      <circle
-                        className="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        strokeWidth="4"
-                      />
-                      <path
-                        className="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                      />
-                    </svg>
-                  ) : (
-                    <div className="rotate-45">
+                      <Zap size={14} /> Auto
                       <svg
-                        className="h-4 w-4"
+                        className={`h-4 w-4 transition-transform ${showAutoMenu ? "rotate-180" : ""
+                          }`}
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
                       >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
-                        />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
                       </svg>
-                    </div>
-                  )}
-                </button>
+                    </button>
+                    <AnimatePresence>
+                      {showAutoMenu && (
+                        <>
+                          {/* Click outside overlay */}
+                          <div
+                            className="fixed inset-0 z-10"
+                            onClick={() => setShowAutoMenu(false)}
+                          />
+
+                          <motion.div
+                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                            transition={{ duration: 0.15, ease: "easeOut" }}
+                            className="
+        absolute bottom-12 left-0 z-20
+        w-56
+        rounded-xl
+        bg-white
+        border border-[#ECE3FF]
+        shadow-xl
+        py-2
+      "
+                          >
+                            {[
+                              "Enterprise Core",
+                              "StrategyPro",
+                              "Growth Sphere",
+                              "BugFixCoder",
+                              "ThinkTank AI",
+                            ].map((item) => (
+                              <button
+                                key={item}
+                                className="
+            flex items-center gap-3
+            w-full px-4 py-2
+            text-[12px] text-gray-700
+            hover:bg-[#F3EDFF]
+            transition
+          "
+                              >
+                                ⚙️ {item}
+                              </button>
+                            ))}
+
+                            <div className="my-1 h-px bg-[#ECE3FF]" />
+
+                            <button
+                              className="
+          flex items-center gap-3
+          w-full px-4 py-2
+          text-[12px] text-[#7D3AED]
+          hover:bg-[#F3EDFF]
+          transition
+        "
+                            >
+                              <Plus size={14} /> Create a new agent
+                            </button>
+                          </motion.div>
+                        </>
+                      )}
+                    </AnimatePresence>
+                  </div>
+
+
+                  {/* Mic */}
+                  <button
+                    disabled={recordingRes}
+                    onClick={() =>
+                      isRecording
+                        ? handleStopRecording()
+                        : handleStartRecording(inputValue)
+                    }
+                    className={`
+        flex 
+        items-center justify-center
+        rounded-full
+        transition
+        cursor-pointer
+        ${isRecording
+                        ? "bg-red-100 text-red-500"
+                        : "text-[#7D3AED] hover:bg-[#F3EDFF]"
+                      }
+      `}
+                  >
+                    <Mic size={20} />
+                  </button>
+
+                  {/* Send */}
+                  <button
+                    onClick={handleSend}
+                    disabled={
+                      (!inputValue.trim() && selectedFiles.length === 0) ||
+                      isLoading ||
+                      isRecording ||
+                      recordingRes ||
+                      conversationLoading
+                    }
+                    className="
+        flex p-2
+        items-center justify-center
+        rounded-[12px]
+        bg-gradient-to-b from-[#D7C5FF] to-[#7E43FF]
+        text-white
+        hover:bg-[#6930d3]
+        transition
+        disabled:opacity-50
+        cursor-pointer
+      "
+                  >
+                    <Send size={18} />
+                  </button>
+                </div>
               </div>
             </div>
 
             {/* Helper text */}
             <div className="mt-2 flex items-center justify-between text-xs">
-              <div className="text-gray-600 dark:text-gray-400">
+              {/* <div className="text-gray-600 dark:text-gray-400">
                 Press Enter to send, Shift + Enter for new line
-              </div>
+              </div> */}
               {selectedFiles.length > 0 && (
                 <div className="text-[#7D3AED]">
                   {selectedFiles.length} file
@@ -1644,29 +1811,29 @@ const ToggleButton = () => (
                 Privacy Policy
               </a>.
             </div>{showFileUpload && (
-      <div className="mt-2 flex flex-col space-y-2 border border-[#bab9ff]/30 rounded-lg p-3 bg-gray-900 text-white">
-        {/* Example: You can replace with actual file input */}
-        <input
-          type="file"
-          multiple
-          onChange={(e) => {
-            if (e.target.files) {
-              setSelectedFiles([...selectedFiles, ...Array.from(e.target.files)]);
-            }
-          }}
-          className="text-sm text-white"
-        />
-        <div className="flex flex-wrap gap-2">
-          {selectedFiles.map((file, index) => (
-            <div key={index} className="bg-[#311360] px-2 py-1 rounded text-xs">
-              {file.name}
-            </div>
-          ))}
+              <div className="mt-2 flex flex-col space-y-2 border border-[#bab9ff]/30 rounded-lg p-3 bg-gray-900 text-white">
+                {/* Example: You can replace with actual file input */}
+                <input
+                  type="file"
+                  multiple
+                  onChange={(e) => {
+                    if (e.target.files) {
+                      setSelectedFiles([...selectedFiles, ...Array.from(e.target.files)]);
+                    }
+                  }}
+                  className="text-sm text-white"
+                />
+                <div className="flex flex-wrap gap-2">
+                  {selectedFiles.map((file, index) => (
+                    <div key={index} className="bg-[#311360] px-2 py-1 rounded text-xs">
+                      {file.name}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-    )}
-  </div>
-</div>
 
 
 
