@@ -110,7 +110,7 @@ router.back()
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#bab9ff]/10 to-primary-medium/20 py-8 dark:from-primary-dark/20 dark:to-gray-900">
+    <div className="">
       <Toaster
         toastOptions={{
           style: {
@@ -146,6 +146,7 @@ router.back()
         isLoadingTools={isLoading("tools")}
         agentData={agentData}
       />
+     
     </div>
   );
 };

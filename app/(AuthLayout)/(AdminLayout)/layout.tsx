@@ -12,7 +12,7 @@ const layout = async ({ children }: { children: ReactNode }) => {
       <AdminAuthCheck />
       {/* Main content - 70% width */}
       <main
-        className="bg-gray-50 overflow-y-auto w-[80%]"
+        className=" w-[80%]"
       >
         {children}
       </main>    </div>
