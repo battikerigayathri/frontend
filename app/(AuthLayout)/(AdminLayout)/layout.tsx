@@ -1,21 +1,12 @@
-import Sidebar from "@/components/SideBarAuth";
+import AdminLayoutWrapper from "@/components/AdminLayoutWrapper";
 import AdminAuthCheck from "@/containers/AdminAuthCheck";
 import React, { ReactNode } from "react";
 
-const layout = async ({ children }: { children: ReactNode }) => {
+const layout = ({ children }: { children: ReactNode }) => {
   return (
-    <div className="flex min-h-screen">
-      {/* Sidebar - 30% width */}
-        <div className="w-[20%]">
-          <Sidebar />
-        </div>
-      <AdminAuthCheck />
-      {/* Main content - 70% width */}
-      <main
-        className=" w-[80%]"
-      >
-        {children}
-      </main>    </div>
+    <AdminLayoutWrapper authCheck={<AdminAuthCheck />}>
+      {children}
+    </AdminLayoutWrapper>
   );
 };
 

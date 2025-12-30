@@ -1,21 +1,30 @@
 "use client";
-import Bot from "@/components/Bot";
 import ChatSessions from "@/components/ChatSessions";
-import Loader, { SkeletonCard } from "@/components/Loader";
+import { SkeletonCard } from "@/components/Loader";
 import { useLoading } from "@/hooks/useLoading";
 import { serverFetch } from "@/utils/action";
 import { authCheck } from "@/utils/functions";
 import { getCookie } from "cookies-next";
+import {
+  Bot as BotIcon,
+  ExternalLink,
+  MessageSquare,
+  User,
+  Pencil,
+  Trash2,
+  Plus
+} from "lucide-react";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { MdAdd } from "react-icons/md";
+import ConfirmationModal from "@/components/deleteConfirmationPopup";
 
 const Chatbots = () => {
   const [chatBots, setChatBots] = useState<any[]>([]);
   const [currentChat, setCurrentChat] = useState<string>("");
   const [sessions, setSessions] = useState<any[]>([]);
   const { isLoading, withLoading } = useLoading();
+  const [deleteId, setDeleteId] = useState<string | null>(null);
 
   const router = useRouter();
 
@@ -49,6 +58,7 @@ const Chatbots = () => {
 
     fetchChatBots();
   }, [withLoading]);
+
   const [authCheckData, setAuthCheckData] = useState<any>(null);
 
   useEffect(() => {
@@ -59,6 +69,7 @@ const Chatbots = () => {
     };
     checkAuth();
   }, []);
+
   useEffect(() => {
     if (!currentChat) return;
 
@@ -85,6 +96,7 @@ const Chatbots = () => {
 
     fetchSessions();
   }, [currentChat, withLoading]);
+
   const handleDelete = async (id: string) => {
     try {
       const response = await serverFetch(
@@ -100,127 +112,84 @@ const Chatbots = () => {
 
       if (response.data) {
         setChatBots((prev) => prev.filter((c) => c._id["$oid"] !== id));
+        toast.success("Assistant deleted successfully");
       } else {
         toast.error("Something went wrong");
       }
     } catch (error) {
       toast.error("Failed to delete session");
     } finally {
-      // setIsDeletingAgent(false);
+      setDeleteId(null);
     }
   };
+
   const handleEdit = (id: string) => {
     router.push(`/chatbots/${id}/edit`);
   };
+
+  const handleAgentClick = (slug: string) => {
+    const url = `${process.env.NEXT_PUBLIC_RES_AI_BACKEND_URL}/agent/${slug}/agent.json`;
+    window.open(url, "_blank");
+  };
+
+  const isManagedBy = (chatBot: any) => {
+    return authCheckData?.roleAttribute?.some(
+      (role: any) =>
+        role?.roleAttributeConfigId?.slug === "VGEN_AI_SUPER_ADMIN" &&
+        role?.value?.type === "APPROVED",
+    ) ||
+      chatBot?.managedBy?.some(
+        (item: any) => item?.$oid === getCookie("userId") || true,
+      );
+  }
+
   return (
-    <div className="min-h-screen bg-gray-50 py-8 dark:bg-gray-900">
+    <div className="min-h-screen bg-[#F9FAFB] py-8 dark:bg-gray-900">
       <div className="mx-auto max-w-7xl px-6">
         {/* Header */}
         <div className="mb-8">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <div className="text-center sm:text-left">
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={() => {
-                    router.replace("/");
-                  }}
-                  className="hover:text-primary-dark/80 flex items-center text-[#000] transition-all duration-200"
-                >
-                  {/* Circular bordered icon */}
-                  <span className="border-primary-medium/40 hover:border-primary-medium hover:bg-primary-medium/10 mr-2 flex h-8 w-8 items-center justify-center rounded-full border transition-all duration-200">
-                    <svg
-                      className="h-4 w-4"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M15 19l-7-7 7-7"
-                      />
-                    </svg>
-                  </span>
-                  <span className="text-sm font-medium">Back to Home</span>
-                </button>
-              </div>
+              <button
+                onClick={() => {
+                  router.replace("/");
+                }}
+                className="group flex items-center gap-2 text-gray-600 transition-colors hover:text-[#7C3AED]"
+              >
+                <div className="flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 bg-white transition-colors group-hover:border-[#7C3AED] group-hover:text-[#7C3AED]">
+                  <svg
+                    className="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M15 19l-7-7 7-7"
+                    />
+                  </svg>
+                </div>
+                <span className="text-sm font-medium">My Agents</span>
+              </button>
             </div>
 
             <div className="flex flex-col items-center justify-center">
-              <h1 className="mb-2 bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] bg-clip-text text-3xl font-bold text-transparent dark:bg-gray-700">
+              <h1 className="mb-2 text-3xl font-bold text-[#7C3AED] dark:text-white">
                 Chat Assistant
               </h1>
-              {/* <p className="text-primary-dark/70 dark:text-gray-300">
-                Select a chat assistant to start interacting
+              {/* <p className="text-gray-500 dark:text-gray-400 text-sm">
+                Interact with your specialized AI assistants
               </p> */}
             </div>
-            <div className="flex flex-row gap-2">
-              {/* <button
-              onClick={() => router.push("/agent")}
-className="inline-flex items-center gap-2 cursor-pointer rounded-lg 
-bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] 
-px-4 py-3 text-base font-medium text-white 
-transition-all duration-300 hover:opacity-90 
-focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20 focus:outline-none"
-            >
-                <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 64 64"
-    width="20"
-    height="20"
-    className="mr-2"
-  >
-    <defs>
-      <linearGradient id="skin" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0%" stopColor="#fddbb0" />
-        <stop offset="100%" stopColor="#f4b183" />
-      </linearGradient>
-      <linearGradient id="shirt" x1="0" x2="1" y1="0" y2="1">
-        <stop offset="0%" stopColor="#6c63ff" />
-        <stop offset="100%" stopColor="#4b45c7" />
-      </linearGradient>
-    </defs>
-    <circle cx="32" cy="20" r="12" fill="url(#skin)" />
-    
-    <path
-      d="M16 52c0-8.837 7.163-16 16-16s16 7.163 16 16v4H16v-4z"
-      fill="url(#shirt)"
-    />
-    
-    <ellipse cx="32" cy="58" rx="16" ry="3" fill="#ccc" opacity="0.5" />
-  </svg>
 
-              Agents
-            </button> */}
-              {/* <button
-              onClick={() => router.push("/skill")}
-className="inline-flex items-center gap-2 cursor-pointer rounded-lg 
-bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] 
-px-4 py-3 text-base font-medium text-white 
-transition-all duration-300 hover:opacity-90 
-focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20 focus:outline-none"
-            >
-             
-              Tools
-            </button> */}
+            <div className="flex flex-row gap-2">
               <button
                 onClick={() => router.push("/chatbots/create")}
-                className="focus:ring-opacity-20 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] px-4 py-3 text-base font-medium text-white transition-all duration-300 hover:opacity-90 focus:ring-2 focus:ring-[#bab9ff]/50 focus:outline-none"
+                className="flex items-center gap-2 rounded-lg bg-[#7C3AED] px-4 py-2.5 text-sm font-medium text-white transition-all hover:bg-[#6D28D9] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:ring-offset-2"
               >
-                <svg
-                  className="mr-2 h-5 w-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-                  />
-                </svg>
+                <Plus className="h-4 w-4" />
                 Create New
               </button>
             </div>
@@ -236,69 +205,116 @@ focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20 focus:outline-none"
           </div>
         ) : chatBots && chatBots.length > 0 ? (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {chatBots.map((chatBot) => (
-              <Bot
-                key={chatBot._id["$oid"]}
-                name={chatBot.name}
-                description={chatBot.description}
-                handleChatInterate={() => {
-                  setCurrentChat(chatBot._id["$oid"]);
-                }}
-                managedBy={
-                  authCheckData?.roleAttribute?.some(
-                    (role: any) =>
-                      role?.roleAttributeConfigId?.slug ===
-                        "VGEN_AI_SUPER_ADMIN" &&
-                      role?.value?.type === "APPROVED",
-                  ) ||
-                  chatBot?.managedBy?.some(
-                    (item: any) => item?.$oid === getCookie("userId") || true,
-                  )
-                }
-                agents={chatBot.agents}
-                handleEdit={() => handleEdit(chatBot._id["$oid"])}
-                handleDelete={() => handleDelete(chatBot._id["$oid"])}
-                
-              />
-            ))}
+            {chatBots.map((chatBot) => {
+              const managed = isManagedBy(chatBot);
+              return (
+                <div
+                  key={chatBot._id["$oid"]}
+                  className="group relative flex flex-col justify-between rounded-[20px] border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md dark:border-gray-700 dark:bg-gray-800"
+                >
+                  {managed && (
+                    <div className="absolute top-4 right-16 hidden gap-2 group-hover:flex">
+                      <button
+                        onClick={(e) => { e.stopPropagation(); handleEdit(chatBot._id["$oid"]); }}
+                        className="p-1.5 text-gray-400 hover:text-[#7C3AED] bg-white rounded-full shadow-sm border border-gray-100"
+                        title="Edit"
+                      >
+                        <Pencil className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        onClick={(e) => { e.stopPropagation(); setDeleteId(chatBot._id["$oid"]); }}
+                        className="p-1.5 text-gray-400 hover:text-red-500 bg-white rounded-full shadow-sm border border-gray-100"
+                        title="Delete"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  )}
+
+                  <div>
+                    <div className="flex gap-2 items-start justify-between mb-4">
+                      <div className="flex flex-col gap-2">
+
+                        <h3 className="text-[16px] font-semibold text-gray-900 line-clamp-2 dark:text-white pr-12">
+                          {chatBot.name}
+                        </h3>
+                        <p className="mb-6 line-clamp-3 text-[12px] leading-relaxed text-[#A894D1] dark:text-gray-400">
+                          {chatBot.description}
+                        </p>
+                      </div>
+                      <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-[#F8F5FF] border border-[#F2ECFF] text-[#7C3AED]">
+                        <MessageSquare className="h-6 w-6" />
+                      </div>
+                    </div>
+
+
+
+                    <div className="mb-3 flex items-center gap-2">
+                      <User className="h-4 w-4 text-[#7E43FF]" />
+                      <span className="text-[12px] font-semibold text-[#7E43FF]">
+                        Available Agents ({chatBot.agents ? chatBot.agents.length : 0})
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                      {chatBot.agents && chatBot.agents.slice(0, 1).map((agent: any) => (
+                        <div
+                          key={agent._id?.["$oid"] || agent.id}
+                          onClick={() => handleAgentClick(agent.slug)}
+                          className="flex cursor-pointer items-center justify-between rounded-xl border border-[#D7C5FF] bg-[#F8F5FF] p-2 transition-colors hover:border-[#7C3AED]/30"
+                        >
+                          <div className="flex items-center gap-3">
+                            <div className="flex p-2 items-center justify-center rounded-lg bg-white text-[#7C3AED]">
+                              <BotIcon className="h-4 w-4" />
+                            </div>
+                            <span className="text-[12px] font-medium text-gray-700 dark:text-gray-300">
+                              {agent.name}
+                            </span>
+                          </div>
+                          <ExternalLink className="h-4 w-4 text-gray-400" />
+                        </div>
+                      ))}
+                      {/* Fallback if no agents */}
+                      {(!chatBot.agents || chatBot.agents.length === 0) && (
+                        <div className="rounded-xl border border-dashed border-gray-200 bg-gray-50 p-3 text-center text-sm text-gray-400">
+                          No agents linked
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => setCurrentChat(chatBot._id["$oid"])}
+                    className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl border border-[#7E43FF] py-3 text-sm font-semibold text-[#7E43FF] transition-colors hover:bg-[#F3E8FF] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:ring-offset-2"
+                  >
+                    <MessageSquare className="h-5 w-5" />
+                    Start Chat
+                  </button>
+                </div>
+              );
+            })}
           </div>
         ) : (
           /* Empty State */
           <div className="flex min-h-[400px] items-center justify-center">
             <div className="flex h-[350px] w-[357px] flex-col items-center justify-center rounded-2xl bg-white p-8 text-center shadow-[0_10px_30px_rgba(139,92,246,0.1)] dark:bg-gray-800">
-              {/* Icon */}
-              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-[#8B5CF6]/10 via-[#A855F7]/10 to-[#D946EF]/10">
-                <MdAdd className="text-3xl text-[#A855F7]" />
+              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#F3E8FF]">
+                <BotIcon className="h-8 w-8 text-[#7C3AED]" />
               </div>
 
-              {/* Title & Description */}
               <h3 className="mb-2 text-lg font-semibold text-gray-900 dark:text-white">
                 No Assistants Yet
               </h3>
               <p className="mb-8 max-w-[260px] text-sm text-gray-600 dark:text-gray-300">
                 You haven’t created any chat assistants yet. Start by creating
-                your first AI assistant to help users with conversations and
-                queries.
+                your first AI assistant.
               </p>
 
-              {/* Create Button */}
               <button
-                onClick={() => router.push("/skill/create")}
-                className="focus:ring-opacity-20 inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] px-6 py-3 text-sm font-medium text-white shadow-md transition-all duration-300 hover:opacity-90 focus:ring-2 focus:ring-[#bab9ff]/50 focus:outline-none"
+                onClick={() => router.push("/chatbots/create")}
+                className="flex items-center justify-center gap-2 rounded-lg bg-[#7C3AED] px-6 py-3 text-sm font-medium text-white shadow-md transition-all hover:bg-[#6D28D9]"
               >
-                <svg
-                  className="h-4 w-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-                  />
-                </svg>
+                <Plus className="h-4 w-4" />
                 Create New Assistant
               </button>
             </div>
@@ -314,6 +330,15 @@ focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20 focus:outline-none"
             isLoading={isLoading("sessions")}
           />
         )}
+
+        {/* Delete Confirmation Modal */}
+        <ConfirmationModal
+          open={!!deleteId}
+          onClose={() => setDeleteId(null)}
+          onConfirm={() => deleteId && handleDelete(deleteId)}
+          title="Delete Assistant"
+          message="Are you sure you want to delete this assistant? This action cannot be undone."
+        />
       </div>
     </div>
   );
