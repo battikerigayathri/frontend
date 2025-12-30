@@ -797,15 +797,28 @@ import Footer from '@/components/Footer'
 
 const page = () => {
   return (
-    <div className='dark:bg-black no-scrollbar'>
-      <HomePage/>
+    <div className='dark:bg-black no-scrollbar bg-white'>
+<div className="relative">
+  <div
+    className="
+      absolute top-0 left-0 w-full h-1/2 z-0
+      bg-linear-to-b from-[#F1EBFF] to-white
+      dark:bg-linear-to-b dark:from-black dark:to-black
+    "
+  />
+  <div className="relative z-10">
+    <HomePage />
+  </div>
+</div>
+
+
       <MoveBeyondAi/>
       <PowerfullToolkit/>
       <VGenShowcase/>
       <HowItWorksVideo/>
       <PerformanceSection/>
       <BuildYourAI/>
-      <AIForm/>
+      {/* <AIForm/> */}
       <Footer/>
     </div>
   )

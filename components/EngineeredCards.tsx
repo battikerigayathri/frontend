@@ -1,92 +1,105 @@
-"use client";
 import React from "react";
-import { motion } from "framer-motion";
+
+const timelineData = [
+  {
+    week: "Weeks 1–2",
+    title: "Strategic Blueprint",
+    desc: "We assess your data readiness and identify high-impact “Flagship Use Cases.”",
+    side: "left",
+  },
+  {
+    week: "Weeks 3–6",
+    title: "The Proof of Value",
+    desc: "Using VGen's modular blocks, we deploy a live pilot agent in a secure sandbox.",
+    side: "right",
+  },
+  {
+    week: "Weeks 7-10",
+    title: "Integration & Hardening",
+    desc: "We connect the agent to enterprise systems (ERPs, CRMs) and implement rigorous security testing.",
+    side: "left",
+  },
+  {
+    week: "Week 11+",
+    title: "Scale & Enablement",
+    desc: "We roll out to the enterprise and train your internal “AI Center of Excellence.”",
+    side: "right",
+  },
+];
 
 export default function PerformanceSection() {
-  const cards = [
-    {
-      id: 1,
-      title: "Vgen Velocity Architecture",
-      description:
-        "Built on a high-performance event-driven core, our platform delivers lightning-fast responses. Ensure a smooth and instantaneous user experience, even when handling complex queries at large-scale deployments.",
-    },
-    {
-      id: 2,
-      title: "Powered by Leading LLMs",
-      description:
-        "We harness the power of the world's most advanced Large Language Models. This gives your agents state-of-the-art reasoning, language understanding, and generation capabilities right out of the box.",
-    },
-    {
-      id: 3,
-      title: "Built for Scale",
-      description:
-        "Our cloud-native infrastructure is designed for elastic scalability. Whether you're a startup testing a single agent or a large enterprise deploying thousands, the VGen AI platform grows with your needs.",
-    },
-  ];
-
   return (
-    <section className="w-full py-20 px-6 dark:bg-gradient-to-b dark:from-[#0a0a0f] dark:to-[#1a0a2e] dark:text-white text-black bg-white">
-      <div className="max-w-7xl mx-auto">
+    <section className="w-full bg-white flex justify-center lg:mt-20 mt-20 dark:bg-black">
+      <div className="max-w-6xl w-full px-6">
+
         {/* Heading */}
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-4xl md:text-5xl lg:text-6xl font-bold text-center mb-16 font-funnel"
-        >
-          Engineered for Performance
-          <br />
-          and Reliability
-        </motion.h2>
+        <div className="text-center ">
+          <h1 className="text-4xl sm:text-6xl leading-[1.1] font-bold text-black font-funnel dark:text-white">
+            The VGen Acceleration <br />
+            <span className="text-[#7E43FF]">Framework™</span>
+          </h1>
+          <p className="mt-2 sm:mt-6 text-sm sm:text-base md:text-xl text-[#4B4B4B] dark:text-white">
+            Our proven methodology de-risks deployment and ensures rapid time-to-value.
+          </p>
+        </div>
 
-        {/* Cards Grid */}
-        <div className="grid md:grid-cols-3 gap-6">
-          {cards.map((card, index) => (
-<motion.div
-  key={card.id}
-  initial={{ opacity: 0, y: 50 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  viewport={{ once: true }}
-  transition={{ duration: 0.2}}
-  whileHover={{
-    backgroundImage: "url('/assets/engHoveringCard.png')",
-    // backgroundSize: "cover",
-    backgroundPosition: "center",
-  }}
-  className="
-    h-[500px] 
-    rounded-3xl 
-    border border-purple-500/20 
-    overflow-hidden 
-    cursor-pointer 
-    p-8 
-    flex flex-col justify-between 
-    transition-all duration-300 
-    group 
-    bg-white 
-    dark:relative 
-    dark:[background:linear-gradient(100deg,rgba(40,28,57,0.4)_0%,rgba(20,10,30,0.6)_100%)]
-  "
->
-  <motion.h3
-    className="text-2xl md:text-3xl font-bold leading-tight font-funnel"
-    transition={{ duration: 0.3 }}
-  >
-    {card.title}
-  </motion.h3>
+        {/* Timeline */}
+        <div className="relative mt-10">
+          {/* Vertical line */}
+          <div className="absolute left-1/2 -top-8 -bottom-10 -translate-x-1/2 w-px 
+  bg-linear-to-b 
+  from-transparent 
+  via-[#7E43FF]/60 
+  to-transparent" />
 
-  <motion.p
-    className="dark:text-slate-300 text-gray-800 text-sm md:text-base leading-relaxed"
-    transition={{ duration: 0.3 }}
-  >
-    {card.description}
-  </motion.p>
+          {timelineData.map((item, index) => (
+            <div
+              key={index}
+              className="grid grid-cols-[1fr_13px_1fr] items-center md:mb-24"
+            >
+              {/* LEFT SIDE (week + line OR text) */}
+              {item.side === "left" ? (
+                <div className="flex justify-end items-center">
+                  <span className="px-5 py-2 rounded-full border border-[#7E43FF] text-[#7E43FF] text-sm sm:text-base md:text-lg font-semibold">
+                    {item.week}
+                  </span>
+                  <div className="h-px w-12 bg-[#7E43FF]/40" />
+                </div>
+              ) : (
+                <div className="text-right md:mt-[5vh] xl:mt-[7vh] px-3 sm:px-7">
+                  <h3 className="text-base md:text-2xl font-semibold text-[#7E43FF] mb-2 font-funnel">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm sm:text-xl max-w-full text-[#4B4B4B] font-base dark:text-white">
+                    {item.desc}
+                  </p>
+                </div>
+              )}
 
-  {/* Optional: Gradient overlay on top of the image for readability */}
-  <div className="absolute hidden dark:block inset-0 bg-gradient-to-b from-transparent to-black opacity-30 pointer-events-none" />
-</motion.div>
+              {/* CENTER DOT */}
+              <div className="inline-flex justify-center items-center">
+                <span className="w-3 h-3 rounded-full bg-[#7E43FF]" />
+              </div>
 
+              {/* RIGHT SIDE */}
+              {item.side === "right" ? (
+                <div className="flex justify-start items-center">
+                  <div className="h-px w-12 bg-[#7E43FF]/40" />
+                  <span className="px-5 py-2 rounded-full border border-[#7E43FF] text-[#7E43FF] text-sm sm:text-base md:text-lg font-semibold">
+                    {item.week}
+                  </span>
+                </div>
+              ) : (
+                <div className="text-left flex flex-col xl:mt-[10vh] max-w-md px-4 sm:px-10">
+                  <h3 className="text-base sm:text-2xl font-semibold text-[#7E43FF] mb-2 font-funnel ">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm sm:text-xl max-w-full text-[#4B4B4B] font-base dark:text-white">
+                    {item.desc}
+                  </p>
+                </div>
+              )}
+            </div>
           ))}
         </div>
       </div>
