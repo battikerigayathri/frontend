@@ -272,9 +272,9 @@ const ChatForm: React.FC<ChatFormProps> = ({
     // return data.users; // assume each user is { name: string, id: string }
   };
   return (
-    <div className="px-6 py-8">
+    <div className="px-4 py-6 sm:px-6 sm:py-8">
       {/* Header */}
-      <div className="mb-8 flex flex-col items-start justify-start text-center">
+      <div className="mb-6 flex flex-col items-start sm:mb-8">
         <div className="flex items-center justify-center gap-3">
           {/* 🔙 Back Arrow */}
           <button
@@ -298,20 +298,20 @@ const ChatForm: React.FC<ChatFormProps> = ({
 
       {/* Form Container */}
       <div className="rounded-2xl border border-[#F2ECFF] bg-[#FFFFFF] shadow-[0px_10px_20px_-4px_#7E43FF0F] dark:bg-black">
-        <div className="flex items-center justify-between border-b border-[#F2ECFF] px-8 py-4">
-          <h1 className="text-3xl font-normal text-[#4C2899]">
+        <div className="flex flex-col gap-2 border-b px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 border-[#F2ECFF]">
+          <h1 className="text-2xl font-normal text-[#4C2899] sm:text-3xl">
             {chatData ? "Update" : "Create"} Chat Assistant
           </h1>
           <button
             type="button"
             onClick={handleResetForm}
-            className="block text-sm font-normal text-[#AB85FF] underline dark:bg-gray-700"
+            className="self-start text-sm font-normal text-[#AB85FF] underline transition-opacity hover:opacity-80 sm:self-auto dark:bg-gray-700"
           >
             Reset Form
           </button>
         </div>
-        <form onSubmit={formik.handleSubmit} className="px-8 pt-4 pb-8">
-          <div className="flex gap-8">
+        <form onSubmit={formik.handleSubmit} className="px-4 pt-4 pb-8 sm:px-8">
+          <div className="flex flex-col gap-8 lg:flex-row">
             <div className="flex-1">
               {/* Basic Information Section */}
               <div className="">
@@ -754,7 +754,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
         </form>
       </div>
       {/* Form Actions */}
-      <div className="flex items-center justify-start space-x-4 pt-6">
+      <div className="flex flex-col gap-4 pt-6 sm:flex-row sm:items-center">
         <button
           type="submit"
           disabled={!formik.isValid}
