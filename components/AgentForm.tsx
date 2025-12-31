@@ -385,7 +385,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
   return (
     <div className="flex items-center bg-[#FCFAFF]">
       <div className="w-280 px-8">
-        <div className="flex gap-2 py-6">
+        <div className="flex items-center gap-2 py-6">
           <FiArrowLeft className="h-5 w-5 text-[#AB85FF]" />
           <p className="text-[#AB85FF]">My Agents</p>
         </div>

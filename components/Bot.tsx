@@ -88,7 +88,7 @@ const Bot = ({
         </div>
       </div>
       <div
-        className={`border-t border-[#f2ecff] pt-2 sm:pt-3${
+        className={`border-t border-[#f2ecff] pt-2 sm:pt-3 ${
           description?.length > 100 ? "pb-2 sm:pb-3" : "pb-6 sm:pb-8"
         }`}
       >
