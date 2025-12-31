@@ -1,129 +1,75 @@
-"use client";
-import React, { useEffect } from "react";
-import { motion, useAnimation } from "framer-motion";
-import { useInView } from "react-intersection-observer";
+import React from "react";
+import Accordian from "./Accordian";
 
-export default function HowItWorks({
-  gifSrc = "/assets/lightspeed.gif",
-  bgImage = "/assets/howitworksbgimg.png",
-  centerImage = "assets/gifimg.png",
-}) {
-  const steps = [
-    {
-      title: "Design Your Agent",
-      desc: "Use Creator Studio to define your AI agent's skills, connect code interfaces, data sources, and configure its behavior with our intuitive no-code interface.",
-      imgDark: "/assets/howitworksimg1.png",
-      imgLight: "/assets/Whowitworksimg1.png", 
-      bgLight: "#A6B9F84D",                  
+const AccordianInfo = [
+  {
+    id: 1,
+    heading: {
+      heading1: { part1: "Use Case A:", part2: "Customer Operations (CSOD)" },
+      heading2: "The End-to-End Delivery Agent",
     },
-    {
-      title: "Integrate & Connect",
-      desc: "Seamlessly link to your databases and third-party tools.",
-      imgDark: "/assets/howitworksimg2.png",
-      imgLight: "/assets/Whowitworksimg2.png",
-      bgLight: "#A6B9F84D",  
+    challenge:
+      "Disconnected systems between Sales, Onboarding, and Support caused delays in customer go-live, impacting revenue recognition.",
+    solution: {
+      title: "We deployed a VGen Customer Orchestration Agent that unifies the entire lifecycle.",
+      table: [
+        { title: "Onboarding", info: "Automatically provisions accounts and sends welcome kits upon contract signature." },
+        { title: "Delivery", info: "Tracks project milestones in real-time, nudging internal teams to prevent bottlenecks." },
+        { title: "Support", info: "Proactively identifies delivery risks and alerts the success team before client complaints." },
+      ],
     },
-    {
-      title: "Deploy & Scale",
-      desc: "Launch your AI agents with enterprise-grade guardrails and future-proof your workflows.",
-      imgDark: "/assets/howitworksimg3.png",
-      imgLight: "/assets/Whowitworksimg3.png",
-      bgLight: "#A6B9F84D",
+    result: "Reduced onboarding time by 35% and significantly improved Net Dollar Retention (NDR).",
+  },
+  {
+    id: 2,
+    heading: { heading1: { part1: "Use Case B:", part2: "Human Resources" }, heading2: "The 24/7 HR Concierge" },
+    challenge:
+      "HR Business Partners were buried in repetitive tickets regarding policy, payroll, benefits, preventing strategic talent work.",
+    solution: {
+      title:
+        "We architected an internal HR intelligence Agent connected to the company's SharePoint and payroll systems.",
+      table: [
+        { title: "Instant Answers", info: '"What is the policy for remote work in California?" answered instantly in citations.' },
+        { title: "Actionable", info: '"Download my last 3 paystubs" executed securely via API integration.' },
+      ],
     },
-  ];
-
-  const controls = useAnimation();
-  const [ref, inView] = useInView({ triggerOnce: false, threshold: 0.2 });
-
-  useEffect(() => {
-    if (inView) controls.start("visible");
-    else controls.start("hidden");
-  }, [inView, controls]);
-
-  const containerVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: "easeOut", staggerChildren: 0.2 },
+    result: "Deflected 70% of Tier-1 HR tickets, allowing the team to focus on culture and retention.",
+  },
+  {
+    id: 3,
+    heading: { heading1: { part1: "Use Case C:", part2: "Talent Acquisition" }, heading2: "The Intelligent Recruiter" },
+    challenge:
+      "Recruiters spent hours manually screening resumes against vague job descriptions, missing quality candidates in the noise.",
+    solution: {
+      title: "A VGen Recruitment Agent that acts as a screener co-pilot",
+      table: [
+        { title: "Smart Screening", info: "Ranks incoming resumes based on semantic matching to the job description, not just keywords." },
+        { title: "Engagement", info: "Automatically schedules initial screens with top candidates via Outlook integration." },
+      ],
     },
-  };
+    result: "Reduced Time-to-Hire by 40% and increased interview-to-offer ratios.",
+  },
+];
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
-  };
-
+function HowItWorks() {
   return (
-    <section
-      className="w-full py-15 px-6 relative text-white"
-      style={{ backgroundImage: `url(${bgImage})`, backgroundSize: "cover", backgroundPosition: "center" }}
-    >
-      <div className="absolute inset-0 dark:bg-black/50 bg-white"></div>
-
-      <div className="relative max-w-6xl mx-auto" ref={ref}>
-        {/* Heading Area */}
-        <motion.div variants={containerVariants} initial="hidden" animate={controls} className="text-center mb-16">
-          <motion.h2 variants={itemVariants} className="text-4xl md:text-6xl font-extrabold font-instrument text-black dark:text-white">
-            How It{" "}
-<span className="text-[#5B4098] dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-b dark:from-white/50 dark:via-white/70 dark:to-[#9C5AF9]">
-  Works
-</span>
-
-          </motion.h2>
-          <motion.p variants={itemVariants} className="dark:text-slate-300 text-black text-md mt-2 font-instrument font-normal">
-            Three simple steps to transform your business with AI.
-          </motion.p>
-        </motion.div>
-
-        {/* GIF + Steps */}
-        <motion.div variants={containerVariants} initial="hidden" animate={controls} className="grid md:grid-cols-2 gap-10 items-start">
-          {/* Left — GIF */}
-          <motion.div variants={itemVariants} className="relative flex justify-center md:justify-start">
-            <img src={gifSrc} alt="How it works GIF" className="max-w-full rounded-xl shadow-xl" />
-            <img src={centerImage} alt="Center overlay" className="absolute top-1/2 right-44 -translate-x-1/2 -translate-y-1/2 w-32 h-32 pointer-events-none" />
-          </motion.div>
-
-          {/* Right — Step Cards */}
-          <div className="space-y-8">
-            {steps.map((s, i) => (
-              <motion.div key={i} variants={itemVariants} className="relative flex items-center gap-4">
-                {/* Numbered circle */}
-                <div className="relative z-10 flex-shrink-0 w-12 h-12 rounded-full dark:bg-[#281C39] bg-[#CECCF1] border border-[#8978BF] flex items-center justify-center text-white font-bold text-lg">
-                  {i + 1}
-                  <div className="absolute top-1/2 left-full w-4 h-[2px] dark:bg-gradient-to-r dark:from-[#9c5AF9] dark:to-transparent bg-gradient-to-r from-[#7B68B7] to-[#7B68B7]" style={{ transform: "translateY(-50%)" }}></div>
-                </div>
-
-                {/* Card */}
-                <div className="flex-1 relative">
-                  {/* Top right image */}
-<div className="absolute -top-10 right-6 w-20 h-20 z-10">
-  <img
-    src={s.imgLight}
-    alt={s.title}
-    className="w-full h-full object-contain dark:hidden"
-  />
-  <img
-    src={s.imgDark}
-    alt={s.title}
-    className="w-full h-full object-contain hidden dark:block"
-  />
-</div>
-
-                  {/* Card with dynamic bg */}
-                  <div
-                    className="pt-6 px-6 pb-6 rounded-xl border border-gray-700 backdrop-blur-sm"
-                    style={{ backgroundColor: s.bgLight }}
-                  >
-                    <h3 className="font-semibold text-xl mb-2 text-black dark:text-white">{s.title}</h3>
-                    <p className="dark:text-slate-300 text-sm leading-relaxed text-[#565656]">{s.desc}</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+    <div className="flex flex-col xl:mb-25 sm:px-10 px-4 lg:px-32">
+      {/* Header */}
+      <div className="flex px-4 flex-col items-center text-center mt-10 sm:mt-16 gap-4 ">
+        <h1 className="text-4xl sm:text-6xl font-semibold xl:leading-16 font-funnel dark:text-white">
+          Proven Impact <span className="block">Across the Enterprise</span>
+        </h1>
+        <p className="text-base sm:text-lg lg:text-xl max-w-3xl dark:text-white">
+          See how we architect specific agents to solve critical business bottlenecks.
+        </p>
       </div>
-    </section>
+      
+      {/* Accordion */}
+      <div className="">
+        <Accordian items={AccordianInfo} />
+      </div>
+    </div>
   );
 }
+
+export default HowItWorks;

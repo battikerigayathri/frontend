@@ -4,23 +4,26 @@ import React, { useState, useEffect } from "react";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { getCookie, deleteCookie } from "cookies-next";
 import toast, { Toaster } from "react-hot-toast";
-import { authCheck } from "@/utils/functions";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showNavbar, setShowNavbar] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
-  const [theme, setTheme] = useState("light");
+  const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
+  /* ---------------- SCROLL LOGIC ---------------- */
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        setShowNavbar(false);
-      } else {
-        setShowNavbar(true);
-      }
+
+      // Hide on scroll down, show on scroll up
+      setShowNavbar(!(currentScrollY > lastScrollY && currentScrollY > 100));
+
+      // Glass effect only after leaving top
+      setScrolled(currentScrollY > 10);
+
       setLastScrollY(currentScrollY);
     };
 
@@ -28,28 +31,31 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [lastScrollY]);
 
+  /* ---------------- AUTH CHECK ---------------- */
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const rocSid = getCookie("res-ai-session");
-        if (!rocSid) return setIsLoggedIn(false);
+        const session = getCookie("res-ai-session");
+        if (!session) return setIsLoggedIn(false);
 
-        const response = await fetch(process.env.NEXT_PUBLIC_ROC_BACKEND_URL!, {
-          method: "POST",
-          headers: {
-            session: typeof rocSid === "string" ? rocSid : "",
-            "x-api-key": "121",
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            query: `query Me { me { id email } }`,
-            variables: {},
-          }),
-        });
+        const res = await fetch(
+          process.env.NEXT_PUBLIC_ROC_BACKEND_URL!,
+          {
+            method: "POST",
+            headers: {
+              session: String(session),
+              "x-api-key": "121",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              query: `query Me { me { id email } }`,
+            }),
+          }
+        );
 
-        const data: any = await response.json();
-        setIsLoggedIn(!!data?.data?.me?.id);
-      } catch (error) {
+        const data = await res.json();
+        setIsLoggedIn(Boolean(data?.data?.me?.id));
+      } catch {
         setIsLoggedIn(false);
       }
     };
@@ -57,11 +63,19 @@ export default function Navbar() {
     checkAuth();
   }, []);
 
+  /* ---------------- THEME INIT ---------------- */
   useEffect(() => {
-    const storedTheme = localStorage.getItem("theme");
+    const storedTheme = localStorage.getItem("theme") as
+      | "light"
+      | "dark"
+      | null;
+
     if (storedTheme) {
       setTheme(storedTheme);
-      document.documentElement.classList.toggle("dark", storedTheme === "dark");
+      document.documentElement.classList.toggle(
+        "dark",
+        storedTheme === "dark"
+      );
     }
   }, []);
 
@@ -77,138 +91,132 @@ export default function Navbar() {
   };
 
   const handleLogout = () => {
-    deleteCookie("res-ai-session", {
-      domain: process.env.NEXT_PUBLIC_RES_AI_URL?.split("/")[2].split(":")[0] || "",
-    });
-    toast.success("Logged out!");
+    deleteCookie("res-ai-session");
+    toast.success("Logged out successfully");
     window.location.reload();
   };
 
   return (
     <>
       <Toaster />
-<header
-  className={`fixed top-6 left-1/2 -translate-x-1/2 
-  w-[92%] sm:w-[80%] md:w-[65%] lg:w-[50%] xl:w-[40%]
-  bg-[#DEDAF7] dark:bg-gray-900/70 rounded-2xl px-5 py-3 shadow-lg z-50 flex items-center justify-between
-  backdrop-blur-md transition-transform duration-500 ${
-    showNavbar ? "translate-y-0 opacity-100" : "-translate-y-20 opacity-0"
-  }`}
->
 
-        {/* Logo */}
-        <a href="/">
-          <div className="flex items-center">
-            <img src="/assets/Vlogo.png" alt="V" className="h-6 w-6 object-contain" />
-            <span className="ml-2 font-semibold text-[14px] bg-clip-text dark:bg-gradient-to-b from-white/50 via-white/70 to-[#9c5AF9] text-[#7036DD]">
-              VGen AI
-            </span>
+      <nav
+        className={`
+          fixed top-0 w-full z-50
+          transition-all duration-300
+          ${
+            showNavbar ? "translate-y-0" : "-translate-y-full"
+          }
+          ${
+            scrolled
+              ? "bg-white/70 backdrop-blur-xl shadow-sm border-b border-white/30"
+              : "bg-transparent"
+          }
+          dark:bg-black
+        `}
+      >
+        <div className="py-6 px-4 sm:px-10 xl:px-20">
+          <div className="flex justify-between items-center">
+            {/* Logo */}
+            <div className="flex items-center gap-2">
+              <img
+                src="/assets/VGen Logo.gif"
+                alt="VGen Logo"
+                className="w-9 h-9 object-contain"
+              />
+              <h1 className="text-2xl lg:text-3xl bg-gradient-to-b from-[#BFA2FF] to-[#6536CC] bg-clip-text text-transparent font-semibold">
+                VGen AI
+              </h1>
+            </div>
+
+            {/* Desktop Menu */}
+            <ul className="hidden md:flex gap-8 items-center text-sm text-black dark:text-white font-medium">
+              {["Overview", "Features", "How it Works", "Pricing"].map(
+                (item) => (
+                  <li
+                    key={item}
+                    className="cursor-pointer hover:text-[#7E43FF]"
+                  >
+                    {item}
+                  </li>
+                )
+              )}
+
+              {isLoggedIn ? (
+                <button
+                  onClick={handleLogout}
+                  className="border px-4 py-1.5 rounded-lg hover:bg-red-500 hover:text-white"
+                >
+                  Logout
+                </button>
+              ) : (
+                <button
+                  onClick={handleLogin}
+                  className="border px-4 py-1.5 rounded-lg hover:bg-gradient-to-b hover:from-[#7E43FF] hover:to-[#4C2899] hover:text-white"
+                >
+                  Login
+                </button>
+              )}
+
+              <button
+                onClick={toggleTheme}
+                className="rounded-full p-2 shadow"
+              >
+                {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+              </button>
+            </ul>
+
+            {/* Mobile Toggle */}
+            <button
+              className="md:hidden text-black"
+              onClick={() => setMenuOpen(true)}
+            >
+              <Menu />
+            </button>
           </div>
-        </a>
+        </div>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-4 text-[11px] dark:text-white text-[#7036DD]">
-          <a href="#moveBeyondAi" className="hover:text-purple-400 transition-colors">
-            Overview
-          </a>
-          <a href="#VgenCards" className="hover:text-purple-400 transition-colors">
-            Features
-          </a>
-          <a href="#HowItWorks" className="hover:text-purple-400 transition-colors">
-            How it Works
-          </a>
-          <a href="#LetsBuild" className="hover:text-purple-400 transition-colors">
-            Pricing
-          </a>
-
-          {/* ✅ Conditional Login / Logout */}
-          {!isLoggedIn ? (
-            <button
-              onClick={handleLogin}
-              className="hover:text-purple-400 transition-colors cursor-pointer text-[11px]"
-            >
-              Login
-            </button>
-          ) : (
-            <button
-              onClick={handleLogout}
-              className="hover:text-red-400 transition-colors cursor-pointer text-[11px]"
-            >
-              Logout
-            </button>
-          )}
-
-          {/* 🌗 Theme Toggle Button */}
-          <button
-            onClick={toggleTheme}
-            className="ml-2 p-[3px] rounded-md border dark:border-white/20 border-black/20 hover:border-purple-400 transition-colors"
-            title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-          >
-            {theme === "dark" ? <Sun size={13} /> : <Moon size={13} />}
-          </button>
-        </nav>
-
-        {/* Hamburger Icon (Mobile) */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden text-[#7036DD] dark:text-white focus:outline-none"
-        >
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
-
-        {/* ✅ Mobile Dropdown Menu */}
+        {/* Mobile Menu */}
         {menuOpen && (
-          <div className="absolute top-[60px] right-0 w-full bg-[#302361]/95 dark:bg-gray-900/95 rounded-b-xl flex flex-col items-center text-white py-3 space-y-2 md:hidden shadow-lg backdrop-blur-md animate-fadeIn">
-            <a href="#moveBeyondAi" onClick={() => setMenuOpen(false)} className="text-[12px] hover:text-purple-400 transition-colors">
-              Overview
-            </a>
-            <a href="#VgenCards" onClick={() => setMenuOpen(false)} className="text-[12px] hover:text-purple-400 transition-colors">
-              Features
-            </a>
-            <a href="#HowItWorks" onClick={() => setMenuOpen(false)} className="text-[12px] hover:text-purple-400 transition-colors">
-              How it Works
-            </a>
-            <a href="#LetsBuild" onClick={() => setMenuOpen(false)} className="text-[12px] hover:text-purple-400 transition-colors">
-              Pricing
-            </a>
-
-            {/* ✅ Mobile Login/Logout */}
-            {!isLoggedIn ? (
-              <button
-                onClick={() => {
-                  handleLogin();
-                  setMenuOpen(false);
-                }}
-                className="text-[12px] hover:text-purple-400 transition-colors"
-              >
-                Login
-              </button>
-            ) : (
-              <button
-                onClick={() => {
-                  handleLogout();
-                  setMenuOpen(false);
-                }}
-                className="text-[12px] hover:text-red-400 transition-colors"
-              >
-                Logout
-              </button>
-            )}
-
-            {/* 🌗 Theme Toggle */}
-            <button
-              onClick={() => {
-                toggleTheme();
-                setMenuOpen(false);
-              }}
-              className="mt-2 flex items-center gap-2 border border-white/20 px-2 py-[3px] rounded-md hover:border-purple-400 transition-colors text-[11px]"
+          <div
+            className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 md:hidden h-screen text-black"
+            onClick={() => setMenuOpen(false)}
+          >
+            <div
+              className="absolute right-0 top-0 h-full w-3/4 bg-white dark:bg-black p-6 flex flex-col gap-6"
+              onClick={(e) => e.stopPropagation()}
             >
-              {theme === "dark" ? <Sun size={12} /> : <Moon size={12} />}
-              <span>{theme === "dark" ? "Light Mode" : "Dark Mode"}</span>
-            </button>
+              <button
+                className="self-end"
+                onClick={() => setMenuOpen(false)}
+              >
+                <X />
+              </button>
+
+              {["Overview", "Features", "How it Works", "Pricing"].map(
+                (item) => (
+                  <span
+                    key={item}
+                    className="hover:text-[#7E43FF]"
+                  >
+                    {item}
+                  </span>
+                )
+              )}
+
+              {isLoggedIn ? (
+                <button onClick={handleLogout}>Logout</button>
+              ) : (
+                <button onClick={handleLogin}>Login</button>
+              )}
+
+              <button onClick={toggleTheme} className="w-fit">
+                {theme === "dark" ? <Sun /> : <Moon />}
+              </button>
+            </div>
           </div>
         )}
-      </header>
+      </nav>
     </>
   );
 }

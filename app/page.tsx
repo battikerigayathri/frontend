@@ -34,7 +34,7 @@ export default function Home() {
   return (
     <div>
       <LandingPage />
-      <BackgroundBeams className="-z-10" />
+      {/* <BackgroundBeams className="-z-10" /> */}
     </div>
   );
 }
