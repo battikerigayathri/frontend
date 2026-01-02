@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { getCookie } from "cookies-next";
+import { deleteCookie, getCookie } from "cookies-next";
 import {
   PanelLeftOpen,
   SquarePen,
@@ -18,6 +18,7 @@ import {
   Sparkles
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import toast from "react-hot-toast";
 
 interface Conversation {
   id: string;
@@ -41,6 +42,7 @@ interface SidebarProps {
   isInitialLoading?: boolean;
   isDesktopOpen?: boolean;
   onToggleDesktop?: () => void;
+  userRoles?: string[];
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -57,12 +59,25 @@ const Sidebar: React.FC<SidebarProps> = ({
   isInitialLoading,
   isDesktopOpen = true,
   onToggleDesktop,
+  userRoles,
 }) => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showChats, setShowChats] = useState(true);
+
+  const handleDashboardClick = () => {
+  if (
+    userRoles?.includes("VGEN_AI_SUPER_ADMIN") ||
+    userRoles?.includes("VGEN_AI_ADMIN")
+  ) {
+    router.push(`${process.env.NEXT_PUBLIC_RES_AI_URL}/agent`);
+  } else {
+    toast.error("You do not have access to Dashboard");
+  }
+};
+
 
   const formatRelativeTime = (date: Date) => {
     const now = new Date();
@@ -83,6 +98,20 @@ const Sidebar: React.FC<SidebarProps> = ({
       ? text.substring(0, maxLength) + "..."
       : text;
   };
+
+  const getInitials = (fullName: string) => {
+  if (!fullName) return "U";
+  return fullName
+    .trim()
+    .split(" ")
+    .slice(0, 2)
+    .map(word => word[0].toUpperCase())
+    .join("");
+};
+
+const resolvedName =
+  name || (getCookie("username") as string) || "User";
+  
 
   return (
     <>
@@ -131,42 +160,64 @@ const Sidebar: React.FC<SidebarProps> = ({
             </button>
           </div>
 
-          <div className="flex flex-col gap-1 p-3 border-b border-gray-100">
+          <div className="flex flex-col gap-1 p-3 border-b border-gray-100 dark:border-primary-dark/30">
             {/* New Chat */}
             <button
               onClick={onNewConversation}
               disabled={isCreatingSession}
-              className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md bg-[#F5F3FF] hover:bg-[#EDE9FE] transition-colors text-left"
-            >
+className="
+  flex items-center gap-3 w-full
+  px-3 py-2 text-sm rounded-md text-left
+  text-gray-700 dark:text-gray-200
+
+  bg-[#F5F3FF] hover:bg-[#EDE9FE]
+  dark:bg-[#1A132B] dark:hover:bg-[#241A3D]
+
+  transition-colors
+"            >
               <SquarePen className="h-4 w-4 text-gray-500" />
               <span>New chat</span>
             </button>
 
             {/* Search */}
-            <div className="relative group">
+            <div className="relative group mt-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search chats"
-                className="w-full pl-9 pr-3 py-2 text-sm bg-[#F9FAFB] border-none rounded-md focus:ring-1 focus:ring-purple-500 placeholder:text-gray-500 text-gray-700 bg-[#F5F3FF] hover:bg-[#EDE9FE] transition-colors"
+className="
+  w-full pl-9 pr-3 py-2 text-sm rounded-md
+  transition-colors
+
+  bg-[#F9FAFB]
+  text-gray-700 placeholder:text-gray-500
+
+  border border-transparent
+  focus:ring-1 focus:ring-purple-500
+
+  dark:bg-[#0F0F14]
+  dark:text-gray-200 dark:placeholder:text-gray-400
+  dark:border dark:border-[#2C2A33] dark:focus:border-purple-500
+"
+
               />
             </div>
 
             {/* Folders */}
-            <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left">
+            <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D]">
               <FolderOpen className="h-4 w-4 text-gray-500" />
               <span>Folders</span>
             </button>
           </div>
 
-          <div className="flex flex-col gap-1 p-3 border-b border-gray-100">
-            <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left">
+          <div className="flex flex-col gap-1 p-3 border-b border-gray-100 dark:border-primary-dark/30">
+            <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D] dark:border-primary-dark/30">
               <Store className="h-4 w-4 text-gray-500" />
               <span>Agent Store</span>
             </button>
-            <button onClick={() => router.push("/agent")} className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left">
+            <button onClick={() => router.push("/agent")} className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D]">
               <LayoutGrid className="h-4 w-4 text-gray-500" />
               <span>My Agents</span>
             </button>
@@ -175,9 +226,13 @@ const Sidebar: React.FC<SidebarProps> = ({
 
 
           {/* Conversations List */}
-          <div className="flex-1 overflow-y-auto px-2 bg-gradient-to-b from-[#F8F5FF] to-[#FFFFFF] no-scrollbar">
+<div className="
+  flex-1 overflow-y-auto px-2 no-scrollbar
+  bg-gradient-to-b from-[#F8F5FF] to-[#FFFFFF]
+  dark:bg-none dark:bg-[#110821]
+">
             <div
-              className="flex items-center gap-2 px-3 py-2 text-[#6D28D9] font-medium text-sm cursor-pointer hover:bg-[#F3E8FF] rounded-md transition-colors"
+              className="flex items-center gap-2 py-4 text-[#6D28D9] font-medium text-sm cursor-pointer rounded-md transition-colors "
               onClick={() => setShowChats(!showChats)}
             >
               <MessageCircleMore className="h-4 w-4" />
@@ -216,7 +271,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     <div
                       key={conversation.id}
                       className={`group relative rounded-md transition-all duration-200 ${currentConversationId === conversation.id
-                        ? "bg-[#F3E8FF] text-gray-900"
+                        ? "bg-[#F3E8FF] text-gray-900 dark:bg-[#2a1d4a] dark:text-white"
                         : "hover:bg-[#F3E8FF] text-gray-600 dark:text-gray-300 dark:hover:bg-gray-800"
                         }`}
                       onMouseEnter={() => setHoveredId(conversation.id)}
@@ -290,8 +345,6 @@ const Sidebar: React.FC<SidebarProps> = ({
 
 
           {/* Footer */}
-
-          {/* Footer */}
           <div className="relative p-2">
             <AnimatePresence>
               {showProfileMenu && (
@@ -309,51 +362,73 @@ const Sidebar: React.FC<SidebarProps> = ({
                   >
                     <div className="flex items-center gap-3 p-2 mb-2 border-b border-gray-100 dark:border-gray-700">
                       <div className="h-8 w-8 rounded-full border border-gray-100 overflow-hidden bg-gray-200">
-                        <img
-                          src="/assets/user-avatar.png"
-                          onError={(e) => {
-                            (e.target as HTMLImageElement).src = 'https://ui-avatars.com/api/?name=User&background=random';
-                          }}
-                          alt="User"
-                          className="h-full w-full object-cover"
-                        />
+<img
+  src="/assets/user-avatar.png"
+  onError={(e) => {
+    const initials = getInitials(resolvedName);
+    (e.target as HTMLImageElement).src =
+      `https://ui-avatars.com/api/?name=${initials}&background=7C3AED&color=fff`;
+  }}
+  alt="User"
+  className="h-full w-full object-cover"
+/>
+
                       </div>
                       <div className="flex flex-col">
-                        <span className="text-sm font-semibold text-gray-800 dark:text-white">
-                          {name ? name : getCookie("username") ?? "Srinu Ananathoju"}
-                        </span>
+<span className="text-sm text-[#6D28D9] dark:text-gray-400">
+  {resolvedName}
+</span>
                         <span className="text-xs text-gray-500 dark:text-gray-400">
                           Developer
                         </span>
                       </div>
                     </div>
 
-                    <div className="space-y-1">
-                      <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors text-left">
-                        <Sparkles className="h-4 w-4" />
-                        <span>Personalization</span>
-                      </button>
-                      <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors text-left">
+                    <div className="">
+<button
+  onClick={handleDashboardClick}
+  className="
+    flex items-center gap-3
+    w-full px-3 py-2
+    text-[14px] text-gray-700 dark:text-gray-200
+    rounded-md
+    hover:bg-[#F3E8FF]
+    hover:text-[#6D28D9]
+    transition-colors
+    text-left
+  "
+>
+  <LayoutGrid className="h-4 w-4" />
+  <span>Dashboard</span>
+</button>
+
+                      {/* <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors text-left">
                         <LayoutGrid className="h-4 w-4" />
                         <span>Custom Agents</span>
                       </button>
                       <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors text-left">
                         <Settings className="h-4 w-4" />
                         <span>Settings</span>
-                      </button>
+                      </button> */}
 
-                      <div className="my-1 border-b border-gray-100 dark:border-gray-700" />
+                      <div className="" />
 
-                      <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors text-left">
+                      {/* <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors text-left">
                         <Headphones className="h-4 w-4" />
                         <span>Customer Support</span>
-                      </button>
+                      </button> */}
                       <button
-                        onClick={() => router.push("/")}
-                        className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors text-left"
+                        onClick={() => {
+                          deleteCookie("res-ai-session", {
+                            domain: process.env.NEXT_PUBLIC_RES_AI_URL?.split("/")[2].split(":")[0] || "",
+                          });
+                          toast.success("Logged out!");
+                          router.replace('/');
+                        }}
+                        className="w-full px-3 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center space-x-2"
                       >
                         <LogOut className="h-4 w-4" />
-                        <span>Sign out</span>
+                        <span className="text-[14px]">Sign out</span>
                       </button>
                     </div>
                   </motion.div>
@@ -363,23 +438,28 @@ const Sidebar: React.FC<SidebarProps> = ({
 
             <div
               onClick={() => setShowProfileMenu(!showProfileMenu)}
-              className="flex items-center gap-3 p-3 bg-[#F2ECFF] rounded-[12px] cursor-pointer hover:bg-[#EDE9FE] transition-colors"
+              className=" flex items-center gap-3 p-3 rounded-[12px] cursor-pointer transition-colors
+    bg-[#F2ECFF] hover:bg-[#EDE9FE]
+    dark:bg-[#1F1635] dark:hover:bg-[#2A1D4A]"
             >
-              <div className="h-10 w-10 rounded-full border-2 border-white overflow-hidden bg-gray-200">
-                <img
-                  src="/assets/user-avatar.png"
-                  onError={(e) => {
-                    // Fallback if image fails
-                    (e.target as HTMLImageElement).src = 'https://ui-avatars.com/api/?name=User&background=random';
-                  }}
-                  alt="User"
-                  className="h-full w-full object-cover"
-                />
+<div className="h-10 w-10 rounded-full border-2 border-white dark:border-[#2A1D4A] overflow-hidden bg-gray-200 dark:bg-gray-700">
+<img
+  src="/assets/user-avatar.png"
+  onError={(e) => {
+    const initials = getInitials(resolvedName);
+    (e.target as HTMLImageElement).src =
+      `https://ui-avatars.com/api/?name=${initials}&background=7C3AED&color=fff`;
+  }}
+  alt="User"
+  className="h-full w-full object-cover"
+/>
+
               </div>
               <div className="flex flex-col">
-                <span className="text-sm font-semibold text-[#4C1D95] dark:text-white">
-                  {name ? name : getCookie("username") ?? "Srinu Ananathoju"}
-                </span>
+<span className="text-xs text-[#6D28D9] dark:text-gray-400">
+  {resolvedName}
+</span>
+
                 <span className="text-xs text-[#6D28D9] dark:text-gray-300">
                   Developer
                 </span>
