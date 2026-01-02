@@ -108,13 +108,13 @@ function AgentsContainer() {
                 specialized operational capabilities.
               </p>
             </div>
-            <div className="flex flex-row gap-2">
+            <div className="flex w-full flex-row sm:w-auto">
               <button
                 onClick={() => router.push("/agent/create")}
-                className="inline-flex w-full items-center justify-center rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2.5 text-sm font-medium text-white transition-all duration-300 sm:w-auto sm:px-6 sm:py-3 sm:text-base cursor-pointer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2 text-sm font-medium text-white transition-all duration-300 hover:opacity-95 active:scale-[0.98] sm:w-auto sm:px-6 sm:py-3 sm:text-base"
               >
                 <svg
-                  className="mr-2 h-4 w-4"
+                  className="h-4 w-4 sm:h-5 sm:w-5"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -126,7 +126,7 @@ function AgentsContainer() {
                     d="M12 6v6m0 0v6m0-6h6m-6 0H6"
                   />
                 </svg>
-                Create New Agent
+                <span className="whitespace-nowrap">Create New Agent</span>
               </button>
             </div>
           </div>
