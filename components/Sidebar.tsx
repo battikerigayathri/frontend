@@ -319,12 +319,12 @@ className="
                 {/* Loading indicator for background session loading */}
                 {isInitialLoading && conversations.length > 0 && (
                   <>
-                    <div className="animate-pulse space-y-4">
+                    <div className="animate-pulse">
                       {[...Array(3)].map((_, i) => (
                         <div
                           key={i}
-                          className="h-16 rounded-xl border border-[#28065F] bg-white/50 dark:border-primary-dark/20 dark:bg-gray-800/50"
-                        >
+className="h-16 rounded-xl bg-white/50 dark:bg-gray-800/50"           
+             >
                           <div className="h-full w-full p-3">
                             <div className="mb-2 h-4 w-1/2 rounded bg-[#bab9ff]/30 dark:bg-primary-dark/30" />
                             <div className="h-3 w-3/4 rounded bg-[#bab9ff]/20 dark:bg-primary-dark/20" />
