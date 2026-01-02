@@ -1083,6 +1083,25 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
 
   );
+  const handleAutoAgentSelect = (agent: ListAgents) => {
+  setSelectedAgents((prev) => {
+    const exists = prev.some((a) => a.id === agent.id);
+    if (exists) return prev;
+
+    return [
+      ...prev,
+      {
+        id: agent.id,
+        name: agent.name,
+        slug: agent.slug,
+        image: agent.image,
+      },
+    ];
+  });
+
+  setShowAutoMenu(false);
+};
+
 
   return (
     <div className="flex h-screen bg-gradient-to-br from-[#bab9ff]/5 to-primary-medium/10 dark:from-gray-900 dark:to-gray-800">
@@ -1103,13 +1122,14 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         isInitialLoading={isInitialLoading}
         isDesktopOpen={isDesktopSidebarOpen}
         onToggleDesktop={() => setIsDesktopSidebarOpen(!isDesktopSidebarOpen)}
+        userRoles={userRoles}
       />
 
       {/* Main Chat Area */}
       <div className="flex flex-1 flex-col">
         {/* Header - Updated with proper dark mode colors */}
-        <div className="border-b border-gray-200 bg-white backdrop-blur-sm dark:border-[#2D007B] ">
-          <div className="flex items-center justify-between px-6 py-4 bg-white dark:bg-gradient-to-r from-[#110821] to-[#0B0515]">
+        <div className=" bg-white backdrop-blur-sm ">
+          <div className="flex items-center justify-between px-4 py-3 bg-white dark:bg-gradient-to-r from-[#110821] to-[#0B0515]">
             <div className="flex items-center space-x-3">
               <button
                 onClick={() => {
@@ -1141,14 +1161,14 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 <div className="h-3 w-3 rounded-full bg-green-500" />
 
                 <div>
-                  <h1 className="lg:text-lg text-[12px] font-semibold text-gray-800 dark:text-white">
+                  <h1 className="lg:text-[14px] text-[12px] font-semibold text-gray-800 dark:text-white">
                     {selectedAgents?.length > 0
                       ? selectedAgents.length > 2
                         ? `${selectedAgents[0].name}, ${selectedAgents[1].name} +${selectedAgents.length - 2}`
                         : selectedAgents.map((item) => item.name).join(", ")
                       : chatConfig?.name}
                   </h1>
-                  <p className="lg:text-sm text-[10px] text-gray-600 dark:text-gray-300">
+                  <p className="lg:text-[12px] text-[10px] text-gray-600 dark:text-gray-300">
                     Online • {messages?.length} messages
                   </p>
                 </div>
@@ -1169,18 +1189,18 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 )}
 
               {/* Add Agent button */}
-              {chatSlug == "general-assistant" && !selectedAgents?.length && (
+              {/* {chatSlug == "general-assistant" && !selectedAgents?.length && (
                 <button
                   className=" flex cursor-pointer items-center justify-center text-sm dark:bg-gradient-to-r dark:from-[#482087] dark:to-[#311360] dark:hover:from-[#6b21a8] dark:hover:to-[#a78bfa] text-white px-3 py-1.5 rounded-md shadow-md hover:scale-105 transition-transform bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] hover:from-[#6b21a8] hover:to-[#a78bfa]"
                   onClick={() => setIsOpen(!isOpen)}
                 >
                   Add Agent
                 </button>
-              )}
+              )} */}
 
 
               {/* User Avatar / Menu */}
-              <div className="relative" ref={userMenuRef}>
+              {/* <div className="relative" ref={userMenuRef}>
                 <button
                   onClick={() => setShowUserMenu((v) => !v)}
                   className="flex h-10 w-10 items-center justify-center rounded-full dark:bg-gradient-to-r dark:from-[#44248D] dark:to-[#6234C8] bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] hover:scale-105 transition-transform"
@@ -1228,7 +1248,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                     </div>
                   </div>
                 )}
-              </div>
+              </div> */}
             </div>
           </div>
         </div>
@@ -1249,7 +1269,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
                 </div>
 
-                <h1 className="text-[20px] md:text-[30px] lg:text-[40px] leading-[0.9] font-medium dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] mb-4 sm:mb-6">
+                <h1 className="text-[20px] md:text-[30px] lg:text-[40px] leading-[0.9] font-medium dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] mb-3">
                   <span className="text-transparent  bg-clip-text bg-[#4C2899] font-funnel">
                     How can I assist your business today?
                   </span>
@@ -1260,13 +1280,13 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 </p>
 
                 {/* Prompt Cards Section - Updated for dark mode */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3 max-w-4xl w-full">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl w-full">
                   {promptCards.map((card) => (
                     <div
                       key={card.id}
                       className="group relative flex items-center gap-3 rounded-lg p-3 cursor-pointer bg-white dark:bg-gray-800  hover:scale-[1.02] transition-transform duration-300 border border-[#F2ECFF] dark:border-gray-600"
                     >
-                      <div className="flex items-center justify-center  bg-[#F2ECFF] p-2 rounded-[9px] flex-shrink-0 overflow-hidden">
+                      <div className="flex items-center justify-center  bg-[#F2ECFF] dark:bg-[#1F1635] p-2 rounded-[9px] flex-shrink-0 overflow-hidden">
                         <Image
                           src={darkMode ? card.iconDark : card.iconLight}
                           alt={card.title}
@@ -1540,17 +1560,17 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               <div className="relative">
                 {/* Glowing Background */}
                 <div
-                  className="gradient-glow absolute -inset-[2px] rounded-3xl z-0"
+                  className=""
                 />
 
                 <div
                   className="
                     relative z-10
                     flex items-center
-                    w-full h-[64px]
+                    w-full h-[56px]
                     rounded-3xl
-                    border border-[#ECE3FF]
-                    bg-white
+                    border border-[#ECE3FF] dark:border-primary-dark/30
+                    bg-white dark:bg-black
                     px-4
                     gap-3
                     shadow-sm
@@ -1571,7 +1591,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         text-lg
         font-medium
         hover:bg-[#E6DAFF]
-        transition
+        transition dark:bg-primary-dark/30
       "
                   >
                     +
@@ -1595,7 +1615,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         w-64
         rounded-xl
         bg-white
-        border border-[#ECE3FF]
+        border border-[#ECE3FF] 
         shadow-xl
         py-2
       "
@@ -1677,7 +1697,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                             transition={{ duration: 0.15, ease: "easeOut" }}
                             className="
         absolute bottom-12 left-0 z-20
-        w-56
+        w-64
         rounded-xl
         bg-white
         border border-[#ECE3FF]
@@ -1685,26 +1705,33 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         py-2
       "
                           >
-                            {[
-                              "Enterprise Core",
-                              "StrategyPro",
-                              "Growth Sphere",
-                              "BugFixCoder",
-                              "ThinkTank AI",
-                            ].map((item) => (
-                              <button
-                                key={item}
-                                className="
-            flex items-center gap-3
-            w-full px-4 py-2
-            text-[12px] text-gray-700
-            hover:bg-[#F3EDFF]
-            transition
-          "
-                              >
-                                ⚙️ {item}
-                              </button>
-                            ))}
+                            {listAgents.length === 0 ? (
+  <div className="px-4 py-2 text-xs text-gray-500">
+    No agents available
+  </div>
+) : (
+  listAgents.map((agent) => (
+    <button
+      key={agent.id}
+      onClick={() => handleAutoAgentSelect(agent)}
+      className="
+        flex items-start gap-3
+        w-full px-4 py-2
+        text-[12px] text-gray-700
+        hover:bg-[#F3EDFF]
+        transition text-start
+      "
+    >
+      <img
+        src={agent.image}
+        alt={agent.name}
+        className="h-4 w-4 rounded"
+      />
+      <span>{agent.name}</span>
+    </button>
+  ))
+)}
+
 
                             <div className="my-1 h-px bg-[#ECE3FF]" />
 
@@ -1719,6 +1746,22 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                             >
                               <Plus size={14} /> Create a new agent
                             </button>
+                            <button
+  onClick={() => {
+    setShowAutoMenu(false);
+    router.push("/market-place");
+  }}
+  className="
+    flex items-center gap-3
+    w-full px-4 py-2
+    text-[12px] text-gray-700
+    hover:bg-[#F3EDFF]
+    transition
+  "
+>
+  🛒 <span>View marketplace</span>
+</button>
+
                           </motion.div>
                         </>
                       )}
@@ -1768,7 +1811,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         hover:bg-[#6930d3]
         transition
         disabled:opacity-50
-        cursor-pointer
+        cursor-pointer 
       "
                   >
                     <Send size={18} />
