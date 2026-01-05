@@ -123,6 +123,10 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   // Content is visible if desktop is expanded OR if mobile drawer is open
   const isContentVisible = isDesktopOpen || isOpen;
+ 
+  const filteredConversations = conversations.filter((conversation) =>
+  conversation.title.toLowerCase().includes(searchQuery.toLowerCase())
+);
 
   return (
     <>
@@ -231,7 +235,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           <div className="flex flex-col gap-1 p-3 border-b border-gray-100 dark:border-primary-dark/30">
-            <button className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D] dark:border-primary-dark/30`}>
+            <button onClick={() => router.push("/market-place")} className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D] dark:border-primary-dark/30`}>
               <Store className="h-4 w-4 text-gray-500" />
               {isContentVisible && <span>Agent Store</span>}
             </button>
@@ -271,7 +275,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
             {showChats && isContentVisible && (
               <div className="space-y-1">
-                {conversations.length === 0 && !isInitialLoading ? (
+                {filteredConversations.length === 0 && !isInitialLoading ? (
                   <div className="py-8 text-center">
                     <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#bab9ff]/20">
                       <svg
@@ -288,63 +292,62 @@ const Sidebar: React.FC<SidebarProps> = ({
                         />
                       </svg>
                     </div>
-                    <p className="text-sm text-white dark:text-gray-400">
-                      No conversations yet.
-                      <br />
-                      Start a new chat to begin!
-                    </p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">
+  {searchQuery
+    ? "No chats match your search."
+    : "No conversations yet."}
+</p>
+
                   </div>
                 ) : (
                   // Show actual conversations
-                  conversations
-                    .filter((conversation) => !conversation.isPrivate)
-                    .map((conversation) => (
-                      <div
-                        key={conversation.id}
-                        className={`group relative rounded-md transition-all duration-200 ${currentConversationId === conversation.id
-                          ? "bg-[#F3E8FF] text-gray-900 dark:bg-[#2a1d4a] dark:text-white"
-                          : "hover:bg-[#F3E8FF] text-gray-600 dark:text-gray-300 dark:hover:bg-gray-800"
-                          }`}
-                        onMouseEnter={() => setHoveredId(conversation.id)}
-                        onMouseLeave={() => setHoveredId(null)}
+                  filteredConversations.map((conversation) => (
+                    <div
+                      key={conversation.id}
+                      className={`group relative rounded-md transition-all duration-200 ${currentConversationId === conversation.id
+                        ? "bg-[#F3E8FF] text-gray-900 dark:bg-[#2a1d4a] dark:text-white"
+                        : "hover:bg-[#F3E8FF] text-gray-600 dark:text-gray-300 dark:hover:bg-gray-800"
+                        }`}
+                      onMouseEnter={() => setHoveredId(conversation.id)}
+                      onMouseLeave={() => setHoveredId(null)}
+                    >
+                      <button
+                        onClick={() => onSelectConversation(conversation.id)}
+                        className="w-full px-3 py-2 text-left flex items-center justify-between"
                       >
+                        <span className="truncate text-sm font-normal">
+                          {truncateText(conversation.title, 30)}
+                        </span>
+                      </button>
+ 
+                      {/* Delete Button */}
+                      {hoveredId === conversation.id && (
                         <button
-                          onClick={() => onSelectConversation(conversation.id)}
-                          className="w-full px-3 py-2 text-left flex items-center justify-between"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onDeleteConversation(conversation.id);
+                          }}
+                          disabled={isDeletingSession}
+                          className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                          title="Delete conversation"
                         >
-                          <span className="truncate text-sm font-normal">
-                            {truncateText(conversation.title, 30)}
-                          </span>
-                        </button>
-
-                        {/* Delete Button */}
-                        {hoveredId === conversation.id && (
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onDeleteConversation(conversation.id);
-                            }}
-                            disabled={isDeletingSession}
-                            className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
-                            title="Delete conversation"
+                          <svg
+                            className="h-3 w-3"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
                           >
-                            <svg
-                              className="h-3 w-3"
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth="2"
-                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                              />
-                            </svg>
-                          </button>
-                        )}
-                      </div>
-                    ))
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2"
+                              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                            />
+                          </svg>
+                        </button>
+                      )}
+                    </div>
+                  ))
                 )}
 
                 {/* Loading indicator for background session loading */}
@@ -389,8 +392,13 @@ const Sidebar: React.FC<SidebarProps> = ({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
                     transition={{ duration: 0.2, ease: "easeOut" }}
-                    className="absolute bottom-full left-0 w-full mb-2 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-100 dark:border-gray-700 p-2 z-20 overflow-hidden"
-                  >
+className={`
+  absolute bottom-full mb-2 z-20
+  ${isContentVisible ? "left-0 w-full" : "left-0 ml-2 w-64"}
+  overflow-hidden rounded-xl border border-gray-100
+  bg-white p-2 shadow-2xl
+  dark:border-gray-700 dark:bg-gray-800
+`}                  >
                     <div className="flex items-center gap-3 p-2 mb-2 border-b border-gray-100 dark:border-gray-700">
                       <div className="h-8 w-8 rounded-full border border-gray-100 overflow-hidden bg-gray-200">
                         <img
