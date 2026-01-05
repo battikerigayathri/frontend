@@ -80,7 +80,8 @@ function AgentsContainer() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFAFF] px-4 py-6 sm:px-6 md:px-8 dark:bg-gray-900">
+    <div className="min-h-screen bg-[#FCFAFF] px-4 py-6 sm:px-6 md:px-8 dark:bg-[#0B0B14]
+">
       <div className="mb-4 flex items-center gap-2 sm:mb-8">
         <button
           onClick={() => {
@@ -90,31 +91,35 @@ function AgentsContainer() {
         >
           {/* Circular bordered icon */}
           <FiArrowLeft className="h-4 w-4 text-[#AB85FF] sm:h-5 sm:w-5" />
-          <p className="text-[12px] text-[#AB85FF]">My Agents</p>
+          <p className="text-[#AB85FF]">My Agents</p>
         </button>
       </div>
-      <div className="rounded-lg border border-[#F2ECFF] bg-white pb-8">
+      <div className="rounded-lg border border-[#F2ECFF] bg-white pb-8 dark:border-[#2A2A3A] dark:bg-[#111827]
+">
         {/* Header */}
-        <div className="mb-8 border-b border-[#F2ECFF] px-6 py-3">
+        <div className="mb-8 border-b border-[#F2ECFF] px-6 py-3 dark:border-[#2A2A3A]
+">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col">
-              <h1 className="mb-2 text-[20px] font-normal text-[#4C2899] md:text-[30px] lg:text-[30px] dark:bg-gray-700">
+              <h1 className="mb-2 text-xl font-normal text-[#4C2899] sm:text-2xl md:text-3xl dark:text-[#E5D9FF]
+">
                 My Agents
               </h1>
 
-              <p className="max-w-2xl text-[12px] text-[#A894D1] dark:text-gray-300">
+              <p className="max-w-2xl text-sm text-[#A894D1] sm:text-base dark:text-[#9CA3AF]
+">
                 Discover and develop customized AI agents tailored for
                 enterprise environments - combining organizational policies and
                 specialized operational capabilities.
               </p>
             </div>
-            <div className="flex w-full flex-row sm:w-auto">
+            <div className="flex flex-row gap-2">
               <button
                 onClick={() => router.push("/agent/create")}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2 text-[12px] font-medium text-white transition-all duration-300 hover:opacity-95 active:scale-[0.98]"
+                className="inline-flex w-full items-center justify-center rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2.5 text-sm font-medium text-white transition-all duration-300 sm:w-auto sm:px-6 sm:py-3 sm:text-base cursor-pointer"
               >
                 <svg
-                  className="h-4 w-4 sm:h-5 sm:w-5"
+                  className="mr-2 h-4 w-4"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -126,7 +131,7 @@ function AgentsContainer() {
                     d="M12 6v6m0 0v6m0-6h6m-6 0H6"
                   />
                 </svg>
-                <span className="whitespace-nowrap">Create New Agent</span>
+                Create New Agent
               </button>
             </div>
           </div>
@@ -140,7 +145,7 @@ function AgentsContainer() {
             ))}
           </div>
         ) : agents && agents.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 px-6 text-[12px] md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 px-6 text-sm md:grid-cols-2 lg:grid-cols-3">
             {agents.map((agent) => (
               <Bot
                 key={agent._id["$oid"]}

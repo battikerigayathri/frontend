@@ -17,12 +17,12 @@ import {
   Headphones,
   LogOut,
   Sparkles,
-  Sun,
-  Moon
+  Moon,
+  Sun
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import toast from "react-hot-toast";
-
+ 
 interface Conversation {
   id: string;
   title: string;
@@ -31,7 +31,7 @@ interface Conversation {
   messageCount: number;
   isPrivate?: boolean;
 }
-
+ 
 interface SidebarProps {
   isOpen: boolean;
   onClose: () => void;
@@ -47,10 +47,10 @@ interface SidebarProps {
   isDesktopOpen?: boolean;
   onToggleDesktop?: () => void;
   userRoles?: string[];
-  darkMode: boolean;
+    darkMode: boolean;
   setDarkMode: (v: boolean) => void;
 }
-
+ 
 const Sidebar: React.FC<SidebarProps> = ({
   isOpen,
   onClose,
@@ -66,49 +66,48 @@ const Sidebar: React.FC<SidebarProps> = ({
   isDesktopOpen = true,
   onToggleDesktop,
   userRoles,
-  darkMode,
-  setDarkMode,
+    darkMode,
+  setDarkMode
 }) => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showChats, setShowChats] = useState(true);
-  const [showSettingsMenu, setShowSettingsMenu] = useState(false);
-
-
+    const [showSettingsMenu, setShowSettingsMenu] = useState(false);
+ 
   const handleDashboardClick = () => {
-  if (
-    userRoles?.includes("VGEN_AI_SUPER_ADMIN") ||
-    userRoles?.includes("VGEN_AI_ADMIN")
-  ) {
-    router.push(`${process.env.NEXT_PUBLIC_RES_AI_URL}/agent`);
-  } else {
-    toast.error("You do not have access to Dashboard");
-  }
-};
-
-
+    if (
+      userRoles?.includes("VGEN_AI_SUPER_ADMIN") ||
+      userRoles?.includes("VGEN_AI_ADMIN")
+    ) {
+      router.push(`${process.env.NEXT_PUBLIC_RES_AI_URL}/agent`);
+    } else {
+      toast.error("You do not have access to Dashboard");
+    }
+  };
+ 
+ 
   const formatRelativeTime = (date: Date) => {
     const now = new Date();
     const diffInMs = now.getTime() - date?.getTime();
     const diffInMinutes = Math.floor(diffInMs / (1000 * 60));
     const diffInHours = Math.floor(diffInMinutes / 60);
     const diffInDays = Math.floor(diffInHours / 24);
-
+ 
     if (diffInMinutes < 1) return "Just now";
     if (diffInMinutes < 60) return `${diffInMinutes}m ago`;
     if (diffInHours < 24) return `${diffInHours}h ago`;
     if (diffInDays < 7) return `${diffInDays}d ago`;
     return date?.toLocaleDateString();
   };
-
+ 
   const truncateText = (text: string, maxLength: number) => {
     return text?.length > maxLength
       ? text.substring(0, maxLength) + "..."
       : text;
   };
-
+ 
   const getInitials = (fullName: string) => {
     if (!fullName) return "U";
     return fullName
@@ -118,13 +117,13 @@ const Sidebar: React.FC<SidebarProps> = ({
       .map(word => word[0].toUpperCase())
       .join("");
   };
-
+ 
   const resolvedName =
     name || (getCookie("username") as string) || "User";
-
+ 
   // Content is visible if desktop is expanded OR if mobile drawer is open
   const isContentVisible = isDesktopOpen || isOpen;
-
+ 
   return (
     <>
       {/* Backdrop */}
@@ -134,17 +133,17 @@ const Sidebar: React.FC<SidebarProps> = ({
           onClick={onClose}
         />
       )}
-
+ 
       {/* Sidebar */}
       <div
         className={`fixed top-0 left-0 z-50 h-full w-70 transform bg-white dark:bg-[#110821] backdrop-blur-md transition-all duration-300  
-          ${isOpen ? "translate-x-0" : "-translate-x-full"} 
-          lg:relative 
-          ${isDesktopOpen ? "lg:translate-x-0 lg:w-70" : "lg:-translate-x-full lg:w-0"}`}
+          ${isOpen ? "translate-x-0" : "-translate-x-full"}
+          lg:relative
+          ${isDesktopOpen ? "lg:translate-x-0 lg:w-70" : "lg:translate-x-0 lg:w-20"}`}
       >
         <div className={`flex h-full flex-col border-r border-gray-200 dark:border-primary-dark/30`}>
           {/* Header */}
-          <div className="dark:border-primary-dark/30 flex items-center justify-between border-b border-gray-100 p-4">
+          <div className="flex items-center justify-between p-4 border-b border-gray-100 dark:border-primary-dark/30">
             <div className="flex items-center space-x-2">
               {isContentVisible && (
                 <div className="flex items-center justify-center p-1 rounded-md bg-[#F3E8FF]">
@@ -156,15 +155,15 @@ const Sidebar: React.FC<SidebarProps> = ({
                 </div>
               )}
               {isContentVisible && (
-                <h2 className="text-sm font-semibold text-[#6D28D9] dark:text-white">
+                <h2 className="text-sm font-semibold text-[#6D28D9] dark:te xt-white">
                   VGen AI
                 </h2>
               )}
             </div>
-
+ 
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600 lg:hidden dark:text-gray-400 dark:hover:text-gray-200"
+              className="text-gray-400 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-200 lg:hidden"
             >
               <PanelLeftOpen className="h-5 w-5" />
             </button>
@@ -175,8 +174,8 @@ const Sidebar: React.FC<SidebarProps> = ({
               {isDesktopOpen ? <PanelLeftClose className="h-5 w-5" /> : <PanelLeftOpen className="h-5 w-5" />}
             </button>
           </div>
-
-          <div className="dark:border-primary-dark/30 flex flex-col gap-1 border-b border-gray-100 p-3">
+ 
+          <div className="flex flex-col gap-1 p-3 border-b border-gray-100 dark:border-primary-dark/30">
             {/* New Chat */}
             <button
               onClick={onNewConversation}
@@ -193,7 +192,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               <SquarePen className="h-4 w-4 text-gray-500" />
               {isContentVisible && <span>New chat</span>}
             </button>
-
+ 
             {/* Search */}
             <div className={`relative group mt-1 ${!isContentVisible && "flex justify-center"}`}>
               {isContentVisible ? (
@@ -223,14 +222,14 @@ const Sidebar: React.FC<SidebarProps> = ({
                 </div>
               )}
             </div>
-
+ 
             {/* Folders */}
-            <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D]">
+            <button className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D]`}>
               <FolderOpen className="h-4 w-4 text-gray-500" />
               {isContentVisible && <span>Folders</span>}
             </button>
           </div>
-
+ 
           <div className="flex flex-col gap-1 p-3 border-b border-gray-100 dark:border-primary-dark/30">
             <button className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D] dark:border-primary-dark/30`}>
               <Store className="h-4 w-4 text-gray-500" />
@@ -241,7 +240,9 @@ const Sidebar: React.FC<SidebarProps> = ({
               {isContentVisible && <span>My Agents</span>}
             </button>
           </div>
-
+ 
+ 
+ 
           {/* Conversations List */}
           <div className="
   flex-1 overflow-y-auto px-2 no-scrollbar
@@ -267,7 +268,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                 </>
               )}
             </div>
-
+ 
             {showChats && isContentVisible && (
               <div className="space-y-1">
                 {conversations.length === 0 && !isInitialLoading ? (
@@ -298,23 +299,22 @@ const Sidebar: React.FC<SidebarProps> = ({
                   conversations.map((conversation) => (
                     <div
                       key={conversation.id}
-                      className={`group relative rounded-md transition-all duration-200 ${
-                        currentConversationId === conversation.id
-                          ? "bg-[#F3E8FF] text-gray-900 dark:bg-[#2a1d4a] dark:text-white"
-                          : "text-gray-600 hover:bg-[#F3E8FF] dark:text-gray-300 dark:hover:bg-gray-800"
-                      }`}
+                      className={`group relative rounded-md transition-all duration-200 ${currentConversationId === conversation.id
+                        ? "bg-[#F3E8FF] text-gray-900 dark:bg-[#2a1d4a] dark:text-white"
+                        : "hover:bg-[#F3E8FF] text-gray-600 dark:text-gray-300 dark:hover:bg-gray-800"
+                        }`}
                       onMouseEnter={() => setHoveredId(conversation.id)}
                       onMouseLeave={() => setHoveredId(null)}
                     >
                       <button
                         onClick={() => onSelectConversation(conversation.id)}
-                        className="flex w-full items-center justify-between px-3 py-2 text-left"
+                        className="w-full px-3 py-2 text-left flex items-center justify-between"
                       >
                         <span className="truncate text-sm font-normal">
                           {truncateText(conversation.title, 30)}
                         </span>
                       </button>
-
+ 
                       {/* Delete Button */}
                       {hoveredId === conversation.id && (
                         <button
@@ -323,7 +323,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                             onDeleteConversation(conversation.id);
                           }}
                           disabled={isDeletingSession}
-                          className="absolute top-1/2 right-2 -translate-y-1/2 p-1 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100 hover:text-red-500"
+                          className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
                           title="Delete conversation"
                         >
                           <svg
@@ -344,7 +344,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     </div>
                   ))
                 )}
-
+ 
                 {/* Loading indicator for background session loading */}
                 {isInitialLoading && conversations.length > 0 && (
                   <>
@@ -355,15 +355,15 @@ const Sidebar: React.FC<SidebarProps> = ({
                           className="h-16 rounded-xl bg-white/50 dark:bg-gray-800/50"
                         >
                           <div className="h-full w-full p-3">
-                            <div className="dark:bg-primary-dark/30 mb-2 h-4 w-1/2 rounded bg-[#bab9ff]/30" />
-                            <div className="dark:bg-primary-dark/20 h-3 w-3/4 rounded bg-[#bab9ff]/20" />
+                            <div className="mb-2 h-4 w-1/2 rounded bg-[#bab9ff]/30 dark:bg-primary-dark/30" />
+                            <div className="h-3 w-3/4 rounded bg-[#bab9ff]/20 dark:bg-primary-dark/20" />
                           </div>
                         </div>
                       ))}
                     </div>
                     <div className="mt-4 text-center">
-                      <div className="text-primary-dark/50 flex items-center justify-center space-x-2 text-xs dark:text-gray-500">
-                        <div className="border-primary-medium h-2 w-2 animate-spin rounded-full border border-t-transparent"></div>
+                      <div className="flex items-center justify-center space-x-2 text-xs text-primary-dark/50 dark:text-gray-500">
+                        <div className="h-2 w-2 animate-spin rounded-full border border-primary-medium border-t-transparent"></div>
                       </div>
                     </div>
                   </>
@@ -371,7 +371,8 @@ const Sidebar: React.FC<SidebarProps> = ({
               </div>
             )}
           </div>
-
+ 
+ 
           {/* Footer */}
           <div className="relative p-2">
             <AnimatePresence>
@@ -386,7 +387,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
                     transition={{ duration: 0.2, ease: "easeOut" }}
-                    className="absolute bottom-full left-0 z-20 mb-2 w-full overflow-hidden rounded-xl border border-gray-100 bg-white p-2 shadow-2xl dark:border-gray-700 dark:bg-gray-800"
+                    className="absolute bottom-full left-0 w-full mb-2 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-100 dark:border-gray-700 p-2 z-20 overflow-hidden"
                   >
                     <div className="flex items-center gap-3 p-2 mb-2 border-b border-gray-100 dark:border-gray-700">
                       <div className="h-8 w-8 rounded-full border border-gray-100 overflow-hidden bg-gray-200">
@@ -400,7 +401,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                           alt="User"
                           className="h-full w-full object-cover"
                         />
-
+ 
                       </div>
                       <div className="flex flex-col">
                         <span className="text-sm text-[#6D28D9] dark:text-gray-400">
@@ -411,7 +412,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                         </span>
                       </div>
                     </div>
-
+ 
                     <div className="">
                       <button
                         onClick={handleDashboardClick}
@@ -425,11 +426,12 @@ const Sidebar: React.FC<SidebarProps> = ({
     transition-colors
     text-left
   "
->
-  <LayoutGrid className="h-4 w-4" />
-  <span>Dashboard</span>
-</button>
-<button
+                      >
+                        <LayoutGrid className="h-4 w-4" />
+                        <span>Dashboard</span>
+                      </button>
+
+                      <button
   onClick={() => setShowSettingsMenu((v) => !v)}
   className="
     flex items-center gap-3
@@ -479,7 +481,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         <Sun className="h-4 w-4" />
         Light
       </button>
-
+ 
       {/* Dark */}
       <button
         onClick={() => {
@@ -495,13 +497,14 @@ const Sidebar: React.FC<SidebarProps> = ({
           }
         `}
       >
-        <Moon className="h-4 w-4" />
+        <Moon  className="h-4 w-4" />
         Dark
       </button>
     </motion.div>
   )}
 </AnimatePresence>
-
+ 
+ 
                       {/* <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors text-left">
                         <LayoutGrid className="h-4 w-4" />
                         <span>Custom Agents</span>
@@ -510,9 +513,9 @@ const Sidebar: React.FC<SidebarProps> = ({
                         <Settings className="h-4 w-4" />
                         <span>Settings</span>
                       </button> */}
-
+ 
                       <div className="" />
-
+ 
                       {/* <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors text-left">
                         <Headphones className="h-4 w-4" />
                         <span>Customer Support</span>
@@ -520,15 +523,12 @@ const Sidebar: React.FC<SidebarProps> = ({
                       <button
                         onClick={() => {
                           deleteCookie("res-ai-session", {
-                            domain:
-                              process.env.NEXT_PUBLIC_RES_AI_URL?.split(
-                                "/",
-                              )[2].split(":")[0] || "",
+                            domain: process.env.NEXT_PUBLIC_RES_AI_URL?.split("/")[2].split(":")[0] || "",
                           });
                           toast.success("Logged out!");
-                          router.replace("/");
+                          router.replace('/');
                         }}
-                        className="flex w-full items-center space-x-2 px-3 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700"
+                        className="w-full px-3 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center space-x-2"
                       >
                         <LogOut className="h-4 w-4 text-black dark:text-white" />
                         <span className="text-[14px] text-black dark:text-white">Sign out</span>
@@ -538,7 +538,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                 </>
               )}
             </AnimatePresence>
-
+ 
             <div
               onClick={() => setShowProfileMenu(!showProfileMenu)}
               className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} p-3 rounded-[12px] cursor-pointer transition-colors
@@ -556,14 +556,14 @@ const Sidebar: React.FC<SidebarProps> = ({
                   alt="User"
                   className="h-full w-full object-cover"
                 />
-
+ 
               </div>
               {isContentVisible && (
                 <div className="flex flex-col">
                   <span className="text-xs text-[#6D28D9] dark:text-gray-400">
                     {resolvedName}
                   </span>
-
+ 
                   <span className="text-xs text-[#6D28D9] dark:text-gray-300">
                     Developer
                   </span>
@@ -571,10 +571,13 @@ const Sidebar: React.FC<SidebarProps> = ({
               )}
             </div>
           </div>
+ 
         </div>
       </div>
     </>
   );
 };
-
+ 
 export default Sidebar;
+ 
+ 

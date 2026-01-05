@@ -53,15 +53,15 @@ const Bot = ({
   const toggleDescription = () => setIsExpanded((prev) => !prev);
 
   return (
-    <div className="group relative flex w-full max-w-lg flex-col justify-between rounded-2xl border border-gray-200 bg-gradient-to-b from-[#FFFFFF] to-[#FCFAFF] p-3 transition-shadow duration-300 sm:p-4 dark:border-gray-700 dark:bg-gray-800">
+    <div className="group relative flex w-full max-w-lg flex-col justify-between rounded-2xl border border-gray-200 bg-gradient-to-b from-[#FFFFFF] to-[#FCFAFF] p-3 transition-shadow duration-300 sm:p-4 dark:border-[#1E293B] dark:from-[#0F172A] dark:to-[#020617]">
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div className="flex-shrink-0">
-          <div className="dark:bg-primary-dark/30 flex h-12 w-12 items-center justify-center rounded-lg sm:h-14 sm:w-14">
+          <div className="flex h-12 w-12 items-center justify-center rounded-lg sm:h-14 sm:w-14 dark:bg-[#1E1B4B]/40">
             {icon}
           </div>
         </div>
         <div className="min-w-0 flex-1">
-          <h5 className="mb-2 text-[12px] lg:text-[14px] font-bold tracking-tight break-words text-gray-900 dark:text-white">
+          <h5 className="mb-2 text-[12px] font-bold tracking-tight break-words text-gray-900 lg:text-[14px] dark:text-[#E5E7EB]">
             {name}
           </h5>
           {role && role.length > 0 && (
@@ -69,16 +69,16 @@ const Bot = ({
               {role.map((r: string, index: number) => (
                 <span
                   key={index}
-                  className="mb-2 rounded-full bg-gray-100 px-2 py-0.5 text-[8px] text-gray-500 dark:bg-gray-700"
+                  className="mb-2 rounded-full bg-gray-100 px-2 py-0.5 text-[8px] text-gray-500 dark:border dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300"
                 >
                   {r}
                 </span>
               ))}
             </div>
           )}
-          <div className="font-normal text-gray-700 dark:text-gray-400">
+          <div className="font-normal text-gray-700 dark:text-gray-300">
             <p
-              className={`transition-all duration-300 text-[10px] lg:text-[12px] ${
+              className={`text-[10px] transition-all duration-300 lg:text-[12px] ${
                 isExpanded ? "line-clamp-none" : "line-clamp-3"
               }`}
             >
@@ -88,14 +88,14 @@ const Bot = ({
         </div>
       </div>
       <div
-        className={`border-t border-[#f2ecff] pt-2 sm:pt-3 ${
+        className={`border-t border-[#f2ecff] pt-2 sm:pt-3 dark:border-[#1E293B] ${
           description?.length > 100 ? "pb-2 sm:pb-3" : "pb-6 sm:pb-8"
         }`}
       >
         {description?.length > 100 && (
           <button
             onClick={toggleDescription}
-            className="mt-1 flex items-center gap-1 text-[12px] font-medium text-[#4C2899] transition-colors hover:opacity-80 dark:text-[#bab9ff] dark:hover:text-white"
+            className="mt-1 flex items-center gap-1 text-[12px] font-medium text-[#4C2899] transition-colors hover:opacity-80 dark:text-[#bab9ff] dark:hover:text-[#E9D5FF]"
           >
             {isExpanded ? "Read Less" : "Read More"}
 
@@ -123,7 +123,7 @@ const Bot = ({
                 clipRule="evenodd"
               />
             </svg>
-            <h6 className="text-sm font-semibold text-[#7C3AED] dark:text-gray-300">
+            <h6 className="text-sm font-semibold text-[#7C3AED] dark:text-[#D8B4FE]">
               Available Agents ({agents.length})
             </h6>
           </div>
@@ -132,7 +132,7 @@ const Bot = ({
               <div
                 key={agent._id?.["$oid"] || agent.id}
                 onClick={() => handleAgentClick(agent.slug)}
-                className="group hover:bg-primary-medium/10 dark:border-primary-dark/30 dark:bg-primary-dark/10 dark:hover:bg-primary-medium/20 cursor-pointer rounded-lg border border-[#bab9ff]/30 bg-[#FAF4FB] px-3 py-2 text-sm font-medium text-[#7C3AED] transition-all duration-200 hover:border-[#7C3AED] hover:text-[#7C3AED] hover:shadow-sm dark:text-gray-300 dark:hover:border-[#7C3AED] dark:hover:text-[#bab9ff]"
+                className="group cursor-pointer rounded-lg border border-[#bab9ff]/30 bg-[#FAF4FB] px-3 py-2 text-sm font-medium text-[#7C3AED] transition-all duration-200 hover:border-[#7C3AED] hover:text-[#7C3AED] hover:shadow-sm dark:border-[#312E81] dark:bg-[#020617] dark:text-gray-300 dark:hover:border-[#7C3AED] dark:hover:bg-[#1E1B4B]/40 dark:hover:text-[#bab9ff]"
                 title={`Click to view ${agent.name} configuration`}
               >
                 <div className="flex items-center justify-between">
@@ -208,18 +208,22 @@ focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20 focus:outline-none"
               : "right-2 bottom-2 sm:right-3 sm:bottom-3"
           } hidden gap-2 transition-opacity duration-200 group-hover:flex`}
         >
-          <div className="h-7 w-7 items-center rounded-full bg-[#bab9ff] p-1 text-center sm:h-[27px] sm:w-[27px]">
+          <div className="h-7 w-7 items-center rounded-full bg-[#bab9ff] p-1 text-center sm:h-[27px] sm:w-[27px] dark:bg-[#312E81]">
             <button
-              className="hover:text-primary-medium cursor-pointer text-gray-500 transition-colors dark:hover:text-[#bab9ff]"
+              className="hover:text-primary-medium cursor-pointer text-gray-500 transition-colors dark:bg-[#312E81]
+ dark:hover:text-[#bab9ff]"
               title="Edit"
               onClick={handleEdit}
             >
-              <MdEdit className="text-primary-medium h-4 w-4" />
+              <MdEdit className="text-primary-medium h-4 w-4 dark:text-[#C4B5FD]
+" />
             </button>
           </div>
-          <div className="h-[27px] w-[27px] items-center rounded-full bg-[#bab9ff] p-1 text-center">
+          <div className="h-[27px] w-[27px] items-center rounded-full bg-[#bab9ff] p-1 text-center dark:bg-[#312E81]
+">
             <button
-              className="cursor-pointer text-gray-500 transition-colors hover:text-red-500"
+              className="cursor-pointer text-gray-500 transition-colors hover:text-red-500 dark:bg-[#312E81]
+"
               title="Delete"
               onClick={() => setOpen(true)}
             >
