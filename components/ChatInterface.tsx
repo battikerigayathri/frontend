@@ -18,7 +18,7 @@ import { authCheck } from "@/utils/functions";
 import _, { set } from "lodash";
 import AdaptiveCardRenderer from "./AdaptiveCardRenderer";
 import LOGO_DOT from "../public/assets/NewVithi-AI.png"
-import { Zap, BarChart3, Lightbulb, TrendingUp, Send, Mic, LogOutIcon, CogIcon, Sun, Moon, Upload, PencilLine, Cloud, HardDriveDownload, Plus, Lock } from "lucide-react";
+import { Zap, BarChart3, Lightbulb, TrendingUp, Send, Mic, LogOutIcon, CogIcon, Sun, Moon, Upload, PencilLine, Cloud, HardDriveDownload, Plus, Lock, LockOpen } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 interface Message {
   id: string;
@@ -118,6 +118,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const userMenuRef = useRef<HTMLDivElement>(null);
   const [showAutoMenu, setShowAutoMenu] = useState(false);
   const [showPlusMenu, setShowPlusMenu] = useState(false);
+  const [isActive, setIsActive] = useState(false)
 
 
   const [currentConversationId, setCurrentConversationId] = useState<
@@ -670,6 +671,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             },
             title: question,
             description: "New Chat Conversation",
+            isPrivate: isActive, // Add private flag
           },
         },
         {
@@ -1184,10 +1186,40 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               {/* <div className="flex items-center space-x-2">
                 <ToggleButton />
               </div> */}
-<div className="flex items-center gap-2 text-black dark:text-white">
-  <Lock className="h-4 w-4 text-gray-500 dark:text-gray-300" />
-  <span>Private</span>
-</div>
+              <div
+                onClick={() => {
+                  const newState = !isActive;
+                  setIsActive(newState);
+                  // Reset to new conversation when toggling mode
+                  setMessages([]);
+                  setCurrentConversationId("NEW");
+                  setConverstionCreated(false);
+
+                  // Reset textarea height
+                  if (textareaRef.current) {
+                    textareaRef.current.style.height = 'auto';
+                  }
+                }}
+                className={`
+        flex items-center gap-3 cursor-pointer rounded-md px-4 py-2 transition-all
+        ${isActive
+                    ? "bg-red-100 text-red-700"
+                    : "bg-green-100 text-green-700"
+                  }
+      `}
+              >
+                <div className="h-8 w-8 rounded-full flex items-center justify-center bg-white">
+                  {isActive ? (
+                    <Lock className="h-4 w-4" />
+                  ) : (
+                    <LockOpen className="h-4 w-4" />
+                  )}
+                </div>
+
+                <span className="font-medium">
+                  {isActive ? "Private" : "Public"}
+                </span>
+              </div>
               {chatSlug == "general-assistant" &&
                 selectedAgents?.length > 0 && (
                   <AnimatedTooltip
@@ -1262,7 +1294,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         </div>
 
         {/* Messages Area - Updated with proper dark mode */}
-<div className="flex-1 overflow-y-auto px-4 py-10 bg-white dark:bg-black no-scrollbar">
+        <div className="flex-1 overflow-y-auto px-4 py-10 bg-white dark:bg-black no-scrollbar">
           <div className="mx-auto max-w-6xl space-y-4">
             {messages?.length === 0 ? (
               <div className="flex flex-col items-center justify-center text-center">
