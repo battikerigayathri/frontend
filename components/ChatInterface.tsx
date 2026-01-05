@@ -18,7 +18,7 @@ import { authCheck } from "@/utils/functions";
 import _, { set } from "lodash";
 import AdaptiveCardRenderer from "./AdaptiveCardRenderer";
 import LOGO_DOT from "../public/assets/NewVithi-AI.png"
-import { Zap, BarChart3, Lightbulb, TrendingUp, Send, Mic, LogOutIcon, CogIcon, Sun, Moon, Upload, PencilLine, Cloud, HardDriveDownload, Plus } from "lucide-react";
+import { Zap, BarChart3, Lightbulb, TrendingUp, Send, Mic, LogOutIcon, CogIcon, Sun, Moon, Upload, PencilLine, Cloud, HardDriveDownload, Plus, Lock } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 interface Message {
   id: string;
@@ -1183,6 +1183,10 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               {/* <div className="flex items-center space-x-2">
                 <ToggleButton />
               </div> */}
+<div className="flex items-center gap-2 text-black dark:text-white">
+  <Lock className="h-4 w-4 text-gray-500 dark:text-gray-300" />
+  <span>Private</span>
+</div>
               {chatSlug == "general-assistant" &&
                 selectedAgents?.length > 0 && (
                   <AnimatedTooltip
