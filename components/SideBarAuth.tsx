@@ -57,6 +57,19 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, toggleSidebar }) => {
   // Icon sizing
   const iconClass = "w-5 h-5 flex-shrink-0";
 
+   const getInitials = (fullName: string) => {
+    if (!fullName) return "U";
+    return fullName
+      .trim()
+      .split(" ")
+      .slice(0, 2)
+      .map(word => word[0].toUpperCase())
+      .join("");
+  };
+  
+  const resolvedName =
+    name || (getCookie("username") as string) || "User";
+
   return (
     <div
       className={`fixed top-0 left-0 h-screen bg-white border-r border-[#F3F4F6] flex flex-col justify-between z-50 font-sans transition-all duration-300 ease-in-out ${isCollapsed ? 'w-[80px]' : 'w-[260px]'
@@ -166,7 +179,11 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, toggleSidebar }) => {
           <div className="relative w-10 h-10 rounded-full overflow-hidden border border-white shadow-sm flex-shrink-0">
             <img
               src="/assets/user-avatar.png"
-              onError={(e) => { (e.target as HTMLImageElement).src = 'https://ui-avatars.com/api/?name=User&background=random'; }}
+              onError={(e) => {
+    const initials = getInitials(resolvedName);
+    (e.target as HTMLImageElement).src =
+      `https://ui-avatars.com/api/?name=${initials}&background=7C3AED&color=fff`;
+  }}
               alt="User"
               className="w-full h-full object-cover"
             />
