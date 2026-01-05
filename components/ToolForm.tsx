@@ -345,7 +345,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
         {/* 🔙 Back Arrow */}
         <button
           onClick={() => window.history.back()}
-          className="flex items-center gap-2 text-sm text-[#AB85FF] transition-colors hover:text-[#7C3AED]"
+          className="flex items-center gap-2 text-[12px] text-[#AB85FF] transition-colors hover:text-[#7C3AED]"
         >
           <IoArrowBack size={20} />
           Create New Agent
@@ -354,8 +354,8 @@ const ToolForm: React.FC<ToolFormProps> = ({
 
       {/* Form Container */}
       <div className="rounded-3xl border border-gray-100 bg-white py-8 shadow-[0px_10px_20px_-4px_rgba(126,67,255,0.06)]">
-        <div className="mb-6 flex flex-col gap-3 border-b border-[#F2ECFF] px-4 pb-4 sm:flex-row sm:items-end items-start sm:justify-between sm:px-8">
-          <h1 className="text-3xl font-normal text-[#4C2899] dark:text-white">
+        <div className="mb-6 flex gap-3 border-b border-[#F2ECFF] px-4 pb-4 flex-row sm:items-end justify-between sm:px-8">
+          <h1 className="text-[20px] font-normal text-[#4C2899] dark:text-white">
             {skillData ? "Update" : "Create"} Tool
           </h1>
           <button
@@ -372,7 +372,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
             <div className="flex flex-col gap-8">
               {/* Basic Information Section */}
               <div className="space-y-6">
-                <h2 className="border-b border-[#bab9ff]/30 pb-2 text-lg font-medium text-[#AB85FF]">
+                <h2 className="border-b border-[#bab9ff]/30 pb-2 text-[16px] font-medium text-[#AB85FF]">
                   Basic Information
                 </h2>
 
@@ -528,7 +528,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
 
               {/* Tags & Examples Section */}
               <div className="space-y-6">
-                <h2 className="border-b border-[#E0E3EA] pb-2 text-lg font-medium text-[#AB85FF]">
+                <h2 className="border-b border-[#E0E3EA] pb-2 text-[16px] font-medium text-[#AB85FF]">
                   Tags & Usage Examples
                 </h2>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
@@ -653,7 +653,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
 
               {/* System Instructions Section */}
               <div className="space-y-6">
-                <h2 className="border-b border-[#E0E3EA] pb-2 text-lg font-medium text-[#AB85FF]">
+                <h2 className="border-b border-[#E0E3EA] pb-2 text-[16px] font-medium text-[#AB85FF]">
                   System Instructions
                 </h2>
                 <div className="space-y-2">
@@ -727,7 +727,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
 
               {/* Input & Output Config */}
               <div className="space-y-6">
-                <h2 className="border-b border-[#E0E3EA] pb-2 text-lg font-medium text-[#AB85FF]">
+                <h2 className="border-b border-[#E0E3EA] pb-2 text-[16px] font-medium text-[#AB85FF]">
                   Input & Output Configuration
                 </h2>
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -773,7 +773,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                         </span>
                       </button>
                       {isInputModeDropdownOpen && (
-                        <div className="absolute z-20 mt-2 max-h-56 w-full overflow-y-auto sm:max-h-60 rounded-lg border border-gray-100 bg-white shadow-xl">
+                        <div className="absolute z-20 bottom-full mb-2 max-h-56 w-full overflow-y-auto sm:max-h-60 rounded-lg border border-gray-100 bg-white shadow-xl">
                           {availableInputModes.map((mode) => (
                             <label
                               key={mode}
@@ -838,7 +838,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                         </span>
                       </button>
                       {isOutputModeDropdownOpen && (
-                        <div className="absolute z-20 mt-2 max-h-56 w-full overflow-y-auto sm:max-h-60 rounded-lg border border-gray-100 bg-white shadow-xl">
+                        <div className="absolute z-20 bottom-full mb-2 max-h-56 w-full overflow-y-auto sm:max-h-60 rounded-lg border border-gray-100 bg-white shadow-xl">
                           {availableOutputModes.map((mode) => (
                             <label
                               key={mode}
@@ -871,7 +871,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
             <div className="flex flex-col gap-8">
               {/* Code Implementation Section */}
               <div className="space-y-6">
-                <h2 className="border-b border-[#E0E3EA] pb-2 text-lg font-medium text-[#AB85FF]">
+                <h2 className="border-b border-[#E0E3EA] pb-2 text-[16px] font-medium text-[#AB85FF]">
                   Code implementation
                 </h2>
                 <div className="space-y-2">
@@ -919,7 +919,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
 
               {/* Arguments Section */}
               <div className="space-y-6">
-                <h2 className="border-b border-[#E0E3EA] pb-2 text-lg font-medium text-[#AB85FF]">
+                <h2 className="border-b border-[#E0E3EA] pb-2 text-[16px] font-medium text-[#AB85FF]">
                   Arguments (JSON)
                 </h2>
                 <div className="space-y-2">
@@ -960,7 +960,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
 
               {/* Managed By Section */}
               <div className="space-y-6">
-                <h2 className="border-b border-[#E0E3EA] pb-2 text-lg font-medium text-[#AB85FF]">
+                <h2 className="border-b border-[#E0E3EA] pb-2 text-[16px] font-medium text-[#AB85FF]">
                   Managed By
                 </h2>
                 <div className="space-y-2">
