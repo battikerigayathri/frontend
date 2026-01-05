@@ -272,11 +272,11 @@ const ChatForm: React.FC<ChatFormProps> = ({
     // return data.users; // assume each user is { name: string, id: string }
   };
   return (
-    <div className="px-4 py-6 sm:px-6 sm:py-8">
+    <div className="px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       {/* Header */}
       <div className="mb-6 flex flex-col items-start sm:mb-8">
-        <div className="flex items-center justify-center gap-3">
-          {/* 🔙 Back Arrow */}
+        {/* <div className="flex items-center justify-center gap-3">
+          
           <button
             onClick={() => window.history.back()}
             className="hover:text-primary flex items-center text-black transition-colors dark:text-white"
@@ -287,8 +287,8 @@ const ChatForm: React.FC<ChatFormProps> = ({
             </div>
           </button>
 
-          {/* ✨ Gradient Title */}
-        </div>
+         
+        </div> */}
 
         {/* 💬 Subtitle */}
         {/* <p className="mt-2 text-primary-dark/70 dark:text-gray-300">
@@ -297,7 +297,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
       </div>
 
       {/* Form Container */}
-      <div className="rounded-2xl border border-[#F2ECFF] bg-[#FFFFFF] shadow-[0px_10px_20px_-4px_#7E43FF0F] dark:bg-black">
+      <div className="rounded-2xl border border-[#F2ECFF]  bg-[#FFFFFF] shadow-[0px_10px_20px_-4px_#7E43FF0F] dark:bg-black">
         <div className="flex flex-col gap-2 border-b px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 border-[#F2ECFF]">
           <h1 className="text-[20px] font-normal text-[#4C2899]">
             {chatData ? "Update" : "Create"} Chat Assistant

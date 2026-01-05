@@ -384,11 +384,11 @@ const AgentForm: React.FC<AgentFormProps> = ({
   // console.log(formik.values.managedBy,"managedBy")
   return (
     <div className="flex items-center bg-[#FCFAFF]">
-      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-2 py-6">
-          <FiArrowLeft className="h-5 w-5 text-[#AB85FF]" />
-          <p className="text-[#AB85FF]">My Agents</p>
-        </div>
+      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-8">
+          {/* <div className="flex items-center gap-2 py-6">
+            <FiArrowLeft className="h-5 w-5 text-[#AB85FF]" />
+            <p className="text-[#AB85FF]">My Agents</p>
+          </div> */}
         <div className="rounded-[20px] border border-[#F2ECFF] shadow-[0px_10px_20px_-4px_#7E43FF0F]  bg-[#FFFFFF]">
           <div className="flex justify-between border-b border-[#F2ECFF] px-6 py-4">
             <h1 className="text-[18px] font-normal text-[#4C2899] dark:text-white">
