@@ -15,7 +15,9 @@ import {
   Settings,
   Headphones,
   LogOut,
-  Sparkles
+  Sparkles,
+  Sun,
+  Moon
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import toast from "react-hot-toast";
@@ -43,6 +45,8 @@ interface SidebarProps {
   isDesktopOpen?: boolean;
   onToggleDesktop?: () => void;
   userRoles?: string[];
+  darkMode: boolean;
+  setDarkMode: (v: boolean) => void;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -60,12 +64,16 @@ const Sidebar: React.FC<SidebarProps> = ({
   isDesktopOpen = true,
   onToggleDesktop,
   userRoles,
+  darkMode,
+  setDarkMode,
 }) => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showChats, setShowChats] = useState(true);
+  const [showSettingsMenu, setShowSettingsMenu] = useState(false);
+
 
   const handleDashboardClick = () => {
   if (
@@ -401,6 +409,79 @@ className="h-16 rounded-xl bg-white/50 dark:bg-gray-800/50"
   <LayoutGrid className="h-4 w-4" />
   <span>Dashboard</span>
 </button>
+<button
+  onClick={() => setShowSettingsMenu((v) => !v)}
+  className="
+    flex items-center gap-3
+    w-full px-3 py-2
+    text-[14px] text-gray-700 dark:text-gray-200
+    rounded-md
+    hover:bg-[#F3E8FF]
+    hover:text-[#6D28D9]
+    transition-colors
+    text-left
+  "
+>
+  <Settings className="h-4 w-4" />
+  <span>Settings</span>
+</button>
+<AnimatePresence>
+  {showSettingsMenu && (
+    <motion.div
+      initial={{ opacity: 0, y: 6, scale: 0.96 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: 6, scale: 0.96 }}
+      transition={{ duration: 0.15 }}
+      className="
+        ml-8 mt-1
+        rounded-lg
+        border border-gray-200 dark:border-gray-700
+        bg-white dark:bg-[#1F1635]
+        shadow-lg
+        overflow-hidden
+      "
+    >
+      {/* Light */}
+      <button
+        onClick={() => {
+          setDarkMode(false);
+          setShowSettingsMenu(false);
+        }}
+        className={`
+          flex items-center gap-3
+          w-full px-4 py-2 text-sm
+          ${!darkMode
+            ? "bg-[#F3E8FF] text-[#6D28D9]"
+            : "text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#2A1D4A]"
+          }
+        `}
+      >
+        <Sun className="h-4 w-4" />
+        Light
+      </button>
+
+      {/* Dark */}
+      <button
+        onClick={() => {
+          setDarkMode(true);
+          setShowSettingsMenu(false);
+        }}
+        className={`
+          flex items-center gap-3
+          w-full px-4 py-2 text-sm
+          ${darkMode
+            ? "bg-[#F3E8FF] text-[#6D28D9]"
+            : "text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#2A1D4A]"
+          }
+        `}
+      >
+        <Moon className="h-4 w-4" />
+        Dark
+      </button>
+    </motion.div>
+  )}
+</AnimatePresence>
+
 
                       {/* <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors text-left">
                         <LayoutGrid className="h-4 w-4" />
@@ -427,8 +508,8 @@ className="h-16 rounded-xl bg-white/50 dark:bg-gray-800/50"
                         }}
                         className="w-full px-3 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center space-x-2"
                       >
-                        <LogOut className="h-4 w-4" />
-                        <span className="text-[14px]">Sign out</span>
+                        <LogOut className="h-4 w-4 text-black dark:text-white" />
+                        <span className="text-[14px] text-black dark:text-white">Sign out</span>
                       </button>
                     </div>
                   </motion.div>

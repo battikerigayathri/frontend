@@ -1124,13 +1124,15 @@ const handleAutoAgentSelect = (agent: ListAgents) => {
         isDesktopOpen={isDesktopSidebarOpen}
         onToggleDesktop={() => setIsDesktopSidebarOpen(!isDesktopSidebarOpen)}
         userRoles={userRoles}
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
       />
 
       {/* Main Chat Area */}
       <div className="flex flex-1 flex-col">
         {/* Header - Updated with proper dark mode colors */}
         <div className=" bg-white backdrop-blur-sm ">
-          <div className="flex items-center justify-between px-4 py-3 bg-white dark:bg-gradient-to-r from-[#110821] to-[#0B0515]">
+          <div className="flex items-center justify-between px-4 py-3 bg-white dark:bg-black">
             <div className="flex items-center space-x-3">
               <button
                 onClick={() => {
@@ -1178,9 +1180,9 @@ const handleAutoAgentSelect = (agent: ListAgents) => {
 
             <div className="flex items-center space-x-4">
               {/* Dark/Light Mode Toggle */}
-              <div className="flex items-center space-x-2">
+              {/* <div className="flex items-center space-x-2">
                 <ToggleButton />
-              </div>
+              </div> */}
               {chatSlug == "general-assistant" &&
                 selectedAgents?.length > 0 && (
                   <AnimatedTooltip
@@ -1255,7 +1257,7 @@ const handleAutoAgentSelect = (agent: ListAgents) => {
         </div>
 
         {/* Messages Area - Updated with proper dark mode */}
-<div className="flex-1 overflow-y-auto px-4 py-16 pb-32 bg-white dark:bg-black no-scrollbar">
+<div className="flex-1 overflow-y-auto px-4 py-10 bg-white dark:bg-black no-scrollbar">
           <div className="mx-auto max-w-6xl space-y-4">
             {messages?.length === 0 ? (
               <div className="flex flex-col items-center justify-center text-center">
@@ -1270,18 +1272,18 @@ const handleAutoAgentSelect = (agent: ListAgents) => {
 
                 </div>
 
-                <h1 className="text-[20px] md:text-[30px] lg:text-[40px] leading-[0.9] font-medium dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] mb-3">
+                <h1 className="text-[20px] md:text-[30px] lg:text-[40px] leading-[0.9] font-medium dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] mb-5">
                   <span className="text-transparent  bg-clip-text bg-[#4C2899] font-funnel">
                     How can I assist your business today?
                   </span>
                 </h1>
 
-                <p className="max-w-lg text-[12px] text-[#A894D1] dark:text-[#7F39ED] mb-4">
+                <p className="max-w-lg text-[12px] text-[#A894D1] dark:text-white mb-4">
                   Choose a prompt below to get started, or type your own question
                 </p>
 
                 {/* Prompt Cards Section - Updated for dark mode */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl w-full">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-3 max-w-xl w-full">
                   {promptCards.map((card) => (
                     <div
                       key={card.id}
