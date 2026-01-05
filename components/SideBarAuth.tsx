@@ -1,5 +1,5 @@
 "use client";
-
+ 
 import React, { useState, useEffect } from "react";
 import {
   Search,
@@ -21,25 +21,25 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getCookie } from "cookies-next";
-
+ 
 interface SidebarProps {
   isCollapsed: boolean;
   toggleSidebar: () => void;
   isMobileOpen?: boolean;
   toggleMobileSidebar?: () => void;
 }
-
+ 
 const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, toggleSidebar, isMobileOpen = false, toggleMobileSidebar }) => {
   const pathname = usePathname();
   const [isAdminOpen, setIsAdminOpen] = useState(true);
   const [userName, setUserName] = useState("Srinu Ananathoju");
-
+ 
   // Determine if content (text) should be visible
   // Visible if expanded desktop (!isCollapsed) OR mobile drawer open (isMobileOpen)
   const isContentVisible = !isCollapsed || isMobileOpen;
   const [userRole, setUserRole] = useState("Developer");
   const [popup, setpopup] = useState(false);
-
+ 
   useEffect(() => {
     // Attempt to get user info from cookies on mount
     const name = getCookie("username");
@@ -47,14 +47,14 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, toggleSidebar, isMobileO
       setUserName(name);
     }
   }, []);
-
+ 
   const handleToggle = () => {
     if (!isCollapsed) {
       setIsAdminOpen(false);
     }
     toggleSidebar();
   };
-
+ 
   // Helper for active styling
   const getItemClass = (path: string) => {
     const isActive = pathname === path;
@@ -64,7 +64,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, toggleSidebar, isMobileO
         : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
     }`;
   };
-
+ 
   // Icon sizing
   const iconClass = "w-5 h-5 flex-shrink-0";
   const getInitials = (fullName: string) => {
@@ -76,8 +76,9 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, toggleSidebar, isMobileO
       .map((word) => word[0].toUpperCase())
       .join("");
   };
-  const resolvedName = name || (getCookie("username") as string) || "User";
-
+  const resolvedName = (getCookie("username") as string) || "User";
+ 
+ 
   return (
     <div
       className={`fixed top-0 left-0 z-50 flex h-screen flex-col justify-between border-r border-[#F3F4F6] bg-white font-sans transition-all duration-300 ease-in-out ${
@@ -91,6 +92,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, toggleSidebar, isMobileO
           className={`flex items-center ${isCollapsed ? "justify-center" : "justify-between"} mb-6 px-2`}
         >
           {!isCollapsed && (
+            <>
             <div className="flex items-center gap-2 transition-opacity duration-200">
               <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white">
                 <img
@@ -103,7 +105,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, toggleSidebar, isMobileO
                 VGen AI
               </span>
             </div>
-
+ 
           <button
             onClick={handleToggle}
             className={`text-gray-400 transition-colors hover:text-gray-600 ${isCollapsed ? "mx-auto" : ""}`}
@@ -115,8 +117,10 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, toggleSidebar, isMobileO
               <PanelLeftClose className="h-5 w-5" />
             )}
           </button>
+          </>
+          )}
         </div>
-
+ 
         {/* Section 1: Chat Ops */}
         <div className="space-y-1">
           <div
@@ -142,7 +146,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, toggleSidebar, isMobileO
             )}
           </div>
         </div>
-
+ 
         {/* Section 2: Store/Agents */}
         <div className="space-y-1">
           <div
@@ -169,7 +173,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, toggleSidebar, isMobileO
             )}
           </Link>
         </div>
-
+ 
         {/* Section 3: Admin */}
         <div className="space-y-1">
           {/* Admin Header */}
@@ -203,7 +207,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, toggleSidebar, isMobileO
               />
             )}
           </div>
-
+ 
           {/* Admin Submenu - Only show if sidebar is OPEN */}
           {!isCollapsed && isAdminOpen && (
             <div className="space-y-1 pl-0">
@@ -235,7 +239,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, toggleSidebar, isMobileO
           )}
         </div>
       </div>
-
+ 
       {/* Footer: User Profile */}
       <div className="relative border-t border-gray-100 p-4">
         <div
@@ -246,10 +250,10 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, toggleSidebar, isMobileO
             <img
               src="/assets/user-avatar.png"
               onError={(e) => {
-                const initials = getInitials(resolvedName);
-                (e.target as HTMLImageElement).src =
-                  `https://ui-avatars.com/api/?name=${initials}&background=7C3AED&color=fff`;
-              }}
+    const initials = getInitials(resolvedName);
+    (e.target as HTMLImageElement).src =
+      `https://ui-avatars.com/api/?name=${initials}&background=7C3AED&color=fff`;
+  }}
               alt="User"
               className="h-full w-full object-cover"
             />
@@ -322,5 +326,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, toggleSidebar, isMobileO
     </div>
   );
 };
-
+ 
 export default Sidebar;
+ 
+ 
