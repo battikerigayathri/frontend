@@ -77,21 +77,21 @@ function ToolsContainer() {
     router.push(`/skill/${id}/edit`);
   };
   return (
-    <div className="min-h-screen bg-[#FCFAFF] px-4 pb-8 sm:px-6 lg:px-10 dark:bg-gray-900">
-      <div className="py-4 text-left sm:py-6">
+    <div className="min-h-screen bg-[#FCFAFF] px-4 pb-8 sm:px-6 lg:px-10 pt-8 dark:bg-gray-900">
+      {/* <div className="py-4 text-left sm:py-6">
         <button
           onClick={() => {
             router.replace("/");
           }}
           className="hover:text-primary-dark/80 flex items-center gap-1 text-[#000] transition-all duration-200"
         >
-          {/* Circular bordered icon */}
+         
 
           <FiArrowLeft className="h-5 w-5 text-[#AB85FF]" />
 
           <span className="text-sm font-medium text-[#AB85FF]">My Agents</span>
         </button>
-      </div>
+      </div> */}
       <div className="mx-auto max-w-7xl rounded-xl border border-[#F2ECFF] bg-[#FFFFFF] pb-4 shadow-[0px_10px_20px_-4px_#7E43FF0F] sm:rounded-2xl">
         {/* Header */}
         <div className="mb-8 border-b border-[#F2ECFF] px-6 py-4">

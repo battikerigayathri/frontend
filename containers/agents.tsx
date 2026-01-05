@@ -82,18 +82,18 @@ function AgentsContainer() {
   return (
     <div className="min-h-screen bg-[#FCFAFF] px-4 py-6 sm:px-6 md:px-8 dark:bg-[#0B0B14]
 ">
-      <div className="mb-4 flex items-center gap-2 sm:mb-8">
+      {/* <div className="mb-4 flex items-center gap-2 sm:mb-8">
         <button
           onClick={() => {
             router.replace("/");
           }}
           className="hover:text-primary-dark/80 flex items-center text-[#000] transition-all duration-200"
         >
-          {/* Circular bordered icon */}
+          
           <FiArrowLeft className="h-4 w-4 text-[#AB85FF] sm:h-5 sm:w-5" />
           <p className="text-[#AB85FF]">My Agents</p>
         </button>
-      </div>
+      </div> */}
       <div className="rounded-lg border border-[#F2ECFF] bg-white pb-8 dark:border-[#2A2A3A] dark:bg-[#111827]
 ">
         {/* Header */}

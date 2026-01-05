@@ -149,7 +149,7 @@ const Chatbots = () => {
   return (
     <div className="min-h-screen bg-[#FCFAFF]  py-8 dark:bg-gray-900">
       <div className=" px-6">
-        <div className="py-4 text-center sm:text-left ">
+        {/* <div className="py-4 text-center sm:text-left ">
           <button
             onClick={() => {
               router.replace("/");
@@ -159,7 +159,7 @@ const Chatbots = () => {
             <FiArrowLeft className="h-4 w-4 text-[#AB85FF] sm:h-5 sm:w-5" />
             <span className="text-sm font-medium text-[#AB85FF]">My Agents</span>
           </button>
-        </div>
+        </div> */}
         {/* container */}
         <div className="mb-8 min-h-[650px] rounded-lg bg-[#FFFFFF] border border-[#F2ECFF]">
           <div className=" flex flex-col items-center justify-between gap-4 border-b border-[#F2ECFF] p-4 sm:flex-row">

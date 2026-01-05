@@ -340,9 +340,9 @@ const ToolForm: React.FC<ToolFormProps> = ({
 
   return (
     <div className="mx-auto max-w-full px-4 py-6 sm:px-6 lg:px-8">
-      {/* Header */}
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-        {/* 🔙 Back Arrow */}
+      
+      {/* <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+        
         <button
           onClick={() => window.history.back()}
           className="flex items-center gap-2 text-[12px] text-[#AB85FF] transition-colors hover:text-[#7C3AED]"
@@ -350,7 +350,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
           <IoArrowBack size={20} />
           Create New Agent
         </button>
-      </div>
+      </div> */}
 
       {/* Form Container */}
       <div className="rounded-3xl border border-gray-100 bg-white py-8 shadow-[0px_10px_20px_-4px_rgba(126,67,255,0.06)]">
