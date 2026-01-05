@@ -71,7 +71,10 @@ export default function Home() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleStartChat = () => router.push("/chat");
+ const handleStartChat = () => {
+  window.open("/chat", "_blank");
+};
+
 
   return (
     <div className="relative w-full min-h-screen overflow-hidden text-white home-page">

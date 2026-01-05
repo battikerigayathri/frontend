@@ -123,6 +123,10 @@ const Sidebar: React.FC<SidebarProps> = ({
   // Content is visible if desktop is expanded OR if mobile drawer is open
   const isContentVisible = isDesktopOpen || isOpen;
  
+  const filteredConversations = conversations.filter((conversation) =>
+  conversation.title.toLowerCase().includes(searchQuery.toLowerCase())
+);
+
   return (
     <>
       {/* Backdrop */}
@@ -230,7 +234,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           </div>
  
           <div className="flex flex-col gap-1 p-3 border-b border-gray-100 dark:border-primary-dark/30">
-            <button className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D] dark:border-primary-dark/30`}>
+            <button onClick={() => router.push("/market-place")} className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D] dark:border-primary-dark/30`}>
               <Store className="h-4 w-4 text-gray-500" />
               {isContentVisible && <span>Agent Store</span>}
             </button>
@@ -270,7 +274,7 @@ const Sidebar: React.FC<SidebarProps> = ({
  
             {showChats && isContentVisible && (
               <div className="space-y-1">
-                {conversations.length === 0 && !isInitialLoading ? (
+                {filteredConversations.length === 0 && !isInitialLoading ? (
                   <div className="py-8 text-center">
                     <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#bab9ff]/20">
                       <svg
@@ -287,15 +291,16 @@ const Sidebar: React.FC<SidebarProps> = ({
                         />
                       </svg>
                     </div>
-                    <p className="text-sm text-white dark:text-gray-400">
-                      No conversations yet.
-                      <br />
-                      Start a new chat to begin!
-                    </p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">
+  {searchQuery
+    ? "No chats match your search."
+    : "No conversations yet."}
+</p>
+
                   </div>
                 ) : (
                   // Show actual conversations
-                  conversations.map((conversation) => (
+                  filteredConversations.map((conversation) => (
                     <div
                       key={conversation.id}
                       className={`group relative rounded-md transition-all duration-200 ${currentConversationId === conversation.id
@@ -386,8 +391,13 @@ const Sidebar: React.FC<SidebarProps> = ({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
                     transition={{ duration: 0.2, ease: "easeOut" }}
-                    className="absolute bottom-full left-0 w-full mb-2 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-100 dark:border-gray-700 p-2 z-20 overflow-hidden"
-                  >
+className={`
+  absolute bottom-full mb-2 z-20
+  ${isContentVisible ? "left-0 w-full" : "left-0 ml-2 w-64"}
+  overflow-hidden rounded-xl border border-gray-100
+  bg-white p-2 shadow-2xl
+  dark:border-gray-700 dark:bg-gray-800
+`}                  >
                     <div className="flex items-center gap-3 p-2 mb-2 border-b border-gray-100 dark:border-gray-700">
                       <div className="h-8 w-8 rounded-full border border-gray-100 overflow-hidden bg-gray-200">
                         <img
