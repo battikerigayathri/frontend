@@ -384,14 +384,14 @@ const AgentForm: React.FC<AgentFormProps> = ({
   // console.log(formik.values.managedBy,"managedBy")
   return (
     <div className="flex items-center bg-[#FCFAFF]">
-      <div className="w-280 px-8">
+      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2 py-6">
           <FiArrowLeft className="h-5 w-5 text-[#AB85FF]" />
           <p className="text-[#AB85FF]">My Agents</p>
         </div>
-        <div className="rounded-[20px] border border-[#F2ECFF] shadow-[0px_10px_20px_-4px_#7E43FF0F] bg-[#FFFFFF]">
+        <div className="rounded-[20px] border border-[#F2ECFF] shadow-[0px_10px_20px_-4px_#7E43FF0F]  bg-[#FFFFFF]">
           <div className="flex justify-between border-b border-[#F2ECFF] px-6 py-4">
-            <h1 className="text-[24px] font-normal text-[#4C2899] dark:text-white">
+            <h1 className="text-[18px] font-normal text-[#4C2899] dark:text-white">
               {agentData ? "Update" : "Create New"} Agent
             </h1>
             <button type="button" onClick={handleResetForm} className="">
@@ -403,21 +403,21 @@ const AgentForm: React.FC<AgentFormProps> = ({
 
           {/* Form Container */}
           <div className="">
-            <form onSubmit={formik.handleSubmit} className="p-8">
-              <div className="flex gap-10">
-                <div className="flex-1 flex-col">
+            <form onSubmit={formik.handleSubmit} className="p-4 sm:p-6 lg:p-8">
+              <div className="flex flex-col gap-8 lg:flex-row lg:gap-10">
+                <div className="flex flex-1 flex-col">
                   {/* Basic Information Section */}
-                  <div className="mb-8">
-                    <h2 className="dark:border-primary-dark/30 mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-normal text-[#AB85FF]">
+                  <div className="mb-4">
+                    <h2 className="dark:border-primary-dark/30 mb-6 border-b border-[#bab9ff]/30 pb-3 text-[14px] font-normal text-[#AB85FF]">
                       Basic Information
                     </h2>
 
-                    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                       {/* Name Field */}
                       <div className="space-y-2">
                         <label
                           htmlFor="name"
-                          className="block text-sm font-normal text-black dark:text-gray-300"
+                          className="block text-[12px] font-normal text-black dark:text-gray-300"
                         >
                           Agent Name <span className="text-red-500">*</span>
                         </label>
@@ -428,7 +428,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
                           onChange={handleNameChange}
                           onBlur={formik.handleBlur}
                           value={formik.values.name}
-                          className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#F2ECFF] bg-white px-4 py-3 text-sm placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+                          className="focus:ring-opacity-20 text-primary-dark placeholder:text-[12px] focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#F2ECFF] bg-white px-4 py-3 text-sm placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
                           placeholder="e.g., Math Agent"
                         />
                         {formik.touched.name && formik.errors.name && (
@@ -453,7 +453,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
                       <div className="space-y-2">
                         <label
                           htmlFor="version"
-                          className="block text-sm font-normal text-gray-700 dark:text-gray-300"
+                          className="block text-[12px] font-normal text-gray-700 dark:text-gray-300"
                         >
                           Version <span className="text-red-500">*</span>
                         </label>
@@ -464,7 +464,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
                           onChange={formik.handleChange}
                           onBlur={formik.handleBlur}
                           value={formik.values.version}
-                          className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#F2ECFF] px-4 py-3 text-sm transition-colors duration-200 placeholder:text-[#A894D1] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-600 dark:text-white"
+                          className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#F2ECFF] px-4 py-3 text-[12px] transition-colors duration-200 placeholder:text-[#A894D1] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-600 dark:text-white"
                           placeholder="e.g., 0.1.0"
                         />
                         {formik.touched.version && formik.errors.version && (
@@ -489,7 +489,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
                       <div className="space-y-2 lg:col-span-2">
                         <label
                           htmlFor="slug"
-                          className="block text-sm font-normal text-black dark:text-gray-300"
+                          className="block text-[12px] font-normal text-black dark:text-gray-300"
                         >
                           Slug <span className="text-red-500">*</span>
                         </label>
@@ -500,10 +500,10 @@ const AgentForm: React.FC<AgentFormProps> = ({
                           onChange={formik.handleChange}
                           onBlur={formik.handleBlur}
                           value={formik.values.slug}
-                          className="focus:ring-opacity-20 block w-full rounded-md border border-[#F2ECFF] bg-white px-4 py-3 font-mono text-sm text-gray-900 placeholder-[#A894D1] transition-colors duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-blue-500"
+                          className="focus:ring-opacity-20 block w-full rounded-md border border-[#F2ECFF] bg-white px-4 py-3 font-mono text-[12px] text-gray-900 placeholder-[#A894D1] transition-colors duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-blue-500"
                           placeholder="e.g., math-agent"
                         />
-                        <p className="text-xs text-[#A894D1] dark:text-gray-400">
+                        <p className="text-[12px] text-[#A894D1] dark:text-gray-400">
                           URL-friendly identifier (lowercase letters, numbers,
                           and hyphens only)
                         </p>
@@ -529,7 +529,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
                       <div className="space-y-2 lg:col-span-2">
                         <label
                           htmlFor="description"
-                          className="block text-sm font-normal text-[#201140] dark:text-gray-300"
+                          className="block text-[12px] font-normal text-[#201140] dark:text-gray-300"
                         >
                           Description <span className="text-red-500">*</span>
                         </label>
@@ -540,7 +540,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
                           onChange={formik.handleChange}
                           onBlur={formik.handleBlur}
                           value={formik.values.description}
-                          className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full resize-none rounded-md border border-[#F2ECFF] bg-white px-4 py-3 text-sm placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+                          className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium text-[12px] block w-full resize-none rounded-md border border-[#F2ECFF] bg-white px-4 py-3 text-sm placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
                           placeholder="Describe the agent's capabilities and purpose..."
                         />
                         {formik.touched.description &&
@@ -565,17 +565,17 @@ const AgentForm: React.FC<AgentFormProps> = ({
                   </div>
 
                   {/* System Instructions Section */}
-                  <div className="mb-8">
-                    <h2 className="dark:border-primary-dark/30 mb-6 border-b border-[#F2ECFF] pb-3 text-xl font-normal text-[#AB85FF]">
+                  <div className="">
+                    <h2 className="dark:border-primary-dark/30 mb-6 border-b border-[#F2ECFF] pb-3 text-[14px] font-normal text-[#AB85FF]">
                       {" "}
                       System Instructions
                     </h2>
                     <div className="space-y-2">
-                      <label className="block text-sm font-normal text-[#201140] dark:text-gray-300">
+                      <label className="block text-[12px] font-normal text-[#201140] dark:text-gray-300">
                         System Instructions{" "}
                         <span className="text-red-500">*</span>
                       </label>
-                      <p className="mb-3 text-sm text-[#A894D1] dark:text-gray-400">
+                      <p className="mb-3 text-[12px] text-[#A894D1] dark:text-gray-400">
                         Define how the agent should behave and what role it
                         should play
                       </p>
@@ -587,13 +587,13 @@ const AgentForm: React.FC<AgentFormProps> = ({
                           onKeyPress={(e) =>
                             handleKeyPress(e, handleAddInstruction)
                           }
-                          className="focus:ring-opacity-20 flex-1 rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-sm text-gray-900 placeholder-[#A894D1] transition-colors duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-blue-500"
+                          className="focus:ring-opacity-20 flex-1 rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-[12px] text-gray-900 placeholder-[#A894D1] transition-colors duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-blue-500"
                           placeholder="Enter system instruction and press Enter"
                         />
                         <button
                           type="button"
                           onClick={handleAddInstruction}
-                          className="focus:ring-opacity-20 flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-3 font-medium text-white transition-all duration-300 hover:opacity-90 focus:ring-2 focus:ring-[#bab9ff]/50"
+                          className="focus:ring-opacity-20 flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-3 font-medium text-white transition-all duration-300 hover:opacity-90 focus:ring-2 focus:ring-[#bab9ff]/50 shadow-[0px_3.34px_5px_-3.34px_#7E43FF66,_0px_8.34px_12.51px_-2.5px_#7E43FF66]"
                         >
                           <FiPlus size={16} className="text-white" />
                           Add
@@ -660,10 +660,10 @@ const AgentForm: React.FC<AgentFormProps> = ({
                         )}
                     </div>
                   </div>
-                  <div className="mt-4 space-y-2 lg:col-span-2">
+                  <div className=" space-y-2 lg:col-span-2">
                     <label
                       htmlFor="roles"
-                      className="block text-sm font-normal text-[#201140] dark:text-gray-300"
+                      className="block text-[12px] font-normal text-[#201140] dark:text-gray-300"
                     >
                       Admins
                     </label>
@@ -690,7 +690,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
                           border: "1px solid rgba(186,185,255,0.3)",
                           borderRadius: "0.375rem",
                           padding: "12px 16px",
-                          fontSize: "14px",
+                          fontSize: "12px",
                           color: "#A894D1",
                           backgroundColor: "#ffffff",
                         },
@@ -701,18 +701,18 @@ const AgentForm: React.FC<AgentFormProps> = ({
                     />
                   </div>
                 </div>
-                <div className="flex-1">
+                <div className="flex flex-1 flex-col">
                   {/* Tools Selection Section */}
                   <div className="">
-                    <h2 className="dark:border-primary-dark/30 mb-6 border-b border-[#bab9ff]/30 pb-3 text-xl font-normal text-[#AB85FF]">
+                    <h2 className="dark:border-primary-dark/30 mb-6 border-b border-[#bab9ff]/30 pb-3 text-[14px] font-normal text-[#AB85FF]">
                       {" "}
                       Available Tools
                     </h2>
                     <div className="space-y-2">
-                      <label className="block text-sm font-normal text-[#201140] dark:text-gray-300">
+                      <label className="block text-[12px] font-normal text-[#201140] dark:text-gray-300">
                         Available Tools
                       </label>
-                      <p className="mb-3 text-sm text-[#A894D1] dark:text-gray-400">
+                      <p className="mb-3 text-[12px] text-[#A894D1] dark:text-gray-400">
                         Choose the tools this agent can use to perform tasks
                       </p>
                       {isLoadingTools ? (
@@ -727,7 +727,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
                             onClick={() =>
                               setIsToolDropdownOpen(!isToolDropdownOpen)
                             }
-                            className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium relative w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-left text-sm transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                            className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium relative w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-left text-[12px] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
                           >
                             <span
                               className={
@@ -774,7 +774,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
                                       onChange={() => handleToolToggle(tool.id)}
                                       className="text-primary-medium dark:focus:ring-primary-medium h-4 w-4 rounded border-[#bab9ff]/30 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-500 dark:bg-gray-600"
                                     />
-                                    <span className="ml-3 text-sm font-medium text-gray-900 dark:text-white">
+                                    <span className="ml-3 text-[12px] font-medium text-gray-900 dark:text-white">
                                       {tool.name}
                                     </span>
                                   </label>
@@ -803,8 +803,8 @@ const AgentForm: React.FC<AgentFormProps> = ({
                     </div>
                   </div>
                   {/* Is Public Field */}
-                  <div className=" flex flex-row gap-2 my-4">
-                    <div className="relative flex items-center">
+                  <div className=" flex flex-row gap-4 my-4">
+                    <div className="relative flex items-center justify-center">
                       <input
                         type="checkbox"
                         id="is_public"
@@ -870,7 +870,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
                   <div className="space-y-2 lg:col-span-2">
                     <label
                       htmlFor="roles"
-                      className="block text-sm font-normal text-[#201140] dark:text-gray-300"
+                      className="block text-[12px] font-normal text-[#201140] dark:text-gray-300"
                     >
                       Roles (comma separated)
                     </label>
@@ -881,13 +881,13 @@ const AgentForm: React.FC<AgentFormProps> = ({
                       value={rolesInput}
                       onChange={(e) => setRolesInput(e.target.value)}
                       placeholder="e.g., admin, editor, viewer"
-                      className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-sm font-normal text-[#A894D1] transition-colors duration-200 placeholder:text-[#A894D1] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+                      className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-[12px] font-normal text-[#A894D1] transition-colors duration-200 placeholder:text-[#A894D1] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
                     />
                   </div>
                   <div className="mt-4 space-y-2 lg:col-span-2">
                     <label
                       htmlFor="roles"
-                      className="block text-sm font-normal text-[#201140] dark:text-gray-300"
+                      className="block text-[12px] font-normal text-[#201140] dark:text-gray-300"
                     >
                       ManagedBy
                     </label>
@@ -915,7 +915,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
                           border: "1px solid rgba(186,185,255,0.3)",
                           borderRadius: "0.375rem",
                           padding: "12px 16px",
-                          fontSize: "14px",
+                          fontSize: "12px",
                           color: "#A894D1",
                           backgroundColor: "#ffffff",
                           fontWeight: "400",
@@ -935,11 +935,11 @@ const AgentForm: React.FC<AgentFormProps> = ({
             </form>
           </div>
         </div>
-        <div className="dark:border-primary-dark/30 flex items-center space-x-4 py-10">
+        <div className="dark:border-primary-dark/30 flex justify-between sm:justify-start items-center space-x-4 py-10">
           <button
             type="button"
             onClick={() => router.push("/chatbots/create")}
-            className="focus:ring-opacity-20 rounded-md border border-[#5F32BF] bg-white px-6 py-3 text-sm font-semibold transition-all duration-200 hover:bg-[#bab9ff]/10 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:hover:bg-gray-600"
+            className="focus:ring-opacity-20 rounded-md border border-[#5F32BF] bg-white p-4 sm:px-6 sm:py-3 text-sm font-semibold transition-all duration-200 hover:bg-[#bab9ff]/10 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:hover:bg-gray-600"
           >
             <span className="bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] bg-clip-text text-transparent">
               Go to Chat Create
@@ -949,7 +949,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
           <button
             type="submit"
             disabled={!formik.isValid || isLoading}
-            className={`focus:ring-opacity-20 inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-8 py-3 text-sm font-medium text-white transition-all duration-300 hover:scale-105 hover:opacity-90 hover:shadow-lg hover:shadow-[#A855F7]/30 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50`}
+            className={`focus:ring-opacity-20 inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] p-4 sm:px-8 sm:py-3 text-sm font-medium text-white transition-all duration-300 hover:scale-105 hover:opacity-90 hover:shadow-lg hover:shadow-[#A855F7]/30 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50`}
           >
             {isLoading ? (
               <>

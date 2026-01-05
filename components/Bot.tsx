@@ -61,7 +61,7 @@ const Bot = ({
           </div>
         </div>
         <div className="min-w-0 flex-1">
-          <h5 className="mb-2 text-lg font-bold tracking-tight break-words text-gray-900 sm:text-xl md:text-2xl dark:text-white">
+          <h5 className="mb-2 text-[12px] lg:text-[14px] font-bold tracking-tight break-words text-gray-900 dark:text-white">
             {name}
           </h5>
           {role && role.length > 0 && (
@@ -69,7 +69,7 @@ const Bot = ({
               {role.map((r: string, index: number) => (
                 <span
                   key={index}
-                  className="mb-2 rounded-full bg-gray-100 px-2 py-0.5 text-[10px] text-gray-500 dark:bg-gray-700"
+                  className="mb-2 rounded-full bg-gray-100 px-2 py-0.5 text-[8px] text-gray-500 dark:bg-gray-700"
                 >
                   {r}
                 </span>
@@ -78,7 +78,7 @@ const Bot = ({
           )}
           <div className="font-normal text-gray-700 dark:text-gray-400">
             <p
-              className={`text-xs transition-all duration-300 sm:text-sm md:text-[14px] ${
+              className={`transition-all duration-300 text-[10px] lg:text-[12px] ${
                 isExpanded ? "line-clamp-none" : "line-clamp-3"
               }`}
             >
