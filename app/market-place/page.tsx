@@ -352,7 +352,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gray-50 font-sans">
       <div className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className=" px-4 sm:px-6 lg:px-8 py-6">
           <button
             onClick={() => router.back()}
             className="group mb-6 flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-all duration-300 hover:text-[#7a58ff]"
@@ -367,7 +367,7 @@ export default function Home() {
           <p className="mt-2 text-md text-gray-500">Discover and deploy AI agents to automate your business processes.</p>
         </div>
       </div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className=" px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8 flex flex-col sm:flex-row gap-4 sm:items-center">
           <div className="relative flex-1 max-w-lg">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">

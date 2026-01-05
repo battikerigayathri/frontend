@@ -77,8 +77,8 @@ function ToolsContainer() {
     router.push(`/skill/${id}/edit`);
   };
   return (
-    <div className="min-h-screen bg-[#FCFAFF] px-4 sm:px-6 lg:px-10 pb-8 dark:bg-gray-900">
-      <div className="py-4 sm:py-6 text-left">
+    <div className="min-h-screen bg-[#FCFAFF] px-4 pb-8 sm:px-6 lg:px-10 dark:bg-gray-900">
+      <div className="py-4 text-left sm:py-6">
         <button
           onClick={() => {
             router.replace("/");
@@ -92,26 +92,26 @@ function ToolsContainer() {
           <span className="text-sm font-medium text-[#AB85FF]">My Agents</span>
         </button>
       </div>
-      <div className="mx-auto max-w-7xl rounded-xl sm:rounded-2xl border border-[#F2ECFF] bg-[#FFFFFF] pb-4 shadow-[0px_10px_20px_-4px_#7E43FF0F]">
+      <div className="mx-auto max-w-7xl rounded-xl border border-[#F2ECFF] bg-[#FFFFFF] pb-4 shadow-[0px_10px_20px_-4px_#7E43FF0F] sm:rounded-2xl">
         {/* Header */}
         <div className="mb-8 border-b border-[#F2ECFF] px-6 py-4">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col">
-              <h1 className="mb-2 text-xl sm:text-2xl lg:text-3xl font-normal text-[#4C2899]">
+              <h1 className="mb-2 text-xl font-normal text-[#4C2899] sm:text-2xl lg:text-3xl">
                 Tools
               </h1>
-              <p className="text-sm sm:text-base text-[#A894D1] dark:text-gray-300">
+              <p className="text-sm text-[#A894D1] sm:text-base dark:text-gray-300">
                 Develop enterprise-ready tools that combine internal knowledge,
                 business rules, and advanced capabilities.
               </p>
             </div>
-            <div className="flex flex-row gap-2">
+            <div className="flex w-full flex-row sm:w-auto">
               <button
                 onClick={() => router.push("/skill/create")}
-                className="inline-flex w-full sm:w-auto cursor-pointer items-center justify-center rounded-lg bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-6 py-3 text-base font-medium text-white shadow-[0px_4px_6px_-4px_#7E43FF66,_0px_10px_15px_-3px_#7E43FF66] transition-all duration-300 hover:opacity-90 hover:shadow-lg focus:ring-4 focus:ring-[#D946EF]/30 focus:outline-none"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2.5 text-sm font-medium text-white shadow-[0px_4px_6px_-4px_#7E43FF66,_0px_10px_15px_-3px_#7E43FF66] transition-all duration-300 hover:opacity-90 hover:shadow-lg focus:ring-4 focus:ring-[#D946EF]/30 focus:outline-none active:scale-[0.98] sm:w-auto sm:px-6 sm:py-3 sm:text-base"
               >
                 <svg
-                  className="mr-2 h-5 w-5"
+                  className="h-4 w-4 sm:h-5 sm:w-5"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -123,7 +123,8 @@ function ToolsContainer() {
                     d="M12 6v6m0 0v6m0-6h6m-6 0H6"
                   />
                 </svg>
-                Create Tool
+
+                <span className="whitespace-nowrap">Create Tool</span>
               </button>
             </div>
           </div>

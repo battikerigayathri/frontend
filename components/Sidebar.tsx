@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { deleteCookie, getCookie } from "cookies-next";
 import {
   PanelLeftOpen,
+  PanelLeftClose,
   SquarePen,
   Search,
   FolderOpen,
@@ -15,7 +16,9 @@ import {
   Settings,
   Headphones,
   LogOut,
-  Sparkles
+  Sparkles,
+  Sun,
+  Moon
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import toast from "react-hot-toast";
@@ -43,6 +46,8 @@ interface SidebarProps {
   isDesktopOpen?: boolean;
   onToggleDesktop?: () => void;
   userRoles?: string[];
+  darkMode: boolean;
+  setDarkMode: (v: boolean) => void;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -60,23 +65,27 @@ const Sidebar: React.FC<SidebarProps> = ({
   isDesktopOpen = true,
   onToggleDesktop,
   userRoles,
+  darkMode,
+  setDarkMode,
 }) => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showChats, setShowChats] = useState(true);
+  const [showSettingsMenu, setShowSettingsMenu] = useState(false);
+
 
   const handleDashboardClick = () => {
-  if (
-    userRoles?.includes("VGEN_AI_SUPER_ADMIN") ||
-    userRoles?.includes("VGEN_AI_ADMIN")
-  ) {
-    router.push(`${process.env.NEXT_PUBLIC_RES_AI_URL}/agent`);
-  } else {
-    toast.error("You do not have access to Dashboard");
-  }
-};
+    if (
+      userRoles?.includes("VGEN_AI_SUPER_ADMIN") ||
+      userRoles?.includes("VGEN_AI_ADMIN")
+    ) {
+      router.push(`${process.env.NEXT_PUBLIC_RES_AI_URL}/agent`);
+    } else {
+      toast.error("You do not have access to Dashboard");
+    }
+  };
 
 
   const formatRelativeTime = (date: Date) => {
@@ -100,18 +109,20 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   const getInitials = (fullName: string) => {
-  if (!fullName) return "U";
-  return fullName
-    .trim()
-    .split(" ")
-    .slice(0, 2)
-    .map(word => word[0].toUpperCase())
-    .join("");
-};
+    if (!fullName) return "U";
+    return fullName
+      .trim()
+      .split(" ")
+      .slice(0, 2)
+      .map(word => word[0].toUpperCase())
+      .join("");
+  };
 
-const resolvedName =
-  name || (getCookie("username") as string) || "User";
-  
+  const resolvedName =
+    name || (getCookie("username") as string) || "User";
+
+  // Content is visible if desktop is expanded OR if mobile drawer is open
+  const isContentVisible = isDesktopOpen || isOpen;
 
   return (
     <>
@@ -128,22 +139,26 @@ const resolvedName =
         className={`fixed top-0 left-0 z-50 h-full w-70 transform bg-white dark:bg-[#110821] backdrop-blur-md transition-all duration-300  
           ${isOpen ? "translate-x-0" : "-translate-x-full"} 
           lg:relative 
-          ${isDesktopOpen ? "lg:translate-x-0 lg:w-70" : "lg:-translate-x-full lg:w-0"}`}
+          ${isDesktopOpen ? "lg:translate-x-0 lg:w-70" : "lg:translate-x-0 lg:w-20"}`}
       >
-        <div className={`flex h-full flex-col border-r border-gray-200 dark:border-primary-dark/30 ${!isDesktopOpen && "hidden"}`}>
+        <div className={`flex h-full flex-col border-r border-gray-200 dark:border-primary-dark/30`}>
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-gray-100 dark:border-primary-dark/30">
             <div className="flex items-center space-x-2">
-              <div className="flex items-center justify-center p-1 rounded-md bg-[#F3E8FF]">
-                <img
-                  src="/assets/Vlogo.png"
-                  alt="Vlogo"
-                  className="w-5 h-5 object-contain"
-                />
-              </div>
-              <h2 className="text-sm font-semibold text-[#6D28D9] dark:text-white">
-                VGen AI
-              </h2>
+              {isContentVisible && (
+                <div className="flex items-center justify-center p-1 rounded-md bg-[#F3E8FF]">
+                  <img
+                    src="/assets/Vlogo.png"
+                    alt="Vlogo"
+                    className="w-5 h-5 object-contain"
+                  />
+                </div>
+              )}
+              {isContentVisible && (
+                <h2 className="text-sm font-semibold text-[#6D28D9] dark:text-white">
+                  VGen AI
+                </h2>
+              )}
             </div>
 
             <button
@@ -154,9 +169,9 @@ const resolvedName =
             </button>
             <button
               onClick={onToggleDesktop}
-              className="hidden lg:block text-[#D8B4FE] hover:text-[#c084fc]"
+              className={`hidden lg:block text-[#D8B4FE] hover:text-[#c084fc] ${!isDesktopOpen && "mx-auto"}`}
             >
-              <PanelLeftOpen className="h-5 w-5" />
+              {isDesktopOpen ? <PanelLeftClose className="h-5 w-5" /> : <PanelLeftOpen className="h-5 w-5" />}
             </button>
           </div>
 
@@ -165,82 +180,96 @@ const resolvedName =
             <button
               onClick={onNewConversation}
               disabled={isCreatingSession}
-className="
-  flex items-center gap-3 w-full
-  px-3 py-2 text-sm rounded-md text-left
-  text-gray-700 dark:text-gray-200
-
-  bg-[#F5F3FF] hover:bg-[#EDE9FE]
-  dark:bg-[#1A132B] dark:hover:bg-[#241A3D]
-
-  transition-colors
-"            >
+              className={`
+                flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full
+                px-3 py-2 text-sm rounded-md text-left
+                text-gray-700 dark:text-gray-200
+                bg-[#F5F3FF] hover:bg-[#EDE9FE]
+                dark:bg-[#1A132B] dark:hover:bg-[#241A3D]
+                transition-colors
+              `}
+            >
               <SquarePen className="h-4 w-4 text-gray-500" />
-              <span>New chat</span>
+              {isContentVisible && <span>New chat</span>}
             </button>
 
             {/* Search */}
-            <div className="relative group mt-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search chats"
-className="
-  w-full pl-9 pr-3 py-2 text-sm rounded-md
-  transition-colors
-
-  bg-[#F9FAFB]
-  text-gray-700 placeholder:text-gray-500
-
-  border border-transparent
-  focus:ring-1 focus:ring-purple-500
-
-  dark:bg-[#0F0F14]
-  dark:text-gray-200 dark:placeholder:text-gray-400
-  dark:border dark:border-[#2C2A33] dark:focus:border-purple-500
-"
-
-              />
+            <div className={`relative group mt-1 ${!isContentVisible && "flex justify-center"}`}>
+              {isContentVisible ? (
+                <>
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search chats"
+                    className="
+                      w-full pl-9 pr-3 py-2 text-sm rounded-md
+                      transition-colors
+                      bg-[#F9FAFB]
+                      text-gray-700 placeholder:text-gray-500
+                      border border-transparent
+                      focus:ring-1 focus:ring-purple-500
+                      dark:bg-[#0F0F14]
+                      dark:text-gray-200 dark:placeholder:text-gray-400
+                      dark:border dark:border-[#2C2A33] dark:focus:border-purple-500
+                    "
+                  />
+                </>
+              ) : (
+                <div className="w-full flex justify-center py-2 bg-[#F9FAFB] dark:bg-[#0F0F14] rounded-md cursor-pointer hover:bg-[#EDE9FE] dark:hover:bg-[#241A3D] transition-colors">
+                  <Search className="h-4 w-4 text-gray-500" />
+                </div>
+              )}
             </div>
 
             {/* Folders */}
-            <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D]">
+            <button className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D]`}>
               <FolderOpen className="h-4 w-4 text-gray-500" />
-              <span>Folders</span>
+              {isContentVisible && <span>Folders</span>}
             </button>
           </div>
 
           <div className="flex flex-col gap-1 p-3 border-b border-gray-100 dark:border-primary-dark/30">
-            <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D] dark:border-primary-dark/30">
+            <button className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D] dark:border-primary-dark/30`}>
               <Store className="h-4 w-4 text-gray-500" />
-              <span>Agent Store</span>
+              {isContentVisible && <span>Agent Store</span>}
             </button>
-            <button onClick={() => router.push("/agent")} className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D]">
+            <button onClick={() => router.push("/agent")} className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D]`}>
               <LayoutGrid className="h-4 w-4 text-gray-500" />
-              <span>My Agents</span>
+              {isContentVisible && <span>My Agents</span>}
             </button>
           </div>
 
 
 
           {/* Conversations List */}
-<div className="
+          <div className="
   flex-1 overflow-y-auto px-2 no-scrollbar
   bg-gradient-to-b from-[#F8F5FF] to-[#FFFFFF]
   dark:bg-none dark:bg-[#110821]
 ">
             <div
-              className="flex items-center gap-2 py-4 text-[#6D28D9] font-medium text-sm cursor-pointer rounded-md transition-colors "
-              onClick={() => setShowChats(!showChats)}
+              className={`flex items-center ${isContentVisible ? "gap-2" : "justify-center"} py-4 text-[#6D28D9] font-medium text-sm cursor-pointer rounded-md transition-colors`}
+              onClick={() => {
+                if (!isDesktopOpen && onToggleDesktop) {
+                  onToggleDesktop();
+                  setShowChats(true);
+                } else {
+                  setShowChats(!showChats);
+                }
+              }}
             >
               <MessageCircleMore className="h-4 w-4" />
-              <span>Your chats</span>
-              <ChevronDown className={`h-4 w-4 ml-auto transition-transform ${showChats ? "" : "-rotate-90"}`} />
+              {isContentVisible && (
+                <>
+                  <span>Your chats</span>
+                  <ChevronDown className={`h-4 w-4 ml-auto transition-transform ${showChats ? "" : "-rotate-90"}`} />
+                </>
+              )}
             </div>
 
-            {showChats && (
+            {showChats && isContentVisible && (
               <div className="space-y-1">
                 {conversations.length === 0 && !isInitialLoading ? (
                   <div className="py-8 text-center">
@@ -323,8 +352,8 @@ className="
                       {[...Array(3)].map((_, i) => (
                         <div
                           key={i}
-className="h-16 rounded-xl bg-white/50 dark:bg-gray-800/50"           
-             >
+                          className="h-16 rounded-xl bg-white/50 dark:bg-gray-800/50"
+                        >
                           <div className="h-full w-full p-3">
                             <div className="mb-2 h-4 w-1/2 rounded bg-[#bab9ff]/30 dark:bg-primary-dark/30" />
                             <div className="h-3 w-3/4 rounded bg-[#bab9ff]/20 dark:bg-primary-dark/20" />
@@ -362,22 +391,22 @@ className="h-16 rounded-xl bg-white/50 dark:bg-gray-800/50"
                   >
                     <div className="flex items-center gap-3 p-2 mb-2 border-b border-gray-100 dark:border-gray-700">
                       <div className="h-8 w-8 rounded-full border border-gray-100 overflow-hidden bg-gray-200">
-<img
-  src="/assets/user-avatar.png"
-  onError={(e) => {
-    const initials = getInitials(resolvedName);
-    (e.target as HTMLImageElement).src =
-      `https://ui-avatars.com/api/?name=${initials}&background=7C3AED&color=fff`;
-  }}
-  alt="User"
-  className="h-full w-full object-cover"
-/>
+                        <img
+                          src="/assets/user-avatar.png"
+                          onError={(e) => {
+                            const initials = getInitials(resolvedName);
+                            (e.target as HTMLImageElement).src =
+                              `https://ui-avatars.com/api/?name=${initials}&background=7C3AED&color=fff`;
+                          }}
+                          alt="User"
+                          className="h-full w-full object-cover"
+                        />
 
                       </div>
                       <div className="flex flex-col">
-<span className="text-sm text-[#6D28D9] dark:text-gray-400">
-  {resolvedName}
-</span>
+                        <span className="text-sm text-[#6D28D9] dark:text-gray-400">
+                          {resolvedName}
+                        </span>
                         <span className="text-xs text-gray-500 dark:text-gray-400">
                           Developer
                         </span>
@@ -385,9 +414,9 @@ className="h-16 rounded-xl bg-white/50 dark:bg-gray-800/50"
                     </div>
 
                     <div className="">
-<button
-  onClick={handleDashboardClick}
-  className="
+                      <button
+                        onClick={handleDashboardClick}
+                        className="
     flex items-center gap-3
     w-full px-3 py-2
     text-[14px] text-gray-700 dark:text-gray-200
@@ -401,6 +430,79 @@ className="h-16 rounded-xl bg-white/50 dark:bg-gray-800/50"
   <LayoutGrid className="h-4 w-4" />
   <span>Dashboard</span>
 </button>
+<button
+  onClick={() => setShowSettingsMenu((v) => !v)}
+  className="
+    flex items-center gap-3
+    w-full px-3 py-2
+    text-[14px] text-gray-700 dark:text-gray-200
+    rounded-md
+    hover:bg-[#F3E8FF]
+    hover:text-[#6D28D9]
+    transition-colors
+    text-left
+  "
+>
+  <Settings className="h-4 w-4" />
+  <span>Settings</span>
+</button>
+<AnimatePresence>
+  {showSettingsMenu && (
+    <motion.div
+      initial={{ opacity: 0, y: 6, scale: 0.96 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: 6, scale: 0.96 }}
+      transition={{ duration: 0.15 }}
+      className="
+        ml-8 mt-1
+        rounded-lg
+        border border-gray-200 dark:border-gray-700
+        bg-white dark:bg-[#1F1635]
+        shadow-lg
+        overflow-hidden
+      "
+    >
+      {/* Light */}
+      <button
+        onClick={() => {
+          setDarkMode(false);
+          setShowSettingsMenu(false);
+        }}
+        className={`
+          flex items-center gap-3
+          w-full px-4 py-2 text-sm
+          ${!darkMode
+            ? "bg-[#F3E8FF] text-[#6D28D9]"
+            : "text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#2A1D4A]"
+          }
+        `}
+      >
+        <Sun className="h-4 w-4" />
+        Light
+      </button>
+
+      {/* Dark */}
+      <button
+        onClick={() => {
+          setDarkMode(true);
+          setShowSettingsMenu(false);
+        }}
+        className={`
+          flex items-center gap-3
+          w-full px-4 py-2 text-sm
+          ${darkMode
+            ? "bg-[#F3E8FF] text-[#6D28D9]"
+            : "text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#2A1D4A]"
+          }
+        `}
+      >
+        <Moon className="h-4 w-4" />
+        Dark
+      </button>
+    </motion.div>
+  )}
+</AnimatePresence>
+
 
                       {/* <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors text-left">
                         <LayoutGrid className="h-4 w-4" />
@@ -427,8 +529,8 @@ className="h-16 rounded-xl bg-white/50 dark:bg-gray-800/50"
                         }}
                         className="w-full px-3 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center space-x-2"
                       >
-                        <LogOut className="h-4 w-4" />
-                        <span className="text-[14px]">Sign out</span>
+                        <LogOut className="h-4 w-4 text-black dark:text-white" />
+                        <span className="text-[14px] text-black dark:text-white">Sign out</span>
                       </button>
                     </div>
                   </motion.div>
@@ -438,32 +540,34 @@ className="h-16 rounded-xl bg-white/50 dark:bg-gray-800/50"
 
             <div
               onClick={() => setShowProfileMenu(!showProfileMenu)}
-              className=" flex items-center gap-3 p-3 rounded-[12px] cursor-pointer transition-colors
+              className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} p-3 rounded-[12px] cursor-pointer transition-colors
     bg-[#F2ECFF] hover:bg-[#EDE9FE]
-    dark:bg-[#1F1635] dark:hover:bg-[#2A1D4A]"
+    dark:bg-[#1F1635] dark:hover:bg-[#2A1D4A]`}
             >
-<div className="h-10 w-10 rounded-full border-2 border-white dark:border-[#2A1D4A] overflow-hidden bg-gray-200 dark:bg-gray-700">
-<img
-  src="/assets/user-avatar.png"
-  onError={(e) => {
-    const initials = getInitials(resolvedName);
-    (e.target as HTMLImageElement).src =
-      `https://ui-avatars.com/api/?name=${initials}&background=7C3AED&color=fff`;
-  }}
-  alt="User"
-  className="h-full w-full object-cover"
-/>
+              <div className="h-10 w-10 rounded-full border-2 border-white dark:border-[#2A1D4A] overflow-hidden bg-gray-200 dark:bg-gray-700">
+                <img
+                  src="/assets/user-avatar.png"
+                  onError={(e) => {
+                    const initials = getInitials(resolvedName);
+                    (e.target as HTMLImageElement).src =
+                      `https://ui-avatars.com/api/?name=${initials}&background=7C3AED&color=fff`;
+                  }}
+                  alt="User"
+                  className="h-full w-full object-cover"
+                />
 
               </div>
-              <div className="flex flex-col">
-<span className="text-xs text-[#6D28D9] dark:text-gray-400">
-  {resolvedName}
-</span>
+              {isContentVisible && (
+                <div className="flex flex-col">
+                  <span className="text-xs text-[#6D28D9] dark:text-gray-400">
+                    {resolvedName}
+                  </span>
 
-                <span className="text-xs text-[#6D28D9] dark:text-gray-300">
-                  Developer
-                </span>
-              </div>
+                  <span className="text-xs text-[#6D28D9] dark:text-gray-300">
+                    Developer
+                  </span>
+                </div>
+              )}
             </div>
           </div>
 

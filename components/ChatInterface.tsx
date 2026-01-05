@@ -1083,25 +1083,25 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
 
   );
-const handleAutoAgentSelect = (agent: ListAgents) => {
-  setSelectedAgents((prev) => {
-    const exists = prev.some((a) => a.id === agent.id);
+  const handleAutoAgentSelect = (agent: ListAgents) => {
+    setSelectedAgents((prev) => {
+      const exists = prev.some((a) => a.id === agent.id);
 
-    if (exists) {
-      return prev.filter((a) => a.id !== agent.id);
-    }
+      if (exists) {
+        return prev.filter((a) => a.id !== agent.id);
+      }
 
-    return [
-      ...prev,
-      {
-        id: agent.id,
-        name: agent.name,
-        slug: agent.slug,
-        image: agent.image,
-      },
-    ];
-  });
-};
+      return [
+        ...prev,
+        {
+          id: agent.id,
+          name: agent.name,
+          slug: agent.slug,
+          image: agent.image,
+        },
+      ];
+    });
+  };
 
 
   return (
@@ -1124,13 +1124,15 @@ const handleAutoAgentSelect = (agent: ListAgents) => {
         isDesktopOpen={isDesktopSidebarOpen}
         onToggleDesktop={() => setIsDesktopSidebarOpen(!isDesktopSidebarOpen)}
         userRoles={userRoles}
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
       />
 
       {/* Main Chat Area */}
-      <div className="flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col transition-all duration-300 ease-in-out">
         {/* Header - Updated with proper dark mode colors */}
         <div className=" bg-white backdrop-blur-sm ">
-          <div className="flex items-center justify-between px-4 py-3 bg-white dark:bg-gradient-to-r from-[#110821] to-[#0B0515]">
+          <div className="flex items-center justify-between px-4 py-3 bg-white dark:bg-black">
             <div className="flex items-center space-x-3">
               <button
                 onClick={() => {
@@ -1140,7 +1142,7 @@ const handleAutoAgentSelect = (agent: ListAgents) => {
                     setIsSidebarOpen(true);
                   }
                 }}
-                className={`rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 ${isDesktopSidebarOpen ? "lg:hidden" : "lg:block"}`}
+                className="rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 lg:hidden"
               >
                 <svg
                   className="h-5 w-5"
@@ -1178,9 +1180,9 @@ const handleAutoAgentSelect = (agent: ListAgents) => {
 
             <div className="flex items-center space-x-4">
               {/* Dark/Light Mode Toggle */}
-              <div className="flex items-center space-x-2">
+              {/* <div className="flex items-center space-x-2">
                 <ToggleButton />
-              </div>
+              </div> */}
               {chatSlug == "general-assistant" &&
                 selectedAgents?.length > 0 && (
                   <AnimatedTooltip
@@ -1255,7 +1257,7 @@ const handleAutoAgentSelect = (agent: ListAgents) => {
         </div>
 
         {/* Messages Area - Updated with proper dark mode */}
-<div className="flex-1 overflow-y-auto px-4 py-16 pb-32 bg-white dark:bg-black no-scrollbar">
+<div className="flex-1 overflow-y-auto px-4 py-10 bg-white dark:bg-black no-scrollbar">
           <div className="mx-auto max-w-6xl space-y-4">
             {messages?.length === 0 ? (
               <div className="flex flex-col items-center justify-center text-center">
@@ -1270,18 +1272,18 @@ const handleAutoAgentSelect = (agent: ListAgents) => {
 
                 </div>
 
-                <h1 className="text-[20px] md:text-[30px] lg:text-[40px] leading-[0.9] font-medium dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] mb-3">
+                <h1 className="text-[20px] md:text-[30px] lg:text-[40px] leading-[0.9] font-medium dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] mb-5">
                   <span className="text-transparent  bg-clip-text bg-[#4C2899] font-funnel">
                     How can I assist your business today?
                   </span>
                 </h1>
 
-                <p className="max-w-lg text-[12px] text-[#A894D1] dark:text-[#7F39ED] mb-4">
+                <p className="max-w-lg text-[12px] text-[#A894D1] dark:text-white mb-4">
                   Choose a prompt below to get started, or type your own question
                 </p>
 
                 {/* Prompt Cards Section - Updated for dark mode */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl w-full">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-3 max-w-xl w-full">
                   {promptCards.map((card) => (
                     <div
                       key={card.id}
@@ -1524,13 +1526,13 @@ const handleAutoAgentSelect = (agent: ListAgents) => {
           </div>
         )}
         {/* Input Area - Updated for dark mode */}
-<div
-  className="
+        <div
+          className="
     bg-white dark:bg-black p-4
     fixed bottom-0 left-0 right-0 z-30
     lg:static lg:z-auto
   "
->
+        >
           <div className="mx-auto max-w-4xl bottom-4">
             <div className="relative">
               {/* Left Attachment Button */}
@@ -1713,96 +1715,95 @@ const handleAutoAgentSelect = (agent: ListAgents) => {
       "
                           >
                             {listAgents.length === 0 ? (
-  <div className="px-4 py-2 text-xs text-gray-500">
-    No agents available
-  </div>
-) : (
-listAgents.map((agent) => {
-  const isSelected = selectedAgents.some(
-    (item) => item.id === agent.id
-  );
+                              <div className="px-4 py-2 text-xs text-gray-500">
+                                No agents available
+                              </div>
+                            ) : (
+                              listAgents.map((agent) => {
+                                const isSelected = selectedAgents.some(
+                                  (item) => item.id === agent.id
+                                );
 
-  return (
-    <button
-      key={agent.id}
-      onClick={() => handleAutoAgentSelect(agent)}
-      className={`
+                                return (
+                                  <button
+                                    key={agent.id}
+                                    onClick={() => handleAutoAgentSelect(agent)}
+                                    className={`
         flex items-start gap-3
         w-full px-4 py-2
         text-[12px]
         transition
-        ${
-          isSelected
-            ? "bg-[#EDE9FE] text-[#6D28D9]"
-            : "text-gray-700 hover:bg-[#F3EDFF]"
-        }
+        ${isSelected
+                                        ? "bg-[#EDE9FE] text-[#6D28D9]"
+                                        : "text-gray-700 hover:bg-[#F3EDFF]"
+                                      }
       `}
-    >
-      <img
-        src={agent.image}
-        alt={agent.name}
-        className="h-4 w-4 rounded flex-shrink-0"
-      />
+                                  >
+                                    <img
+                                      src={agent.image}
+                                      alt={agent.name}
+                                      className="h-4 w-4 rounded flex-shrink-0"
+                                    />
 
-      <span className="flex-1 text-left">
-        {agent.name}
-      </span>
+                                    <span className="flex-1 text-left">
+                                      {agent.name}
+                                    </span>
 
-      {isSelected && (
-        <svg
-          className="h-4 w-4 text-[#6D28D9] mt-0.5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            d="M5 13l4 4L19 7"
-          />
-        </svg>
-      )}
-    </button>
-  );
-})
+                                    {isSelected && (
+                                      <svg
+                                        className="h-4 w-4 text-[#6D28D9] mt-0.5"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                      >
+                                        <path
+                                          strokeLinecap="round"
+                                          strokeLinejoin="round"
+                                          strokeWidth="2"
+                                          d="M5 13l4 4L19 7"
+                                        />
+                                      </svg>
+                                    )}
+                                  </button>
+                                );
+                              })
 
-)}
+                            )}
 
 
                             <div className="my-1 h-px bg-[#ECE3FF]" />
 
-<button
-  onClick={() => {
-    setShowAutoMenu(false); 
-    router.push("/agent/create");
-  }}
-  className="
+                            <button
+                              onClick={() => {
+                                setShowAutoMenu(false);
+                                router.push("/agent/create");
+                              }}
+                              className="
     flex items-center gap-3
     w-full px-4 py-2
     text-[12px] text-[#7D3AED]
     hover:bg-[#F3EDFF]
     transition
   "
->
-  <Plus size={14} /> Create a new agent
-</button>
+                            >
+                              <Plus size={14} /> Create a new agent
+                            </button>
 
                             <button
-  onClick={() => {
-    setShowAutoMenu(false);
-    router.push("/market-place");
-  }}
-  className="
+                              onClick={() => {
+                                setShowAutoMenu(false);
+                                router.push("/market-place");
+                              }}
+                              className="
     flex items-center gap-3
     w-full px-4 py-2
     text-[12px] text-gray-700
     hover:bg-[#F3EDFF]
     transition
   "
->
-  🛒 <span>View marketplace</span>
-</button>
+                            >
+                              🛒 <span>View marketplace</span>
+                            </button>
 
                           </motion.div>
                         </>
