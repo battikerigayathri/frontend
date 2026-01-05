@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, ReactNode } from "react";
+import React, { useState, ReactNode, useEffect } from "react";
 import Sidebar from "./SideBarAuth";
 import { PanelLeftOpen } from "lucide-react";
 
@@ -12,6 +12,7 @@ interface AdminLayoutWrapperProps {
 const AdminLayoutWrapper: React.FC<AdminLayoutWrapperProps> = ({ children, authCheck }) => {
     const [isCollapsed, setIsCollapsed] = useState(false);
     const [isMobileOpen, setIsMobileOpen] = useState(false);
+    const [darkMode, setDarkMode] = useState(false);
 
     const toggleSidebar = () => {
         setIsCollapsed(!isCollapsed);
@@ -20,6 +21,14 @@ const AdminLayoutWrapper: React.FC<AdminLayoutWrapperProps> = ({ children, authC
     const toggleMobileSidebar = () => {
         setIsMobileOpen(!isMobileOpen);
     };
+
+    useEffect(() => {
+        if (darkMode) {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      }, [darkMode]);
 
     return (
         <div className="flex min-h-screen bg-[#F9FAFB] dark:bg-gray-900">
@@ -37,6 +46,8 @@ const AdminLayoutWrapper: React.FC<AdminLayoutWrapperProps> = ({ children, authC
                 toggleSidebar={toggleSidebar}
                 isMobileOpen={isMobileOpen}
                 toggleMobileSidebar={toggleMobileSidebar}
+                darkMode={darkMode}
+        setDarkMode={setDarkMode}
             />
 
             {/* Auth Check Component (rendered but hidden or logical) */}
