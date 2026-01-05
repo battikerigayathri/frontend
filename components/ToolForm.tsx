@@ -361,7 +361,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
           <button
             type="button"
             onClick={handleResetForm}
-            className="text-sm font-medium text-[#AB85FF] underline underline-offset-4 hover:text-[#7C3AED]"
+            className="text-[12px] font-medium text-[#AB85FF] underline underline-offset-4 hover:text-[#7C3AED]"
           >
             Reset Form
           </button>
@@ -372,7 +372,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
             <div className="flex flex-col gap-8">
               {/* Basic Information Section */}
               <div className="space-y-6">
-                <h2 className="border-b border-[#bab9ff]/30 pb-2 text-[16px] font-medium text-[#AB85FF]">
+                <h2 className="border-b border-[#bab9ff]/30 pb-2 text-[14px] font-medium text-[#AB85FF]">
                   Basic Information
                 </h2>
 
@@ -381,7 +381,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                   <div className="space-y-2">
                     <label
                       htmlFor="name"
-                      className="block text-sm font-medium text-[#201140] dark:text-gray-300"
+                      className="block text-[12px] font-medium text-[#201140] dark:text-gray-300"
                     >
                       Tool Name <span className="text-red-500">*</span>
                     </label>
@@ -392,11 +392,11 @@ const ToolForm: React.FC<ToolFormProps> = ({
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
                       value={formik.values.name}
-                      className="w-full rounded-md border border-[#E0E3EA] px-4 py-2.5 text-sm placeholder-[#A894D1] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
+                      className="w-full rounded-md border border-[#E0E3EA] px-4 py-2.5 text-[12px] placeholder-[#A894D1] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
                       placeholder="e.g., Arithmetic Calculator"
                     />
                     {formik.touched.name && formik.errors.name && (
-                      <p className="flex items-center gap-1 text-sm text-red-600">
+                      <p className="flex items-center gap-1 text-[12px] text-red-600">
                         <svg
                           className="h-4 w-4"
                           fill="currentColor"
@@ -417,7 +417,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                   <div className="space-y-2">
                     <label
                       htmlFor="version"
-                      className="block text-sm font-medium text-[#201140] dark:text-gray-300"
+                      className="block text-[12px] font-medium text-[#201140] dark:text-gray-300"
                     >
                       Version <span className="text-red-500">*</span>
                     </label>
@@ -428,11 +428,11 @@ const ToolForm: React.FC<ToolFormProps> = ({
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
                       value={formik.values.version}
-                      className="w-full rounded-md border border-[#E0E3EA] px-4 py-2.5 text-sm placeholder-[#A894D1] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
+                      className="w-full rounded-md border border-[#E0E3EA] px-4 py-2.5 text-[12px] placeholder-[#A894D1] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
                       placeholder="1.0.0"
                     />
                     {formik.touched.version && formik.errors.version && (
-                      <p className="flex items-center gap-1 text-sm text-red-600">
+                      <p className="flex items-center gap-1 text-[12px] text-red-600">
                         <svg
                           className="h-4 w-4"
                           fill="currentColor"
@@ -454,7 +454,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                 <div className="col-span-2 space-y-2">
                   <label
                     htmlFor="type"
-                    className="block text-sm font-medium text-[#201140] dark:text-gray-300"
+                    className="block text-[12px] font-medium text-[#201140] dark:text-gray-300"
                   >
                     Implementation Type <span className="text-red-500">*</span>
                   </label>
@@ -464,7 +464,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     value={formik.values.type}
-                    className="w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-2.5 text-sm text-[#201140] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
+                    className="w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-2.5 text-[12px] text-[#201140] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
                   >
                     <option value="JS">JavaScript</option>
                     <option value="MCP">MCP</option>
@@ -472,7 +472,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                     <option value="Custom">Custom Implementation</option>
                   </select>
                   {formik.touched.type && formik.errors.type && (
-                    <p className="flex items-center gap-1 text-sm text-red-600">
+                    <p className="flex items-center gap-1 text-[12px] text-red-600">
                       <svg
                         className="h-4 w-4"
                         fill="currentColor"
@@ -493,7 +493,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                 <div className="col-span-2 space-y-2">
                   <label
                     htmlFor="description"
-                    className="block text-sm font-medium text-[#201140] dark:text-gray-300"
+                    className="block text-[12px] font-medium text-[#201140] dark:text-gray-300"
                   >
                     Description <span className="text-red-500">*</span>
                   </label>
@@ -504,11 +504,11 @@ const ToolForm: React.FC<ToolFormProps> = ({
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     value={formik.values.description}
-                    className="w-full resize-none rounded-md border border-[#E0E3EA] px-4 py-2.5 text-sm placeholder-[#A894D1] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
+                    className="w-full resize-none rounded-md border border-[#E0E3EA] px-4 py-2.5 text-[12px] placeholder-[#A894D1] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
                     placeholder="Describe the functionality and purpose of this development tool..."
                   />
                   {formik.touched.description && formik.errors.description && (
-                    <p className="flex items-center gap-1 text-sm text-red-600">
+                    <p className="flex items-center gap-1 text-[12px] text-red-600">
                       <svg
                         className="h-4 w-4"
                         fill="currentColor"
@@ -528,13 +528,13 @@ const ToolForm: React.FC<ToolFormProps> = ({
 
               {/* Tags & Examples Section */}
               <div className="space-y-6">
-                <h2 className="border-b border-[#E0E3EA] pb-2 text-[16px] font-medium text-[#AB85FF]">
+                <h2 className="border-b border-[#E0E3EA] pb-2 text-[14px] font-medium text-[#AB85FF]">
                   Tags & Usage Examples
                 </h2>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
                   {/* Tags Field */}
                   <div className="space-y-2">
-                    <label className="block text-sm font-medium text-[#201140] dark:text-gray-300">
+                    <label className="block text-[12px] font-medium text-[#201140] dark:text-gray-300">
                       Tags <span className="text-red-500">*</span>
                     </label>
                     <div className="flex flex-col gap-2 sm:flex-row">
@@ -543,7 +543,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                         value={tagInput}
                         onChange={(e) => setTagInput(e.target.value)}
                         onKeyPress={(e) => handleKeyPress(e, handleAddTag)}
-                        className="flex-1 rounded-md border border-[#E0E3EA] px-4 py-2.5 text-sm placeholder-[#A894D1] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
+                        className="flex-1 rounded-md border border-[#E0E3EA] px-4 py-2.5 text-[12px] placeholder-[#A894D1] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
                         placeholder="Enter tag..."
                       />
                       <button
@@ -572,7 +572,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                       ))}
                     </div>
                     {formik.touched.tags && formik.errors.tags && (
-                      <p className="flex items-center gap-1 text-sm text-red-600">
+                      <p className="flex items-center gap-1 text-[12px] text-red-600">
                         <svg
                           className="h-4 w-4"
                           fill="currentColor"
@@ -591,7 +591,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
 
                   {/* Examples Field */}
                   <div className="space-y-2">
-                    <label className="block text-sm font-medium text-[#201140] dark:text-gray-300">
+                    <label className="block text-[12px] font-medium text-[#201140] dark:text-gray-300">
                       Usage Examples <span className="text-red-500">*</span>
                     </label>
                     <div className="flex flex-col gap-2 sm:flex-row">
@@ -600,7 +600,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                         value={exampleInput}
                         onChange={(e) => setExampleInput(e.target.value)}
                         onKeyPress={(e) => handleKeyPress(e, handleAddExample)}
-                        className="flex-1 rounded-md border border-[#E0E3EA] px-4 py-2.5 text-sm placeholder-[#A894D1] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
+                        className="flex-1 rounded-md border border-[#E0E3EA] px-4 py-2.5 text-[12px] placeholder-[#A894D1] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
                         placeholder="Enter usage..."
                       />
                       <button
@@ -618,7 +618,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                           key={index}
                           className="flex items-start justify-between rounded-lg border border-gray-100 bg-[#F9FAFB] p-3"
                         >
-                          <span className="text-sm text-gray-600">
+                          <span className="text-[12px] text-gray-600">
                             {example}
                           </span>
                           <button
@@ -632,7 +632,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                       ))}
                     </div>
                     {formik.touched.examples && formik.errors.examples && (
-                      <p className="flex items-center gap-1 text-sm text-red-600">
+                      <p className="flex items-center gap-1 text-[12px] text-red-600">
                         <svg
                           className="h-4 w-4"
                           fill="currentColor"
@@ -653,11 +653,11 @@ const ToolForm: React.FC<ToolFormProps> = ({
 
               {/* System Instructions Section */}
               <div className="space-y-6">
-                <h2 className="border-b border-[#E0E3EA] pb-2 text-[16px] font-medium text-[#AB85FF]">
+                <h2 className="border-b border-[#E0E3EA] pb-2 text-[14px] font-medium text-[#AB85FF]">
                   System Instructions
                 </h2>
                 <div className="space-y-2">
-                  <label className="block text-sm font-medium text-[#201140] dark:text-gray-300">
+                  <label className="block text-[12px] font-medium text-[#201140] dark:text-gray-300">
                     System Instructions <span className="text-red-500">*</span>
                   </label>
                   <div className="flex flex-col gap-2 sm:flex-row">
@@ -668,7 +668,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                       onKeyPress={(e) =>
                         handleKeyPress(e, handleAddInstruction)
                       }
-                      className="flex-1 rounded-md border border-[#E0E3EA] px-4 py-2.5 text-sm placeholder-[#A894D1] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
+                      className="flex-1 rounded-md border border-[#E0E3EA] px-4 py-2.5 text-[12px] placeholder-[#A894D1] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
                       placeholder="Enter system instruction..."
                     />
                     <button
@@ -690,7 +690,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                             <div className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-medium text-blue-600">
                               {index + 1}
                             </div>
-                            <span className="text-sm leading-relaxed text-gray-700">
+                            <span className="text-[12px] leading-relaxed text-gray-700">
                               {instruction}
                             </span>
                           </div>
@@ -707,7 +707,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                   </div>
                   {formik.touched.systemInstructions &&
                     formik.errors.systemInstructions && (
-                      <p className="flex items-center gap-1 text-sm text-red-600">
+                      <p className="flex items-center gap-1 text-[12px] text-red-600">
                         <svg
                           className="h-4 w-4"
                           fill="currentColor"
@@ -727,13 +727,13 @@ const ToolForm: React.FC<ToolFormProps> = ({
 
               {/* Input & Output Config */}
               <div className="space-y-6">
-                <h2 className="border-b border-[#E0E3EA] pb-2 text-[16px] font-medium text-[#AB85FF]">
+                <h2 className="border-b border-[#E0E3EA] pb-2 text-[14px] font-medium text-[#AB85FF]">
                   Input & Output Configuration
                 </h2>
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                   {/* Input Modes */}
                   <div className="space-y-2">
-                    <label className="block text-sm font-medium text-[#201140] dark:text-gray-300">
+                    <label className="block text-[12px] font-medium text-[#201140] dark:text-gray-300">
                       Supported Input Formats{" "}
                       <span className="text-red-500">*</span>
                     </label>
@@ -743,13 +743,13 @@ const ToolForm: React.FC<ToolFormProps> = ({
                         onClick={() =>
                           setIsInputModeDropdownOpen(!isInputModeDropdownOpen)
                         }
-                        className="relative w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-2.5 text-left text-sm transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
+                        className="relative w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-2.5 text-left text-[12px] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
                       >
                         <span
                           className={
                             formik.values.input_modes.length === 0
-                              ? "text-[#A894D1]"
-                              : "text-gray-900"
+                              ? "text-[#A894D1] text-[12px]"
+                              : "text-gray-900 text-[12px]"
                           }
                         >
                           {formik.values.input_modes.length === 0
@@ -787,7 +787,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                                 onChange={() => handleModeToggle(mode, "input")}
                                 className="h-4 w-4 rounded border-gray-300 text-[#7C3AED] focus:ring-[#7C3AED]"
                               />
-                              <span className="ml-3 text-sm text-gray-700">
+                              <span className="ml-3 text-[12px] text-gray-700">
                                 {mode}
                               </span>
                             </label>
@@ -798,7 +798,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                   </div>
                   {/* Output Modes */}
                   <div className="space-y-2">
-                    <label className="block text-sm font-medium text-[#201140] dark:text-gray-300">
+                    <label className="block text-[12px] font-medium text-[#201140] dark:text-gray-300">
                       Supported Output Formats{" "}
                       <span className="text-red-500">*</span>
                     </label>
@@ -808,13 +808,13 @@ const ToolForm: React.FC<ToolFormProps> = ({
                         onClick={() =>
                           setIsOutputModeDropdownOpen(!isOutputModeDropdownOpen)
                         }
-                        className="relative w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-2.5 text-left text-sm transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
+                        className="relative w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-2.5 text-left text-[12px] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
                       >
                         <span
                           className={
                             formik.values.output_modes.length === 0
-                              ? "text-[#A894D1]"
-                              : "text-gray-900"
+                              ? "text-[#A894D1] text-[12px]"
+                              : "text-gray-900 text-[12px]"
                           }
                         >
                           {formik.values.output_modes.length === 0
@@ -842,7 +842,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                           {availableOutputModes.map((mode) => (
                             <label
                               key={mode}
-                              className="flex cursor-pointer items-center px-4 py-2 hover:bg-gray-50"
+                              className="flex cursor-pointer text-[12px] items-center px-4 py-2 hover:bg-gray-50"
                             >
                               <input
                                 type="checkbox"
@@ -852,9 +852,9 @@ const ToolForm: React.FC<ToolFormProps> = ({
                                 onChange={() =>
                                   handleModeToggle(mode, "output")
                                 }
-                                className="h-4 w-4 rounded border-gray-300 text-[#7C3AED] focus:ring-[#7C3AED]"
+                                className="h-4 w-4 rounded border-gray-300 text-[12px] text-[#7C3AED] focus:ring-[#7C3AED]"
                               />
-                              <span className="ml-3 text-sm text-gray-700">
+                              <span className="ml-3 text-[12px] text-gray-700">
                                 {mode}
                               </span>
                             </label>
@@ -871,13 +871,13 @@ const ToolForm: React.FC<ToolFormProps> = ({
             <div className="flex flex-col gap-8">
               {/* Code Implementation Section */}
               <div className="space-y-6">
-                <h2 className="border-b border-[#E0E3EA] pb-2 text-[16px] font-medium text-[#AB85FF]">
+                <h2 className="border-b border-[#E0E3EA] pb-2 text-[14px] font-medium text-[#AB85FF]">
                   Code implementation
                 </h2>
                 <div className="space-y-2">
                   <label
                     htmlFor="code"
-                    className="block text-sm font-medium text-[#201140] dark:text-gray-300"
+                    className="block text-[12px] font-medium text-[#201140] dark:text-gray-300"
                   >
                     Implementation Code <span className="text-red-500">*</span>
                   </label>
@@ -889,7 +889,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
                       value={formik.values.code}
-                      className="w-full resize-none rounded-md border border-[#E0E3EA] bg-[#FFFFFF] px-4 py-3 font-mono text-sm placeholder-[#A894D1] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
+                      className="w-full resize-none rounded-md border text-[12px] border-[#E0E3EA] bg-[#FFFFFF] px-4 py-3 font-mono text-[12px] placeholder-[#A894D1] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
                       placeholder={`// Enter your implementation code here...`}
                     />
                     <div className="absolute top-2 right-2">
@@ -899,7 +899,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                     </div>
                   </div>
                   {formik.touched.code && formik.errors.code && (
-                    <p className="flex items-center gap-1 text-sm text-red-600">
+                    <p className="flex items-center gap-1 text-[12px] text-red-600">
                       <svg
                         className="h-4 w-4"
                         fill="currentColor"
@@ -919,13 +919,13 @@ const ToolForm: React.FC<ToolFormProps> = ({
 
               {/* Arguments Section */}
               <div className="space-y-6">
-                <h2 className="border-b border-[#E0E3EA] pb-2 text-[16px] font-medium text-[#AB85FF]">
+                <h2 className="border-b border-[#E0E3EA] pb-2 text-[14px] font-medium text-[#AB85FF]">
                   Arguments (JSON)
                 </h2>
                 <div className="space-y-2">
                   <label
                     htmlFor="arguments"
-                    className="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                    className="block text-[12px] font-medium text-gray-700 dark:text-gray-300"
                   >
                     Specify the arguments for your tool as a JSON object
                   </label>
@@ -936,11 +936,11 @@ const ToolForm: React.FC<ToolFormProps> = ({
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     value={formik.values.arguments}
-                    className="w-full resize-none rounded-md border border-[#E0E3EA] bg-[#FFFFFF] px-4 py-3 font-mono text-sm placeholder-[#A894D1] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
+                    className="w-full resize-none rounded-md border border-[#E0E3EA] bg-[#FFFFFF] px-4 py-3 font-mono text-[12px] placeholder-[#A894D1] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED]"
                     placeholder={`{\n  "a": "number",\n  "b": "number"\n}`}
                   />
                   {formik.touched.arguments && formik.errors.arguments && (
-                    <p className="flex items-center gap-1 text-sm text-red-600">
+                    <p className="flex items-center gap-1 text-[12px] text-red-600">
                       <svg
                         className="h-4 w-4"
                         fill="currentColor"
@@ -960,7 +960,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
 
               {/* Managed By Section */}
               <div className="space-y-6">
-                <h2 className="border-b border-[#E0E3EA] pb-2 text-[16px] font-medium text-[#AB85FF]">
+                <h2 className="border-b border-[#E0E3EA] pb-2 text-[14px] font-medium text-[#AB85FF]">
                   Managed By
                 </h2>
                 <div className="space-y-2">
@@ -979,7 +979,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                       setUserOptions(results);
                     }}
                     placeholder="Search and select users..."
-                    className="bg-white text-[#A894D1]"
+                    className="bg-white text-[12px] text-[#A894D1]"
                     emptyRecordMsg="Type to search users"
                     style={{
                       searchBox: {
@@ -1005,7 +1005,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
         <button
           type="button"
           onClick={() => router.push("/agent/create")}
-          className="rounded-md border border-[#7E43FF] bg-[#FFFFFF] px-6 py-2.5 text-sm font-medium text-[#7C3AED] transition-colors hover:bg-[#F3E8FF]"
+          className="rounded-md border border-[#7E43FF] bg-[#FFFFFF] px-6 py-2.5 text-[12px] font-medium text-[#7C3AED] transition-colors hover:bg-[#F3E8FF]"
         >
           Go to Agent Creation
         </button>
@@ -1013,7 +1013,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
           type="button"
           onClick={() => formik.submitForm()}
           disabled={!formik.isValid || isLoading}
-          className="flex items-center justify-center gap-2 rounded-md bg-[#7C3AED] bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-6 py-2.5 text-sm font-medium text-white shadow-[0px_3.34px_5px_-3.34px_rgba(126,67,255,0.4),_0px_8.34px_12.51px_-2.5px_rgba(126,67,255,0.4)] transition-colors hover:bg-[#6D28D9] disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex items-center justify-center gap-2 rounded-md bg-[#7C3AED] bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-6 py-2.5 text-[12px] font-medium text-white shadow-[0px_3.34px_5px_-3.34px_rgba(126,67,255,0.4),_0px_8.34px_12.51px_-2.5px_rgba(126,67,255,0.4)] transition-colors hover:bg-[#6D28D9] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isLoading ? (
             <>

@@ -61,6 +61,16 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, toggleSidebar }) => {
 
   // Icon sizing
   const iconClass = "w-5 h-5 flex-shrink-0";
+  const getInitials = (fullName: string) => {
+    if (!fullName) return "U";
+    return fullName
+      .trim()
+      .split(" ")
+      .slice(0, 2)
+      .map((word) => word[0].toUpperCase())
+      .join("");
+  };
+  const resolvedName = name || (getCookie("username") as string) || "User";
 
   return (
     <div
@@ -231,8 +241,9 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, toggleSidebar }) => {
             <img
               src="/assets/user-avatar.png"
               onError={(e) => {
+                const initials = getInitials(resolvedName);
                 (e.target as HTMLImageElement).src =
-                  "https://ui-avatars.com/api/?name=User&background=random";
+                  `https://ui-avatars.com/api/?name=${initials}&background=7C3AED&color=fff`;
               }}
               alt="User"
               className="h-full w-full object-cover"
@@ -258,9 +269,10 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, toggleSidebar }) => {
                   <img
                     src="/assets/user-avatar.png"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src =
-                        "https://ui-avatars.com/api/?name=User&background=random";
-                    }}
+                const initials = getInitials(resolvedName);
+                (e.target as HTMLImageElement).src =
+                  `https://ui-avatars.com/api/?name=${initials}&background=7C3AED&color=fff`;
+              }}
                     alt="User"
                     className="h-full w-full object-cover"
                   />
