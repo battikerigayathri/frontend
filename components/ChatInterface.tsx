@@ -44,6 +44,7 @@ interface Conversation {
   timestamp: Date;
   messageCount: number;
   messages: Message[];
+  isPrivate?: boolean;
 }
 interface ListAgents {
   id: string;

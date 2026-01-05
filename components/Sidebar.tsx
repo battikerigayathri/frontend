@@ -29,6 +29,7 @@ interface Conversation {
   description: string;
   timestamp: Date;
   messageCount: number;
+  isPrivate?: boolean;
 }
 
 interface SidebarProps {
@@ -500,7 +501,6 @@ const Sidebar: React.FC<SidebarProps> = ({
     </motion.div>
   )}
 </AnimatePresence>
-
 
                       {/* <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors text-left">
                         <LayoutGrid className="h-4 w-4" />
