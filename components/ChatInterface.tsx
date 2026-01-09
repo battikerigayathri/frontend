@@ -172,13 +172,26 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   }
 
 
+  const [isMounted, setIsMounted] = useState(false);
+
   useEffect(() => {
+    setIsMounted(true);
+    const isDark =
+      localStorage.getItem("darkMode") === "true" ||
+      document.documentElement.classList.contains("dark");
+    setDarkMode(isDark);
+  }, []);
+
+  useEffect(() => {
+    if (!isMounted) return;
     if (darkMode) {
       document.documentElement.classList.add("dark");
+      localStorage.setItem("darkMode", "true");
     } else {
       document.documentElement.classList.remove("dark");
+      localStorage.setItem("darkMode", "false");
     }
-  }, [darkMode]);
+  }, [darkMode, isMounted]);
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView();
     // messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
