@@ -1,6 +1,6 @@
 import { ThemeModeScript } from "flowbite-react";
 import type { Metadata } from "next";
-import { Funnel_Display, Geist_Mono, Instrument_Sans } from "next/font/google"; 
+import { Funnel_Display, Geist_Mono, Instrument_Sans } from "next/font/google";
 
 
 import "./globals.css";
@@ -18,13 +18,13 @@ import "./globals.css";
 const funnelDisplay = Funnel_Display({
   variable: "--font-funnel-display",
   subsets: ["latin"],
-  weight: ["400", "700"], 
+  weight: ["400", "700"],
 });
 
 const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
   subsets: ["latin"],
-  weight: ["500", "700"], 
+  weight: ["500", "700"],
 });
 
 export const metadata: Metadata = {
@@ -39,9 +39,22 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning
-       className={`${funnelDisplay.variable} ${instrumentSans.variable} antialiased`}
+      className={`${funnelDisplay.variable} ${instrumentSans.variable} antialiased`}
     >
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                if (localStorage.getItem('darkMode') === 'true' || (!('darkMode' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                  document.documentElement.classList.add('dark');
+                } else {
+                  document.documentElement.classList.remove('dark');
+                }
+              } catch (_) {}
+            `,
+          }}
+        />
         {children}
       </body>
     </html>
