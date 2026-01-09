@@ -1699,6 +1699,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         outline-none
         leading-[22px]
         no-scrollbar
+        dark:text-white
       "
                   />
 
@@ -1712,7 +1713,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       text-sm font-medium
       px-2 py-1
       rounded-md
-      hover:bg-[#F3EDFF]
+        
       transition
     "
                     >

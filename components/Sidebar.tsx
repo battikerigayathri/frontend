@@ -414,7 +414,7 @@ className={`
 
                       </div>
                       <div className="flex flex-col">
-                        <span className="text-sm text-[#6D28D9] dark:text-gray-400">
+                        <span className="text-sm text-[#6D28D9] dark:text-white">
                           {resolvedName}
                         </span>
                         <span className="text-xs text-gray-500 dark:text-gray-400">
@@ -434,7 +434,7 @@ className={`
     hover:bg-[#F3E8FF]
     hover:text-[#6D28D9]
     transition-colors
-    text-left
+    text-left dark:hover:bg-gray-700 dark:hover:text-white
   "
                       >
                         <LayoutGrid className="h-4 w-4" />
@@ -452,6 +452,7 @@ className={`
     hover:text-[#6D28D9]
     transition-colors
     text-left
+    dark:hover:bg-gray-700 dark:hover:text-white
   "
                       >
                         <Settings className="h-4 w-4" />
@@ -570,11 +571,11 @@ className={`
               </div>
               {isContentVisible && (
                 <div className="flex flex-col">
-                  <span className="text-xs text-[#6D28D9] dark:text-gray-400">
+                  <span className="text-xs text-[#6D28D9] dark:text-white">
                     {resolvedName}
                   </span>
 
-                  <span className="text-xs text-[#6D28D9] dark:text-gray-300">
+                  <span className="text-xs text-[#6D28D9] dark:text-gray-400">
                     Developer
                   </span>
                 </div>
