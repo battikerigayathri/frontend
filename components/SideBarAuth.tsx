@@ -34,6 +34,7 @@ interface SidebarProps {
   userRoles?: string[];
   setDarkMode: (v: boolean) => void;
   darkMode: boolean;
+  isTeamsInterface?: boolean;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -44,6 +45,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   userRoles,
   setDarkMode,
   darkMode,
+  isTeamsInterface = false,
 }) => {
   const pathname = usePathname();
   const [isAdminOpen, setIsAdminOpen] = useState(true);
@@ -77,11 +79,10 @@ const Sidebar: React.FC<SidebarProps> = ({
     const isActive = pathname === path;
     return `
         flex items-center p-3 my-1 rounded-xl transition-all duration-200 group relative
-        ${
-          isActive
-            ? "bg-[#F3E8FF] text-[#7C3AED]"
-            : "text-gray-500 hover:bg-gray-50 hover:text-gray-900"
-        }
+        ${isActive
+        ? "bg-[#F3E8FF] text-[#7C3AED]"
+        : "text-gray-500 hover:bg-gray-50 hover:text-gray-900"
+      }
         ${isContentVisible ? "justify-start gap-3" : "justify-center"}
       `;
   };
@@ -113,8 +114,8 @@ const Sidebar: React.FC<SidebarProps> = ({
   const resolvedName = (getCookie("username") as string) || "User";
   const router = useRouter();
   useEffect(() => {
-  if (!isMyAgentsOpen) setIsAdminOpen(false);
-}, [isMyAgentsOpen]);
+    if (!isMyAgentsOpen) setIsAdminOpen(false);
+  }, [isMyAgentsOpen]);
 
 
   return (
@@ -153,7 +154,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
                   <img src="/assets/Vlogo.png" alt="Logo" className="h-5 w-5" />
                 </div>
-                                )}
+              )}
               {isContentVisible && (
                 <span className="animate-in fade-in slide-in-from-left-2 text-sm font-bold tracking-tight whitespace-nowrap text-[#7C3AED] duration-300">
                   VGen AI
@@ -214,72 +215,69 @@ const Sidebar: React.FC<SidebarProps> = ({
                 </span>
               )}
             </div>
-            <div
-  onClick={() => {
-    if (!isContentVisible) {
-      setIsMyAgentsOpen(true);
-      if (!isMobileOpen) toggleSidebar();
-    } else {
-      setIsMyAgentsOpen((v) => !v);
-    }
-  }}
-  title={!isContentVisible ? "My Agents" : ""}
-  className={`flex items-center ${
-    isContentVisible ? "justify-between" : "justify-center"
-  } cursor-pointer rounded-md px-3 py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100`}
->
-  <div className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"}`}>
-    <LayoutGrid className={iconClass} />
-    {isContentVisible && <span className="whitespace-nowrap">My Agents</span>}
-  </div>
+            {!isTeamsInterface && <div
+              onClick={() => {
+                if (!isContentVisible) {
+                  setIsMyAgentsOpen(true);
+                  if (!isMobileOpen) toggleSidebar();
+                } else {
+                  setIsMyAgentsOpen((v) => !v);
+                }
+              }}
+              title={!isContentVisible ? "My Agents" : ""}
+              className={`flex items-center ${isContentVisible ? "justify-between" : "justify-center"
+                } cursor-pointer rounded-md px-3 py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100`}
+            >
+              <div className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"}`}>
+                <LayoutGrid className={iconClass} />
+                {isContentVisible && <span className="whitespace-nowrap">My Agents</span>}
+              </div>
 
-  {isContentVisible && (
-    <ChevronDown
-      className={`h-4 w-4 transition-transform ${
-        isMyAgentsOpen ? "rotate-180" : ""
-      }`}
-    />
-  )}
-</div>
-{isContentVisible && isMyAgentsOpen && (
-  <div className="space-y-1 text-sm">
+              {isContentVisible && (
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform ${isMyAgentsOpen ? "rotate-180" : ""
+                    }`}
+                />
+              )}
+            </div>}
+            {isContentVisible && isMyAgentsOpen && (
+              <div className="space-y-1 text-sm">
 
 
-    {/* Admin */}
-    <div className="space-y-1">
-      <div
-        onClick={() => setIsAdminOpen((v) => !v)}
-        className="flex cursor-pointer items-center justify-between rounded-md px-3 py-3 text-sm font-medium text-gray-600 hover:bg-gray-100"
-      >
-        <div className="flex items-center gap-3">
-          <Shield className="h-5 w-5" />
-          <span className="whitespace-nowrap">Admin</span>
-        </div>
-        <ChevronDown
-          className={`h-4 w-4 transition-transform ${
-            isAdminOpen ? "rotate-180" : ""
-          }`}
-        />
-      </div>
+                {/* Admin */}
+                <div className="space-y-1">
+                  <div
+                    onClick={() => setIsAdminOpen((v) => !v)}
+                    className="flex cursor-pointer items-center justify-between rounded-md px-3 py-3 text-sm font-medium text-gray-600 hover:bg-gray-100"
+                  >
+                    <div className="flex items-center gap-3">
+                      <Shield className="h-5 w-5" />
+                      <span className="whitespace-nowrap">Admin</span>
+                    </div>
+                    <ChevronDown
+                      className={`h-4 w-4 transition-transform ${isAdminOpen ? "rotate-180" : ""
+                        }`}
+                    />
+                  </div>
 
-      {isAdminOpen && (
-        <div className="space-y-1">
-              {/* Agents */}
-    <Link href="/agent" className={getItemClass("/agent")}>
-      <LayoutGrid className={iconClass} />
-      <span className="whitespace-nowrap">Agents</span>
-    </Link>
-          <Link href="/skill" className={getItemClass("/skill")}>
-            <Wrench className={iconClass} />
-            <span>Tools</span>
-          </Link>
+                  {isAdminOpen && (
+                    <div className="space-y-1">
+                      {/* Agents */}
+                      <Link href="/agent" className={getItemClass("/agent")}>
+                        <LayoutGrid className={iconClass} />
+                        <span className="whitespace-nowrap">Agents</span>
+                      </Link>
+                      <Link href="/skill" className={getItemClass("/skill")}>
+                        <Wrench className={iconClass} />
+                        <span>Tools</span>
+                      </Link>
 
-          <Link href="/chatbots" className={getItemClass("/chatbots")}>
-            <SquarePen className={iconClass} />
-            <span>Chat Assistant</span>
-          </Link>
+                      <Link href="/chatbots" className={getItemClass("/chatbots")}>
+                        <SquarePen className={iconClass} />
+                        <span>Chat Assistant</span>
+                      </Link>
 
-          {/* <div className={getItemClass("/users")}>
+                      {/* <div className={getItemClass("/users")}>
             <Users className={iconClass} />
             <span>Users</span>
           </div>
@@ -288,15 +286,15 @@ const Sidebar: React.FC<SidebarProps> = ({
             <Database className={iconClass} />
             <span>Data Conversion</span>
           </div> */}
-        </div>
-      )}
-    </div>
-  </div>
-)}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
 
           </div>
 
-          
+
         </div>
 
         {/* Footer: User Profile */}
@@ -313,7 +311,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.95 }}
                   transition={{ duration: 0.2, ease: "easeOut" }}
-className={`
+                  className={`
   absolute bottom-full mb-2 z-20
   ${isContentVisible ? "left-0 w-full" : "left-0 ml-2 w-64"}
   overflow-hidden rounded-xl border border-gray-100
@@ -346,18 +344,18 @@ className={`
 
                   <div className="">
                     <button
-                      onClick={()=>{router.push("/")}}
+                      onClick={() => { router.push("/") }}
                       className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-[14px] text-gray-700 transition-colors hover:bg-[#F3E8FF] hover:text-[#6D28D9] dark:text-gray-200"
                     >
                       <LayoutGrid className="h-4 w-4" />
                       <span>Home</span>
                     </button>
 
-                                        <button
-                      onClick={()=>{router.push("/chat")}}
+                    <button
+                      onClick={() => { router.push("/chat") }}
                       className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-[14px] text-gray-700 transition-colors hover:bg-[#F3E8FF] hover:text-[#6D28D9] dark:text-gray-200"
                     >
-                      <MessageCircle  className="h-4 w-4" />
+                      <MessageCircle className="h-4 w-4" />
                       <span>Start Chat</span>
                     </button>
 
@@ -427,18 +425,18 @@ className={`
                       </button> */}
                     <button
                       onClick={() => {
-    deleteCookie("res-ai-session", {
-      path: "/",
-      domain: process.env.NEXT_PUBLIC_RES_AI_URL
-        ? `.${process.env.NEXT_PUBLIC_RES_AI_URL.split("/")[2].split(":")[0]}`
-        : "",
-    });
+                        deleteCookie("res-ai-session", {
+                          path: "/",
+                          domain: process.env.NEXT_PUBLIC_RES_AI_URL
+                            ? `.${process.env.NEXT_PUBLIC_RES_AI_URL.split("/")[2].split(":")[0]}`
+                            : "",
+                        });
 
 
-    deleteCookie("rocSid", {
-      path: "/",
-      domain: ".vithiit.com",
-    });
+                        deleteCookie("rocSid", {
+                          path: "/",
+                          domain: ".vithiit.com",
+                        });
                         toast.success("Logged out!");
                         router.replace("/");
                       }}

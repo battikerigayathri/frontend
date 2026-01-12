@@ -1143,6 +1143,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         userRoles={userRoles}
         darkMode={darkMode}
         setDarkMode={setDarkMode}
+        isTeamsInterface={teamRoles?.length > 0}
       />
 
       {/* Main Chat Area */}
