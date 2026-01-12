@@ -94,7 +94,7 @@ export default function Navbar() {
     deleteCookie("res-ai-session", {
       path: "/",
       domain: process.env.NEXT_PUBLIC_RES_AI_URL
-        ? process.env.NEXT_PUBLIC_RES_AI_URL.split("/")[2].split(":")[0]
+        ? `.${process.env.NEXT_PUBLIC_RES_AI_URL.split("/")[2].split(":")[0]}`
         : "",
     });
 
