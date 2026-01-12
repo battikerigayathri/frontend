@@ -51,6 +51,7 @@ interface SidebarProps {
   setDarkMode: (v: boolean) => void;
   authLoading?: boolean
   
+  isTeamsInterface?: boolean;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -70,7 +71,8 @@ const Sidebar: React.FC<SidebarProps> = ({
   userRoles,
   darkMode,
   setDarkMode,
-  authLoading
+  authLoading,
+  isTeamsInterface = false,
 }) => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const router = useRouter();
@@ -245,7 +247,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               <Store className="h-4 w-4 text-gray-500" />
               {isContentVisible && <span>Agent Store</span>}
             </button>
-{canViewMyAgents && (
+{!isTeamsInterface && canViewMyAgents && (
   <button
     onClick={() => router.push("/agent")}
     className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D]`}

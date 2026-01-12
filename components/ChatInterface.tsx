@@ -1146,7 +1146,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         darkMode={darkMode}
         setDarkMode={setDarkMode}
         authLoading={authLoading}
-        isTeamsInterface={teamRoles.length>0}
+        isTeamsInterface={teamRoles?.length > 0}
       />
 
       {/* Main Chat Area */}
