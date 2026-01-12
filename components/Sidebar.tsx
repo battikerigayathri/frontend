@@ -539,9 +539,18 @@ className={`
                       </button> */}
                       <button
                         onClick={() => {
-                          deleteCookie("res-ai-session", {
-                            domain: process.env.NEXT_PUBLIC_RES_AI_URL?.split("/")[2].split(":")[0] || "",
-                          });
+                             deleteCookie("res-ai-session", {
+                               path: "/",
+                               domain: process.env.NEXT_PUBLIC_RES_AI_URL
+                                 ? `.${process.env.NEXT_PUBLIC_RES_AI_URL.split("/")[2].split(":")[0]}`
+                                 : "",
+                             });
+                         
+                         
+                             deleteCookie("rocSid", {
+                               path: "/",
+                               domain: ".vithiit.com",
+                             });
                           toast.success("Logged out!");
                           router.replace('/');
                         }}
