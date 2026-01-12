@@ -110,7 +110,7 @@ const Sidebar: React.FC<SidebarProps> = ({
       .join("");
   };
 
-  const resolvedName = name || (getCookie("username") as string) || "User";
+  const resolvedName = (getCookie("username") as string) || "User";
   const router = useRouter();
   useEffect(() => {
   if (!isMyAgentsOpen) setIsAdminOpen(false);

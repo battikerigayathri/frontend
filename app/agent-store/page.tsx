@@ -222,7 +222,7 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [Reqloading, setReqLoading] = useState<string | null>(null);
 
-  const handleStatusAction = async (accessSlug: number) => {
+  const handleStatusAction = async (accessSlug: any) => {
     console.log(`Action triggered for access slug: ${accessSlug}`);
 
     try {
@@ -286,8 +286,8 @@ export default function Home() {
 
   const filteredAgents = agents.filter(agent => {
     const agentStatus = (agent?.access?.value ?? "available").toLowerCase();
-    const matchesSearch = agent.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      agent.description.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesSearch = agent?.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      agent?.description.toLowerCase().includes(searchTerm.toLowerCase());
 
     const matchesType = filterType === 'All' || (agent?.is_public ? "Public" : "Restricted") === filterType;
 

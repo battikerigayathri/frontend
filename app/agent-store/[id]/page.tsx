@@ -173,7 +173,7 @@ export default function AgentDetailsPage({ params }: { params: { id: string } })
     console.log(agent, "agent details");
   }, [agent])
 
-  const handleStatusAction = async (accessSlug: number) => {
+  const handleStatusAction = async (accessSlug: any) => {
     console.log(`Action triggered for access slug: ${accessSlug}`);
 
     try {
@@ -338,7 +338,7 @@ export default function AgentDetailsPage({ params }: { params: { id: string } })
 
             {/* Conditional grid container based on admin count */}
             <div className={`grid ${agent?.admins?.length > 1 ? 'md:grid-cols-2 gap-4' : 'grid-cols-1'}`}>
-              {agent?.admins?.map((admin, index) => (
+              {agent?.admins?.map((admin: any, index: number) => (
                 <div key={index} className="flex items-center gap-4 p-2 rounded-xl border border-gray-200 ">
                   <User className="w-5 h-5" />
                   <div className="flex-1 min-w-0">
