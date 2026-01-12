@@ -18,6 +18,7 @@ import {
   Moon,
   LogOut,
   Shield,
+  MessageCircle,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -345,11 +346,19 @@ className={`
 
                   <div className="">
                     <button
-                      onClick={()=>{router.push("/chat")}}
+                      onClick={()=>{router.push("/")}}
                       className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-[14px] text-gray-700 transition-colors hover:bg-[#F3E8FF] hover:text-[#6D28D9] dark:text-gray-200"
                     >
                       <LayoutGrid className="h-4 w-4" />
                       <span>Home</span>
+                    </button>
+
+                                        <button
+                      onClick={()=>{router.push("/chat")}}
+                      className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-[14px] text-gray-700 transition-colors hover:bg-[#F3E8FF] hover:text-[#6D28D9] dark:text-gray-200"
+                    >
+                      <MessageCircle  className="h-4 w-4" />
+                      <span>Start Chat</span>
                     </button>
 
                     {/* <button
