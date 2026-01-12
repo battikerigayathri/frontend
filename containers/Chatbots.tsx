@@ -147,8 +147,8 @@ const Chatbots = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFAFF]  py-8 dark:bg-gray-900">
-      <div className=" px-6">
+    <div className="min-h-screen bg-[#FCFAFF] py-8 dark:bg-gray-900">
+      <div className="px-6">
         {/* <div className="py-4 text-center sm:text-left ">
           <button
             onClick={() => {
@@ -164,7 +164,7 @@ const Chatbots = () => {
         <div className="mb-8 min-h-[650px] rounded-lg bg-[#FFFFFF] border border-[#F2ECFF]">
           <div className=" flex flex-col items-center justify-between gap-4 border-b border-[#F2ECFF] p-4 sm:flex-row">
             <div className="flex flex-col items-center justify-center">
-              <h1 className="mb-2 text-3xl font-bold text-[#7C3AED] dark:text-white">
+              <h1 className="mb-2 text-2xl font-bold text-[#7C3AED] dark:text-white">
                 Chat Assistant
               </h1>
               {/* <p className="text-gray-500 dark:text-gray-400 text-sm">
@@ -197,10 +197,10 @@ const Chatbots = () => {
                   return (
                     <div
                       key={chatBot._id["$oid"]}
-                      className="group relative flex flex-col justify-between rounded-[20px] border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md dark:border-gray-700 dark:bg-gray-800"
+                      className="group relative flex flex-col justify-between rounded-[20px] border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md dark:border-gray-700 dark:bg-gray-800 pb-14"
                     >
                       {managed && (
-                        <div className="absolute top-4 right-16 hidden gap-2 group-hover:flex">
+                        <div className="absolute bottom-4 right-4 hidden gap-2 group-hover:flex">
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
@@ -275,13 +275,13 @@ const Chatbots = () => {
                         </div>
                       </div>
 
-                      <button
+                      {/* <button
                         onClick={() => setCurrentChat(chatBot._id["$oid"])}
                         className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl border border-[#7E43FF] py-3 text-sm font-semibold text-[#7E43FF] transition-colors hover:bg-[#F3E8FF] focus:ring-2 focus:ring-[#7C3AED] focus:ring-offset-2 focus:outline-none"
                       >
                         <MessageSquare className="h-5 w-5" />
                         Start Chat
-                      </button>
+                      </button> */}
                     </div>
                   );
                 })}

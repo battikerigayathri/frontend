@@ -17,6 +17,7 @@ import {
   Sun,
   Moon,
   LogOut,
+  Shield,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -148,9 +149,10 @@ const Sidebar: React.FC<SidebarProps> = ({
                 <div
                   className={`animate-in fade-in zoom-in flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md bg-[#F3E8FF] duration-300`}
                 >
+
                   <img src="/assets/Vlogo.png" alt="Logo" className="h-5 w-5" />
                 </div>
-              )}
+                                )}
               {isContentVisible && (
                 <span className="animate-in fade-in slide-in-from-left-2 text-sm font-bold tracking-tight whitespace-nowrap text-[#7C3AED] duration-300">
                   VGen AI
@@ -198,9 +200,9 @@ const Sidebar: React.FC<SidebarProps> = ({
           </div> */}
 
           {/* Section 2: Store/Agents */}
-          <div className="dark:border-primary-dark/30 space-y-1 border-b border-gray-100">
+          <div className="dark:border-primary-dark/30 space-y-1">
             <div
-              onClick={() => router.push("/market-place")}
+              onClick={() => router.push("/agent-store")}
               className={getItemClass("/store")}
               title={!isContentVisible ? "Agent Store" : ""}
             >
@@ -223,7 +225,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   title={!isContentVisible ? "My Agents" : ""}
   className={`flex items-center ${
     isContentVisible ? "justify-between" : "justify-center"
-  } cursor-pointer rounded-lg px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100`}
+  } cursor-pointer rounded-md px-3 py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100`}
 >
   <div className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"}`}>
     <LayoutGrid className={iconClass} />
@@ -240,20 +242,16 @@ const Sidebar: React.FC<SidebarProps> = ({
 </div>
 {isContentVisible && isMyAgentsOpen && (
   <div className="space-y-1 text-sm">
-    {/* Agents */}
-    <Link href="/agent" className={getItemClass("/agent")}>
-      <LayoutGrid className={iconClass} />
-      <span className="whitespace-nowrap">Agents</span>
-    </Link>
+
 
     {/* Admin */}
     <div className="space-y-1">
       <div
         onClick={() => setIsAdminOpen((v) => !v)}
-        className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100"
+        className="flex cursor-pointer items-center justify-between rounded-md px-3 py-3 text-sm font-medium text-gray-600 hover:bg-gray-100"
       >
         <div className="flex items-center gap-3">
-          <Search className="h-5 w-5 rotate-90" />
+          <Shield className="h-5 w-5" />
           <span className="whitespace-nowrap">Admin</span>
         </div>
         <ChevronDown
@@ -265,6 +263,11 @@ const Sidebar: React.FC<SidebarProps> = ({
 
       {isAdminOpen && (
         <div className="space-y-1">
+              {/* Agents */}
+    <Link href="/agent" className={getItemClass("/agent")}>
+      <LayoutGrid className={iconClass} />
+      <span className="whitespace-nowrap">Agents</span>
+    </Link>
           <Link href="/skill" className={getItemClass("/skill")}>
             <Wrench className={iconClass} />
             <span>Tools</span>
@@ -275,7 +278,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             <span>Chat Assistant</span>
           </Link>
 
-          <div className={getItemClass("/users")}>
+          {/* <div className={getItemClass("/users")}>
             <Users className={iconClass} />
             <span>Users</span>
           </div>
@@ -283,7 +286,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           <div className={getItemClass("/data-conversion")}>
             <Database className={iconClass} />
             <span>Data Conversion</span>
-          </div>
+          </div> */}
         </div>
       )}
     </div>
@@ -296,7 +299,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* Footer: User Profile */}
-        <div className="relative border-t border-gray-100 p-4">
+        <div className="relative p-4">
           <AnimatePresence>
             {showProfileMenu && (
               <>
@@ -342,14 +345,14 @@ className={`
 
                   <div className="">
                     <button
-                      onClick={handleDashboardClick}
+                      onClick={()=>{router.push("/chat")}}
                       className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-[14px] text-gray-700 transition-colors hover:bg-[#F3E8FF] hover:text-[#6D28D9] dark:text-gray-200"
                     >
                       <LayoutGrid className="h-4 w-4" />
-                      <span>Dashboard</span>
+                      <span>Home</span>
                     </button>
 
-                    <button
+                    {/* <button
                       onClick={() => setShowSettingsMenu((v) => !v)}
                       className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-[14px] text-gray-700 transition-colors hover:bg-[#F3E8FF] hover:text-[#6D28D9] dark:text-gray-200"
                     >
@@ -365,7 +368,6 @@ className={`
                           transition={{ duration: 0.15 }}
                           className="mt-1 ml-8 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-[#1F1635]"
                         >
-                          {/* Light */}
                           <button
                             onClick={() => {
                               setDarkMode(false);
@@ -381,7 +383,6 @@ className={`
                             Light
                           </button>
 
-                          {/* Dark */}
                           <button
                             onClick={() => {
                               setDarkMode(true);
@@ -398,7 +399,7 @@ className={`
                           </button>
                         </motion.div>
                       )}
-                    </AnimatePresence>
+                    </AnimatePresence> */}
 
                     {/* <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors text-left">
                         <LayoutGrid className="h-4 w-4" />
@@ -459,7 +460,7 @@ className={`
                 <p className="truncate text-sm font-semibold text-[#1e1b4b]">
                   {userName}
                 </p>
-                <p className="truncate text-xs text-[#6D28D9]">Super Admin</p>
+                <p className="truncate text-xs text-[#6D28D9]">Developer</p>
               </div>
             )}
           </div>

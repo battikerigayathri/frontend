@@ -117,7 +117,7 @@ export default function Home() {
       hover:bg-[#7E43FF] transition
 
       dark:bg-white dark:text-black
-      dark:hover:bg-[#7E43FF] dark:hover:text-white
+      dark:hover:bg-[#7E43FF] dark:hover:text-white cursor-pointer
     "
   >
     Start Your Transformation
@@ -132,7 +132,7 @@ export default function Home() {
       hover:text-[#7E43FF] hover:border-[#7E43FF] transition
 
       dark:text-white dark:border-white
-      dark:hover:text-[#7E43FF] dark:hover:border-[#7E43FF]
+      dark:hover:text-[#7E43FF] dark:hover:border-[#7E43FF] cursor-pointer
     "
   >
     See the VGen Platform
@@ -148,7 +148,7 @@ export default function Home() {
         hover:opacity-90 transition
 
         dark:border-[#8B6CFF] dark:text-[#BFAEFF]
-        dark:hover:bg-[#1A102E]
+        dark:hover:bg-[#1A102E] cursor-pointer
       "
     >
       Dashboard

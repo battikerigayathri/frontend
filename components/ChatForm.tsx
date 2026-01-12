@@ -25,6 +25,8 @@ interface ChatFormValues {
   agents: string[];
   slug: string;
   managedBy: string[];
+  guardrailsViolationFallback: string;
+  guardrailsContext: string;
 }
 
 interface ChatFormProps {
@@ -69,6 +71,10 @@ const ChatForm: React.FC<ChatFormProps> = ({
       .oneOf(["assistant", "chatbot", "agent"])
       .required("Type is required"),
     agents: Yup.array().of(Yup.string()),
+     guardrailsContext: Yup.string().required("Guardrails context is required"),
+  guardrailsViolationFallback: Yup.string().required(
+    "Violation fallback message is required"
+  ),
   });
   useEffect(() => {
     if (chatData?.managedBy?.length > 0) {
@@ -137,6 +143,9 @@ const ChatForm: React.FC<ChatFormProps> = ({
       type: chatData?.type || "assistant",
       agents: chatData?.agents.map((item) => item?.$oid) || [],
       managedBy: chatData?.managedBy || [],
+      guardrailsContext: chatData?.guardrailsContext || "",
+      guardrailsViolationFallback:
+      chatData?.guardrailsViolationFallback || "",
 
       ...initialValues,
     },
@@ -274,7 +283,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
   return (
     <div className="px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       {/* Header */}
-      <div className="mb-6 flex flex-col items-start sm:mb-8">
+      <div className="flex flex-col items-start">
         {/* <div className="flex items-center justify-center gap-3">
           
           <button
@@ -467,6 +476,54 @@ const ChatForm: React.FC<ChatFormProps> = ({
                         </p>
                       )}
                   </div>
+
+                  <div className="mb-4 space-y-1">
+  <label className="block text-[12px] font-normal text-[#201140]">
+    Guardrails Context <span className="text-red-500">*</span>
+  </label>
+
+  <textarea
+    name="guardrailsContext"
+    rows={3}
+    value={formik.values.guardrailsContext}
+    onChange={formik.handleChange}
+    onBlur={formik.handleBlur}
+    className="w-full rounded-md border border-[#E0E3EA] px-4 py-3 text-[12px] focus:ring-2 focus:ring-[#bab9ff]/50"
+    placeholder="Define safety rules, boundaries, and restrictions for this assistant..."
+  />
+
+  {formik.touched.guardrailsContext &&
+    formik.errors.guardrailsContext && (
+      <p className="text-[12px] text-red-600">
+        {formik.errors.guardrailsContext}
+      </p>
+    )}
+</div>
+
+
+<div className="mb-4 space-y-1">
+  <label className="block text-[12px] font-normal text-[#201140]">
+    Guardrails Violation Fallback <span className="text-red-500">*</span>
+  </label>
+
+  <textarea
+    name="guardrailsViolationFallback"
+    rows={2}
+    value={formik.values.guardrailsViolationFallback}
+    onChange={formik.handleChange}
+    onBlur={formik.handleBlur}
+    className="w-full rounded-md border border-[#E0E3EA] px-4 py-3 text-[12px] focus:ring-2 focus:ring-[#bab9ff]/50"
+    placeholder="Message shown when a request violates guardrails..."
+  />
+
+  {formik.touched.guardrailsViolationFallback &&
+    formik.errors.guardrailsViolationFallback && (
+      <p className="text-[12px] text-red-600">
+        {formik.errors.guardrailsViolationFallback}
+      </p>
+    )}
+</div>
+
                 </div>
               </div>
             </div>
@@ -751,9 +808,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
               </div>
             </div>
           </div>
-        </form>
-      </div>
-      {/* Form Actions */}
+                {/* Form Actions */}
       <div className="flex flex-col gap-4 pt-6 sm:flex-row sm:items-center">
         <button
           type="submit"
@@ -764,6 +819,9 @@ const ChatForm: React.FC<ChatFormProps> = ({
           <FiArrowRight className="h-4 w-4" />
         </button>
       </div>
+        </form>
+      </div>
+
     </div>
   );
 };

@@ -146,6 +146,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [isLightMode, setIsLightMode] = React.useState(true);
   const [darkMode, setDarkMode] = useState(false);
   const [userRoles, setUserRoles] = useState<string[]>([]);
+  console.log(userRoles,"userRoles")
 
 
   function MenuItem({
@@ -1199,7 +1200,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               {/* <div className="flex items-center space-x-2">
                 <ToggleButton />
               </div> */}
-              <div
+              {/* <div
                 onClick={() => {
                   const newState = !isActive;
                   setIsActive(newState);
@@ -1232,7 +1233,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 <span className="font-medium">
                   {isActive ? "Private" : "Public"}
                 </span>
-              </div>
+              </div> */}
               {chatSlug == "general-assistant" &&
                 selectedAgents?.length > 0 && (
                   <AnimatedTooltip
@@ -1843,7 +1844,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                             <button
                               onClick={() => {
                                 setShowAutoMenu(false);
-                                router.push("/market-place");
+                                router.push("/agent-store");
                               }}
                               className="
     flex items-center gap-3
@@ -1853,7 +1854,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     transition
   "
                             >
-                              🛒 <span>View marketplace</span>
+                              🛒 <span>View Agent Store</span>
                             </button>
 
                           </motion.div>

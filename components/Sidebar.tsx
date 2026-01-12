@@ -87,6 +87,10 @@ const Sidebar: React.FC<SidebarProps> = ({
     }
   };
 
+  const canViewMyAgents =
+  userRoles?.includes("VGEN_AI_ADMIN") ||
+  userRoles?.includes("VGEN_AI_SUPER_ADMIN");
+
 
   const formatRelativeTime = (date: Date) => {
     const now = new Date();
@@ -149,7 +153,6 @@ const Sidebar: React.FC<SidebarProps> = ({
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-gray-100 dark:border-primary-dark/30">
             <div className="flex items-center space-x-2">
-              {isContentVisible && (
                 <div className="flex items-center justify-center p-1 rounded-md bg-[#F3E8FF]">
                   <img
                     src="/assets/Vlogo.png"
@@ -157,7 +160,6 @@ const Sidebar: React.FC<SidebarProps> = ({
                     className="w-5 h-5 object-contain"
                   />
                 </div>
-              )}
               {isContentVisible && (
                 <h2 className="text-sm font-semibold text-[#6D28D9] dark:te xt-white">
                   VGen AI
@@ -235,14 +237,20 @@ const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           <div className="flex flex-col gap-1 p-3 border-b border-gray-100 dark:border-primary-dark/30">
-            <button onClick={() => router.push("/market-place")} className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D] dark:border-primary-dark/30`}>
+            <button onClick={() => router.push("/agent-store")} className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D] dark:border-primary-dark/30`}>
               <Store className="h-4 w-4 text-gray-500" />
               {isContentVisible && <span>Agent Store</span>}
             </button>
-            <button onClick={() => router.push("/agent")} className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D]`}>
-              <LayoutGrid className="h-4 w-4 text-gray-500" />
-              {isContentVisible && <span>My Agents</span>}
-            </button>
+{canViewMyAgents && (
+  <button
+    onClick={() => router.push("/agent")}
+    className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D]`}
+  >
+    <LayoutGrid className="h-4 w-4 text-gray-500" />
+    {isContentVisible && <span>My Agents</span>}
+  </button>
+)}
+
           </div>
 
 
@@ -441,7 +449,7 @@ className={`
                         <span>Dashboard</span>
                       </button>
 
-                      <button
+                      {/* <button
                         onClick={() => setShowSettingsMenu((v) => !v)}
                         className="
     flex items-center gap-3
@@ -474,7 +482,6 @@ className={`
         overflow-hidden
       "
                           >
-                            {/* Light */}
                             <button
                               onClick={() => {
                                 setDarkMode(false);
@@ -493,7 +500,6 @@ className={`
                               Light
                             </button>
 
-                            {/* Dark */}
                             <button
                               onClick={() => {
                                 setDarkMode(true);
@@ -513,7 +519,7 @@ className={`
                             </button>
                           </motion.div>
                         )}
-                      </AnimatePresence>
+                      </AnimatePresence> */}
 
 
                       {/* <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors text-left">

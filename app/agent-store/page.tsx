@@ -352,8 +352,8 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gray-50 font-sans">
       <div className="bg-white border-b border-gray-200">
-        <div className=" px-4 sm:px-6 lg:px-8 py-6">
-          <button
+        <div className=" px-4 sm:px-6 lg:px-14 py-6">
+          {/* <button
             onClick={() => router.back()}
             className="group mb-6 flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-all duration-300 hover:text-[#7a58ff]"
           >
@@ -362,13 +362,13 @@ export default function Home() {
               className="transition-transform duration-300 group-hover:-translate-x-1"
             />
             <span className="text-sm font-semibold">Go Back</span>
-          </button>
-          <h1 className="text-3xl font-bold text-gray-900">Agent Store</h1>
+          </button> */}
+          <h1 className="text-xl font-normal text-[#4C2899] sm:text-2xl md:text-3xl dark:text-[#E5D9FF]">Agent Store</h1>
           <p className="mt-2 text-md text-gray-500">Discover and deploy AI agents to automate your business processes.</p>
         </div>
       </div>
-      <div className=" px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8 flex flex-col sm:flex-row gap-4 sm:items-center">
+      <div className=" px-4 sm:px-6 lg:px-14 py-8">
+        <div className="mb-4 flex flex-col sm:flex-row gap-4 sm:items-center">
           <div className="relative flex-1 max-w-lg">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
               <Search className="h-5 w-5 text-gray-400" />
@@ -440,7 +440,7 @@ export default function Home() {
                     </div>
                     <div className="flex-grow min-w-0"> {/* 👈 important: prevent overflow */}
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-lg font-bold text-gray-900 line-clamp-2">{_.startCase(agent?.name)}</h3>
+                        <h3 className="text-md font-bold text-gray-900 line-clamp-2">{_.startCase(agent?.name)}</h3>
                         <TypeBadge
                           type={
                             agent?.is_public
@@ -449,7 +449,7 @@ export default function Home() {
                           }
                         />
                       </div>
-                      <p className="mt-1 text-sm text-gray-500 line-clamp-2 break-words">
+                      <p className="mt-1 text-[12px] text-gray-500 line-clamp-2 break-words">
                         {agent?.description}
                       </p>
                     </div>
@@ -462,7 +462,7 @@ export default function Home() {
                     <AdminBadge admins={agent?.admins || []} />
                   </div>
                   <div className="flex justify-between items-center mt-auto pt-4 border-t border-gray-200">
-                    <Link href={`/market-place/${agent?.slug}`} passHref>
+                    <Link href={`/agent-store/${agent?.slug}`} passHref>
                       <div className="text-blue-600 hover:text-blue-800 text-sm font-medium inline-flex items-center">
                         Read More
                         <svg className={`ml-1 h-4 w-4 transition-transform duration-200`} fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

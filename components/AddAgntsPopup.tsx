@@ -343,7 +343,7 @@ export default function AddAgentPopup({
                   Selected: {selectedAgents.length || 'None'}
                 </div> */}
                       <Link
-                        href="/market-place"
+                        href="/agent-store"
                         className="text-sm text-blue-600 hover:underline"
                       >
                         View Market Place

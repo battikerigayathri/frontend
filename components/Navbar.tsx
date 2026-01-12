@@ -92,6 +92,12 @@ export default function Navbar() {
 
   const handleLogout = () => {
     deleteCookie("res-ai-session");
+
+
+    deleteCookie("rocSid", {
+      path: "/",
+      domain: ".vithiit.com",
+    });
     toast.success("Logged out successfully");
     window.location.reload();
   };
@@ -157,13 +163,13 @@ export default function Navbar() {
                   Login
                 </button>
               )}
-
+{/* 
               <button
                 onClick={toggleTheme}
                 className="rounded-full p-2 shadow"
               >
                 {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-              </button>
+              </button> */}
             </ul>
 
             {/* Mobile Toggle */}
@@ -210,9 +216,9 @@ export default function Navbar() {
                 <button onClick={handleLogin}>Login</button>
               )}
 
-              <button onClick={toggleTheme} className="w-fit">
+              {/* <button onClick={toggleTheme} className="w-fit">
                 {theme === "dark" ? <Sun /> : <Moon />}
-              </button>
+              </button> */}
             </div>
           </div>
         )}

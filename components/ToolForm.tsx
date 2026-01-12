@@ -996,10 +996,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                 </div>
               </div>
             </div>
-          </form>
-        </div>
-      </div>
-
+            
       {/* Footer Actions */}
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
         <button
@@ -1047,6 +1044,10 @@ const ToolForm: React.FC<ToolFormProps> = ({
           )}
         </button>
       </div>
+          </form>
+        </div>
+      </div>
+
     </div>
   );
 };

@@ -930,11 +930,6 @@ const AgentForm: React.FC<AgentFormProps> = ({
                   
                 </div>
               </div>
-
-              {/* Form Actions */}
-            </form>
-          </div>
-        </div>
         <div className="dark:border-primary-dark/30 flex justify-between sm:justify-start items-center space-x-4 py-10">
           <button
             type="button"
@@ -982,6 +977,11 @@ const AgentForm: React.FC<AgentFormProps> = ({
             <FiArrowRight className=" h-4 w-4" />
           </button>
         </div>
+              {/* Form Actions */}
+            </form>
+          </div>
+        </div>
+
       </div>
     </div>
   );
