@@ -91,7 +91,12 @@ export default function Navbar() {
   };
 
   const handleLogout = () => {
-    deleteCookie("res-ai-session");
+    deleteCookie("res-ai-session", {
+      path: "/",
+      domain: process.env.NEXT_PUBLIC_RES_AI_URL
+        ? process.env.NEXT_PUBLIC_RES_AI_URL.split("/")[2].split(":")[0]
+        : "",
+    });
 
 
     deleteCookie("rocSid", {
