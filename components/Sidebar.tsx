@@ -49,6 +49,8 @@ interface SidebarProps {
   userRoles?: string[];
   darkMode: boolean;
   setDarkMode: (v: boolean) => void;
+  authLoading?: boolean
+  
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -67,7 +69,8 @@ const Sidebar: React.FC<SidebarProps> = ({
   onToggleDesktop,
   userRoles,
   darkMode,
-  setDarkMode
+  setDarkMode,
+  authLoading
 }) => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const router = useRouter();
@@ -77,7 +80,8 @@ const Sidebar: React.FC<SidebarProps> = ({
   const [showSettingsMenu, setShowSettingsMenu] = useState(false);
 
   const handleDashboardClick = () => {
-    if (
+    if (authLoading) return;
+    if  (
       userRoles?.includes("VGEN_AI_SUPER_ADMIN") ||
       userRoles?.includes("VGEN_AI_ADMIN")
     ) {

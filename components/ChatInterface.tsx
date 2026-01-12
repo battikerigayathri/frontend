@@ -147,6 +147,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [darkMode, setDarkMode] = useState(false);
   const [userRoles, setUserRoles] = useState<string[]>([]);
   console.log(userRoles,"userRoles")
+  const [authLoading, setAuthLoading] = useState(true)
 
 
   function MenuItem({
@@ -383,6 +384,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         console.error(error?.message);
       } finally {
         setIsInitialLoading(false);
+        setAuthLoading(false);
       }
     })();
   }, []);
@@ -1143,6 +1145,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         userRoles={userRoles}
         darkMode={darkMode}
         setDarkMode={setDarkMode}
+        authLoading={authLoading}
+        isTeamsInterface={teamRoles.length>0}
       />
 
       {/* Main Chat Area */}
