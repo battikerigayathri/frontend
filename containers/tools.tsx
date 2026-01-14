@@ -12,41 +12,40 @@ import { FaTools } from "react-icons/fa";
 import { FaUser } from "react-icons/fa";
 import { FiArrowLeft } from "react-icons/fi";
 function ToolsContainer() {
-  const { isLoading, withLoading } = useLoading();
+  const { isLoading, withLoading } = useLoading({"chatbots": true});
   const [tools, setTools] = useState<any[]>([]);
   const [deletingTool, setIsDeletingTool] = useState(false);
   const router = useRouter();
+  const fetchAgents = withLoading("chatbots", async () => {
+    const response = await serverFetch(
+      "/query-records",
+      {
+        documentQueries: [
+          {
+            collectionName: "skillConfig",
+            query: {},
+            options: {},
+          },
+        ],
+      },
+      {
+        cache: "no-store",
+      },
+    );
+
+    setTools(response?.data[0] || []);
+  });
   useEffect(() => {
-    const fetchAgents = withLoading("agents", async () => {
-      const response = await serverFetch(
-        "/query-records",
-        {
-          documentQueries: [
-            {
-              collectionName: "skillConfig",
-              query: {},
-              options: {},
-            },
-          ],
-        },
-        {
-          cache: "no-store",
-        },
-      );
-
-      setTools(response?.data[0] || []);
-    });
-
     fetchAgents();
   }, [withLoading]);
   const [authCheckData, setAuthCheckData] = useState<any>(null);
 
+  const checkAuth = async () => {
+    const authResponse = await authCheck();
+    console.log(authResponse, "auth check");
+    setAuthCheckData(authResponse?.data?.me);
+  };
   useEffect(() => {
-    const checkAuth = async () => {
-      const authResponse = await authCheck();
-      console.log(authResponse, "auth check");
-      setAuthCheckData(authResponse?.data?.me);
-    };
     checkAuth();
   }, []);
   const handleDelete = async (id: string) => {
@@ -78,20 +77,6 @@ function ToolsContainer() {
   };
   return (
     <div className="min-h-screen bg-[#FCFAFF] px-4 pb-8 sm:px-6 lg:px-10 pt-8 dark:bg-gray-900">
-      {/* <div className="py-4 text-left sm:py-6">
-        <button
-          onClick={() => {
-            router.replace("/");
-          }}
-          className="hover:text-primary-dark/80 flex items-center gap-1 text-[#000] transition-all duration-200"
-        >
-         
-
-          <FiArrowLeft className="h-5 w-5 text-[#AB85FF]" />
-
-          <span className="text-sm font-medium text-[#AB85FF]">My Agents</span>
-        </button>
-      </div> */}
       <div className="mx-auto max-w-7xl rounded-xl border border-[#F2ECFF] bg-[#FFFFFF] pb-4 shadow-[0px_10px_20px_-4px_#7E43FF0F] sm:rounded-2xl">
         {/* Header */}
         <div className="mb-8 border-b border-[#F2ECFF] px-6 py-4">
@@ -139,7 +124,7 @@ function ToolsContainer() {
           </div>
         ) : tools && tools.length > 0 ? (
           <div className="grid grid-cols-1 gap-6 px-6 md:grid-cols-2 lg:grid-cols-3">
-            {tools.map((tools) => (
+            {tools?.map((tools) => (
               <Bot
                 key={tools._id["$oid"]}
                 name={tools.name}
@@ -153,9 +138,9 @@ function ToolsContainer() {
                         "VGEN_AI_SUPER_ADMIN" &&
                       role?.value?.type === "APPROVED",
                   ) ||
-                  tools?.managedBy?.some(
-                    (item: any) => item?.$oid === getCookie("userId") || true,
-                  )
+                  (tools?.managedBy?.length ? tools?.managedBy?.some(
+                    (item: any) => item?.$oid === getCookie("userId"),
+                  ) : false)
                 }
                 icon={
                   <div className="rounded-xl border border-gray-400 p-3">
