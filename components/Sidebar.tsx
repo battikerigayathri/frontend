@@ -25,7 +25,7 @@ import {
   Database,
   Shield,
   MessageCircle,
-,
+
   Bot,
   Boxes
 } from "lucide-react";
@@ -297,7 +297,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
           <div className="flex flex-col gap-1 p-3 border-b border-gray-100 dark:border-primary-dark/30">
 
-            <div className="lg:hidden space-y-1">
+            {/* <div className="lg:hidden space-y-1">
               <div
                 onClick={() => {
                   if (!isStoreOpen) setIsAdminOpen(false);
@@ -335,6 +335,65 @@ const Sidebar: React.FC<SidebarProps> = ({
                         handleLinkClick();
                       }} className={`flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-600 dark:text-gray-300 rounded-md hover:bg-[#F5F3FF] dark:hover:bg-[#241A3D] cursor-pointer`}>
                         <span>Chat Assistant Store</span>
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div> */}
+            <div className="relative hidden lg:block">
+              <button
+                onClick={() => {
+                  if (!isStoreOpen) setIsAdminOpen(false);
+                  setIsStoreOpen(!isStoreOpen);
+                }}
+                className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D] dark:border-primary-dark/30`}
+              >
+                <Store className="h-4 w-4 text-gray-500" />
+                {isContentVisible && <span>Store</span>}
+                {isContentVisible && (
+                  <ChevronDown className={`ml-auto h-4 w-4 text-gray-400 transition-transform ${isStoreOpen ? "-rotate-90" : ""}`} />
+                )}
+              </button>
+
+              <AnimatePresence>
+                {isStoreOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, x: -10, scale: 0.95 }}
+                    animate={{ opacity: 1, x: 0, scale: 1 }}
+                    exit={{ opacity: 0, x: -10, scale: 0.95 }}
+                    transition={{ duration: 0.15, ease: "easeOut" }}
+                    className="absolute left-full top-0 ml-2 w-56 bg-white dark:bg-[#1F1635] shadow-2xl rounded-xl border border-gray-200 dark:border-gray-700 z-[60] overflow-hidden p-1"
+                  >
+                    <div className="flex flex-col gap-1">
+                      <button
+                        onClick={() => {
+                          router.push("/agent-store");
+                          handleLinkClick();
+                          setIsStoreOpen(false);
+                        }}
+                        className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] dark:hover:bg-[#2A1D4A] transition-colors text-left"
+                      >
+                        <Store className="h-4 w-4 text-[#7C3AED]" />
+                        <div className="flex flex-col">
+                          <span className="font-medium">Agent Store</span>
+                          <span className="text-[10px] text-gray-500 dark:text-gray-400 leading-tight">Explore AI Agents</span>
+                        </div>
+                      </button>
+
+                      <button
+                        onClick={() => {
+                          router.push("/chatassistant-store");
+                          handleLinkClick();
+                          setIsStoreOpen(false);
+                        }}
+                        className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] dark:hover:bg-[#2A1D4A] transition-colors text-left"
+                      >
+                        <MessageCircleMore className="h-4 w-4 text-[#7C3AED]" />
+                        <div className="flex flex-col">
+                          <span className="font-medium">Chat Assistant Store</span>
+                          <span className="text-[10px] text-gray-500 dark:text-gray-400 leading-tight">Interaction-focused Agents</span>
+                        </div>
                       </button>
                     </div>
                   </motion.div>
