@@ -48,6 +48,7 @@ interface Message {
   files?: File[];
   guardRailsReason?: string;
   functionsResults?: FunctionResult[];
+  customeMessage?: string;
 }
 
 type FunctionResult = {
@@ -169,6 +170,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   console.log(userRoles, "userRoles");
   const [authLoading, setAuthLoading] = useState(true);
   const [selectedChatbotForNew, setSelectedChatbotForNew] = useState<any>(null);
+  const [showAdaptiveCard, setShowAdaptiveCard] = useState<{ [key: string]: boolean }>({});
 
   function MenuItem({
     icon,
@@ -454,12 +456,13 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     );
     const messages: Message[] = [];
 
-    interactions.data[0]?.forEach((interaction: any) => {
+    interactions.data[0]?.forEach((interaction: any, index: number) => {
       messages.push({
         id: interaction._id?.["$oid"] + "user",
         content: interaction.userMessage,
         role: "user",
         timestamp: interaction.timeStamp && new Date(interaction.timeStamp),
+        customeMessage: index > 0 && interactions.data[0]?.[index - 1]?.functionsResults?.some((fr: any) => fr.skill_id?.endsWith("HITLConfig")) ? "Please proceed and submit the provided details." : undefined,
       });
       messages.push({
         id: interaction._id?.["$oid"] + "agent",
@@ -468,6 +471,33 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         timestamp: interaction.timeStamp && new Date(interaction.timeStamp),
         guardRailsReason: interaction?.guardRailsReason,
         functionsResults: interaction?.functionsResults,
+        customeMessage: (() => {
+          if (!index || index <= 1) return undefined;
+
+          const targetMsg = interactions?.data?.[0]?.[index - 2];
+          if (!targetMsg?.functionsResults) return undefined;
+
+          // Check if HITLConfig exists
+          const hasFetchHITL = targetMsg.functionsResults.some(
+            (fr: any) => fr.skill_id?.endsWith("HITLConfig")
+          );
+
+          if (!hasFetchHITL) return undefined;
+
+          try {
+            // Get the matching HITL record
+            const hitlResult = targetMsg.functionsResults.find(
+              (fr: any) => fr.skill_id?.endsWith("HITLConfig")
+            );
+
+            const parsed = hitlResult?.result ? JSON.parse(hitlResult.result) : null;
+
+            // Return postMessage first, fallback to preMessage
+            return parsed?.postMessage || undefined;
+          } catch {
+            return undefined;
+          }
+        })(),
       });
     });
     setMessages(messages);
@@ -526,19 +556,20 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       }),
     );
   };
-
-  const handleSend = async () => {
-    if ((!inputValue.trim() && selectedFiles.length === 0) || isLoading) return;
+  const handleSend = async (messageContent?: string, isHITAL?: boolean) => {
+    const contentToSend = messageContent || inputValue.trim();
+    if ((!contentToSend && selectedFiles.length === 0) || isLoading) return;
 
     const userMessage: Message = {
       id: Date.now().toString(),
       content:
-        inputValue.trim() ||
+        contentToSend ||
         (selectedFiles.length > 0
           ? `[${selectedFiles.length} file(s) attached]`
           : ""),
       role: "user",
       timestamp: new Date(),
+      customeMessage: isHITAL ? "Please proceed and submit the provided details." : undefined,
       files: selectedFiles.length > 0 ? [...selectedFiles] : undefined,
     };
 
@@ -548,7 +579,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     // Store the original conversation ID before potential change
     const originalConversationId = currentConversationId;
 
-    const inputContent = inputValue.trim();
+    const inputContent = contentToSend;
     setInputValue("");
     setSelectedFiles([]);
     setShowFileUpload(false);
@@ -573,11 +604,35 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         timestamp: new Date(),
         guardRailsReason: response?.guardRailsReason,
         functionsResults: response?.functionsResults,
+        customeMessage: isHITAL ? (() => {
+          const index = messages?.length > 1 ? messages.length - 2 : null;
+          if (index === null) return undefined;
+
+          const targetMsg = messages[index];
+          if (!targetMsg?.functionsResults) return undefined;
+
+          const hasFetchHITL = targetMsg.functionsResults.some(
+            (fr: any) => fr.skill_id?.endsWith("HITLConfig")
+          );
+
+          if (!hasFetchHITL) return undefined;
+
+          try {
+            const hitlResult = targetMsg.functionsResults.find(
+              (fr: any) => fr.skill_id?.endsWith("HITLConfig")
+            );
+
+            const parsed = hitlResult?.result ? JSON.parse(hitlResult.result) : null;
+            return parsed?.postMessage || undefined;
+          } catch {
+            return undefined;
+          }
+        })() : undefined,
       };
       if (
         response?.functionsResults?.length &&
         response?.functionsResults.some(
-          (result: FunctionResult) => result.skill_id === "FetchHITLConfig",
+          (result: FunctionResult) => result.skill_id?.endsWith("FetchHITLConfig"),
         )
       ) {
         setIsAdaptiveCard(true);
@@ -641,10 +696,10 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         prev.map((item) =>
           item.id === activeConversationId
             ? {
-                ...item,
-                title: updatedTitle,
-                description: updatedDescription,
-              }
+              ...item,
+              title: updatedTitle,
+              description: updatedDescription,
+            }
             : item,
         ),
       );
@@ -752,15 +807,15 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         return prev.map((item) =>
           item.id === "NEW"
             ? {
-                ...item,
-                id: conversationId,
-                title: question,
-                description: "New Chat Conversation",
-                timestamp: new Date(),
-                messageCount: 0,
-                messages: [],
-                chat: chatConfig,
-              }
+              ...item,
+              id: conversationId,
+              title: question,
+              description: "New Chat Conversation",
+              timestamp: new Date(),
+              messageCount: 0,
+              messages: [],
+              chat: chatConfig,
+            }
             : item,
         );
       });
@@ -1225,7 +1280,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                         ? `${selectedAgents[0].name}, ${selectedAgents[1].name} +${selectedAgents.length - 2}`
                         : selectedAgents.map((item) => item.name).join(", ")
                       : chatConfig?.name}{" "}
-                     
+
                   </h1>
                   <p className="text-[10px] text-gray-600 lg:text-[12px] dark:text-gray-300">
                     Online • {messages?.length} messages
@@ -1406,21 +1461,19 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               messages.map((message) => (
                 <div
                   key={message.id}
-                  className={`group flex items-start space-x-3 ${
-                    message.role === "user"
-                      ? "flex-row-reverse space-x-reverse"
-                      : ""
-                  }`}
+                  className={`group flex items-start space-x-3 ${message.role === "user"
+                    ? "flex-row-reverse space-x-reverse"
+                    : ""
+                    }`}
                   onMouseEnter={() => setHoveredMessageId(message.id)}
                   onMouseLeave={() => setHoveredMessageId(null)}
                 >
                   {/* Avatar */}
                   <div
-                    className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full ${
-                      message.role === "user"
-                        ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF]"
-                        : ""
-                    }`}
+                    className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full ${message.role === "user"
+                      ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF]"
+                      : ""
+                      }`}
                   >
                     {message.role === "user" ? (
                       <svg
@@ -1440,7 +1493,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                         // width={90}
                         // height={50}
                         alt="logo"
-                        // className="rounded-full"
+                      // className="rounded-full"
                       />
                     )}
                   </div>
@@ -1450,11 +1503,27 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                     className={`max-w-2xl ${message.role === "user" ? "text-right" : ""}`}
                   >
                     <div
-                      className={`relative rounded-2xl px-4 py-3 ${
-                        message.role === "user"
-                          ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] text-white"
-                          : "border border-gray-200 bg-gray-50 text-gray-800 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
-                      }`}
+                      className={`relative rounded-2xl px-4 py-3 ${message.role === "user"
+                        ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] text-white"
+                        : (() => {
+                          const hasFetchHITL = message.functionsResults?.some(
+                            (result: FunctionResult) => result.skill_id?.endsWith("HITLConfig")
+                          );
+                          if (hasFetchHITL && isAdaptiveCard) {
+                            try {
+                              const functionResult = message.functionsResults?.find(
+                                (result: FunctionResult) => result.skill_id?.endsWith("HITLConfig")
+                              );
+                              const parsedResult = functionResult?.result ? JSON.parse(functionResult.result) : null;
+                              const hasPreOrPost = !!(parsedResult?.preMessage || parsedResult?.postMessage);
+                              return hasPreOrPost ? "max-w-full" : "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800";
+                            } catch (e) {
+                              return "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800";
+                            }
+                          }
+                          return "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800";
+                        })()
+                        }`}
                     >
                       {message.role === "assistant" &&
                         message?.guardRailsReason && (
@@ -1476,60 +1545,149 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                       {message.role === "assistant" ? (
                         message.functionsResults?.some(
                           (result: FunctionResult) =>
-                            result.skill_id === "FetchHITLConfig",
+                            result.skill_id?.endsWith("HITLConfig"),
                         ) ? (
                           isAdaptiveCard ? (
-                            <AdaptiveCardRenderer
-                              config={(() => {
-                                try {
-                                  const functionResult =
-                                    message.functionsResults?.find(
-                                      (result: FunctionResult) =>
-                                        result.skill_id === "FetchHITLConfig",
-                                    );
+                            (() => {
+                              try {
+                                const functionResult = message.functionsResults?.find(
+                                  (result: FunctionResult) =>
+                                    result.skill_id?.endsWith("HITLConfig"),
+                                );
+                                const parsedResult = functionResult?.result ? JSON.parse(functionResult.result) : null;
+                                const preMessage = parsedResult?.preMessage;
+                                const postMessage = parsedResult?.postMessage;
+                                const hasPreOrPost = preMessage || postMessage;
 
-                                  if (!functionResult?.result) {
-                                    return {};
-                                  }
+                                const allHITLMessages = messages.filter(msg =>
+                                  msg.role === "assistant" &&
+                                  msg.functionsResults?.some((fr: any) => fr.skill_id?.endsWith("HITLConfig"))
+                                );
 
-                                  const parsedResult = JSON.parse(
-                                    functionResult.result,
-                                  );
-
-                                  if (!parsedResult?.config) {
-                                    return {};
-                                  }
-
-                                  return JSON.parse(parsedResult.config);
-                                } catch (error) {
-                                  console.error(
-                                    "Error parsing adaptive card config:",
-                                    error,
-                                  );
-                                  return {};
+                                const isLastHITL = allHITLMessages.length > 0 &&
+                                  allHITLMessages[allHITLMessages.length - 1].id === message.id;
+                                let loadingState = showAdaptiveCard[message.id] === undefined;
+                                if (!showAdaptiveCard[message.id] && isLastHITL) {
+                                  setTimeout(() => {
+                                    const newState: { [key: string]: boolean } = {};
+                                    allHITLMessages.forEach(msg => {
+                                      newState[msg.id] = msg.id === message.id;
+                                    });
+                                    setShowAdaptiveCard(newState);
+                                    loadingState = false
+                                  }, 1000);
                                 }
-                              })()}
-                              setIsAdaptiveCard={setIsAdaptiveCard}
-                              handleSend={handleSend}
-                              setInputValue={setInputValue}
-                            />
-                          ) : (
-                            <MarkdownRenderer
-                              content={
-                                "Form submitted!! Proceed with your next query."
+                                return (
+                                  <div className="space-y-3">
+                                    {preMessage && showAdaptiveCard[message.id] ? (
+                                      <div className="rounded-2xl px-4 pt-3  max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800">
+                                        <MarkdownRenderer
+                                          content={preMessage}
+                                          className="text-sm text-[#4800b6] dark:text-gray-200 mb-0"
+                                        />
+                                      </div>
+                                    ) : (
+                                      <div className="rounded-2xl px-4 pt-3  max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800">
+                                        <MarkdownRenderer
+                                          content={postMessage}
+                                          className="text-sm text-[#4800b6] dark:text-gray-200 mb-0"
+                                        />
+                                      </div>
+                                    )}
+
+                                    {showAdaptiveCard[message.id] ? (
+                                      <div className="rounded-2xl border border-[#7a58ff]/30 bg-white p-4 shadow-sm dark:border-[#7a58ff]/40 dark:bg-gray-800">
+                                        <AdaptiveCardRenderer
+                                          config={(() => {
+                                            try {
+                                              const hitlFunctionResult = message.functionsResults?.find(
+                                                (result: FunctionResult) => result.skill_id?.endsWith("HITLConfig")
+                                              );
+
+                                              if (!hitlFunctionResult?.result) {
+                                                return {};
+                                              }
+
+                                              const parsedResult = JSON.parse(
+                                                hitlFunctionResult.result,
+                                              );
+
+                                              if (!parsedResult?.config) {
+                                                return {};
+                                              }
+
+                                              return JSON.parse(parsedResult.config);
+                                            } catch (error) {
+                                              console.error(
+                                                "Error parsing adaptive card config:",
+                                                error,
+                                              );
+                                              return {};
+                                            }
+                                          })()}
+                                          setIsAdaptiveCard={setIsAdaptiveCard}
+                                          handleSend={handleSend}
+                                          setInputValue={setInputValue}
+                                          messageId={message.id}
+                                          setShowAdaptiveCard={setShowAdaptiveCard}
+                                        />
+                                      </div>
+                                    ) : (!showAdaptiveCard[message.id] && !loadingState) ? null : (
+                                      <div className="flex items-center space-x-1 py-2">
+                                        <span className="text-sm text-[#4800b6]/70 dark:text-gray-400">Loading</span>
+                                        <span className="flex space-x-1">
+                                          <span className="animate-bounce text-[#4800b6]/70 dark:text-gray-400" style={{ animationDelay: "0ms" }}>.</span>
+                                          <span className="animate-bounce text-[#4800b6]/70 dark:text-gray-400" style={{ animationDelay: "150ms" }}>.</span>
+                                          <span className="animate-bounce text-[#4800b6]/70 dark:text-gray-400" style={{ animationDelay: "300ms" }}>.</span>
+                                        </span>
+                                      </div>
+                                    )}
+
+
+                                  </div>
+                                );
+                              } catch (error) {
+                                return null;
                               }
-                              className="text-primary-dark dark:text-gray-200"
-                            />
+                            })()
+                          ) : (
+                            (() => {
+                              try {
+                                const functionResult = message.functionsResults?.find(
+                                  (result: FunctionResult) =>
+                                    result.skill_id?.endsWith("HITLConfig"),
+                                );
+                                const parsedResult = functionResult?.result ? JSON.parse(functionResult.result) : null;
+                                const preMessage = parsedResult?.preMessage;
+                                const postMessage = parsedResult?.postMessage;
+
+
+                                return (
+                                  <MarkdownRenderer
+                                    content={postMessage || "Captured the input data, thank you for filling out the form."}
+                                    className="text-[#4800b6] dark:text-gray-200"
+                                  />
+                                );
+                              } catch (error) {
+                                return (
+                                  <MarkdownRenderer
+                                    content="Captured the input data, thank you for filling out the form."
+                                    className="text-[#4800b6] dark:text-gray-200"
+                                  />
+                                );
+                              }
+                            })()
                           )
                         ) : (
                           <MarkdownRenderer
-                            content={message.content}
-                            className="text-gray-800 dark:text-gray-200"
+                            content={message?.customeMessage || message.content}
+
+                            className="text-[#4800b6] dark:text-gray-200"
                           />
                         )
                       ) : (
                         <p className="w-full text-start break-words whitespace-pre-wrap">
-                          {message.content}
+                          {message?.customeMessage || message.content}
                         </p>
                       )}
                       {message.files && message.files.length > 0 && (
@@ -1561,9 +1719,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
                     <div className="mt-1 flex items-center justify-between">
                       <div
-                        className={`text-primary-dark/50 text-xs dark:text-gray-400 ${
-                          message.role === "user" ? "text-right" : ""
-                        }`}
+                        className={`text-primary-dark/50 text-xs dark:text-gray-400 ${message.role === "user" ? "text-right" : ""
+                          }`}
                       >
                         {formatTime(message.timestamp)}
                       </div>
@@ -1720,122 +1877,120 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                     rows={1}
                     className="no-scrollbar flex-1 resize-none bg-transparent text-[14px] leading-[22px] text-gray-800 outline-none placeholder:text-gray-400 dark:text-white"
                   />
-{conversations.find((c) => c.id === currentConversationId)?.chat?.slug === "general-assistant" && 
-                  <div className="relative">
-                    <button
-                      onClick={() => setShowAutoMenu((v) => !v)}
-                      className="flex items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-[#7D3AED] transition"
-                    >
-                      <Zap size={14} /> Auto
-                      <svg
-                        className={`h-4 w-4 transition-transform ${
-                          showAutoMenu ? "rotate-180" : ""
-                        }`}
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
+                  {conversations.find((c) => c.id === currentConversationId)?.chat?.slug === "general-assistant" &&
+                    <div className="relative">
+                      <button
+                        onClick={() => setShowAutoMenu((v) => !v)}
+                        className="flex items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-[#7D3AED] transition"
                       >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          d="M19 9l-7 7-7-7"
-                        />
-                      </svg>
-                    </button>
-                    <AnimatePresence>
-                      {showAutoMenu && (
-                        <>
-                          {/* Click outside overlay */}
-                          <div
-                            className="fixed inset-0 z-10"
-                            onClick={() => setShowAutoMenu(false)}
+                        <Zap size={14} /> Auto
+                        <svg
+                          className={`h-4 w-4 transition-transform ${showAutoMenu ? "rotate-180" : ""
+                            }`}
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2"
+                            d="M19 9l-7 7-7-7"
                           />
+                        </svg>
+                      </button>
+                      <AnimatePresence>
+                        {showAutoMenu && (
+                          <>
+                            {/* Click outside overlay */}
+                            <div
+                              className="fixed inset-0 z-10"
+                              onClick={() => setShowAutoMenu(false)}
+                            />
 
-                          <motion.div
-                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                            transition={{ duration: 0.15, ease: "easeOut" }}
-                            className="absolute right-0 bottom-12 z-20 w-64 rounded-xl border border-[#ECE3FF] bg-white py-2 shadow-xl"
-                          >
-                            {listAgents.length === 0 ? (
-                              <div className="px-4 py-2 text-xs text-gray-500">
-                                No agents available
-                              </div>
-                            ) : (
-                              listAgents.map((agent) => {
-                                const isSelected = selectedAgents.some(
-                                  (item) => item.id === agent.id,
-                                );
+                            <motion.div
+                              initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                              transition={{ duration: 0.15, ease: "easeOut" }}
+                              className="absolute right-0 bottom-12 z-20 w-64 rounded-xl border border-[#ECE3FF] bg-white py-2 shadow-xl"
+                            >
+                              {listAgents.length === 0 ? (
+                                <div className="px-4 py-2 text-xs text-gray-500">
+                                  No agents available
+                                </div>
+                              ) : (
+                                listAgents.map((agent) => {
+                                  const isSelected = selectedAgents.some(
+                                    (item) => item.id === agent.id,
+                                  );
 
-                                return (
-                                  <button
-                                    key={agent.id}
-                                    onClick={() => handleAutoAgentSelect(agent)}
-                                    className={`flex w-full items-start gap-3 px-4 py-2 text-[12px] transition ${
-                                      isSelected
+                                  return (
+                                    <button
+                                      key={agent.id}
+                                      onClick={() => handleAutoAgentSelect(agent)}
+                                      className={`flex w-full items-start gap-3 px-4 py-2 text-[12px] transition ${isSelected
                                         ? "bg-[#EDE9FE] text-[#6D28D9]"
                                         : "text-gray-700 hover:bg-[#F3EDFF]"
-                                    } `}
-                                  >
-                                    <img
-                                      src={agent.image}
-                                      alt={agent.name}
-                                      className="h-4 w-4 flex-shrink-0 rounded"
-                                    />
+                                        } `}
+                                    >
+                                      <img
+                                        src={agent.image}
+                                        alt={agent.name}
+                                        className="h-4 w-4 flex-shrink-0 rounded"
+                                      />
 
-                                    <span className="flex-1 text-left">
-                                      {agent.name}
-                                    </span>
+                                      <span className="flex-1 text-left">
+                                        {agent.name}
+                                      </span>
 
-                                    {isSelected && (
-                                      <svg
-                                        className="mt-0.5 h-4 w-4 text-[#6D28D9]"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        viewBox="0 0 24 24"
-                                      >
-                                        <path
-                                          strokeLinecap="round"
-                                          strokeLinejoin="round"
-                                          strokeWidth="2"
-                                          d="M5 13l4 4L19 7"
-                                        />
-                                      </svg>
-                                    )}
-                                  </button>
-                                );
-                              })
-                            )}
+                                      {isSelected && (
+                                        <svg
+                                          className="mt-0.5 h-4 w-4 text-[#6D28D9]"
+                                          fill="none"
+                                          stroke="currentColor"
+                                          viewBox="0 0 24 24"
+                                        >
+                                          <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth="2"
+                                            d="M5 13l4 4L19 7"
+                                          />
+                                        </svg>
+                                      )}
+                                    </button>
+                                  );
+                                })
+                              )}
 
-                            <div className="my-1 h-px bg-[#ECE3FF]" />
+                              <div className="my-1 h-px bg-[#ECE3FF]" />
 
-                            <button
-                              onClick={() => {
-                                setShowAutoMenu(false);
-                                router.push("/agent/create");
-                              }}
-                              className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-[#7D3AED] transition hover:bg-[#F3EDFF]"
-                            >
-                              <Plus size={14} /> Create a new agent
-                            </button>
+                              <button
+                                onClick={() => {
+                                  setShowAutoMenu(false);
+                                  router.push("/agent/create");
+                                }}
+                                className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-[#7D3AED] transition hover:bg-[#F3EDFF]"
+                              >
+                                <Plus size={14} /> Create a new agent
+                              </button>
 
-                            <button
-                              onClick={() => {
-                                setShowAutoMenu(false);
-                                router.push("/agent-store");
-                              }}
-                              className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-gray-700 transition hover:bg-[#F3EDFF]"
-                            >
-                              🛒 <span>View Agent Store</span>
-                            </button>
-                          </motion.div>
-                        </>
-                      )}
-                    </AnimatePresence>
-                  </div>
-}
+                              <button
+                                onClick={() => {
+                                  setShowAutoMenu(false);
+                                  router.push("/agent-store");
+                                }}
+                                className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-gray-700 transition hover:bg-[#F3EDFF]"
+                              >
+                                🛒 <span>View Agent Store</span>
+                              </button>
+                            </motion.div>
+                          </>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  }
 
                   {/* Mic */}
                   <button
@@ -1845,18 +2000,17 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                         ? handleStopRecording()
                         : handleStartRecording(inputValue)
                     }
-                    className={`flex cursor-pointer items-center justify-center rounded-full transition ${
-                      isRecording
-                        ? "bg-red-100 text-red-500"
-                        : "text-[#7D3AED] hover:bg-[#F3EDFF]"
-                    } `}
+                    className={`flex cursor-pointer items-center justify-center rounded-full transition ${isRecording
+                      ? "bg-red-100 text-red-500"
+                      : "text-[#7D3AED] hover:bg-[#F3EDFF]"
+                      } `}
                   >
                     <Mic size={20} />
                   </button>
 
                   {/* Send */}
                   <button
-                    onClick={handleSend}
+                    onClick={() => handleSend()}
                     disabled={
                       (!inputValue.trim() && selectedFiles.length === 0) ||
                       isLoading ||

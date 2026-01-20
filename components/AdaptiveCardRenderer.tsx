@@ -7,11 +7,15 @@ const AdaptiveCardRenderer = ({
   setIsAdaptiveCard,
   handleSend,
   setInputValue,
+  messageId,
+  setShowAdaptiveCard,
 }: {
   config: any;
   setIsAdaptiveCard: React.Dispatch<React.SetStateAction<boolean>>;
-  handleSend: () => void;
+  handleSend: (messageContent?: string, isHITAL?: boolean) => void;
   setInputValue: React.Dispatch<React.SetStateAction<string>>;
+  messageId?: string;
+  setShowAdaptiveCard?: React.Dispatch<React.SetStateAction<{ [key: string]: boolean }>>;
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -54,14 +58,24 @@ const AdaptiveCardRenderer = ({
         const { ...restData } = action.data;
 
         try {
-          setInputValue(
-            `This is my nda data, please submit it through email: \n ${Object.keys(
-              restData,
-            )
-              .map((key) => key + ": " + restData[key as keyof typeof restData])
-              .join("\n ")}`,
-          );
-          handleSend();
+          const formattedData = `This is my data, please process further \n ${Object.keys(
+            restData,
+          )
+            .map((key) => key + ": " + restData[key as keyof typeof restData])
+            .join("\n ")}`;
+
+          setInputValue(formattedData);
+
+          // Hide the adaptive card for this message
+          console.log(messageId, setShowAdaptiveCard, "messageId,setShowAdaptiveCard")
+          if (messageId && setShowAdaptiveCard) {
+            setShowAdaptiveCard(prev => ({
+              ...prev,
+              [messageId]: false
+            }));
+          }
+
+          handleSend(formattedData, true);
           // alert("Submitted successfully!");
         } catch (err) {
           console.error("API Error:", err);
@@ -94,7 +108,7 @@ const AdaptiveCardRenderer = ({
           }
 
           .ac-actionSet button {
-            min-width: 140px;
+            padding: 10px 16px;
             min-height: 42px;
             border-radius: 8px;
             font-weight: 600;

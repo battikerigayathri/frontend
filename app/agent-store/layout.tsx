@@ -5,6 +5,7 @@ import { Suspense, useEffect, useState } from "react";
 import { serverFetch } from "@/utils/action";
 import { useRouter } from "next/navigation";
 import MobileHeader from "@/components/MobileHeader";
+import { authCheck } from "@/utils/functions";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -12,6 +13,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const [darkMode, setDarkMode] = useState(false);
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
+  const [userRoles, setUserRoles] = useState<string[]>([]);
   const router = useRouter();
 
   const toggleSidebar = () => {
@@ -97,6 +99,23 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       }
     };
 
+
+
+    const fetchUserRoles = async () => {
+      try {
+        const data = await authCheck();
+        if (data?.data?.me?.roleAttribute) {
+          const roles = data.data.me.roleAttribute
+            .filter((r: any) => r.value?.type === "APPROVED")
+            .map((r: any) => r.roleAttributeConfigId?.slug);
+          setUserRoles(roles);
+        }
+      } catch (error) {
+        console.error("Failed to fetch user roles", error);
+      }
+    };
+
+    fetchUserRoles();
     fetchConversations();
   }, []);
 
@@ -116,6 +135,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           isInitialLoading={isInitialLoading}
           onSelectConversation={() => router.push("/chat")}
           onNewConversation={() => router.push("/chat")}
+          userRoles={userRoles}
         />
         <div className="flex-1 h-full overflow-hidden flex flex-col relative">
           <MobileHeader onToggle={toggleMobileSidebar} />
