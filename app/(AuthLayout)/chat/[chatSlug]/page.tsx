@@ -1,10 +1,12 @@
 import ChatInterface from "@/components/ChatInterface";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import React from "react";
 
 const page = async ({ params }: { params: Promise<{ chatSlug: string }> }) => {
   const paramsData = await params;
+  const headersList = await headers();
+  const pathname = headersList.get("x-invoke-path") || "/session";
   const getChatSlug = () => {
     return `VGEN_AI_${paramsData?.chatSlug?.toUpperCase()?.replaceAll("-", "_")}`;
   };
@@ -41,8 +43,9 @@ const page = async ({ params }: { params: Promise<{ chatSlug: string }> }) => {
   const data = await response.json();
 
   if (!data?.data?.me?.id) {
+    const fullRedirectUrl = `${process.env.NEXT_PUBLIC_RES_AI_URL}/session?source=${pathname}`;
     return redirect(
-      `${process.env.NEXT_PUBLIC_ROC_FRONTEND_URL}en-in?redirect_to=${process.env.NEXT_PUBLIC_RES_AI_URL}/session`,
+      `${process.env.NEXT_PUBLIC_ROC_FRONTEND_URL}en-in?redirect_to=${encodeURIComponent(fullRedirectUrl)}`,
     );
   }
   if (data?.data?.me?.roleAttribute?.length > 0) {

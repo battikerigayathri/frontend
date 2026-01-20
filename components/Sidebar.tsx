@@ -693,39 +693,30 @@ const Sidebar: React.FC<SidebarProps> = ({
                 </div>
 
                 {/* Mobile Admin Menu (Accordion) */}
-                <div className="space-y-1 lg:hidden">
-                  <div
-                    onClick={() => {
-                      if (!isContentVisible) {
-                        setIsAdminOpen(true);
-                        setIsStoreOpen(false);
-                        setShowNewChatPopup(false);
-                        setShowProfileMenu(false);
-                        if (!isOpen && onToggleDesktop) onToggleDesktop();
-                      } else {
-                        if (!isAdminOpen) {
-                          setIsStoreOpen(false);
-                          setShowNewChatPopup(false);
-                          setShowProfileMenu(false);
-                        }
-                        setIsAdminOpen((v) => !v);
-                      }
-                    }}
-                    className={`flex items-center ${isContentVisible ? "justify-between" : "justify-center"} w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#F5F3FF] dark:text-gray-200 dark:hover:bg-[#241A3D]`}
-                    title={!isContentVisible ? "Admin" : ""}
-                  >
+                {canViewMyAgents && (
+                  <div className="lg:hidden space-y-1">
                     <div
-                      className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"}`}
+                      onClick={() => {
+                        if (!isContentVisible) {
+                          setIsAdminOpen(true);
+                          setIsStoreOpen(false);
+                          if (!isOpen && onToggleDesktop) onToggleDesktop();
+                        } else {
+                          if (!isAdminOpen) setIsStoreOpen(false);
+                          setIsAdminOpen((v) => !v);
+                        }
+                      }}
+                      className={`flex items-center ${isContentVisible ? "justify-between" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D]`}
+                      title={!isContentVisible ? "Admin" : ""}
                     >
-                      <Shield className="h-4 w-4 text-gray-500" />
-                      {isContentVisible && <span>Admin</span>}
+                      <div className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"}`}>
+                        <Shield className="h-4 w-4 text-gray-500" />
+                        {isContentVisible && <span>Admin</span>}
+                      </div>
+                      {isContentVisible && (
+                        <ChevronDown className={`h-4 w-4 text-gray-400 transition-transform ${isAdminOpen ? "rotate-180" : ""}`} />
+                      )}
                     </div>
-                    {isContentVisible && (
-                      <ChevronDown
-                        className={`h-4 w-4 text-gray-400 transition-transform ${isAdminOpen ? "rotate-180" : ""}`}
-                      />
-                    )}
-                  </div>
 
                   {/* Expanded Admin Menu */}
                   <AnimatePresence>

@@ -1,8 +1,10 @@
 import UnAuthorizedPopup from "@/components/unAuthorizedPopup";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 const AdminAuthCheck = async () => {
+  const headersList = await headers();
+  const pathname = headersList.get("x-invoke-path") || "/session";
   const rocSid = (await cookies()).get("res-ai-session")?.value;
 
   try {
