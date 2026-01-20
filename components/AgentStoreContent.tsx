@@ -9,6 +9,7 @@ import {
   Lock,
   Info,
   ArrowLeft,
+  ArrowRight,
 } from "lucide-react";
 import Link from "next/link";
 import _, { set } from "lodash";
@@ -208,6 +209,95 @@ interface AgentStoreContentProps {
   onAccessRequest: (slug: string) => Promise<any>;
 }
 
+const AgentCard = ({
+  agent,
+  basePath,
+  Reqloading,
+  handleStatusAction,
+}: {
+  agent: any;
+  basePath: string;
+  Reqloading: string | null;
+  handleStatusAction: (slug: any) => void;
+}) => {
+  const statusLabel = agent?.is_public
+    ? "Approved"
+    : agent?.access?.value && agent.access.value.toUpperCase() !== "NOT_FOUND"
+      ? agent.access.value.charAt(0).toUpperCase() +
+        agent.access.value.slice(1).toLowerCase()
+      : "Available";
+
+  return (
+    <div
+      key={agent._id?.$oid}
+      className="relative flex flex-col rounded-2xl border border-gray-200 bg-gradient-to-b from-white to-[#FCFAFF] p-6 transition-all duration-200 ease-out hover:scale-[0.9] hover:shadow-lg"
+    >
+      {/* Top badges */}
+      <div className="mb-6 flex items-center justify-between">
+        <TypeBadge type={agent?.is_public ? "Public" : "Restricted"} />
+        <span className="text-xs font-semibold text-gray-500">
+          {statusLabel}
+        </span>
+      </div>
+
+      {/* Icon */}
+      <div className="mb-4 flex justify-center">
+        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-50">
+          <img
+            src={
+              agent?.icon ||
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQd6L5ti-6wtAjjm5RUzhM1uH2-bRY7LFLTTQ&s"
+            }
+            alt={agent?.name}
+            className="h-7 w-7 object-contain"
+          />
+        </div>
+      </div>
+
+      {/* Title */}
+      <h3 className="text-center text-lg font-semibold text-gray-900">
+        {_.startCase(agent?.name)}
+      </h3>
+
+      {/* Description */}
+      <p className="mt-2 line-clamp-3 text-center text-sm text-gray-500">
+        {agent?.description}
+      </p>
+
+      {/* Admin */}
+      {agent?.admins?.length > 0 && (
+        <div className="mt-4 flex justify-center">
+          <AdminBadge admins={agent.admins} />
+        </div>
+      )}
+
+      {/* Divider */}
+      <div className="my-5 h-px w-full bg-gray-100" />
+
+      {/* Actions */}
+      <div className="mt-auto flex items-center justify-between">
+        <Link
+          href={`${basePath}/${agent?.slug}`}
+          className="text-sm font-medium text-indigo-600 hover:underline"
+        >
+          View details
+        </Link>
+
+        <StatusButton
+          status={
+            agent?.is_public
+              ? "APPROVED"
+              : Reqloading === agent?.access?.slug
+                ? "loading"
+                : (agent?.access?.value ?? "available")
+          }
+          onAction={() => handleStatusAction(agent?.access?.slug)}
+        />
+      </div>
+    </div>
+  );
+};
+
 export default function AgentStoreContent({
   basePath = "/agent-store",
   agents = [],
@@ -287,6 +377,19 @@ export default function AgentStoreContent({
 
     return matchesSearch && matchesType && matchesStatus;
   });
+
+  const approvedAgents = filteredAgents
+  .filter(
+    (agent) => agent?.is_public || agent?.access?.value === "APPROVED"
+  )
+  .slice(0, 4);
+
+
+const otherAgents = filteredAgents.filter(
+  (agent) => !(agent?.is_public || agent?.access?.value === "APPROVED")
+);
+
+
   if (isLoading) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-white">
@@ -306,169 +409,111 @@ export default function AgentStoreContent({
   return (
     <div className="min-h-screen font-sans">
       <div className="">
-<div className="px-4 sm:px-6 lg:px-8 py-6">
-  <div className="flex items-center gap-3 mt-5 sm:mt-0">
-    <button
-      onClick={() => router.push("/chat")}
-      className="group rounded-full p-2 transition-colors hover:bg-gray-100"
-      aria-label="Go back"
-    >
-      <ArrowLeft
-        size={20}
-        className="text-gray-700 transition-transform duration-200 group-hover:-translate-x-1"
-      />
-    </button>
- 
-    <h1 className="text-xl font-normal text-[#4C2899] sm:text-2xl md:text-3xl dark:text-[#E5D9FF]">
-      Agent Store
-    </h1>
-  </div>
- 
-  <p className="mt-2 ml-[52px] text-md text-gray-500">
-    Discover and deploy AI agents to automate your business processes.
-  </p>
-</div>
+        <div className="px-4 py-6 sm:px-6 lg:px-8">
+          <div className="mt-5 flex items-center gap-3 sm:mt-0">
+            <button
+              onClick={() => router.push("/chat")}
+              className="group rounded-full p-2 transition-colors hover:bg-gray-100"
+              aria-label="Go back"
+            >
+              <ArrowLeft
+                size={20}
+                className="text-gray-700 transition-transform duration-200 group-hover:-translate-x-1"
+              />
+            </button>
+
+            <h1 className="text-xl font-normal text-[#4C2899] sm:text-2xl md:text-3xl dark:text-[#E5D9FF]">
+              Agent Store
+            </h1>
+          </div>
+
+          <p className="text-md mt-2 ml-[52px] text-gray-500">
+            Discover and deploy AI agents to automate your business processes.
+          </p>
+        </div>
       </div>
       <div className="px-4 sm:px-6 lg:px-8">
-<div className="mb-6 flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between">
-  {/* Search */}
-  <div className="relative flex-1 max-w-xl">
-    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
-    <input
-      type="text"
-      placeholder="Search agents..."
-      value={searchTerm}
-      onChange={(e) => setSearchTerm(e.target.value)}
-      className="w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm"
-    />
-  </div>
- 
-  {/* Filters */}
-  <div className="flex gap-3">
-    <select
-      value={filterType}
-      onChange={(e) => setFilterType(e.target.value as any)}
-      className="px-3 py-2.5 border border-gray-300 rounded-lg text-sm bg-white"
-    >
-      <option value="All">All Types</option>
-      <option value="Public">Public</option>
-      <option value="Restricted">Restricted</option>
-    </select>
- 
-    <select
-      value={filterStatus}
-      onChange={(e) =>
-        setFilterStatus(e.target.value.toLowerCase() as any)
-      }
-      className="px-3 py-2.5 border border-gray-300 rounded-lg text-sm bg-white"
-    >
-      <option value="all">All Status</option>
-      {/* <option value="available">Available</option> */}
-      <option value="pending">Requested</option>
-      <option value="approved">Approved</option>
-    </select>
-  </div>
-</div>
- 
-<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-10">
-  {filteredAgents?.length === 0 ? (
-    <div className="col-span-full text-center py-16">
-      <Search className="h-12 w-12 mx-auto text-gray-400 mb-3" />
-      <p className="text-md text-gray-500">
-        No agents found matching your criteria
-      </p>
-    </div>
-  ) : (
-    filteredAgents.map((agent) => {
-      const statusLabel =
-        agent?.is_public
-          ? "Approved"
-          : agent?.access?.value &&
-            agent.access.value.toUpperCase() !== "NOT_FOUND"
-          ? agent.access.value.charAt(0).toUpperCase() +
-            agent.access.value.slice(1).toLowerCase()
-          : "Available";
- 
-      return (
-<div
-  key={agent._id?.$oid}
-  className="relative flex flex-col rounded-2xl border border-gray-200
-  bg-gradient-to-b from-white to-[#FCFAFF] p-6
-  transition-all duration-200 ease-out
-  hover:scale-[0.9] hover:shadow-lg"
->
-          {/* Top badges */}
-          <div className="flex items-center justify-between mb-6">
-            <TypeBadge
-              type={agent?.is_public ? "Public" : "Restricted"}
+        
+
+        <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          {/* Search */}
+          <div className="relative max-w-xl flex-1">
+            <Search className="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-gray-400" />
+            <input
+              type="text"
+              placeholder="Search agents..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full rounded-lg border border-gray-300 py-2.5 pr-3 pl-10 text-sm focus:ring-2 focus:ring-blue-500"
             />
-            <span className="text-xs font-semibold text-gray-500">
-              {statusLabel}
-            </span>
           </div>
- 
-          {/* Icon */}
-          <div className="flex justify-center mb-4">
-            <div className="h-14 w-14 rounded-full bg-indigo-50 flex items-center justify-center">
-              <img
-                src={
-                  agent?.icon ||
-                  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQd6L5ti-6wtAjjm5RUzhM1uH2-bRY7LFLTTQ&s"
-                }
-                alt={agent?.name}
-                className="h-7 w-7 object-contain"
-              />
-            </div>
-          </div>
- 
-          {/* Title */}
-          <h3 className="text-center text-lg font-semibold text-gray-900">
-            {_.startCase(agent?.name)}
-          </h3>
- 
-          {/* Description */}
-          <p className="mt-2 text-center text-sm text-gray-500 line-clamp-3">
-            {agent?.description}
-          </p>
- 
-          {/* Admin */}
-          {agent?.admins?.length > 0 && (
-            <div className="mt-4 flex justify-center">
-              <AdminBadge admins={agent.admins} />
-            </div>
-          )}
- 
-          {/* Divider */}
-          <div className="my-5 h-px w-full bg-gray-100" />
- 
-          {/* Actions */}
-          <div className="mt-auto flex items-center justify-between">
-            <Link
-              href={`/agent-store/${agent?.slug}`}
-              className="text-sm font-medium text-indigo-600 hover:underline"
+
+          {/* Filters */}
+          <div className="flex gap-3">
+            <select
+              value={filterType}
+              onChange={(e) => setFilterType(e.target.value as any)}
+              className="rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm"
             >
-              View details
-            </Link>
- 
-            <StatusButton
-              status={
-                agent?.is_public
-                  ? "APPROVED"
-                  : Reqloading === agent?.access?.slug
-                  ? "loading"
-                  : agent?.access?.value ?? "available"
+              <option value="All">All Types</option>
+              <option value="Public">Public</option>
+              <option value="Restricted">Restricted</option>
+            </select>
+
+            <select
+              value={filterStatus}
+              onChange={(e) =>
+                setFilterStatus(e.target.value.toLowerCase() as any)
               }
-              onAction={() =>
-                handleStatusAction(agent?.access?.slug)
-              }
-            />
+              className="rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm"
+            >
+              <option value="all">All Status</option>
+              {/* <option value="available">Available</option> */}
+              <option value="pending">Requested</option>
+              {/* <option value="approved">Approved</option> */}
+            </select>
           </div>
         </div>
-      );
-    })
-  )}
+        {approvedAgents.length > 0 && (
+  <div className="mb-4 flex items-center justify-between">
+    <h2 className="text-lg font-semibold text-gray-900">
+      Approved Agents
+    </h2>
+
+    <Link
+      href="/myagents"
+      className="text-sm font-medium text-indigo-600 hover:underline"
+    >
+      View all
+    </Link>
+  </div>
+)}
+
+        <div className="mb-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+  {/* Approved agents first */}
+  {approvedAgents.map((agent) => (
+    <AgentCard
+      key={agent._id?.$oid}
+      agent={agent}
+      basePath={basePath}
+      Reqloading={Reqloading}
+      handleStatusAction={handleStatusAction}
+    />
+  ))}
+
+  {/* Other agents below */}
+  {otherAgents.map((agent) => (
+    <AgentCard
+      key={agent._id?.$oid}
+      agent={agent}
+      basePath={basePath}
+      Reqloading={Reqloading}
+      handleStatusAction={handleStatusAction}
+    />
+  ))}
 </div>
- 
+
+
         {/* {filteredAgents?.length > 0 && (
           <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm font-medium text-gray-600">
             <button onClick={() => setFilterStatus('available')} className={`px-4 py-2 rounded-lg transition-colors duration-200 ${filterStatus === 'available' ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-300'}`}>

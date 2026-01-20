@@ -95,7 +95,7 @@ const Bot = ({
         {description?.length > 100 && (
           <button
             onClick={toggleDescription}
-            className="mt-1 flex items-center gap-1 text-[12px] font-medium text-[#4C2899] transition-colors hover:opacity-80 dark:text-[#bab9ff] dark:hover:text-[#E9D5FF]"
+            className="mt-1 flex items-center gap-1 text-[12px] font-medium text-[#4C2899] transition-colors hover:opacity-80 dark:text-[#bab9ff] dark:hover:text-[#E9D5FF] cursor-pointer"
           >
             {isExpanded ? "Read Less" : "Read More"}
 

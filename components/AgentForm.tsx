@@ -384,7 +384,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
   // console.log(formik.values.managedBy,"managedBy")
   return (
     <div className="flex items-center bg-[#FCFAFF]">
-      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 p-8">
           {/* <div className="flex items-center gap-2 py-6">
             <FiArrowLeft className="h-5 w-5 text-[#AB85FF]" />
             <p className="text-[#AB85FF]">My Agents</p>
@@ -593,7 +593,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
                         <button
                           type="button"
                           onClick={handleAddInstruction}
-                          className="focus:ring-opacity-20 flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-3 font-medium text-white transition-all duration-300 hover:opacity-90 focus:ring-2 focus:ring-[#bab9ff]/50 shadow-[0px_3.34px_5px_-3.34px_#7E43FF66,_0px_8.34px_12.51px_-2.5px_#7E43FF66]"
+                          className="focus:ring-opacity-20 flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-3 font-medium text-white transition-all duration-300 hover:opacity-90 focus:ring-2 focus:ring-[#bab9ff]/50 shadow-[0px_3.34px_5px_-3.34px_#7E43FF66,_0px_8.34px_12.51px_-2.5px_#7E43FF66] cursor-pointer"
                         >
                           <FiPlus size={16} className="text-white" />
                           Add

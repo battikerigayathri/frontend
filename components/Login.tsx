@@ -98,7 +98,7 @@ export default function LoginPage() {
       if (mode === "chat") {
         // Stay in this window and go to /session (or /chat)
         router.push(`/session?sessionId=${sessionId}&redirectTo=/chat`);
-      } else {
+      } else if(mode === "navbar") {
         // Default: navbar-style flow
         if (window.opener) {
           window.opener.location.href = `/session?sessionId=${sessionId}`;
@@ -106,6 +106,9 @@ export default function LoginPage() {
         } else {
           router.push(`/session?sessionId=${sessionId}`);
         }
+      }
+      else{
+        router.push(`/session?sessionId=${sessionId}&redirectTo=/chat`);
       }
     } catch (err: any) {
       alert(err.message);
@@ -162,7 +165,7 @@ export default function LoginPage() {
       {/* RIGHT SIDE */}
       <div className="relative hidden lg:block">
         <Image
-          src="/assets/loginimage.png"
+          src="/assets/newloginimage.png"
           alt="Login Illustration"
           fill
           className="object-cover"

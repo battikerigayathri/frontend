@@ -1372,7 +1372,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 </p>
 
                 {/* Prompt Cards Section - Updated for dark mode */}
-                <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-2">
+                <div className="grid w-full max-w-xl gap-3 grid-cols-2 lg:grid-cols-2">
                   {promptCards.map((card) => (
                     <div
                       key={card.id}

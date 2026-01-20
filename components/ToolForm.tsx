@@ -531,7 +531,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                 <h2 className="border-b border-[#E0E3EA] pb-2 text-[14px] font-medium text-[#AB85FF]">
                   Tags & Usage Examples
                 </h2>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
+                <div className="flex flex-col gap-4 sm:gap-6">
                   {/* Tags Field */}
                   <div className="space-y-2">
                     <label className="block text-[12px] font-medium text-[#201140] dark:text-gray-300">
@@ -549,7 +549,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                       <button
                         type="button"
                         onClick={handleAddTag}
-                        className="rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-2 py-1 text-[12px] font-medium whitespace-nowrap text-white shadow-[0px_3.34px_5px_-3.34px_rgba(126,67,255,0.4),_0px_8.34px_12.51px_-2.5px_rgba(126,67,255,0.4)] transition-colors hover:bg-[#6D28D9]"
+                        className="rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-2 py-1 text-[12px] font-medium whitespace-nowrap text-white shadow-[0px_3.34px_5px_-3.34px_rgba(126,67,255,0.4),_0px_8.34px_12.51px_-2.5px_rgba(126,67,255,0.4)] transition-colors hover:bg-[#6D28D9] cursor-pointer"
                       >
                         + Add
                       </button>
@@ -606,7 +606,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                       <button
                         type="button"
                         onClick={handleAddExample}
-                        className="rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-2 py-1 text-[12px] font-medium whitespace-nowrap text-white shadow-[0px_3.34px_5px_-3.34px_rgba(126,67,255,0.4),_0px_8.34px_12.51px_-2.5px_rgba(126,67,255,0.4)] transition-colors hover:bg-[#6D28D9]"
+                        className="rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-2 py-1 text-[12px] font-medium whitespace-nowrap text-white shadow-[0px_3.34px_5px_-3.34px_rgba(126,67,255,0.4),_0px_8.34px_12.51px_-2.5px_rgba(126,67,255,0.4)] transition-colors hover:bg-[#6D28D9] cursor-pointer"
                       >
                         + Add
                       </button>
@@ -674,7 +674,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                     <button
                       type="button"
                       onClick={handleAddInstruction}
-                      className="rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-2 py-1 text-[12px] font-medium whitespace-nowrap text-white shadow-[0px_3.34px_5px_-3.34px_rgba(126,67,255,0.4),_0px_8.34px_12.51px_-2.5px_rgba(126,67,255,0.4)] transition-colors hover:bg-[#6D28D9]"
+                      className="rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-2 py-1 text-[12px] font-medium whitespace-nowrap text-white shadow-[0px_3.34px_5px_-3.34px_rgba(126,67,255,0.4),_0px_8.34px_12.51px_-2.5px_rgba(126,67,255,0.4)] transition-colors hover:bg-[#6D28D9] cursor-pointer"
                     >
                       + Add
                     </button>
