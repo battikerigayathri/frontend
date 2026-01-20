@@ -148,7 +148,7 @@ const Chatbots = () => {
 
   return (
     <div className="min-h-screen bg-[#FCFAFF] py-8 dark:bg-gray-900">
-      <div className="px-6">
+      <div className="px-8">
         {/* <div className="py-4 text-center sm:text-left ">
           <button
             onClick={() => {
@@ -161,8 +161,8 @@ const Chatbots = () => {
           </button>
         </div> */}
         {/* container */}
-        <div className="mb-8 min-h-[650px] rounded-lg bg-[#FFFFFF] border border-[#F2ECFF]">
-          <div className=" flex flex-col items-center justify-between gap-4 border-b border-[#F2ECFF] p-4 sm:flex-row">
+        <div className="mt-5 sm:mt-0 min-h-[650px] rounded-lg bg-[#FFFFFF] border border-[#F2ECFF]">
+          <div className="flex items-center justify-between gap-4 border-b border-[#F2ECFF] p-4">
             <div className="flex flex-col items-center justify-center">
               <h1 className="mb-2 text-2xl font-bold text-[#7C3AED] dark:text-white">
                 Chat Assistant

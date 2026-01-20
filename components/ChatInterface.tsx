@@ -17,9 +17,28 @@ import { LoaderFive } from "./acertinityComponents/loader";
 import { authCheck } from "@/utils/functions";
 import _, { set } from "lodash";
 import AdaptiveCardRenderer from "./AdaptiveCardRenderer";
-import LOGO_DOT from "../public/assets/NewVithi-AI.png"
-import { Zap, BarChart3, Lightbulb, TrendingUp, Send, Mic, LogOutIcon, CogIcon, Sun, Moon, Upload, PencilLine, Cloud, HardDriveDownload, Plus, Lock, LockOpen } from "lucide-react";
+import LOGO_DOT from "../public/assets/NewVithi-AI.png";
+import {
+  Zap,
+  BarChart3,
+  Lightbulb,
+  TrendingUp,
+  Send,
+  Mic,
+  LogOutIcon,
+  CogIcon,
+  Sun,
+  Moon,
+  Upload,
+  PencilLine,
+  Cloud,
+  HardDriveDownload,
+  Plus,
+  Lock,
+  LockOpen,
+} from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import { chat } from "@microsoft/teams-js";
 interface Message {
   id: string;
   content: string;
@@ -43,6 +62,7 @@ interface Conversation {
   description: string;
   timestamp: Date;
   messageCount: number;
+  chat?: any;
   messages: Message[];
   isPrivate?: boolean;
 }
@@ -118,8 +138,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const userMenuRef = useRef<HTMLDivElement>(null);
   const [showAutoMenu, setShowAutoMenu] = useState(false);
   const [showPlusMenu, setShowPlusMenu] = useState(false);
-  const [isActive, setIsActive] = useState(false)
-
+  const [isActive, setIsActive] = useState(false);
 
   const [currentConversationId, setCurrentConversationId] = useState<
     string | null
@@ -143,12 +162,13 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [isOpen, setIsOpen] = useState(false);
   const [conversationLoading, setConversationLoading] = useState(false);
   const [authCheckData, setAuthCheckData] = useState<any>(null);
+  console.log(authCheckData, "authCheckData");
   const [isLightMode, setIsLightMode] = React.useState(true);
   const [darkMode, setDarkMode] = useState(false);
   const [userRoles, setUserRoles] = useState<string[]>([]);
-  console.log(userRoles,"userRoles")
-  const [authLoading, setAuthLoading] = useState(true)
-
+  console.log(userRoles, "userRoles");
+  const [authLoading, setAuthLoading] = useState(true);
+  const [selectedChatbotForNew, setSelectedChatbotForNew] = useState<any>(null);
 
   function MenuItem({
     icon,
@@ -158,21 +178,12 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     label: string;
   }) {
     return (
-      <button
-        className="
-        flex items-center gap-3
-        w-full px-4 py-2
-        text-[12px] text-gray-700
-        hover:bg-[#F3EDFF]
-        transition
-      "
-      >
+      <button className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-gray-700 transition hover:bg-[#F3EDFF]">
         <span className="text-[#7D3AED]">{icon}</span>
         {label}
       </button>
     );
   }
-
 
   const [isMounted, setIsMounted] = useState(false);
 
@@ -226,8 +237,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
       if (teamRoles?.length) {
         setUserRoles(teamRoles);
-      }
-      else {
+      } else {
         setUserRoles(roles);
       }
       const publicResponse = await serverFetch(
@@ -237,7 +247,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             {
               collectionName: "agentConfig",
               query: {
-                is_public: true
+                is_public: true,
               },
 
               options: {},
@@ -378,6 +388,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
         setIsInitialLoading(false);
         const authResponse = await authCheck();
+        console.log("AUTH CHECK RESPONSE", authResponse);
         setAuthCheckData(authResponse?.data?.me);
         await getAllAgents(authResponse);
       } catch (error: any) {
@@ -397,6 +408,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       timestamp: new Date(),
       messageCount: 0,
       messages: [],
+      chat: chatConfig,
     };
 
     setConversations([newConversation]);
@@ -404,6 +416,16 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     setMessages([]);
     setConversationCreated(true);
   }, []);
+
+  useEffect(() => {
+    console.log("Current Conversation ID changed:", currentConversationId);
+    setConversations((prev) =>
+      prev.map((conv) =>
+        conv.id === "NEW" ? { ...conv, chat: chatConfig } : conv,
+      ),
+    );
+  }, [chatConfig]);
+
   const getSingleConversationMessages = async (sessionId: string) => {
     if (
       (conversations.find((c) => c.id === sessionId)?.messages?.length ?? 0) > 2
@@ -411,6 +433,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       return;
 
     setConversationLoading(true);
+    const chat = conversations.find((c) => c.id === sessionId)?.chat;
+    setChatConfig(chat);
     setInputValue("Loading previous messages...");
     const interactions = await serverFetch(
       `/query-records`,
@@ -598,7 +622,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       }
     }
     const userMsg = await serverFetch(
-      `/chat/${chatId}/session/${activeConversationId}/${chatSlug == "general-assistant" ? "general-chat" : "ask"}`,
+      `/chat/${chatConfig?._id?.["$oid"]}/session/${activeConversationId}/${chatConfig?.slug == "general-assistant" ? "general-chat" : "ask"}`,
       {
         question,
         agents: selectedAgents?.map((item) => item?.id),
@@ -617,10 +641,10 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         prev.map((item) =>
           item.id === activeConversationId
             ? {
-              ...item,
-              title: updatedTitle,
-              description: updatedDescription,
-            }
+                ...item,
+                title: updatedTitle,
+                description: updatedDescription,
+              }
             : item,
         ),
       );
@@ -669,7 +693,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         {
           collectionName: "session",
           payload: {
-            chatId: chatId,
+            chatId: chatConfig?._id?.["$oid"],
             user: {
               name: getCookie("username"),
               email: getCookie("rocEmail"),
@@ -703,6 +727,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         timestamp: new Date(),
         messageCount: 0, // Start with 0, handleSend will update this
         messages: [], // Start empty, handleSend will add messages
+        chat: chatConfig,
       };
 
       // setConversations((prev) =>
@@ -727,15 +752,16 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         return prev.map((item) =>
           item.id === "NEW"
             ? {
-              ...item,
-              id: conversationId,
-              title: question,
-              description: "New Chat Conversation",
-              timestamp: new Date(),
-              messageCount: 0,
-              messages: [],
-            }
-            : item
+                ...item,
+                id: conversationId,
+                title: question,
+                description: "New Chat Conversation",
+                timestamp: new Date(),
+                messageCount: 0,
+                messages: [],
+                chat: chatConfig,
+              }
+            : item,
         );
       });
       // setCurrentConversationId(newConversation.id);
@@ -749,7 +775,6 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     }
   };
 
-
   const handleSelectConversation = (id: string) => {
     const conversation = conversations.find((c) => c.id === id);
     if (conversation) {
@@ -759,8 +784,17 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
       // Set conversationCreated flag based on whether it's a NEW conversation
       if (id === "NEW") {
+        setChatConfig(chatConfig || {});
+        setConversations((prev) =>
+          prev.map((conv) =>
+            conv.id === "NEW" ? { ...conv, chat: chatConfig } : conv,
+          ),
+        );
+        setCurrentConversationId(id);
         setConversationCreated(true);
       } else {
+        setChatConfig(conversation.chat || {});
+        setCurrentConversationId(id);
         setConversationCreated(false);
       }
     }
@@ -1016,6 +1050,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       timestamp: new Date(),
       messageCount: 0,
       messages: [],
+      chat: { ...chatConfig },
     };
 
     setConversations((prev) => [newConversation, ...prev]);
@@ -1070,12 +1105,12 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const ToggleButton = () => (
     <div
       onClick={() => setDarkMode(!darkMode)}
-      className="flex items-center justify-center p-2  border border-gray-200 dark:border-[#2D007B] bg-transparent rounded-md cursor-pointer transition-all duration-300"
+      className="flex cursor-pointer items-center justify-center rounded-md border border-gray-200 bg-transparent p-2 transition-all duration-300 dark:border-[#2D007B]"
     >
       {darkMode ? (
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          className="h-4 w-4 text-[#2D007B] transition-all duration-300 transform rotate-0"
+          className="h-4 w-4 rotate-0 transform text-[#2D007B] transition-all duration-300"
           fill="currentColor"
           viewBox="0 0 24 24"
         >
@@ -1084,7 +1119,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       ) : (
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          className="h-4 w-4 text-[#482086] transition-all duration-300 transform rotate-0"
+          className="h-4 w-4 rotate-0 transform text-[#482086] transition-all duration-300"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -1096,11 +1131,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             d="M12 3v1m0 16v1m8.485-8.485h-1M4.515 12h-1m15.364-4.95l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z"
           />
         </svg>
-
       )}
     </div>
-
-
   );
   const handleAutoAgentSelect = (agent: ListAgents) => {
     setSelectedAgents((prev) => {
@@ -1122,9 +1154,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     });
   };
 
-
   return (
-    <div className="flex h-screen bg-gradient-to-br from-[#bab9ff]/5 to-primary-medium/10 dark:from-gray-900 dark:to-gray-800">
+    <div className="to-primary-medium/10 flex h-screen bg-gradient-to-br from-[#bab9ff]/5 dark:from-gray-900 dark:to-gray-800">
       <Toaster position="top-center" />
 
       {/* Sidebar */}
@@ -1147,13 +1178,16 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         setDarkMode={setDarkMode}
         authLoading={authLoading}
         isTeamsInterface={teamRoles?.length > 0}
+        authCheckData={authCheckData}
+        setChatConfig={setChatConfig}
+        setSelectedChatbotForNew={setSelectedChatbotForNew}
       />
 
       {/* Main Chat Area */}
       <div className="flex flex-1 flex-col transition-all duration-300 ease-in-out">
         {/* Header - Updated with proper dark mode colors */}
-        <div className=" bg-white backdrop-blur-sm ">
-          <div className="flex items-center justify-between px-4 py-3 bg-white dark:bg-black">
+        <div className="bg-white backdrop-blur-sm">
+          <div className="flex items-center justify-between bg-white px-4 py-3 dark:bg-black">
             <div className="flex items-center space-x-3">
               <button
                 onClick={() => {
@@ -1163,7 +1197,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                     setIsSidebarOpen(true);
                   }
                 }}
-                className="rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 lg:hidden"
+                className="rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 lg:hidden dark:text-gray-300 dark:hover:bg-gray-800"
               >
                 <svg
                   className="h-5 w-5"
@@ -1185,14 +1219,15 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 <div className="h-3 w-3 rounded-full bg-green-500" />
 
                 <div>
-                  <h1 className="lg:text-[14px] text-[12px] font-semibold text-gray-800 dark:text-white">
+                  <h1 className="text-[12px] font-semibold text-gray-800 lg:text-[14px] dark:text-white">
                     {selectedAgents?.length > 0
                       ? selectedAgents.length > 2
                         ? `${selectedAgents[0].name}, ${selectedAgents[1].name} +${selectedAgents.length - 2}`
                         : selectedAgents.map((item) => item.name).join(", ")
-                      : chatConfig?.name}
+                      : chatConfig?.name}{" "}
+                     
                   </h1>
-                  <p className="lg:text-[12px] text-[10px] text-gray-600 dark:text-gray-300">
+                  <p className="text-[10px] text-gray-600 lg:text-[12px] dark:text-gray-300">
                     Online • {messages?.length} messages
                   </p>
                 </div>
@@ -1256,7 +1291,6 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 </button>
               )} */}
 
-
               {/* User Avatar / Menu */}
               {/* <div className="relative" ref={userMenuRef}>
                 <button
@@ -1312,11 +1346,11 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         </div>
 
         {/* Messages Area - Updated with proper dark mode */}
-        <div className="flex-1 overflow-y-auto px-4 py-10 bg-white dark:bg-black no-scrollbar">
+        <div className="no-scrollbar flex-1 overflow-y-auto bg-white px-4 py-10 dark:bg-black">
           <div className="mx-auto max-w-6xl space-y-4">
             {messages?.length === 0 ? (
               <div className="flex flex-col items-center justify-center text-center">
-                <div className="flex justify-center mb-4">
+                <div className="mb-4 flex justify-center">
                   <Image
                     src={darkMode ? "/assets/Vlogo.png" : "/assets/WVlogo.png"}
                     alt="Vlogo"
@@ -1324,45 +1358,45 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                     height={60}
                     className="object-contain transition-all duration-300"
                   />
-
                 </div>
 
-                <h1 className="text-[20px] md:text-[30px] lg:text-[40px] leading-[0.9] font-medium dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)] mb-5">
-                  <span className="text-transparent  bg-clip-text bg-[#4C2899] font-funnel">
+                <h1 className="mb-5 text-[20px] leading-[0.9] font-medium md:text-[30px] lg:text-[40px] dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)]">
+                  <span className="font-funnel bg-[#4C2899] bg-clip-text text-transparent">
                     How can I assist your business today?
                   </span>
                 </h1>
 
-                <p className="max-w-lg text-[12px] text-[#A894D1] dark:text-white mb-4">
-                  Choose a prompt below to get started, or type your own question
+                <p className="mb-4 max-w-lg text-[12px] text-[#A894D1] dark:text-white">
+                  Choose a prompt below to get started, or type your own
+                  question
                 </p>
 
                 {/* Prompt Cards Section - Updated for dark mode */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-3 max-w-xl w-full">
+                <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-2">
                   {promptCards.map((card) => (
                     <div
                       key={card.id}
-                      className="group relative flex items-center gap-3 rounded-lg p-3 cursor-pointer bg-white dark:bg-gray-800  hover:scale-[1.02] transition-transform duration-300 border border-[#F2ECFF] dark:border-gray-600"
+                      className="group relative flex cursor-pointer items-center gap-3 rounded-lg border border-[#F2ECFF] bg-white p-3 transition-transform duration-300 hover:scale-[1.02] dark:border-gray-600 dark:bg-gray-800"
                     >
-                      <div className="flex items-center justify-center  bg-[#F2ECFF] dark:bg-[#1F1635] p-2 rounded-[9px] flex-shrink-0 overflow-hidden">
+                      <div className="flex flex-shrink-0 items-center justify-center overflow-hidden rounded-[9px] bg-[#F2ECFF] p-2 dark:bg-[#1F1635]">
                         <Image
                           src={darkMode ? card.iconDark : card.iconLight}
                           alt={card.title}
                           width={20}
                           height={20}
-                          className="object-cover rounded-md transition-all duration-300"
+                          className="rounded-md object-cover transition-all duration-300"
                         />
                       </div>
 
                       <div className="flex flex-col text-left">
-                        <h3 className="text-base text-[12px] font-semibold font-medium text-[#4C2899] dark:text-white mb-0.5">
+                        <h3 className="mb-0.5 text-base text-[12px] font-medium font-semibold text-[#4C2899] dark:text-white">
                           {card.title}
                         </h3>
-                        <p className="text-xs text-[#A894D1]  text-[10px] dark:text-gray-300 opacity-90">
+                        <p className="text-xs text-[10px] text-[#A894D1] opacity-90 dark:text-gray-300">
                           {card.description}
                         </p>
                       </div>
-                      <div className="absolute inset-0 rounded-lg bg-gray-200 dark:bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300" />
+                      <div className="absolute inset-0 rounded-lg bg-gray-200 opacity-0 transition-opacity duration-300 group-hover:opacity-10 dark:bg-white" />
                     </div>
                   ))}
                 </div>
@@ -1372,17 +1406,21 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               messages.map((message) => (
                 <div
                   key={message.id}
-                  className={`group flex items-start space-x-3 ${message.role === "user" ? "flex-row-reverse space-x-reverse" : ""
-                    }`}
+                  className={`group flex items-start space-x-3 ${
+                    message.role === "user"
+                      ? "flex-row-reverse space-x-reverse"
+                      : ""
+                  }`}
                   onMouseEnter={() => setHoveredMessageId(message.id)}
                   onMouseLeave={() => setHoveredMessageId(null)}
                 >
                   {/* Avatar */}
                   <div
-                    className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full ${message.role === "user"
-                      ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF]"
-                      : ""
-                      }`}
+                    className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full ${
+                      message.role === "user"
+                        ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF]"
+                        : ""
+                    }`}
                   >
                     {message.role === "user" ? (
                       <svg
@@ -1402,7 +1440,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                         // width={90}
                         // height={50}
                         alt="logo"
-                      // className="rounded-full" 
+                        // className="rounded-full"
                       />
                     )}
                   </div>
@@ -1412,10 +1450,11 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                     className={`max-w-2xl ${message.role === "user" ? "text-right" : ""}`}
                   >
                     <div
-                      className={`relative rounded-2xl px-4 py-3 ${message.role === "user"
-                        ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] text-white"
-                        : "border border-gray-200 bg-gray-50 dark:border-gray-600 dark:bg-gray-800 text-gray-800 dark:text-gray-200"
-                        }`}
+                      className={`relative rounded-2xl px-4 py-3 ${
+                        message.role === "user"
+                          ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] text-white"
+                          : "border border-gray-200 bg-gray-50 text-gray-800 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
+                      }`}
                     >
                       {message.role === "assistant" &&
                         message?.guardRailsReason && (
@@ -1483,7 +1522,6 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                             />
                           )
                         ) : (
-
                           <MarkdownRenderer
                             content={message.content}
                             className="text-gray-800 dark:text-gray-200"
@@ -1523,8 +1561,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
                     <div className="mt-1 flex items-center justify-between">
                       <div
-                        className={`text-xs text-primary-dark/50 dark:text-gray-400 ${message.role === "user" ? "text-right" : ""
-                          }`}
+                        className={`text-primary-dark/50 text-xs dark:text-gray-400 ${
+                          message.role === "user" ? "text-right" : ""
+                        }`}
                       >
                         {formatTime(message.timestamp)}
                       </div>
@@ -1570,7 +1609,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
           </div>
         </div>
         {showFileUpload && (
-          <div className="border-t border-[#28065F] bg-black p-4 backdrop-blur-sm dark:border-primary-dark/30 dark:bg-gray-800/80">
+          <div className="dark:border-primary-dark/30 border-t border-[#28065F] bg-black p-4 backdrop-blur-sm dark:bg-gray-800/80">
             <div className="mx-auto max-w-4xl">
               <FileUpload
                 onFileSelect={setSelectedFiles}
@@ -1581,14 +1620,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
           </div>
         )}
         {/* Input Area - Updated for dark mode */}
-        <div
-          className="
-    bg-white dark:bg-black p-4
-    fixed bottom-0 left-0 right-0 z-30
-    lg:static lg:z-auto
-  "
-        >
-          <div className="mx-auto max-w-4xl bottom-4">
+        <div className="fixed right-0 bottom-0 left-0 z-30 bg-white p-4 lg:static lg:z-auto dark:bg-black">
+          <div className="bottom-4 mx-auto max-w-4xl">
             <div className="relative">
               {/* Left Attachment Button */}
               {/* <button
@@ -1623,40 +1656,13 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               {/* Textarea input */}
               <div className="relative">
                 {/* Glowing Background */}
-                <div
-                  className=""
-                />
+                <div className="" />
 
-                <div
-                  className="
-                    relative z-10
-                    flex items-center
-                    w-full h-[56px]
-                    rounded-3xl
-                    border border-[#ECE3FF] dark:border-primary-dark/30
-                    bg-white dark:bg-black
-                    px-4
-                    gap-3
-                    shadow-sm
-                    focus-within:border-[#7D3AED]
-                    focus-within:ring-2
-                    focus-within:ring-[#bab9ff]/50
-                  "
-                >
+                <div className="dark:border-primary-dark/30 relative z-10 flex h-[56px] w-full items-center gap-3 rounded-3xl border border-[#ECE3FF] bg-white px-4 shadow-sm focus-within:border-[#7D3AED] focus-within:ring-2 focus-within:ring-[#bab9ff]/50 dark:bg-black">
                   {/* Plus Button */}
                   <button
                     onClick={() => setShowPlusMenu((v) => !v)}
-                    className="
-        flex h-9 w-9
-        items-center justify-center
-        rounded-xl
-        bg-[#F3EDFF]
-        text-[#7D3AED]
-        text-lg
-        font-medium
-        hover:bg-[#E6DAFF]
-        transition dark:bg-primary-dark/30
-      "
+                    className="dark:bg-primary-dark/30 flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3EDFF] text-lg font-medium text-[#7D3AED] transition hover:bg-[#E6DAFF]"
                   >
                     +
                   </button>
@@ -1674,22 +1680,27 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 10, scale: 0.95 }}
                           transition={{ duration: 0.15, ease: "easeOut" }}
-                          className="
-        absolute bottom-16 left-0 z-20
-        w-64
-        rounded-xl
-        bg-white
-        border border-[#ECE3FF] 
-        shadow-xl
-        py-2
-      "
+                          className="absolute bottom-16 left-0 z-20 w-64 rounded-xl border border-[#ECE3FF] bg-white py-2 shadow-xl"
                         >
-                          <MenuItem icon={<Upload size={14} />} label="Upload a file" />
-                          <MenuItem icon={<PencilLine size={14} />} label="Add text content" />
-                          <MenuItem icon={<HardDriveDownload size={14} />} label="Connect Google Drive" />
-                          <MenuItem icon={<Cloud size={14} />} label="Connect Microsoft OneDrive" />
+                          <MenuItem
+                            icon={<Upload size={14} />}
+                            label="Upload a file"
+                          />
+                          <MenuItem
+                            icon={<PencilLine size={14} />}
+                            label="Add text content"
+                          />
+                          <MenuItem
+                            icon={<HardDriveDownload size={14} />}
+                            label="Connect Google Drive"
+                          />
+                          <MenuItem
+                            icon={<Cloud size={14} />}
+                            label="Connect Microsoft OneDrive"
+                          />
                         </motion.div>
-                      </>)}
+                      </>
+                    )}
                   </AnimatePresence>
 
                   {/* Textarea */}
@@ -1707,43 +1718,29 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                       conversationLoading
                     }
                     rows={1}
-                    className="
-        flex-1
-        resize-none
-        bg-transparent
-        text-[14px]
-        text-gray-800
-        placeholder:text-gray-400
-        outline-none
-        leading-[22px]
-        no-scrollbar
-        dark:text-white
-      "
+                    className="no-scrollbar flex-1 resize-none bg-transparent text-[14px] leading-[22px] text-gray-800 outline-none placeholder:text-gray-400 dark:text-white"
                   />
-
-                  {/* Auto */}
+{conversations.find((c) => c.id === currentConversationId)?.chat?.slug === "general-assistant" && 
                   <div className="relative">
                     <button
                       onClick={() => setShowAutoMenu((v) => !v)}
-                      className="
-      flex items-center gap-1
-      text-[#7D3AED]
-      text-sm font-medium
-      px-2 py-1
-      rounded-md
-        
-      transition
-    "
+                      className="flex items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-[#7D3AED] transition"
                     >
                       <Zap size={14} /> Auto
                       <svg
-                        className={`h-4 w-4 transition-transform ${showAutoMenu ? "rotate-180" : ""
-                          }`}
+                        className={`h-4 w-4 transition-transform ${
+                          showAutoMenu ? "rotate-180" : ""
+                        }`}
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
                       >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="M19 9l-7 7-7-7"
+                        />
                       </svg>
                     </button>
                     <AnimatePresence>
@@ -1760,15 +1757,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 10, scale: 0.95 }}
                             transition={{ duration: 0.15, ease: "easeOut" }}
-                            className="
-        absolute bottom-12 right-0 z-20
-        w-64
-        rounded-xl
-        bg-white
-        border border-[#ECE3FF]
-        shadow-xl
-        py-2
-      "
+                            className="absolute right-0 bottom-12 z-20 w-64 rounded-xl border border-[#ECE3FF] bg-white py-2 shadow-xl"
                           >
                             {listAgents.length === 0 ? (
                               <div className="px-4 py-2 text-xs text-gray-500">
@@ -1777,28 +1766,23 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                             ) : (
                               listAgents.map((agent) => {
                                 const isSelected = selectedAgents.some(
-                                  (item) => item.id === agent.id
+                                  (item) => item.id === agent.id,
                                 );
 
                                 return (
                                   <button
                                     key={agent.id}
                                     onClick={() => handleAutoAgentSelect(agent)}
-                                    className={`
-        flex items-start gap-3
-        w-full px-4 py-2
-        text-[12px]
-        transition
-        ${isSelected
+                                    className={`flex w-full items-start gap-3 px-4 py-2 text-[12px] transition ${
+                                      isSelected
                                         ? "bg-[#EDE9FE] text-[#6D28D9]"
                                         : "text-gray-700 hover:bg-[#F3EDFF]"
-                                      }
-      `}
+                                    } `}
                                   >
                                     <img
                                       src={agent.image}
                                       alt={agent.name}
-                                      className="h-4 w-4 rounded flex-shrink-0"
+                                      className="h-4 w-4 flex-shrink-0 rounded"
                                     />
 
                                     <span className="flex-1 text-left">
@@ -1807,7 +1791,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
                                     {isSelected && (
                                       <svg
-                                        className="h-4 w-4 text-[#6D28D9] mt-0.5"
+                                        className="mt-0.5 h-4 w-4 text-[#6D28D9]"
                                         fill="none"
                                         stroke="currentColor"
                                         viewBox="0 0 24 24"
@@ -1823,9 +1807,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                   </button>
                                 );
                               })
-
                             )}
-
 
                             <div className="my-1 h-px bg-[#ECE3FF]" />
 
@@ -1834,13 +1816,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                 setShowAutoMenu(false);
                                 router.push("/agent/create");
                               }}
-                              className="
-    flex items-center gap-3
-    w-full px-4 py-2
-    text-[12px] text-[#7D3AED]
-    hover:bg-[#F3EDFF]
-    transition
-  "
+                              className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-[#7D3AED] transition hover:bg-[#F3EDFF]"
                             >
                               <Plus size={14} /> Create a new agent
                             </button>
@@ -1850,23 +1826,16 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                 setShowAutoMenu(false);
                                 router.push("/agent-store");
                               }}
-                              className="
-    flex items-center gap-3
-    w-full px-4 py-2
-    text-[12px] text-gray-700
-    hover:bg-[#F3EDFF]
-    transition
-  "
+                              className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-gray-700 transition hover:bg-[#F3EDFF]"
                             >
                               🛒 <span>View Agent Store</span>
                             </button>
-
                           </motion.div>
                         </>
                       )}
                     </AnimatePresence>
                   </div>
-
+}
 
                   {/* Mic */}
                   <button
@@ -1876,17 +1845,11 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                         ? handleStopRecording()
                         : handleStartRecording(inputValue)
                     }
-                    className={`
-        flex 
-        items-center justify-center
-        rounded-full
-        transition
-        cursor-pointer
-        ${isRecording
+                    className={`flex cursor-pointer items-center justify-center rounded-full transition ${
+                      isRecording
                         ? "bg-red-100 text-red-500"
                         : "text-[#7D3AED] hover:bg-[#F3EDFF]"
-                      }
-      `}
+                    } `}
                   >
                     <Mic size={20} />
                   </button>
@@ -1901,17 +1864,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                       recordingRes ||
                       conversationLoading
                     }
-                    className="
-        flex p-2
-        items-center justify-center
-        rounded-[12px]
-        bg-gradient-to-b from-[#D7C5FF] to-[#7E43FF]
-        text-white
-        hover:bg-[#6930d3]
-        transition
-        disabled:opacity-50
-        cursor-pointer 
-      "
+                    className="flex cursor-pointer items-center justify-center rounded-[12px] bg-gradient-to-b from-[#D7C5FF] to-[#7E43FF] p-2 text-white transition hover:bg-[#6930d3] disabled:opacity-50"
                   >
                     <Send size={18} />
                   </button>
@@ -1933,13 +1886,15 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             </div>
 
             {/* Terms & Privacy */}
-            <div className="mt-3 text-center text-[11px] text-gray-500 dark:text-gray-400 opacity-80">
-              By messaging <span className="text-[#7D3AED] font-medium">VGen AI</span>, you agree to our{" "}
+            <div className="mt-3 text-center text-[11px] text-gray-500 opacity-80 dark:text-gray-400">
+              By messaging{" "}
+              <span className="font-medium text-[#7D3AED]">VGen AI</span>, you
+              agree to our{" "}
               <a
                 href="/terms"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+                className="underline transition-colors hover:text-gray-700 dark:hover:text-gray-300"
               >
                 Terms & Conditions
               </a>{" "}
@@ -1948,26 +1903,34 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 href="/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+                className="underline transition-colors hover:text-gray-700 dark:hover:text-gray-300"
               >
                 Privacy Policy
-              </a>.
-            </div>{showFileUpload && (
-              <div className="mt-2 flex flex-col space-y-2 border border-[#bab9ff]/30 rounded-lg p-3 bg-gray-900 text-white">
+              </a>
+              .
+            </div>
+            {showFileUpload && (
+              <div className="mt-2 flex flex-col space-y-2 rounded-lg border border-[#bab9ff]/30 bg-gray-900 p-3 text-white">
                 {/* Example: You can replace with actual file input */}
                 <input
                   type="file"
                   multiple
                   onChange={(e) => {
                     if (e.target.files) {
-                      setSelectedFiles([...selectedFiles, ...Array.from(e.target.files)]);
+                      setSelectedFiles([
+                        ...selectedFiles,
+                        ...Array.from(e.target.files),
+                      ]);
                     }
                   }}
                   className="text-sm text-white"
                 />
                 <div className="flex flex-wrap gap-2">
                   {selectedFiles.map((file, index) => (
-                    <div key={index} className="bg-[#311360] px-2 py-1 rounded text-xs">
+                    <div
+                      key={index}
+                      className="rounded bg-[#311360] px-2 py-1 text-xs"
+                    >
                       {file.name}
                     </div>
                   ))}
@@ -1976,9 +1939,6 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             )}
           </div>
         </div>
-
-
-
       </div>
 
       <AddAgentPopup

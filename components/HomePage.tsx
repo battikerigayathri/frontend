@@ -121,7 +121,7 @@ export default function Home() {
               {/* Admin Button */}
               {isAdminOrSuperAdmin && (
                 <button
-                  onClick={() => router.push("/agent")}
+                  onClick={() => window.open("/agent", "_blank")}
                   className="cursor-pointer rounded-lg border border-[#5D30BE] px-6 py-4 font-medium text-[#673CC3] transition hover:opacity-90 dark:border-[#8B6CFF] dark:text-[#BFAEFF] dark:hover:bg-[#1A102E]"
                 >
                   Dashboard

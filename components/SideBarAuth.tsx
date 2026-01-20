@@ -59,6 +59,10 @@ const Sidebar: React.FC<SidebarProps> = ({
   const isContentVisible = !isCollapsed || isMobileOpen;
   const [userRole, setUserRole] = useState("Developer");
 
+    const canViewMyAgents =
+  userRoles?.includes("VGEN_AI_ADMIN") ||
+  userRoles?.includes("VGEN_AI_SUPER_ADMIN");
+
   useEffect(() => {
     // Attempt to get user info from cookies on mount
     const name = getCookie("username");
@@ -147,19 +151,23 @@ const Sidebar: React.FC<SidebarProps> = ({
                 <PanelLeftOpen className="h-6 w-6 rotate-180" />
               </button>
 
-              {isContentVisible && (
-                <div
-                  className={`animate-in fade-in zoom-in flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md bg-[#F3E8FF] duration-300`}
-                >
+             {isContentVisible && (
+  <div
+    onClick={() => router.push("/")}
+    className="flex cursor-pointer items-center gap-2"
+  >
+    <div
+      className="animate-in fade-in zoom-in flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md bg-[#F3E8FF] duration-300"
+    >
+      <img src="/assets/Vlogo.png" alt="Logo" className="h-5 w-5" />
+    </div>
 
-                  <img src="/assets/Vlogo.png" alt="Logo" className="h-5 w-5" />
-                </div>
-              )}
-              {isContentVisible && (
-                <span className="animate-in fade-in slide-in-from-left-2 text-sm font-bold tracking-tight whitespace-nowrap text-[#7C3AED] duration-300">
-                  VGen AI
-                </span>
-              )}
+    <span className="animate-in fade-in slide-in-from-left-2 text-sm font-bold tracking-tight whitespace-nowrap text-[#7C3AED] duration-300">
+      VGen AI
+    </span>
+  </div>
+)}
+
             </div>
 
             <button
@@ -202,97 +210,71 @@ const Sidebar: React.FC<SidebarProps> = ({
           </div> */}
 
           {/* Section 2: Store/Agents */}
-          <div className="dark:border-primary-dark/30 space-y-1">
-            <div
-              onClick={() => router.push("/agent-store")}
-              className={getItemClass("/store")}
-              title={!isContentVisible ? "Agent Store" : ""}
-            >
-              <Store className={iconClass} />
-              {isContentVisible && (
-                <span className="cursor-pointer text-sm whitespace-nowrap transition-opacity delay-100 duration-200">
-                  Agent Store
-                </span>
-              )}
-            </div>
-            {!isTeamsInterface && <div
-              onClick={() => {
-                if (!isContentVisible) {
-                  setIsMyAgentsOpen(true);
-                  if (!isMobileOpen) toggleSidebar();
-                } else {
-                  setIsMyAgentsOpen((v) => !v);
-                }
-              }}
-              title={!isContentVisible ? "My Agents" : ""}
-              className={`flex items-center ${isContentVisible ? "justify-between" : "justify-center"
-                } cursor-pointer rounded-md px-3 py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100`}
-            >
-              <div className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"}`}>
-                <LayoutGrid className={iconClass} />
-                {isContentVisible && <span className="whitespace-nowrap">My Agents</span>}
-              </div>
+<div className="dark:border-primary-dark/30 space-y-1">
 
-              {isContentVisible && (
-                <ChevronDown
-                  className={`h-4 w-4 transition-transform ${isMyAgentsOpen ? "rotate-180" : ""
-                    }`}
-                />
-              )}
-            </div>}
-            {isContentVisible && isMyAgentsOpen && (
-              <div className="space-y-1 text-sm">
+  {/* Agent Store */}
+  <div
+    onClick={() => router.push("/agent-store")}
+    className={getItemClass("/agent-store")}
+    title={!isContentVisible ? "Agent Store" : ""}
+  >
+    <Store className={iconClass} />
+    {isContentVisible && <span className="whitespace-nowrap text-sm">Agent Store</span>}
+  </div>
 
+  {/* My Agents (NORMAL ITEM, NO DROPDOWN) */}
+  {!isTeamsInterface && (
+    <div
+      onClick={() => router.push("/myagents")}
+      className={getItemClass("/myagents")}
+      title={!isContentVisible ? "My Agents" : ""}
+    >
+      <LayoutGrid className={iconClass} />
+      {isContentVisible && <span className="whitespace-nowrap text-sm">My Agents</span>}
+    </div>
+  )}
 
-                {/* Admin */}
-                <div className="space-y-1">
-                  <div
-                    onClick={() => setIsAdminOpen((v) => !v)}
-                    className="flex cursor-pointer items-center justify-between rounded-md px-3 py-3 text-sm font-medium text-gray-600 hover:bg-gray-100"
-                  >
-                    <div className="flex items-center gap-3">
-                      <Shield className="h-5 w-5" />
-                      <span className="whitespace-nowrap">Admin</span>
-                    </div>
-                    <ChevronDown
-                      className={`h-4 w-4 transition-transform ${isAdminOpen ? "rotate-180" : ""
-                        }`}
-                    />
-                  </div>
+  {/* Admin (ONLY DROPDOWN) */}
+  {isContentVisible && !canViewMyAgents && (
+    <div className="space-y-1">
 
-                  {isAdminOpen && (
-                    <div className="space-y-1">
-                      {/* Agents */}
-                      <Link href="/agent" className={getItemClass("/agent")}>
-                        <LayoutGrid className={iconClass} />
-                        <span className="whitespace-nowrap">Agents</span>
-                      </Link>
-                      <Link href="/skill" className={getItemClass("/skill")}>
-                        <Wrench className={iconClass} />
-                        <span>Tools</span>
-                      </Link>
+      <div
+        onClick={() => setIsAdminOpen((v) => !v)}
+        className="flex cursor-pointer items-center justify-between rounded-md px-3 py-3 text-sm font-medium text-gray-600 hover:bg-gray-100"
+      >
+        <div className="flex items-center gap-3">
+          <Shield className="h-5 w-5" />
+          <span className="whitespace-nowrap text-[14px]">Admin</span>
+        </div>
+        <ChevronDown
+          className={`h-4 w-4 transition-transform ${
+            isAdminOpen ? "rotate-180" : ""
+          }`}
+        />
+      </div>
 
-                      <Link href="/chatbots" className={getItemClass("/chatbots")}>
-                        <SquarePen className={iconClass} />
-                        <span>Chat Assistant</span>
-                      </Link>
+      {isAdminOpen && (
+        <div className="space-y-1 pl-6">
+          <Link href="/agent" className={getItemClass("/agent")}>
+            <LayoutGrid className={iconClass} />
+            <span className="text-sm">Agents</span>
+          </Link>
 
-                      {/* <div className={getItemClass("/users")}>
-            <Users className={iconClass} />
-            <span>Users</span>
-          </div>
+          <Link href="/skill" className={getItemClass("/skill")}>
+            <Wrench className={iconClass} />
+            <span className="text-sm">Tools</span>
+          </Link>
 
-          <div className={getItemClass("/data-conversion")}>
-            <Database className={iconClass} />
-            <span>Data Conversion</span>
-          </div> */}
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
+          <Link href="/chatbots" className={getItemClass("/chatbots")}>
+            <SquarePen className={iconClass} />
+            <span className="text-sm">Chat Assistant</span>
+          </Link>
+        </div>
+      )}
+    </div>
+  )}
+</div>
 
-          </div>
 
 
         </div>
@@ -343,17 +325,18 @@ const Sidebar: React.FC<SidebarProps> = ({
                   </div>
 
                   <div className="">
+                    {!isTeamsInterface && (
                     <button
                       onClick={() => { router.push("/") }}
-                      className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-[14px] text-gray-700 transition-colors hover:bg-[#F3E8FF] hover:text-[#6D28D9] dark:text-gray-200"
+                      className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-[14px] text-gray-700 transition-colors hover:bg-[#F3E8FF] hover:text-[#6D28D9] dark:text-gray-200 cursor-pointer"
                     >
                       <LayoutGrid className="h-4 w-4" />
                       <span>Home</span>
                     </button>
-
+            )}
                     <button
-                      onClick={() => { router.push("/chat") }}
-                      className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-[14px] text-gray-700 transition-colors hover:bg-[#F3E8FF] hover:text-[#6D28D9] dark:text-gray-200"
+                      onClick={() => router.push(isTeamsInterface ? "/teams" : "/chat")}
+                      className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-[14px] text-gray-700 transition-colors hover:bg-[#F3E8FF] hover:text-[#6D28D9] dark:text-gray-200 cursor-pointer"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>Start Chat</span>
@@ -440,7 +423,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                         toast.success("Logged out!");
                         router.replace("/");
                       }}
-                      className="flex w-full items-center space-x-2 px-3 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700"
+                      className="flex w-full items-center space-x-2 px-3 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
                     >
                       <LogOut className="h-4 w-4 text-black dark:text-white" />
                       <span className="text-[14px] text-black dark:text-white">

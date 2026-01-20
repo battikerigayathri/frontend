@@ -94,8 +94,16 @@ function AgentsContainer() {
           <p className="text-[#AB85FF]">My Agents</p>
         </button>
       </div> */}
-      <div className="rounded-lg border border-[#F2ECFF] bg-white pb-8 dark:border-[#2A2A3A] dark:bg-[#111827]
+<div className="
+  rounded-lg
+  border border-[#F2ECFF]
+  bg-white
+  pb-8
+  dark:border-[#2A2A3A]
+  dark:bg-[#111827]
+  mt-5 sm:mt-0
 ">
+
         {/* Header */}
         <div className="mb-8 border-b border-[#F2ECFF] px-6 py-3 dark:border-[#2A2A3A]
 ">

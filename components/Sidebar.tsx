@@ -27,10 +27,12 @@ import {
   MessageCircle,
 
   Bot,
-  Boxes
+  Boxes,
+  MessageSquare,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import toast from "react-hot-toast";
+import { serverFetch } from "@/utils/action";
 
 export interface Conversation {
   id: string;
@@ -59,11 +61,14 @@ interface SidebarProps {
   darkMode: boolean;
   setDarkMode: (v: boolean) => void;
   authLoading?: boolean;
+  authCheckData?: any;
   isTeamsInterface?: boolean;
   isCollapsed?: boolean;
   toggleSidebar?: () => void;
   isMobileOpen?: boolean;
   toggleMobileSidebar?: () => void;
+  setChatConfig?: any;
+  setSelectedChatbotForNew?: any;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -89,6 +94,9 @@ const Sidebar: React.FC<SidebarProps> = ({
   toggleSidebar,
   isMobileOpen,
   toggleMobileSidebar,
+  authCheckData,
+  setChatConfig,
+  setSelectedChatbotForNew,
 }) => {
 
   const isOpen = isMobileOpen !== undefined ? isMobileOpen : propIsOpen;
@@ -124,6 +132,64 @@ const Sidebar: React.FC<SidebarProps> = ({
       onClose();
     }
   };
+  const [showChatAssistantPopup, setShowChatAssistantPopup] = useState(false);
+  const [chatAssistants, setChatAssistants] = useState<any[]>([]);
+  const [loadingAssistants, setLoadingAssistants] = useState(false);
+  const [showNewChatPopup, setShowNewChatPopup] = useState(false);
+
+  const approvedAuthRoleSlugs = React.useMemo(() => {
+    return (
+      authCheckData?.roleAttribute
+        ?.filter((r: any) => r.value?.type === "APPROVED")
+        ?.map((r: any) => r.roleAttributeConfigId?.slug)
+        ?.filter(Boolean) || []
+    );
+  }, [authCheckData]);
+
+  const toVgenAiRoleSlug = (slug?: string) => {
+    if (!slug) return "";
+    return `VGEN_AI_${slug.toUpperCase().replaceAll("-", "_")}`;
+  };
+
+  const allowedChatAssistants = React.useMemo(() => {
+    if (!chatAssistants.length || !approvedAuthRoleSlugs.length) return [];
+
+    return chatAssistants.filter((assistant) =>
+      approvedAuthRoleSlugs.includes(toVgenAiRoleSlug(assistant.slug)),
+    );
+  }, [chatAssistants, approvedAuthRoleSlugs]);
+
+  const fetchChatAssistants = async () => {
+    try {
+      setLoadingAssistants(true);
+      const response = await serverFetch(
+        "/query-records",
+        {
+          documentQueries: [
+            {
+              collectionName: "chat",
+              query: {},
+              options: {
+                populate: [
+                  {
+                    path: "agents",
+                    from: "agentConfig",
+                  },
+                ],
+              },
+            },
+          ],
+        },
+        { cache: "no-store" },
+      );
+
+      setChatAssistants(response?.data?.[0] || []);
+    } catch (err) {
+      toast.error("Failed to load chat assistants");
+    } finally {
+      setLoadingAssistants(false);
+    }
+  };
 
   const handleDashboardClick = () => {
     if (authLoading) return;
@@ -141,7 +207,6 @@ const Sidebar: React.FC<SidebarProps> = ({
   const canViewMyAgents =
     userRoles?.includes("VGEN_AI_ADMIN") ||
     userRoles?.includes("VGEN_AI_SUPER_ADMIN");
-
 
   const formatRelativeTime = (date: Date) => {
     const now = new Date();
@@ -169,24 +234,57 @@ const Sidebar: React.FC<SidebarProps> = ({
       .trim()
       .split(" ")
       .slice(0, 2)
-      .map(word => word[0].toUpperCase())
+      .map((word) => word[0].toUpperCase())
       .join("");
   };
 
-  const resolvedName =
-    name || (getCookie("username") as string) || "User";
+  const resolvedName = name || (getCookie("username") as string) || "User";
 
   // Content is visible if desktop is expanded OR if mobile drawer is open
   const isContentVisible = isDesktopOpen || isOpen;
 
-  const filteredConversations = conversations?.filter((conversation) =>
-    conversation.title.toLowerCase().includes(searchQuery.toLowerCase())
-  ) || [];
+  const filteredConversations = conversations.filter((conversation) =>
+    conversation.title.toLowerCase().includes(searchQuery.toLowerCase()),
+  );
 
-  React.useEffect(() => {
-    // if (!isMyAgentsOpen) setIsAdminOpen(false); // No longer needed
-  }, []);
-
+  const handleCreateNewChat = () => {
+    const generalAssistant = chatAssistants.find(
+      (chatbot) => chatbot.slug === "general-assistant",
+    );
+    if (generalAssistant) {
+      const generalAssistantRole = toVgenAiRoleSlug(generalAssistant.slug);
+      // const hasRole = userRoles?.includes(generalAssistantRole);
+      setSelectedChatbotForNew({
+        id: generalAssistant._id,
+        name: generalAssistant.name,
+      });
+      // const username = getCookie("username") || "User";
+      // const email = getCookie("email") || "";
+      // const processedWelcomeMessage = generalAssistant.welcomeMessage
+      //   ? generalAssistant.welcomeMessage
+      //       .replace(/\$\{username\}/g, username)
+      //       .replace(/\$\{email\}/g, email)
+      //   : "";
+      // const processedDescription = generalAssistant.welcomeDescription
+      //   ? generalAssistant.welcomeDescription
+      //       .replace(/\$\{username\}/g, username)
+      //       .replace(/\$\{email\}/g, email)
+      //   : "";
+      // setwelcomeTitle(processedWelcomeMessage || generalAssistant.name || "");
+      // setwelcomeDescription(
+      //   processedDescription ||
+      //     "I'm your intelligent assistant, ready to help with questions, provide information, and assist with various tasks.",
+      // );
+      setChatConfig(generalAssistant || {});
+    } else {
+      setSelectedChatbotForNew(null);
+      // setwelcomeTitle("");
+      // setwelcomeDescription("");
+      setChatConfig({});
+    }
+    setShowNewChatPopup(false);
+    onNewConversation();
+  };
   return (
 
     <>
@@ -205,9 +303,11 @@ const Sidebar: React.FC<SidebarProps> = ({
           lg:relative
           ${isDesktopOpen ? "lg:translate-x-0 lg:w-[260px]" : "lg:translate-x-0 lg:w-20"}`}
       >
-        <div className={`flex h-full flex-col border-r border-gray-200 dark:border-primary-dark/30`}>
+        <div
+          className={`dark:border-primary-dark/30 flex h-full flex-col border-r border-gray-200`}
+        >
           {/* Header */}
-          <div className="flex items-center justify-between p-4 border-b border-gray-100 dark:border-primary-dark/30">
+          <div className="dark:border-primary-dark/30 flex items-center justify-between border-b border-gray-100 p-4">
             <div className="flex items-center space-x-2">
               <div className="flex items-center justify-center p-1 rounded-md bg-[#F3E8FF]">
                 <img
@@ -217,7 +317,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                 />
               </div>
               {isContentVisible && (
-                <h2 className="text-sm font-semibold text-[#6D28D9] dark:te xt-white">
+                <h2 className="dark:te xt-white text-sm font-semibold text-[#6D28D9]">
                   VGen AI
                 </h2>
               )}
@@ -225,74 +325,155 @@ const Sidebar: React.FC<SidebarProps> = ({
 
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-200 lg:hidden"
+              className="text-gray-400 hover:text-gray-600 lg:hidden dark:text-gray-400 dark:hover:text-gray-200"
             >
               <PanelLeftOpen className="h-5 w-5" />
             </button>
             <button
               onClick={onToggleDesktop}
-              className={`hidden lg:block text-[#D8B4FE] hover:text-[#c084fc] ${!isDesktopOpen && "mx-auto"}`}
+              className={`hidden text-[#D8B4FE] hover:text-[#c084fc] lg:block ${!isDesktopOpen && "mx-auto"}`}
             >
-              {isDesktopOpen ? <PanelLeftClose className="h-5 w-5" /> : <PanelLeftOpen className="h-5 w-5" />}
+              {isDesktopOpen ? (
+                <PanelLeftClose className="h-5 w-5" />
+              ) : (
+                <PanelLeftOpen className="h-5 w-5" />
+              )}
             </button>
           </div>
 
-          <div className="flex flex-col gap-1 p-3 border-b border-gray-100 dark:border-primary-dark/30">
+          <div className="dark:border-primary-dark/30 flex flex-col gap-1 border-b border-gray-100 p-3">
             {/* New Chat */}
-            <button
-              onClick={() => {
-                onNewConversation();
-                handleLinkClick();
-              }}
-              disabled={isCreatingSession}
-              className={`
-                flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full
-                px-3 py-2 text-sm rounded-md text-left
-                text-gray-700 dark:text-gray-200
-                bg-[#F5F3FF] hover:bg-[#EDE9FE]
-                dark:bg-[#1A132B] dark:hover:bg-[#241A3D]
-                transition-colors
-              `}
-            >
-              <SquarePen className="h-4 w-4 text-gray-500" />
-              {isContentVisible && <span>New chat</span>}
-            </button>
+            <div className="relative">
+              <button
+                onClick={() => {
+                  if (!showNewChatPopup) fetchChatAssistants();
+                  setShowNewChatPopup((v) => !v);
+                }}
+                disabled={isCreatingSession}
+                className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full rounded-md bg-[#F5F3FF] px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#EDE9FE] dark:bg-[#1A132B] dark:text-gray-200 dark:hover:bg-[#241A3D]`}
+              >
+                <SquarePen className="h-4 w-4 text-gray-500" />
+                {isContentVisible && <span>New chat</span>}
+              </button>
+
+              <AnimatePresence>
+                {showNewChatPopup && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                    transition={{ duration: 0.15 }}
+                    className="absolute top-0 left-full z-50 ml-2 w-64 rounded-xl border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-[#1F1635]"
+                  >
+                    {/* Header */}
+                    <div className="border-b border-gray-100 px-4 py-3 dark:border-gray-700">
+                      <p className="text-sm font-normal text-[#6D28D9]">
+                        Start a new chat
+                      </p>
+                    </div>
+
+                    {/* Content */}
+                    <div className="max-h-72 overflow-y-auto">
+                      {/* General Assistant */}
+                      <button
+                        onClick={() => {
+                          // setShowNewChatPopup(false);
+                          // onNewConversation();
+                          handleCreateNewChat();
+                        }}
+                        className="w-full px-4 py-2 text-left text-sm font-medium text-gray-700 hover:bg-[#F3E8FF] dark:text-gray-200 dark:hover:bg-[#2A1D4A]"
+                      >
+                        General Assistant
+                      </button>
+
+                      {loadingAssistants ? (
+                        <p className="px-4 py-2 text-sm text-gray-500">
+                          Loading...
+                        </p>
+                      ) : allowedChatAssistants.length === 0 ? (
+                        <p className="px-4 py-2 text-sm text-gray-500">
+                          No assistants available
+                        </p>
+                      ) : (
+                        allowedChatAssistants.map((assistant) => (
+                          <button
+                            key={assistant._id?.["$oid"]}
+                            onClick={() => {
+                              console.log(
+                                "Selected chatbot:",
+                                assistant?._id?.["$oid"],
+                              );
+                              setSelectedChatbotForNew({
+                                id: assistant._id,
+                                name: assistant.name,
+                              });
+                              // const username = getCookie("username") || "User";
+                              // const email = getCookie("email") || "";
+                              // console.log(
+                              //   username,
+                              //   email,
+                              //   "username email",
+                              //   assistant?.welcomeMessage,
+                              //   assistant?.welcomeDescription,
+                              // );
+                              // const processedWelcomeMessage =
+                              //   assistant?.welcomeMessage
+                              //     ? assistant?.welcomeMessage
+                              //         .replace(/\$\{username\}/g, username)
+                              //         .replace(/\$\{email\}/g, email)
+                              //     : "";
+                              // const processedDescription =
+                              //   assistant?.welcomeDescription
+                              //     ? assistant?.welcomeDescription
+                              //         .replace(/\$\{username\}/g, username)
+                              //         .replace(/\$\{email\}/g, email)
+                              //     : "";
+                              // setwelcomeTitle(
+                              //   processedWelcomeMessage ||
+                              //     chatbot.name ||
+                              //     "Welcome to ResAI",
+                              // );
+                              // setwelcomeDescription(
+                              //   processedDescription ||
+                              //     "I'm your intelligent assistant, ready to help with questions, provide information, and assist with various tasks.",
+                              // );
+                              setChatConfig(assistant || {});
+                              setShowNewChatPopup(false);
+                              onNewConversation();
+                            }}
+                            className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-[#F3E8FF] dark:text-gray-200 dark:hover:bg-[#2A1D4A]"
+                          >
+                            {assistant.name}
+                          </button>
+                        ))
+                      )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
 
             {/* Search */}
-            <div className={`relative group mt-1 ${!isContentVisible && "flex justify-center"}`}>
+            <div
+              className={`group relative mt-1 ${!isContentVisible && "flex justify-center"}`}
+            >
               {isContentVisible ? (
                 <>
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
+                  <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-500" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search chats"
-                    className="
-                      w-full pl-9 pr-3 py-2 text-sm rounded-md
-                      transition-colors
-                      bg-[#F9FAFB]
-                      text-gray-700 placeholder:text-gray-500
-                      border border-transparent
-                      focus:ring-1 focus:ring-purple-500
-                      dark:bg-[#0F0F14]
-                      dark:text-gray-200 dark:placeholder:text-gray-400
-                      dark:border dark:border-[#2C2A33] dark:focus:border-purple-500
-                    "
+                    className="w-full rounded-md border border-transparent bg-[#F9FAFB] py-2 pr-3 pl-9 text-sm text-gray-700 transition-colors placeholder:text-gray-500 focus:ring-1 focus:ring-purple-500 dark:border dark:border-[#2C2A33] dark:bg-[#0F0F14] dark:text-gray-200 dark:placeholder:text-gray-400 dark:focus:border-purple-500"
                   />
                 </>
               ) : (
-                <div className="w-full flex justify-center py-2 bg-[#F9FAFB] dark:bg-[#0F0F14] rounded-md cursor-pointer hover:bg-[#EDE9FE] dark:hover:bg-[#241A3D] transition-colors">
+                <div className="flex w-full cursor-pointer justify-center rounded-md bg-[#F9FAFB] py-2 transition-colors hover:bg-[#EDE9FE] dark:bg-[#0F0F14] dark:hover:bg-[#241A3D]">
                   <Search className="h-4 w-4 text-gray-500" />
                 </div>
               )}
             </div>
-
-            {/* Folders */}
-            <button className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D]`}>
-              <FolderOpen className="h-4 w-4 text-gray-500" />
-              {isContentVisible && <span>Folders</span>}
-            </button>
           </div>
 
           <div className="flex flex-col gap-1 p-3 border-b border-gray-100 dark:border-primary-dark/30">
@@ -541,10 +722,56 @@ const Sidebar: React.FC<SidebarProps> = ({
                 </div>
               </>
             )}
+            <AnimatePresence>
+              {showChatAssistantPopup && (
+                <>
+                  {/* Click outside catcher (NO blur) */}
+                  <div
+                    className="fixed inset-0 z-40"
+                    onClick={() => setShowChatAssistantPopup(false)}
+                  />
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                    transition={{ duration: 0.15 }}
+                    className="absolute top-[280px] left-40 z-50 ml-2 w-64 rounded-xl border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-[#1F1635]"
+                  >
+                    {/* Header */}
+                    <div className="border-b border-gray-100 px-3 py-2 dark:border-gray-700">
+                      <p className="text-sm font-semibold text-[#6D28D9]">
+                        Chat Assistants
+                      </p>
+                    </div>
+
+                    {/* List */}
+                    <div className="max-h-64 overflow-y-auto">
+                      {loadingAssistants ? (
+                        <p className="px-3 py-4 text-sm text-gray-500">
+                          Loading...
+                        </p>
+                      ) : allowedChatAssistants.length === 0 ? (
+                        <p className="px-3 py-4 text-sm text-gray-500">
+                          No assistants found
+                        </p>
+                      ) : (
+                        allowedChatAssistants.map((assistant) => (
+                          <button
+                            key={assistant._id?.["$oid"]}
+                            className="w-full px-3 py-2 text-left text-sm text-gray-700 hover:bg-[#F3E8FF] dark:text-gray-200 dark:hover:bg-[#2A1D4A]"
+                          >
+                            {assistant.name}
+                          </button>
+                        ))
+                      )}
+                    </div>
+                  </motion.div>
+                </>
+              )}
+            </AnimatePresence>
 
           </div>
-
-
 
           {/* Conversations List */}
           <div className="
@@ -598,7 +825,6 @@ const Sidebar: React.FC<SidebarProps> = ({
                         ? "No chats match your search."
                         : "No conversations yet."}
                     </p>
-
                   </div>
                 ) : (
                   // Show actual conversations
@@ -607,7 +833,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                       key={conversation.id}
                       className={`group relative rounded-md transition-all duration-200 ${currentConversationId === conversation.id
                         ? "bg-[#F3E8FF] text-gray-900 dark:bg-[#2a1d4a] dark:text-white"
-                        : "hover:bg-[#F3E8FF] text-gray-600 dark:text-gray-300 dark:hover:bg-gray-800"
+                        : "text-gray-600 hover:bg-[#F3E8FF] dark:text-gray-300 dark:hover:bg-gray-800"
                         }`}
                       onMouseEnter={() => setHoveredId(conversation.id)}
                       onMouseLeave={() => setHoveredId(null)}
@@ -617,7 +843,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                           onSelectConversation(conversation.id);
                           handleLinkClick();
                         }}
-                        className="w-full px-3 py-2 text-left flex items-center justify-between"
+                        className="flex w-full items-center justify-between px-3 py-2 text-left"
                       >
                         <span className="truncate text-sm font-normal">
                           {truncateText(conversation.title, 30)}
@@ -632,7 +858,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                             onDeleteConversation(conversation.id);
                           }}
                           disabled={isDeletingSession}
-                          className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="absolute top-1/2 right-2 -translate-y-1/2 p-1 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100 hover:text-red-500"
                           title="Delete conversation"
                         >
                           <svg
@@ -664,15 +890,15 @@ const Sidebar: React.FC<SidebarProps> = ({
                           className="h-16 rounded-xl bg-white/50 dark:bg-gray-800/50"
                         >
                           <div className="h-full w-full p-3">
-                            <div className="mb-2 h-4 w-1/2 rounded bg-[#bab9ff]/30 dark:bg-primary-dark/30" />
-                            <div className="h-3 w-3/4 rounded bg-[#bab9ff]/20 dark:bg-primary-dark/20" />
+                            <div className="dark:bg-primary-dark/30 mb-2 h-4 w-1/2 rounded bg-[#bab9ff]/30" />
+                            <div className="dark:bg-primary-dark/20 h-3 w-3/4 rounded bg-[#bab9ff]/20" />
                           </div>
                         </div>
                       ))}
                     </div>
                     <div className="mt-4 text-center">
-                      <div className="flex items-center justify-center space-x-2 text-xs text-primary-dark/50 dark:text-gray-500">
-                        <div className="h-2 w-2 animate-spin rounded-full border border-primary-medium border-t-transparent"></div>
+                      <div className="text-primary-dark/50 flex items-center justify-center space-x-2 text-xs dark:text-gray-500">
+                        <div className="border-primary-medium h-2 w-2 animate-spin rounded-full border border-t-transparent"></div>
                       </div>
                     </div>
                   </>
@@ -681,11 +907,10 @@ const Sidebar: React.FC<SidebarProps> = ({
             )}
           </div>
 
-
           {/* Footer */}
           <div className="relative p-2 mt-auto">
             <AnimatePresence>
-              {showProfileMenu && (
+              {showProfileMenu && !isTeamsInterface && (
                 <>
                   <div
                     className="fixed inset-0 z-10"
@@ -696,15 +921,10 @@ const Sidebar: React.FC<SidebarProps> = ({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
                     transition={{ duration: 0.2, ease: "easeOut" }}
-                    className={`
-  absolute bottom-full mb-2 z-20
-  ${isContentVisible ? "left-0 w-full" : "left-0 ml-2 w-64"}
-  overflow-hidden rounded-xl border border-gray-100
-  bg-white p-2 shadow-2xl
-  dark:border-gray-700 dark:bg-gray-800
-`}                  >
-                    <div className="flex items-center gap-3 p-2 mb-2 border-b border-gray-100 dark:border-gray-700">
-                      <div className="h-8 w-8 rounded-full border border-gray-100 overflow-hidden bg-gray-200">
+                    className={`absolute bottom-full z-20 mb-2 ${isContentVisible ? "left-0 w-full" : "left-0 ml-2 w-64"} overflow-hidden rounded-xl border border-gray-100 bg-white p-2 shadow-2xl dark:border-gray-700 dark:bg-gray-800`}
+                  >
+                    <div className="mb-2 flex items-center gap-3 border-b border-gray-100 p-2 dark:border-gray-700">
+                      <div className="h-8 w-8 overflow-hidden rounded-full border border-gray-100 bg-gray-200">
                         <img
                           src="/assets/user-avatar.png"
                           onError={(e) => {
@@ -715,7 +935,6 @@ const Sidebar: React.FC<SidebarProps> = ({
                           alt="User"
                           className="h-full w-full object-cover"
                         />
-
                       </div>
                       <div className="flex flex-col">
                         <span className="text-sm text-[#6D28D9] dark:text-white">
@@ -728,9 +947,22 @@ const Sidebar: React.FC<SidebarProps> = ({
                     </div>
 
                     <div className="">
-                      <button
-                        onClick={handleDashboardClick}
-                        className="
+                      {!isTeamsInterface && (
+                        <>
+                          <button
+                            onClick={handleDashboardClick}
+                            className="flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-left text-[14px] text-gray-700 transition-colors hover:bg-[#F3E8FF] hover:text-[#6D28D9] dark:text-gray-200 dark:hover:bg-gray-700 dark:hover:text-white"
+                          >
+                            <LayoutGrid className="h-4 w-4" />
+                            <span>Dashboard</span>
+                          </button>
+
+                          <button
+                            onClick={() => {
+                              router.push("/");
+                              handleLinkClick();
+                            }}
+                            className="
     flex items-center gap-3
     w-full px-3 py-2
     text-[14px] text-gray-700 dark:text-gray-200
@@ -740,17 +972,17 @@ const Sidebar: React.FC<SidebarProps> = ({
     transition-colors
     text-left dark:hover:bg-gray-700 dark:hover:text-white
   "
-                      >
-                        <LayoutGrid className="h-4 w-4" />
-                        <span>Dashboard</span>
-                      </button>
+                          >
+                            <Store className="h-4 w-4" />
+                            <span>Home</span>
+                          </button>
 
-                      <button
-                        onClick={() => {
-                          router.push("/");
-                          handleLinkClick();
-                        }}
-                        className="
+                          <button
+                            onClick={() => {
+                              router.push("/chat");
+                              handleLinkClick();
+                            }}
+                            className="
     flex items-center gap-3
     w-full px-3 py-2
     text-[14px] text-gray-700 dark:text-gray-200
@@ -760,31 +992,12 @@ const Sidebar: React.FC<SidebarProps> = ({
     transition-colors
     text-left dark:hover:bg-gray-700 dark:hover:text-white
   "
-                      >
-                        <Store className="h-4 w-4" />
-                        <span>Home</span>
-                      </button>
-
-                      <button
-                        onClick={() => {
-                          router.push("/chat");
-                          handleLinkClick();
-                        }}
-                        className="
-    flex items-center gap-3
-    w-full px-3 py-2
-    text-[14px] text-gray-700 dark:text-gray-200
-    rounded-md
-    hover:bg-[#F3E8FF]
-    hover:text-[#6D28D9]
-    transition-colors
-    text-left dark:hover:bg-gray-700 dark:hover:text-white
-  "
-                      >
-                        <MessageCircle className="h-4 w-4" />
-                        <span>Start Chat</span>
-                      </button>
-
+                          >
+                            <MessageCircle className="h-4 w-4" />
+                            <span>Start Chat</span>
+                          </button>
+                        </>
+                      )}
 
                       {/* <button
                         onClick={() => setShowSettingsMenu((v) => !v)}
@@ -858,7 +1071,6 @@ const Sidebar: React.FC<SidebarProps> = ({
                         )}
                       </AnimatePresence> */}
 
-
                       {/* <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors text-left">
                         <LayoutGrid className="h-4 w-4" />
                         <span>Custom Agents</span>
@@ -874,28 +1086,31 @@ const Sidebar: React.FC<SidebarProps> = ({
                         <Headphones className="h-4 w-4" />
                         <span>Customer Support</span>
                       </button> */}
-                      <button
-                        onClick={() => {
-                          deleteCookie("res-ai-session", {
-                            path: "/",
-                            domain: process.env.NEXT_PUBLIC_RES_AI_URL
-                              ? `.${process.env.NEXT_PUBLIC_RES_AI_URL.split("/")[2].split(":")[0]}`
-                              : "",
-                          });
+                      {!isTeamsInterface && (
+                        <button
+                          onClick={() => {
+                            deleteCookie("res-ai-session", {
+                              path: "/",
+                              domain: process.env.NEXT_PUBLIC_RES_AI_URL
+                                ? `.${process.env.NEXT_PUBLIC_RES_AI_URL.split("/")[2].split(":")[0]}`
+                                : "",
+                            });
 
-
-                          deleteCookie("rocSid", {
-                            path: "/",
-                            domain: ".vithiit.com",
-                          });
-                          toast.success("Logged out!");
-                          router.replace('/');
-                        }}
-                        className="w-full px-3 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center space-x-2"
-                      >
-                        <LogOut className="h-4 w-4 text-black dark:text-white" />
-                        <span className="text-[14px] text-black dark:text-white">Sign out</span>
-                      </button>
+                            deleteCookie("rocSid", {
+                              path: "/",
+                              domain: ".vithiit.com",
+                            });
+                            toast.success("Logged out!");
+                            router.replace("/");
+                          }}
+                          className="flex w-full cursor-pointer items-center space-x-2 px-3 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                          <LogOut className="h-4 w-4 text-black dark:text-white" />
+                          <span className="text-[14px] text-black dark:text-white">
+                            Sign out
+                          </span>
+                        </button>
+                      )}
                     </div>
                   </motion.div>
                 </>
@@ -904,11 +1119,9 @@ const Sidebar: React.FC<SidebarProps> = ({
 
             <div
               onClick={() => setShowProfileMenu(!showProfileMenu)}
-              className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} p-3 rounded-[12px] cursor-pointer transition-colors
-    bg-[#F2ECFF] hover:bg-[#EDE9FE]
-    dark:bg-[#1F1635] dark:hover:bg-[#2A1D4A]`}
+              className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} cursor-pointer rounded-[12px] bg-[#F2ECFF] p-3 transition-colors hover:bg-[#EDE9FE] dark:bg-[#1F1635] dark:hover:bg-[#2A1D4A]`}
             >
-              <div className="h-10 w-10 rounded-full border-2 border-white dark:border-[#2A1D4A] overflow-hidden bg-gray-200 dark:bg-gray-700">
+              <div className="h-10 w-10 overflow-hidden rounded-full border-2 border-white bg-gray-200 dark:border-[#2A1D4A] dark:bg-gray-700">
                 <img
                   src="/assets/user-avatar.png"
                   onError={(e) => {
@@ -919,7 +1132,6 @@ const Sidebar: React.FC<SidebarProps> = ({
                   alt="User"
                   className="h-full w-full object-cover"
                 />
-
               </div>
               {isContentVisible && (
                 <div className="flex flex-col">
@@ -934,7 +1146,6 @@ const Sidebar: React.FC<SidebarProps> = ({
               )}
             </div>
           </div>
-
         </div>
       </div>
     </>
@@ -942,4 +1153,3 @@ const Sidebar: React.FC<SidebarProps> = ({
 };
 
 export default Sidebar;
-
