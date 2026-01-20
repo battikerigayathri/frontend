@@ -1,12 +1,18 @@
 "use client";
-import Sidebar from "@/components/SideBarAuth";
+import Sidebar, { Conversation } from "@/components/Sidebar";
 import { getCookie } from "cookies-next";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { serverFetch } from "@/utils/action";
+import { useRouter } from "next/navigation";
+import MobileHeader from "@/components/MobileHeader";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
+  const [conversations, setConversations] = useState<Conversation[]>([]);
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
+  const router = useRouter();
 
   const toggleSidebar = () => {
     setIsCollapsed(!isCollapsed);
@@ -15,13 +21,107 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const toggleMobileSidebar = () => {
     setIsMobileOpen(!isMobileOpen);
   };
+
+  useEffect(() => {
+    const fetchConversations = async () => {
+      try {
+        const userId = getCookie("userId");
+        if (!userId) {
+          setIsInitialLoading(false);
+          return;
+        }
+
+
+        const chats = await serverFetch(
+          `/query-records`,
+          {
+            documentQueries: [
+              {
+                collectionName: "chat",
+                query: {
+                  slug: "general-assistant",
+                },
+              },
+            ],
+          },
+          {
+            cache: "no-store",
+          },
+        );
+
+        const chatId = chats?.data?.[0][0]?.["_id"]?.["$oid"];
+
+        if (chatId) {
+          const response = await serverFetch(
+            `/query-records`,
+            {
+              documentQueries: [
+                {
+                  collectionName: "session",
+                  query: {
+                    chatId,
+                    userId,
+                  },
+                  options: {
+                    sortBy: {
+                      startedAt: "DESC",
+                    },
+                    limit: 20,
+                  },
+                },
+              ],
+            },
+            {
+              cache: "no-store",
+            },
+          );
+
+          const fetchedConversations = await Promise.all(
+            response?.data?.[0]?.map(async (session: any) => {
+              return {
+                id: session._id?.["$oid"],
+                title: session?.title,
+                description: session?.description,
+                timestamp:
+                  session?.startedAt.$date && new Date(session?.startedAt.$date),
+                messageCount: 0,
+              };
+            }) || [],
+          );
+          setConversations(fetchedConversations);
+        }
+      } catch (error) {
+        console.error("Failed to fetch conversations", error);
+      } finally {
+        setIsInitialLoading(false);
+      }
+    };
+
+    fetchConversations();
+  }, []);
+
   return (
     <Suspense>
-      <div className="flex w-full">
+      <div className="flex w-full h-screen overflow-hidden">
 
-        <Sidebar isTeamsInterface={getCookie("userId") && getCookie("userId") != "undefined" ? false : true} darkMode={darkMode} isCollapsed={isCollapsed} setDarkMode={setDarkMode} toggleSidebar={toggleSidebar} />
-        <div className={`flex-1 transition-all duration-300 ease-in-out ${isCollapsed ? "lg:ml-[60px]" : "lg:ml-[260px]"}`}>
-          {children}
+        <Sidebar
+          isTeamsInterface={getCookie("userId") && getCookie("userId") != "undefined" ? false : true}
+          darkMode={darkMode}
+          isCollapsed={isCollapsed}
+          setDarkMode={setDarkMode}
+          toggleSidebar={toggleSidebar}
+          isMobileOpen={isMobileOpen}
+          toggleMobileSidebar={toggleMobileSidebar}
+          conversations={conversations}
+          isInitialLoading={isInitialLoading}
+          onSelectConversation={() => router.push("/chat")}
+          onNewConversation={() => router.push("/chat")}
+        />
+        <div className="flex-1 h-full overflow-hidden flex flex-col relative">
+          <MobileHeader onToggle={toggleMobileSidebar} />
+          <div className="flex-1 overflow-y-auto">
+            {children}
+          </div>
         </div>
       </div>
     </Suspense>

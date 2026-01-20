@@ -1,8 +1,11 @@
 "use client";
 
 import React, { useState, ReactNode, useEffect } from "react";
-import Sidebar from "./SideBarAuth";
-import { PanelLeftOpen } from "lucide-react";
+import Sidebar, { Conversation } from "./Sidebar";
+import MobileHeader from "./MobileHeader";
+import { getCookie } from "cookies-next";
+import { serverFetch } from "@/utils/action";
+import { useRouter } from "next/navigation";
 
 interface AdminLayoutWrapperProps {
     children: ReactNode;
@@ -13,6 +16,9 @@ const AdminLayoutWrapper: React.FC<AdminLayoutWrapperProps> = ({ children, authC
     const [isCollapsed, setIsCollapsed] = useState(false);
     const [isMobileOpen, setIsMobileOpen] = useState(false);
     const [darkMode, setDarkMode] = useState(false);
+    const [conversations, setConversations] = useState<Conversation[]>([]);
+    const [isInitialLoading, setIsInitialLoading] = useState(true);
+    const router = useRouter();
 
     const toggleSidebar = () => {
         setIsCollapsed(!isCollapsed);
@@ -24,41 +30,109 @@ const AdminLayoutWrapper: React.FC<AdminLayoutWrapperProps> = ({ children, authC
 
     useEffect(() => {
         if (darkMode) {
-          document.documentElement.classList.add("dark");
+            document.documentElement.classList.add("dark");
         } else {
-          document.documentElement.classList.remove("dark");
+            document.documentElement.classList.remove("dark");
         }
-      }, [darkMode]);
+    }, [darkMode]);
+
+    useEffect(() => {
+        const fetchConversations = async () => {
+            try {
+                const userId = getCookie("userId");
+                if (!userId) {
+                    setIsInitialLoading(false);
+                    return;
+                }
+
+                const chats = await serverFetch(
+                    `/query-records`,
+                    {
+                        documentQueries: [
+                            {
+                                collectionName: "chat",
+                                query: {
+                                    slug: "general-assistant",
+                                },
+                            },
+                        ],
+                    },
+                    {
+                        cache: "no-store",
+                    },
+                );
+
+                const chatId = chats?.data?.[0][0]?.["_id"]?.["$oid"];
+
+                if (chatId) {
+                    const response = await serverFetch(
+                        `/query-records`,
+                        {
+                            documentQueries: [
+                                {
+                                    collectionName: "session",
+                                    query: {
+                                        chatId,
+                                        userId,
+                                    },
+                                    options: {
+                                        sortBy: {
+                                            startedAt: "DESC",
+                                        },
+                                        limit: 20,
+                                    },
+                                },
+                            ],
+                        },
+                        {
+                            cache: "no-store",
+                        },
+                    );
+
+                    const fetchedConversations = await Promise.all(
+                        response?.data?.[0]?.map(async (session: any) => {
+                            return {
+                                id: session._id?.["$oid"],
+                                title: session?.title,
+                                description: session?.description,
+                                timestamp:
+                                    session?.startedAt.$date && new Date(session?.startedAt.$date),
+                                messageCount: 0,
+                            };
+                        }) || [],
+                    );
+                    setConversations(fetchedConversations);
+                }
+            } catch (error) {
+                console.error("Failed to fetch conversations", error);
+            } finally {
+                setIsInitialLoading(false);
+            }
+        };
+
+        fetchConversations();
+    }, []);
 
     return (
-        <div className="flex min-h-screen bg-[#F9FAFB] dark:bg-gray-900">
-            {/* Mobile Toggle Button */}
-            <button
-                onClick={toggleMobileSidebar}
-                className="lg:hidden fixed top-4 left-4 z-40 p-2 bg-white dark:bg-gray-800 rounded-md shadow-md text-gray-700 dark:text-gray-200"
-            >
-                <PanelLeftOpen className="h-6 w-6" />
-            </button>
-
-            {/* Sidebar with controlled state */}
+        <div className="flex h-screen overflow-hidden bg-[#F9FAFB] dark:bg-gray-900">
             <Sidebar
                 isCollapsed={isCollapsed}
                 toggleSidebar={toggleSidebar}
                 isMobileOpen={isMobileOpen}
                 toggleMobileSidebar={toggleMobileSidebar}
                 darkMode={darkMode}
-        setDarkMode={setDarkMode}
+                setDarkMode={setDarkMode}
+                conversations={conversations}
+                isInitialLoading={isInitialLoading}
+                onSelectConversation={() => router.push("/chat")}
+                onNewConversation={() => router.push("/chat")}
             />
 
-            {/* Auth Check Component (rendered but hidden or logical) */}
             {authCheck}
 
-            {/* Main Content Area with dynamic margin */}
-            <main
-                className={`flex-1 transition-all duration-300 ease-in-out ${isCollapsed ? "lg:ml-[80px]" : "lg:ml-[260px]"
-                    } ml-0`}
-            >
-                <div className="w-full">
+            <main className="flex-1 h-full overflow-hidden flex flex-col relative">
+                <MobileHeader onToggle={toggleMobileSidebar} />
+                <div className="flex-1 overflow-y-auto w-full">
                     {children}
                 </div>
             </main>
