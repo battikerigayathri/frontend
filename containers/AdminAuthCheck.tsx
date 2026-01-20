@@ -1,8 +1,10 @@
 import UnAuthorizedPopup from "@/components/unAuthorizedPopup";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 const AdminAuthCheck = async () => {
+  const headersList = await headers();
+  const pathname = headersList.get("x-invoke-path") || "/session";
   const rocSid = (await cookies()).get("res-ai-session")?.value;
   const response = await fetch(process.env.NEXT_PUBLIC_ROC_BACKEND_URL!, {
     method: "POST",
@@ -36,7 +38,8 @@ const AdminAuthCheck = async () => {
   const data = await response.json();
 
   if (!data?.data?.me?.id) {
-    return redirect(`${process.env.NEXT_PUBLIC_ROC_FRONTEND_URL}en-in?redirect_to=${process.env.NEXT_PUBLIC_RES_AI_URL}/session`);
+    const fullRedirectUrl = `${process.env.NEXT_PUBLIC_RES_AI_URL}/session?source=${pathname}`;
+    return redirect(`${process.env.NEXT_PUBLIC_ROC_FRONTEND_URL}en-in?redirect_to=${encodeURIComponent(fullRedirectUrl)}`);
   }
   if (data?.data?.me?.roleAttribute?.length > 0) {
     // console.log("user role", data?.data?.me?.roleAttribute);
