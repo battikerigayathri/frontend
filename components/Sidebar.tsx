@@ -25,10 +25,10 @@ import {
   Database,
   Shield,
   MessageCircle,
+
   Bot,
   Boxes,
   MessageSquare,
-  EllipsisVertical,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import toast from "react-hot-toast";
@@ -76,9 +76,9 @@ const Sidebar: React.FC<SidebarProps> = ({
   onClose: propOnClose,
   conversations = [],
   currentConversationId,
-  onSelectConversation = () => {},
-  onNewConversation = () => {},
-  onDeleteConversation = () => {},
+  onSelectConversation = () => { },
+  onNewConversation = () => { },
+  onDeleteConversation = () => { },
   isCreatingSession = false,
   isDeletingSession = false,
   name,
@@ -98,10 +98,10 @@ const Sidebar: React.FC<SidebarProps> = ({
   setChatConfig,
   setSelectedChatbotForNew,
 }) => {
+
   const isOpen = isMobileOpen !== undefined ? isMobileOpen : propIsOpen;
   const onClose = toggleMobileSidebar || propOnClose;
-  const isDesktopOpen =
-    isCollapsed !== undefined ? !isCollapsed : propIsDesktopOpen;
+  const isDesktopOpen = isCollapsed !== undefined ? !isCollapsed : propIsDesktopOpen;
   const onToggleDesktop = toggleSidebar || propOnToggleDesktop;
 
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -113,18 +113,16 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [isStoreOpen, setIsStoreOpen] = useState(false);
-  const pathname =
-    typeof window !== "undefined" ? window.location.pathname : "";
+  const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
 
   const getItemClass = (path: string) => {
     const isActive = pathname === path;
     return `
           flex items-center p-2 rounded-md transition-all duration-200 group relative cursor-pointer text-sm
-          ${
-            isActive
-              ? "bg-[#F3E8FF] text-[#7C3AED]"
-              : "text-gray-700 dark:text-gray-200 hover:bg-[#F5F3FF] dark:hover:bg-[#241A3D]"
-          }
+          ${isActive
+        ? "bg-[#F3E8FF] text-[#7C3AED]"
+        : "text-gray-700 dark:text-gray-200 hover:bg-[#F5F3FF] dark:hover:bg-[#241A3D]"
+      }
           ${isContentVisible ? "justify-start gap-3 px-3 py-2" : "justify-center px-2 py-2"}
         `;
   };
@@ -288,6 +286,7 @@ const Sidebar: React.FC<SidebarProps> = ({
     onNewConversation();
   };
   return (
+
     <>
       {/* Backdrop */}
       {isOpen && (
@@ -299,7 +298,10 @@ const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Sidebar */}
       <div
-        className={`fixed top-0 left-0 z-50 h-screen w-[260px] transform bg-white backdrop-blur-md transition-all duration-300 dark:bg-[#110821] ${isOpen ? "translate-x-0" : "-translate-x-full"} lg:relative ${isDesktopOpen ? "lg:w-[260px] lg:translate-x-0" : "lg:w-20 lg:translate-x-0"}`}
+        className={`fixed top-0 left-0 z-50 h-screen w-[260px] transform bg-white dark:bg-[#110821] backdrop-blur-md transition-all duration-300  
+          ${isOpen ? "translate-x-0" : "-translate-x-full"}
+          lg:relative
+          ${isDesktopOpen ? "lg:translate-x-0 lg:w-[260px]" : "lg:translate-x-0 lg:w-20"}`}
       >
         <div
           className={`dark:border-primary-dark/30 flex h-full flex-col border-r border-gray-200`}
@@ -307,14 +309,11 @@ const Sidebar: React.FC<SidebarProps> = ({
           {/* Header */}
           <div className="dark:border-primary-dark/30 flex items-center justify-between border-b border-gray-100 p-4">
             <div className="flex items-center space-x-2">
-              <div
-                className="flex items-center justify-center rounded-md bg-[#F3E8FF] p-1"
-                onClick={() => router.push("/chat")}
-              >
+              <div className="flex items-center justify-center p-1 rounded-md bg-[#F3E8FF]">
                 <img
                   src="/assets/Vlogo.png"
                   alt="Vlogo"
-                  className="h-5 w-5 object-contain"
+                  className="w-5 h-5 object-contain"
                 />
               </div>
               {isContentVisible && (
@@ -347,13 +346,8 @@ const Sidebar: React.FC<SidebarProps> = ({
             <div className="relative">
               <button
                 onClick={() => {
-                  // if (!showNewChatPopup) {
-                  //   fetchChatAssistants();
-                  //   setIsAdminOpen(false);
-                  //   setShowProfileMenu(false);
-                  // }
-                  // setShowNewChatPopup((v) => !v);
-                  router.push("/chat")
+                  if (!showNewChatPopup) fetchChatAssistants();
+                  setShowNewChatPopup((v) => !v);
                 }}
                 disabled={isCreatingSession}
                 className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full rounded-md bg-[#F5F3FF] px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#EDE9FE] dark:bg-[#1A132B] dark:text-gray-200 dark:hover:bg-[#241A3D]`}
@@ -362,7 +356,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                 {isContentVisible && <span>New chat</span>}
               </button>
 
-              {/* <AnimatePresence>
+              <AnimatePresence>
                 {showNewChatPopup && (
                   <motion.div
                     initial={{ opacity: 0, y: 8, scale: 0.98 }}
@@ -371,21 +365,21 @@ const Sidebar: React.FC<SidebarProps> = ({
                     transition={{ duration: 0.15 }}
                     className="absolute top-0 left-full z-50 ml-2 w-64 rounded-xl border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-[#1F1635]"
                   >
-                    
+                    {/* Header */}
                     <div className="border-b border-gray-100 px-4 py-3 dark:border-gray-700">
                       <p className="text-sm font-normal text-[#6D28D9]">
                         Start a new chat
                       </p>
                     </div>
 
-                    
+                    {/* Content */}
                     <div className="max-h-72 overflow-y-auto">
-                     
+                      {/* General Assistant */}
                       <button
                         onClick={() => {
-                          // setShowNewChatPopup(false);
-                          // onNewConversation();
-                          handleCreateNewChat();
+                          setShowNewChatPopup(false);
+                          onNewConversation();
+                          // handleCreateNewChat();
                         }}
                         className="w-full px-4 py-2 text-left text-sm font-medium text-gray-700 hover:bg-[#F3E8FF] dark:text-gray-200 dark:hover:bg-[#2A1D4A]"
                       >
@@ -456,7 +450,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     </div>
                   </motion.div>
                 )}
-              </AnimatePresence> */}
+              </AnimatePresence>
             </div>
 
             {/* Search */}
@@ -482,7 +476,8 @@ const Sidebar: React.FC<SidebarProps> = ({
             </div>
           </div>
 
-          <div className="dark:border-primary-dark/30 flex flex-col gap-1 border-b border-gray-100 p-3">
+          <div className="flex flex-col gap-1 p-3 border-b border-gray-100 dark:border-primary-dark/30">
+
             {/* <div className="lg:hidden space-y-1">
               <div
                 onClick={() => {
@@ -527,7 +522,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                 )}
               </AnimatePresence>
             </div> */}
-            {/* <div className="relative hidden lg:block">
+            <div className="relative hidden lg:block">
               <button
                 onClick={() => {
                   if (!isStoreOpen) setIsAdminOpen(false);
@@ -585,111 +580,83 @@ const Sidebar: React.FC<SidebarProps> = ({
                   </motion.div>
                 )}
               </AnimatePresence>
-            </div> */}
-            <button
-              onClick={() => {
-                router.push("/agent-store");
-                handleLinkClick();
-              }}
-              className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} dark:border-primary-dark/30 w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#F5F3FF] dark:text-gray-200 dark:hover:bg-[#241A3D]`}
-            >
+            </div>
+            <button onClick={() => {
+              router.push("/agent-store");
+              handleLinkClick();
+            }} className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D] dark:border-primary-dark/30`}>
               <Store className="h-4 w-4 text-gray-500" />
               {isContentVisible && <span>Agent Store</span>}
             </button>
 
             {!isTeamsInterface && (
               <>
-                <button
-                  onClick={() => {
-                    router.push("/myagents");
-                    handleLinkClick();
-                  }}
-                  className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#F5F3FF] dark:text-gray-200 dark:hover:bg-[#241A3D]`}
-                >
+                <button onClick={() => {
+                  router.push("/myagents");
+                  handleLinkClick();
+                }} className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D]`}>
                   <LayoutGrid className="h-4 w-4 text-gray-500" />
                   {isContentVisible && <span>My Agents</span>}
                 </button>
 
                 {/* Desktop Admin Menu (Flyout) */}
-                <div className="relative hidden lg:block">
-                  <div className="space-y-1">
-                    <div
-                      onClick={() => {
-                        if (!isAdminOpen) {
-                          setIsStoreOpen(false);
-                          setShowNewChatPopup(false);
-                          setShowProfileMenu(false);
-                        }
-                        setIsAdminOpen(!isAdminOpen);
-                      }}
-                      className={`flex items-center ${isContentVisible ? "justify-between" : "justify-center"} w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#F5F3FF] dark:text-gray-200 dark:hover:bg-[#241A3D]`}
-                      title={!isContentVisible ? "Admin" : ""}
-                    >
-                      <div
-                        className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"}`}
-                      >
-                        <Shield className="h-4 w-4 text-gray-500" />
-                        {isContentVisible && <span>Admin</span>}
-                      </div>
-                      {isContentVisible && (
-                        <ChevronDown
-                          className={`h-4 w-4 text-gray-400 transition-transform ${isAdminOpen ? "rotate-180" : ""}`}
-                        />
-                      )}
+                <div className="relative hidden lg:block space-y-1">
+                  <div
+                    onClick={() => {
+                      if (!isAdminOpen) setIsStoreOpen(false);
+                      setIsAdminOpen(!isAdminOpen);
+                    }}
+                    className={`flex items-center ${isContentVisible ? "justify-between" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D]`}
+                    title={!isContentVisible ? "Admin" : ""}
+                  >
+                    <div className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"}`}>
+                      <Shield className="h-4 w-4 text-gray-500" />
+                      {isContentVisible && <span>Admin</span>}
                     </div>
+                    {isContentVisible && (
+                      <ChevronDown className={`h-4 w-4 text-gray-400 transition-transform ${isAdminOpen ? "-rotate-90" : ""}`} />
+                    )}
                   </div>
+
                   <AnimatePresence>
-  {isContentVisible && isAdminOpen && (
-    <motion.div
-      initial={{ opacity: 0, height: 0 }}
-      animate={{ opacity: 1, height: "auto" }}
-      exit={{ opacity: 0, height: 0 }}
-      transition={{ duration: 0.2, ease: "easeOut" }}
-      className="ml-6 mt-1 overflow-hidden"
-    >
-      {/* Admin Dropdown Content */}
-      <div className="flex flex-col gap-1">
-        <button
-          onClick={() => {
-            router.push("/agent");
-            handleLinkClick();
-            setIsAdminOpen(false);
-          }}
-          className={getItemClass("/agent")}
-        >
-          <LayoutGrid className="h-4 w-4" />
-          <span>Agents</span>
-        </button>
-
-        <button
-          onClick={() => {
-            router.push("/skill");
-            handleLinkClick();
-            setIsAdminOpen(false);
-          }}
-          className={getItemClass("/skill")}
-        >
-          <Wrench className="h-4 w-4" />
-          <span>Tools</span>
-        </button>
-
-        <button
-          onClick={() => {
-            router.push("/chatbots");
-            handleLinkClick();
-            setIsAdminOpen(false);
-          }}
-          className={getItemClass("/chatbots")}
-        >
-          <SquarePen className="h-4 w-4" />
-          <span>Chat Assistant</span>
-        </button>
-      </div>
-    </motion.div>
-  )}
-</AnimatePresence>
-
-
+                    {isContentVisible && isAdminOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, x: -10, scale: 0.95 }}
+                        animate={{ opacity: 1, x: 0, scale: 1 }}
+                        exit={{ opacity: 0, x: -10, scale: 0.95 }}
+                        transition={{ duration: 0.15, ease: "easeOut" }}
+                        className="absolute left-full top-0 ml-2 w-56 bg-white dark:bg-[#1F1635] shadow-2xl rounded-xl border border-gray-200 dark:border-gray-700 z-[60] overflow-hidden p-1"
+                      >
+                        {/* Admin Submenu Flyout Content */}
+                        <div className="flex flex-col gap-1 p-1">
+                          <button onClick={() => {
+                            router.push("/agent");
+                            handleLinkClick();
+                            setIsAdminOpen(false);
+                          }} className={getItemClass("/agent")}>
+                            <LayoutGrid className="h-4 w-4" />
+                            <span>Agents</span>
+                          </button>
+                          <button onClick={() => {
+                            router.push("/skill");
+                            handleLinkClick();
+                            setIsAdminOpen(false);
+                          }} className={getItemClass("/skill")}>
+                            <Wrench className="h-4 w-4" />
+                            <span>Tools</span>
+                          </button>
+                          <button onClick={() => {
+                            router.push("/chatbots");
+                            handleLinkClick();
+                            setIsAdminOpen(false);
+                          }} className={getItemClass("/chatbots")}>
+                            <SquarePen className="h-4 w-4" />
+                            <span>Chat Assistant</span>
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
 
                 {/* Mobile Admin Menu (Accordion) */}
@@ -718,51 +685,43 @@ const Sidebar: React.FC<SidebarProps> = ({
                       )}
                     </div>
 
-                  {/* Expanded Admin Menu */}
-                  <AnimatePresence>
-                    {isContentVisible && isAdminOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        className="overflow-hidden pl-2"
-                      >
-                        <div className="mt-1 ml-2 space-y-1 border-l-2 border-gray-100 pl-2 dark:border-gray-700">
-                          <button
-                            onClick={() => {
+                    {/* Expanded Admin Menu */}
+                    <AnimatePresence>
+                      {isContentVisible && isAdminOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          className="overflow-hidden pl-2"
+                        >
+                          <div className="space-y-1 mt-1 border-l-2 border-gray-100 dark:border-gray-700 ml-2 pl-2">
+                            <button onClick={() => {
                               router.push("/agent");
                               handleLinkClick();
-                            }}
-                            className={getItemClass("/agent")}
-                          >
-                            <LayoutGrid className="h-4 w-4" />
-                            <span>Agents</span>
-                          </button>
-                          <button
-                            onClick={() => {
+                            }} className={getItemClass("/agent")}>
+                              <LayoutGrid className="h-4 w-4" />
+                              <span>Agents</span>
+                            </button>
+                            <button onClick={() => {
                               router.push("/skill");
                               handleLinkClick();
-                            }}
-                            className={getItemClass("/skill")}
-                          >
-                            <Wrench className="h-4 w-4" />
-                            <span>Tools</span>
-                          </button>
-                          <button
-                            onClick={() => {
+                            }} className={getItemClass("/skill")}>
+                              <Wrench className="h-4 w-4" />
+                              <span>Tools</span>
+                            </button>
+                            <button onClick={() => {
                               router.push("/chatbots");
                               handleLinkClick();
-                            }}
-                            className={getItemClass("/chatbots")}
-                          >
-                            <SquarePen className="h-4 w-4" />
-                            <span>Chat Assistant</span>
-                          </button>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
+                            }} className={getItemClass("/chatbots")}>
+                              <SquarePen className="h-4 w-4" />
+                              <span>Chat Assistant</span>
+                            </button>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                )}
               </>
             )}
             <AnimatePresence>
@@ -813,13 +772,18 @@ const Sidebar: React.FC<SidebarProps> = ({
                 </>
               )}
             </AnimatePresence>
+
           </div>
 
           {/* Conversations List */}
-          <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto bg-gradient-to-b from-[#F8F5FF] to-[#FFFFFF] px-2 dark:bg-[#110821] dark:bg-none">
+          <div className="
+  flex-1 overflow-y-auto px-2 no-scrollbar min-h-0
+  bg-gradient-to-b from-[#F8F5FF] to-[#FFFFFF]
+  dark:bg-none dark:bg-[#110821]
+">
             {conversations && conversations.length > 0 && (
               <div
-                className={`flex items-center ${isContentVisible ? "gap-2" : "justify-center"} cursor-pointer rounded-md py-4 text-sm font-medium text-[#6D28D9] transition-colors`}
+                className={`flex items-center ${isContentVisible ? "gap-2" : "justify-center"} py-4 text-[#6D28D9] font-medium text-sm cursor-pointer rounded-md transition-colors`}
                 onClick={() => {
                   if (!isDesktopOpen && onToggleDesktop) {
                     onToggleDesktop();
@@ -833,15 +797,13 @@ const Sidebar: React.FC<SidebarProps> = ({
                 {isContentVisible && (
                   <>
                     <span>Your chats</span>
-                    <ChevronDown
-                      className={`ml-auto h-4 w-4 transition-transform ${showChats ? "" : "-rotate-90"}`}
-                    />
+                    <ChevronDown className={`h-4 w-4 ml-auto transition-transform ${showChats ? "" : "-rotate-90"}`} />
                   </>
                 )}
               </div>
             )}
 
-            {conversations && conversations.length > 0 && showChats && (
+            {conversations && conversations.length > 0 && showChats && isContentVisible && (
               <div className="space-y-1">
                 {filteredConversations.length === 0 && !isInitialLoading ? (
                   <div className="py-8 text-center">
@@ -871,11 +833,10 @@ const Sidebar: React.FC<SidebarProps> = ({
                   filteredConversations.map((conversation) => (
                     <div
                       key={conversation.id}
-                      className={`group relative rounded-md transition-all duration-200 ${
-                        currentConversationId === conversation.id
-                          ? "bg-[#F3E8FF] text-gray-900 dark:bg-[#2a1d4a] dark:text-white"
-                          : "text-gray-600 hover:bg-[#F3E8FF] dark:text-gray-300 dark:hover:bg-gray-800"
-                      }`}
+                      className={`group relative rounded-md transition-all duration-200 ${currentConversationId === conversation.id
+                        ? "bg-[#F3E8FF] text-gray-900 dark:bg-[#2a1d4a] dark:text-white"
+                        : "text-gray-600 hover:bg-[#F3E8FF] dark:text-gray-300 dark:hover:bg-gray-800"
+                        }`}
                       onMouseEnter={() => setHoveredId(conversation.id)}
                       onMouseLeave={() => setHoveredId(null)}
                     >
@@ -884,29 +845,15 @@ const Sidebar: React.FC<SidebarProps> = ({
                           onSelectConversation(conversation.id);
                           handleLinkClick();
                         }}
-                        className={`flex w-full items-center ${isContentVisible ? "justify-between px-3 py-2" : "justify-center py-3"} `}
-                        title={!isContentVisible ? conversation.title : ""}
+                        className="flex w-full items-center justify-between px-3 py-2 text-left"
                       >
-                        {/* ICON (always visible) */}
-                        {!isContentVisible && (
-                          <EllipsisVertical
-                            className={`h-4 w-4 ${
-                              currentConversationId === conversation.id
-                                ? "text-[#7C3AED]"
-                                : "text-gray-400"
-                            } `}
-                          />
-                        )}
-
-                        {isContentVisible && (
-                          <span className="ml-2 truncate text-sm font-normal text-gray-700 dark:text-gray-200">
-                            {truncateText(conversation.title, 30)}
-                          </span>
-                        )}
+                        <span className="truncate text-sm font-normal">
+                          {truncateText(conversation.title, 30)}
+                        </span>
                       </button>
 
                       {/* Delete Button */}
-                      {hoveredId === conversation.id && isContentVisible && (
+                      {hoveredId === conversation.id && (
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
@@ -963,7 +910,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           {/* Footer */}
-          <div className="relative mt-auto p-2">
+          <div className="relative p-2 mt-auto">
             <AnimatePresence>
               {showProfileMenu && !isTeamsInterface && (
                 <>
@@ -1004,26 +951,35 @@ const Sidebar: React.FC<SidebarProps> = ({
                     <div className="">
                       {!isTeamsInterface && (
                         <>
-                          {/* <button
+                          <button
                             onClick={handleDashboardClick}
                             className="flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-left text-[14px] text-gray-700 transition-colors hover:bg-[#F3E8FF] hover:text-[#6D28D9] dark:text-gray-200 dark:hover:bg-gray-700 dark:hover:text-white"
                           >
                             <LayoutGrid className="h-4 w-4" />
                             <span>Dashboard</span>
-                          </button> */}
+                          </button>
 
                           <button
                             onClick={() => {
-                              router.push("/chat");
+                              router.push("/");
                               handleLinkClick();
                             }}
-                            className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-[14px] text-gray-700 transition-colors hover:bg-[#F3E8FF] hover:text-[#6D28D9] dark:text-gray-200 dark:hover:bg-gray-700 dark:hover:text-white"
+                            className="
+    flex items-center gap-3
+    w-full px-3 py-2
+    text-[14px] text-gray-700 dark:text-gray-200
+    rounded-md
+    hover:bg-[#F3E8FF]
+    hover:text-[#6D28D9]
+    transition-colors
+    text-left dark:hover:bg-gray-700 dark:hover:text-white
+  "
                           >
                             <Store className="h-4 w-4" />
                             <span>Home</span>
                           </button>
 
-                          {/* <button
+                          <button
                             onClick={() => {
                               router.push("/chat");
                               handleLinkClick();
@@ -1041,7 +997,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                           >
                             <MessageCircle className="h-4 w-4" />
                             <span>Start Chat</span>
-                          </button> */}
+                          </button>
                         </>
                       )}
 
@@ -1147,7 +1103,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                               domain: ".vithiit.com",
                             });
                             toast.success("Logged out!");
-                            router.replace("/login");
+                            router.replace("/");
                           }}
                           className="flex w-full cursor-pointer items-center space-x-2 px-3 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700"
                         >
@@ -1164,13 +1120,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             </AnimatePresence>
 
             <div
-              onClick={() => {
-                if (!showProfileMenu) {
-                  setShowNewChatPopup(false);
-                  setIsAdminOpen(false);
-                }
-                setShowProfileMenu(!showProfileMenu);
-              }}
+              onClick={() => setShowProfileMenu(!showProfileMenu)}
               className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} cursor-pointer rounded-[12px] bg-[#F2ECFF] p-3 transition-colors hover:bg-[#EDE9FE] dark:bg-[#1F1635] dark:hover:bg-[#2A1D4A]`}
             >
               <div className="h-10 w-10 overflow-hidden rounded-full border-2 border-white bg-gray-200 dark:border-[#2A1D4A] dark:bg-gray-700">

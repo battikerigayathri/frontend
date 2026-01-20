@@ -1210,7 +1210,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   };
 
   return (
-    <div className="to-primary-medium/10 flex h-screen bg-gradient-to-br from-[#bab9ff]/5 dark:from-gray-900 dark:to-gray-800">
+    <div className="to-primary-medium/10 flex h-screen overflow-hidden bg-gradient-to-br from-[#bab9ff]/5 dark:from-gray-900 dark:to-gray-800">
       <Toaster position="top-center" />
 
       {/* Sidebar */}
