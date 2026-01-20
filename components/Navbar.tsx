@@ -86,9 +86,15 @@ export default function Navbar() {
     document.documentElement.classList.toggle("dark", newTheme === "dark");
   };
 
-  const handleLogin = () => {
-    window.location.href = `${process.env.NEXT_PUBLIC_ROC_FRONTEND_URL}en-in?redirect_to=${process.env.NEXT_PUBLIC_RES_AI_URL}/session`;
-  };
+const handleLogin = () => {
+  window.open(
+    "/login?mode=navbar",
+    "loginWindow",
+  );
+};
+
+
+
 
   const handleLogout = () => {
     deleteCookie("res-ai-session", {
@@ -156,14 +162,14 @@ export default function Navbar() {
               {isLoggedIn ? (
                 <button
                   onClick={handleLogout}
-                  className="border px-4 py-1.5 rounded-lg hover:bg-red-500 hover:text-white"
+                  className="border px-4 py-1.5 rounded-lg hover:bg-red-500 hover:text-white cursor-pointer"
                 >
                   Logout
                 </button>
               ) : (
                 <button
                   onClick={handleLogin}
-                  className="border px-4 py-1.5 rounded-lg hover:bg-gradient-to-b hover:from-[#7E43FF] hover:to-[#4C2899] hover:text-white"
+                  className="border px-4 py-1.5 rounded-lg hover:bg-gradient-to-b hover:from-[#7E43FF] hover:to-[#4C2899] hover:text-white cursor-pointer"
                 >
                   Login
                 </button>

@@ -1,0 +1,491 @@
+"use client";
+import React, { useEffect, useState } from "react";
+import {
+  Search,
+  Filter,
+  User,
+  Clock,
+  Shield,
+  Lock,
+  Info,
+  ArrowLeft,
+} from "lucide-react";
+import Link from "next/link";
+import _, { set } from "lodash";
+import Loader from "@/components/Loader";
+import { useRouter } from "next/navigation";
+
+interface Agent {
+  id: number;
+  title: string;
+  admins: string[];
+  description: string;
+  type: "Public" | "Restricted" | "Limited";
+  status: "available" | "requested" | "pending" | "approved";
+  tools: string[];
+  image: string;
+  confluenceLink: string;
+  version: string;
+  changelog: {
+    version: string;
+    changes: string;
+  }[];
+}
+
+// const mockAgents: any[] = MARKET_PLACE_TEMP_DATA?.data?.agents[0] || [];
+
+const StatusButton = ({
+  status,
+  onAction,
+}: {
+  status:
+    | "available"
+    | "requested"
+    | "PENDING"
+    | "APPROVED"
+    | "loading"
+    | "REJECTED";
+  onAction: () => void;
+}) => {
+  const getButtonProps = () => {
+    switch (status) {
+      case "loading":
+        return {
+          text: "Loading...",
+          className: "bg-gray-100 text-gray-800 border-gray-200 cursor-default",
+          icon: <div className="mr-1.5 h-2 w-2 rounded-full bg-gray-500"></div>,
+        };
+      case "APPROVED":
+        return {
+          text: "Approved",
+          className:
+            "bg-green-100 text-green-800 border-green-200 cursor-default",
+          icon: (
+            <div className="mr-1.5 h-2 w-2 rounded-full bg-green-500"></div>
+          ),
+          isButton: false,
+        };
+      case "PENDING":
+        return {
+          text: "Requested",
+          className:
+            "bg-yellow-100 text-yellow-800 border-yellow-200 cursor-default",
+          icon: <Clock className="mr-1.5 h-3 w-3" />,
+          isButton: false,
+        };
+      case "requested":
+        return {
+          text: "Pending",
+          className:
+            "bg-yellow-100 text-yellow-800 border-yellow-200 cursor-default",
+          icon: <Clock className="mr-1.5 h-3 w-3" />,
+          isButton: false,
+        };
+      case "available":
+      case "REJECTED":
+      default:
+        return {
+          text: "Request",
+          className:
+            "inline-flex cursor-pointer transform items-center rounded-lg bg-primary-medium p-2 text-lg text-white transition-all duration-200 hover:scale-105 hover:bg-primary hover:shadow-lg hover:shadow-primary-medium/25 focus:ring-4 focus:ring-[#bab9ff]/50 focus:outline-none",
+          icon: null,
+          isButton: true,
+        };
+    }
+  };
+
+  const { text, className, icon, isButton } = getButtonProps();
+
+  const commonClasses =
+    "inline-flex items-center justify-center px-3 py-1.5 rounded-md text-xs font-medium";
+
+  if (isButton) {
+    return (
+      <button onClick={onAction} className={`${commonClasses} ${className}`}>
+        {icon}
+        {text}
+      </button>
+    );
+  } else {
+    return (
+      <span className={`${commonClasses} ${className}`}>
+        {icon}
+        {text}
+      </span>
+    );
+  }
+};
+
+const TypeBadge = ({ type }: { type: "Public" | "Restricted" | "Limited" }) => {
+  const getTypeStyles = () => {
+    switch (type) {
+      case "Public":
+        return "bg-blue-100 text-blue-800 border-blue-200";
+      case "Restricted":
+        return "bg-orange-100 text-orange-800 border-orange-200";
+      case "Limited":
+        return "bg-purple-100 text-purple-800 border-purple-200";
+    }
+  };
+
+  const getTypeIcon = () => {
+    switch (type) {
+      case "Public":
+        return <User className="mr-1 h-3 w-3" />;
+      case "Restricted":
+        return <Shield className="mr-1 h-3 w-3" />;
+      case "Limited":
+        return <Lock className="mr-1 h-3 w-3" />;
+    }
+  };
+
+  return (
+    <div
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${getTypeStyles()}`}
+    >
+      {getTypeIcon()}
+      {type}
+    </div>
+  );
+};
+const InfoTooltip = () => (
+  <div className="group relative ml-1">
+    <Info className="h-4 w-4 cursor-pointer text-gray-400" />
+    <span className="absolute bottom-full left-1/2 mb-2 hidden w-max -translate-x-1/2 rounded-md bg-gray-700 p-2 text-xs text-white shadow-md group-hover:block">
+      If you have any queries, please contact admins.
+    </span>
+  </div>
+);
+
+const AdminBadge = ({ admins }: { admins: any[] }) => {
+  const adminCount = admins?.length || 0;
+  const adminNames = admins?.map((admin) => admin.name) || [];
+  const firstName = adminNames[0];
+  const remainingCount = adminCount > 1 ? `+${adminCount - 1} ` : "";
+
+  return (
+    <div
+      className={`group relative flex cursor-pointer items-center gap-1.5 rounded-full bg-gray-200 px-3 py-1 text-xs font-medium text-gray-700 ${adminCount === 0 ? "hidden" : ""}`}
+    >
+      <User className="h-3 w-3 flex-shrink-0" />
+
+      {/* Display name and count */}
+      <span>
+        {adminCount > 0 ? (
+          <>
+            {firstName} {remainingCount}
+          </>
+        ) : (
+          "No Approvers Assigned"
+        )}
+      </span>
+
+      {/* Tooltip on hover */}
+      <div className="relative">
+        <Info className="h-3 w-3 flex-shrink-0 text-gray-500" />
+        <div className="absolute top-6 -right-1 z-10 hidden w-max max-w-[200px] transform rounded-md bg-gray-800 p-2 text-xs text-white opacity-0 shadow-lg transition-opacity duration-300 group-hover:block group-hover:opacity-100">
+          <p className="mb-1 font-bold">Approvers:</p>
+          <ul className="list-inside list-disc space-y-0.5">
+            {adminNames?.map((name, index) => (
+              <li key={index}>{name}</li>
+            ))}
+          </ul>
+          <hr className="my-2 border-gray-600" />
+          <p className="mt-1">
+            If you have any queries, please contact the approvers for
+            assistance.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+interface AgentStoreContentProps {
+  basePath?: string;
+  agents: any[];
+  isLoading: boolean;
+  onAccessRequest: (slug: string) => Promise<any>;
+}
+
+export default function AgentStoreContent({
+  basePath = "/agent-store",
+  agents = [],
+  isLoading = false,
+  onAccessRequest,
+}: AgentStoreContentProps) {
+  const router = useRouter();
+  const [searchTerm, setSearchTerm] = useState("");
+  const [filterType, setFilterType] = useState<
+    "All" | "Public" | "Restricted" | "Limited"
+  >("All");
+  const [filterStatus, setFilterStatus] = useState<
+    "all" | "available" | "requested" | "pending" | "approved"
+  >("all");
+
+  // Local state for optimistic updates on the agent list
+  const [localAgents, setLocalAgents] = useState<any[]>([]);
+  const [Reqloading, setReqLoading] = useState<string | null>(null);
+
+  // Sync local agents with prop agents when they change
+  useEffect(() => {
+    setLocalAgents(agents);
+  }, [agents]);
+
+  const handleStatusAction = async (accessSlug: any) => {
+    console.log(`Action triggered for access slug: ${accessSlug}`);
+
+    try {
+      setReqLoading(accessSlug);
+
+      const response = await onAccessRequest(accessSlug);
+
+      if (response?.error) {
+        setReqLoading(null);
+        throw new Error(response.error.message);
+      }
+
+      console.log(response, "request marketplace agents");
+
+      setLocalAgents((prevAgents) =>
+        prevAgents?.map((agent) => {
+          if (agent?.access?.slug === accessSlug) {
+            console.log("✅ Updating agent:", agent.access.slug, "to pending");
+
+            return {
+              ...agent,
+              access: {
+                ...agent.access,
+                value: "PENDING",
+              },
+            };
+          }
+          return agent;
+        }),
+      );
+
+      setReqLoading(null);
+      return response;
+    } catch (error: any) {
+      console.log(error, "error");
+      setReqLoading(null);
+    }
+  };
+  const filteredAgents = localAgents.filter((agent) => {
+    const agentStatus = (agent?.access?.value ?? "available").toLowerCase();
+    const matchesSearch =
+      agent?.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      agent?.description.toLowerCase().includes(searchTerm.toLowerCase());
+
+    const matchesType =
+      filterType === "All" ||
+      (agent?.is_public ? "Public" : "Restricted") === filterType;
+
+    // Corrected status filter logic
+    const matchesStatus =
+      filterStatus === "all" || agentStatus === filterStatus;
+
+    return matchesSearch && matchesType && matchesStatus;
+  });
+  if (isLoading) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-white">
+        <img
+          src="/assets/VGen Logo.gif"
+          alt="VGen AI Logo Animation"
+          className="mb-6 h-32 w-32 object-contain"
+        />
+
+        <p className="px-4 text-center text-lg font-medium text-gray-700">
+          Smart agents on the way...
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen font-sans">
+      <div className="">
+<div className="px-4 sm:px-6 lg:px-8 py-6">
+  <div className="flex items-center gap-3 mt-5 sm:mt-0">
+    <button
+      onClick={() => router.push("/chat")}
+      className="group rounded-full p-2 transition-colors hover:bg-gray-100"
+      aria-label="Go back"
+    >
+      <ArrowLeft
+        size={20}
+        className="text-gray-700 transition-transform duration-200 group-hover:-translate-x-1"
+      />
+    </button>
+ 
+    <h1 className="text-xl font-normal text-[#4C2899] sm:text-2xl md:text-3xl dark:text-[#E5D9FF]">
+      Agent Store
+    </h1>
+  </div>
+ 
+  <p className="mt-2 ml-[52px] text-md text-gray-500">
+    Discover and deploy AI agents to automate your business processes.
+  </p>
+</div>
+      </div>
+      <div className="px-4 sm:px-6 lg:px-8">
+<div className="mb-6 flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between">
+  {/* Search */}
+  <div className="relative flex-1 max-w-xl">
+    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+    <input
+      type="text"
+      placeholder="Search agents..."
+      value={searchTerm}
+      onChange={(e) => setSearchTerm(e.target.value)}
+      className="w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm"
+    />
+  </div>
+ 
+  {/* Filters */}
+  <div className="flex gap-3">
+    <select
+      value={filterType}
+      onChange={(e) => setFilterType(e.target.value as any)}
+      className="px-3 py-2.5 border border-gray-300 rounded-lg text-sm bg-white"
+    >
+      <option value="All">All Types</option>
+      <option value="Public">Public</option>
+      <option value="Restricted">Restricted</option>
+    </select>
+ 
+    <select
+      value={filterStatus}
+      onChange={(e) =>
+        setFilterStatus(e.target.value.toLowerCase() as any)
+      }
+      className="px-3 py-2.5 border border-gray-300 rounded-lg text-sm bg-white"
+    >
+      <option value="all">All Status</option>
+      {/* <option value="available">Available</option> */}
+      <option value="pending">Requested</option>
+      <option value="approved">Approved</option>
+    </select>
+  </div>
+</div>
+ 
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-10">
+  {filteredAgents?.length === 0 ? (
+    <div className="col-span-full text-center py-16">
+      <Search className="h-12 w-12 mx-auto text-gray-400 mb-3" />
+      <p className="text-md text-gray-500">
+        No agents found matching your criteria
+      </p>
+    </div>
+  ) : (
+    filteredAgents.map((agent) => {
+      const statusLabel =
+        agent?.is_public
+          ? "Approved"
+          : agent?.access?.value &&
+            agent.access.value.toUpperCase() !== "NOT_FOUND"
+          ? agent.access.value.charAt(0).toUpperCase() +
+            agent.access.value.slice(1).toLowerCase()
+          : "Available";
+ 
+      return (
+<div
+  key={agent._id?.$oid}
+  className="relative flex flex-col rounded-2xl border border-gray-200
+  bg-gradient-to-b from-white to-[#FCFAFF] p-6
+  transition-all duration-200 ease-out
+  hover:scale-[0.9] hover:shadow-lg"
+>
+          {/* Top badges */}
+          <div className="flex items-center justify-between mb-6">
+            <TypeBadge
+              type={agent?.is_public ? "Public" : "Restricted"}
+            />
+            <span className="text-xs font-semibold text-gray-500">
+              {statusLabel}
+            </span>
+          </div>
+ 
+          {/* Icon */}
+          <div className="flex justify-center mb-4">
+            <div className="h-14 w-14 rounded-full bg-indigo-50 flex items-center justify-center">
+              <img
+                src={
+                  agent?.icon ||
+                  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQd6L5ti-6wtAjjm5RUzhM1uH2-bRY7LFLTTQ&s"
+                }
+                alt={agent?.name}
+                className="h-7 w-7 object-contain"
+              />
+            </div>
+          </div>
+ 
+          {/* Title */}
+          <h3 className="text-center text-lg font-semibold text-gray-900">
+            {_.startCase(agent?.name)}
+          </h3>
+ 
+          {/* Description */}
+          <p className="mt-2 text-center text-sm text-gray-500 line-clamp-3">
+            {agent?.description}
+          </p>
+ 
+          {/* Admin */}
+          {agent?.admins?.length > 0 && (
+            <div className="mt-4 flex justify-center">
+              <AdminBadge admins={agent.admins} />
+            </div>
+          )}
+ 
+          {/* Divider */}
+          <div className="my-5 h-px w-full bg-gray-100" />
+ 
+          {/* Actions */}
+          <div className="mt-auto flex items-center justify-between">
+            <Link
+              href={`/agent-store/${agent?.slug}`}
+              className="text-sm font-medium text-indigo-600 hover:underline"
+            >
+              View details
+            </Link>
+ 
+            <StatusButton
+              status={
+                agent?.is_public
+                  ? "APPROVED"
+                  : Reqloading === agent?.access?.slug
+                  ? "loading"
+                  : agent?.access?.value ?? "available"
+              }
+              onAction={() =>
+                handleStatusAction(agent?.access?.slug)
+              }
+            />
+          </div>
+        </div>
+      );
+    })
+  )}
+</div>
+ 
+        {/* {filteredAgents?.length > 0 && (
+          <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm font-medium text-gray-600">
+            <button onClick={() => setFilterStatus('available')} className={`px-4 py-2 rounded-lg transition-colors duration-200 ${filterStatus === 'available' ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-300'}`}>
+              Available
+            </button>
+            <button onClick={() => setFilterStatus('requested')} className={`px-4 py-2 rounded-lg transition-colors duration-200 ${filterStatus === 'requested' ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-300'}`}>
+              Requested
+            </button>
+            <button onClick={() => setFilterStatus('pending')} className={`px-4 py-2 rounded-lg transition-colors duration-200 ${filterStatus === 'pending' ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-300'}`}>
+              Requested
+            </button>
+            <button onClick={() => setFilterStatus('approved')} className={`px-4 py-2 rounded-lg transition-colors duration-200 ${filterStatus === 'approved' ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-300'}`}>
+              Approved
+            </button>
+          </div>
+        )} */}
+      </div>
+    </div>
+  );
+}
