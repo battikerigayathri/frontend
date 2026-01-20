@@ -25,7 +25,9 @@ import {
   Database,
   Shield,
   MessageCircle,
-
+,
+  Bot,
+  Boxes
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import toast from "react-hot-toast";

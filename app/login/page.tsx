@@ -1,8 +1,8 @@
-// "use client";
+"use client";
 
-// import FuturisticLogin from "@/components/Login";
+import Login from "@/components/Login";
 
 
-// export default function LoginPage() {
-//   return <FuturisticLogin />;
-// }
+export default function LoginPage() {
+  return <Login />;
+}

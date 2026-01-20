@@ -21,20 +21,17 @@ export default function Home() {
       try {
         const rocSid = getCookie("res-ai-session");
 
-        const res = await fetch(
-          process.env.NEXT_PUBLIC_ROC_BACKEND_URL!,
-          {
-            method: "POST",
-            headers: {
-              session: typeof rocSid === "string" ? rocSid : "",
-              "x-api-key": "121",
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              query: `query Me { me { id email } }`,
-            }),
-          }
-        );
+        const res = await fetch(process.env.NEXT_PUBLIC_ROC_BACKEND_URL!, {
+          method: "POST",
+          headers: {
+            session: typeof rocSid === "string" ? rocSid : "",
+            "x-api-key": "121",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            query: `query Me { me { id email } }`,
+          }),
+        });
 
         const json = await res.json();
         setIsLoggedIn(!!json?.data?.me?.id);
@@ -61,7 +58,7 @@ export default function Home() {
     (role: any) =>
       (role?.roleAttributeConfigId?.slug === "VGEN_AI_ADMIN" ||
         role?.roleAttributeConfigId?.slug === "VGEN_AI_SUPER_ADMIN") &&
-      role?.value?.type === "APPROVED"
+      role?.value?.type === "APPROVED",
   );
 
   /* ---------------- SCROLL ---------------- */
@@ -71,33 +68,35 @@ export default function Home() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
- const handleStartChat = () => {
-  window.open("/chat", "_blank");
-};
-
+  const handleStartChat = () => {
+    if (isLoggedIn) {
+      window.open("/chat", "chatWindow");
+    } else {
+      window.open("/login?mode=chat", "loginWindow");
+    }
+  };
 
   return (
-    <div className="relative w-full min-h-screen overflow-hidden text-white home-page">
+    <div className="home-page relative min-h-screen w-full overflow-hidden text-white">
       <Navbar />
 
-<section className="relative z-10 flex items-center justify-center min-h-screen px-4 sm:px-6 lg:px-20 lg:pt-20 pt-30">
-        <div className="flex w-full max-w-[1300px] flex-col lg:flex-row items-center md:gap-10 gap-0">
-
-          <div className="flex flex-col md:gap-8 gap-4 max-w-2xl">
-            <h1 className="text-4xl sm:text-6xl font-bold text-black font-funnel dark:text-white">
+      <section className="relative z-10 flex min-h-screen items-center justify-center px-4 pt-30 sm:px-6 lg:px-20 lg:pt-20">
+        <div className="flex w-full max-w-[1300px] flex-col items-center gap-0 md:gap-10 lg:flex-row">
+          <div className="flex max-w-2xl flex-col gap-4 md:gap-8">
+            <h1 className="font-funnel text-4xl font-bold text-black sm:text-6xl dark:text-white">
               Accelerate <br />
               Enterprise <span className="text-[#7E43FF]">AI Adoption</span>
             </h1>
 
             <div className="">
-              <p className="text-xl sm:text-2xl font-semibold text-black dark:text-white">
+              <p className="text-xl font-semibold text-black sm:text-2xl dark:text-white">
                 Orchestrate a digital workforce that scales securely
               </p>
 
-              <p className="text-sm sm:text-base text-[#161616] dark:text-white">
+              <p className="text-sm text-[#161616] sm:text-base dark:text-white">
                 Stop bolting AI on. Let us build it in. We combine the power of
                 our proprietary{" "}
-                <span className="text-[#7E43FF] font-semibold">
+                <span className="font-semibold text-[#7E43FF]">
                   VGen Platform
                 </span>{" "}
                 with the precision of{" "}
@@ -108,77 +107,48 @@ export default function Home() {
               </p>
             </div>
 
-<div className="flex flex-wrap items-center gap-4">
-  <button
-    className="
-      flex items-center gap-2
-      bg-black text-white
-      px-6 py-4 rounded-md
-      hover:bg-[#7E43FF] transition
+            <div className="flex flex-wrap items-center gap-4">
+              <button className="flex cursor-pointer items-center gap-2 rounded-md bg-black px-6 py-4 text-white transition hover:bg-[#7E43FF] dark:bg-white dark:text-black dark:hover:bg-[#7E43FF] dark:hover:text-white">
+                Start Your Transformation
+                <ArrowRight size={18} />
+              </button>
 
-      dark:bg-white dark:text-black
-      dark:hover:bg-[#7E43FF] dark:hover:text-white cursor-pointer
-    "
-  >
-    Start Your Transformation
-    <ArrowRight size={18} />
-  </button>
+              {/* Secondary CTA */}
+              <button className="cursor-pointer rounded-md border border-black px-6 py-4 text-black transition hover:border-[#7E43FF] hover:text-[#7E43FF] dark:border-white dark:text-white dark:hover:border-[#7E43FF] dark:hover:text-[#7E43FF]">
+                See the VGen Platform
+              </button>
 
-  {/* Secondary CTA */}
-  <button
-    className="
-      text-black border border-black
-      px-6 py-4 rounded-md
-      hover:text-[#7E43FF] hover:border-[#7E43FF] transition
-
-      dark:text-white dark:border-white
-      dark:hover:text-[#7E43FF] dark:hover:border-[#7E43FF] cursor-pointer
-    "
-  >
-    See the VGen Platform
-  </button>
-
-  {/* Admin Button */}
-  {isAdminOrSuperAdmin && (
-    <button
-      onClick={() => router.push("/agent")}
-      className="
-        border border-[#5D30BE] text-[#673CC3]
-        px-6 py-4 rounded-lg font-medium
-        hover:opacity-90 transition
-
-        dark:border-[#8B6CFF] dark:text-[#BFAEFF]
-        dark:hover:bg-[#1A102E] cursor-pointer
-      "
-    >
-      Dashboard
-    </button>
-  )}
-</div>
-
+              {/* Admin Button */}
+              {isAdminOrSuperAdmin && (
+                <button
+                  onClick={() => router.push("/agent")}
+                  className="cursor-pointer rounded-lg border border-[#5D30BE] px-6 py-4 font-medium text-[#673CC3] transition hover:opacity-90 dark:border-[#8B6CFF] dark:text-[#BFAEFF] dark:hover:bg-[#1A102E]"
+                >
+                  Dashboard
+                </button>
+              )}
+            </div>
           </div>
 
-<div className="relative flex w-full lg:w-[75%] h-[60vh] lg:h-[80vh] items-center justify-center z-10">
-  <img
-    src="/assets/dots.png"
-    alt="Dots"
-    className="absolute inset-0 w-full h-full object-cover"
-  />
+          <div className="relative z-10 flex h-[60vh] w-full items-center justify-center lg:h-[80vh] lg:w-[75%]">
+            <img
+              src="/assets/dots.png"
+              alt="Dots"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
 
-  <img
-    src="/assets/heroimage.gif"
-    alt="Hero"
-    className="max-w-full max-h-full object-contain opacity-40"
-  />
+            <img
+              src="/assets/heroimage.gif"
+              alt="Hero"
+              className="max-h-full max-w-full object-contain opacity-40"
+            />
 
-  <img
-    src="/assets/vgenlogo.png"
-    alt="VGen"
-    className="absolute w-[20%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-  />
-</div>
-
-
+            <img
+              src="/assets/vgenlogo.png"
+              alt="VGen"
+              className="absolute top-1/2 left-1/2 w-[20%] -translate-x-1/2 -translate-y-1/2"
+            />
+          </div>
         </div>
       </section>
 
@@ -191,31 +161,22 @@ export default function Home() {
           borderRadius: scrolled ? "9999px" : "0.75rem",
         }}
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
-        className="
-          fixed bottom-4 sm:bottom-8 right-4 sm:right-8
-          flex items-center justify-center
-          bg-gradient-to-b from-[#543A8E] to-[#8E69DF] 
-          dark:bg-gradient-to-b dark:from-[#040208] dark:to-[#5C2BA1]
-          text-white text-sm sm:text-base font-medium
-          border border-[#3E2265]
-          z-50 shadow-lg overflow-hidden
-          hover:scale-105 active:scale-95 transition-transform duration-200
-        "
+        className="fixed right-4 bottom-4 z-50 flex items-center justify-center overflow-hidden border border-[#3E2265] bg-gradient-to-b from-[#543A8E] to-[#8E69DF] text-sm font-medium text-white shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95 sm:right-8 sm:bottom-8 sm:text-base dark:bg-gradient-to-b dark:from-[#040208] dark:to-[#5C2BA1]"
       >
         {!scrolled && (
-          <span className="text-[13px] sm:text-[15px] mr-2 whitespace-nowrap cursor-pointer">
+          <span className="mr-2 cursor-pointer text-[13px] whitespace-nowrap sm:text-[15px]">
             Start Chat
           </span>
         )}
         <motion.img
           src="/assets/Wstartchatimg.png"
           alt="Start Chat"
-          className="h-4 w-4 sm:h-5 sm:w-5 object-contain block dark:hidden"
+          className="block h-4 w-4 object-contain sm:h-5 sm:w-5 dark:hidden"
         />
         <motion.img
           src="/assets/startchatimg.png"
           alt="Start Chat"
-          className="h-4 w-4 sm:h-5 sm:w-5 object-contain hidden dark:block"
+          className="hidden h-4 w-4 object-contain sm:h-5 sm:w-5 dark:block"
         />
       </motion.button>
     </div>

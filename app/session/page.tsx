@@ -3,11 +3,11 @@ import { redirect } from "next/navigation";
 const page = async ({
   searchParams,
 }: {
-  searchParams: Promise<{ sessionId?: string }>;
+  searchParams: Promise<{ sessionId?: string; redirectTo?: string }>;
 }) => {
-  const rocSid = (await searchParams).sessionId;
+  const { sessionId, redirectTo } = await searchParams;
   redirect(
-    `/api/set-session?sessionId=${encodeURIComponent(rocSid || "")}&redirectTo=/`,
+    `/api/set-session?sessionId=${encodeURIComponent(sessionId || "")}&redirectTo=${encodeURIComponent(redirectTo || "/")}`,
   );
 };
 
