@@ -1,14 +1,15 @@
 import SkillCreate from '@/containers/SkillCreate'
 import React from 'react'
-type PageProps = {
-  params: {
-    skillId: string; // Make sure the spelling is correct
-  };
-};
-function page({params}:PageProps) {
+
+interface PageProps {
+  params: Promise<{ skillId: string }>;
+}
+
+async function page(props: PageProps) {
+  const { skillId } = await props.params;
   return (
-    <SkillCreate edit={true} id={params?.skillId}/>
-  )
+    <SkillCreate edit={true} id={skillId} />
+  );
 }
 
 export default page
