@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState,useRef  } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useRouter } from "next/navigation";
@@ -45,6 +45,33 @@ const ToolForm: React.FC<ToolFormProps> = ({
   const [isOutputModeDropdownOpen, setIsOutputModeDropdownOpen] =
     useState<boolean>(false);
   const router = useRouter();
+
+  const inputDropdownRef = useRef(null);
+  const outputDropdownRef = useRef(null);
+  useEffect(() => {
+  const handleClickOutside = (event) => {
+    if (
+      inputDropdownRef.current &&
+      !inputDropdownRef.current.contains(event.target)
+    ) {
+      setIsInputModeDropdownOpen(false);
+    }
+
+    if (
+      outputDropdownRef.current &&
+      !outputDropdownRef.current.contains(event.target)
+    ) {
+      setIsOutputModeDropdownOpen(false);
+    }
+  };
+
+  document.addEventListener("mousedown", handleClickOutside);
+  return () => {
+    document.removeEventListener("mousedown", handleClickOutside);
+  };
+}, []);
+
+
   const availableInputModes = [
     "text/plain",
     "text/html",
@@ -341,16 +368,16 @@ const ToolForm: React.FC<ToolFormProps> = ({
   return (
     <div className="mx-auto max-w-full px-4 py-6 sm:px-6 lg:px-8">
       
-      {/* <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
         
         <button
-          onClick={() => window.history.back()}
-          className="flex items-center gap-2 text-[12px] text-[#AB85FF] transition-colors hover:text-[#7C3AED]"
+          onClick={() => router.push("/skill")}
+          className="flex items-center gap-2 text-[12px] text-[#AB85FF] transition-colors hover:text-[#7C3AED] cursor-pointer"
         >
           <IoArrowBack size={20} />
           Create New Agent
         </button>
-      </div> */}
+      </div>
 
       {/* Form Container */}
       <div className="rounded-3xl border border-gray-100 bg-white py-8 shadow-[0px_10px_20px_-4px_rgba(126,67,255,0.06)]">
@@ -737,7 +764,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                       Supported Input Formats{" "}
                       <span className="text-red-500">*</span>
                     </label>
-                    <div className="relative">
+                    <div className="relative" ref={inputDropdownRef}>
                       <button
                         type="button"
                         onClick={() =>
@@ -773,27 +800,39 @@ const ToolForm: React.FC<ToolFormProps> = ({
                         </span>
                       </button>
                       {isInputModeDropdownOpen && (
-                        <div className="absolute z-20 bottom-full mb-2 max-h-56 w-full overflow-y-auto sm:max-h-60 rounded-lg border border-gray-100 bg-white shadow-xl">
-                          {availableInputModes.map((mode) => (
-                            <label
-                              key={mode}
-                              className="flex cursor-pointer items-center px-4 py-2 hover:bg-gray-50"
-                            >
-                              <input
-                                type="checkbox"
-                                checked={formik.values.input_modes.includes(
-                                  mode,
-                                )}
-                                onChange={() => handleModeToggle(mode, "input")}
-                                className="h-4 w-4 rounded border-gray-300 text-[#7C3AED] focus:ring-[#7C3AED]"
-                              />
-                              <span className="ml-3 text-[12px] text-gray-700">
-                                {mode}
-                              </span>
-                            </label>
-                          ))}
-                        </div>
-                      )}
+  <div className="absolute z-20 bottom-full mb-2 w-full rounded-lg border border-gray-100 bg-white shadow-xl">
+    
+    {/* List */}
+    <div className="max-h-48 overflow-y-auto">
+      {availableInputModes.map((mode) => (
+        <label
+          key={mode}
+          className="flex cursor-pointer items-center px-4 py-2 hover:bg-gray-50"
+        >
+          <input
+            type="checkbox"
+            checked={formik.values.input_modes.includes(mode)}
+            onChange={() => handleModeToggle(mode, "input")}
+            className="h-4 w-4 rounded border-gray-300 text-[#7C3AED] focus:ring-[#7C3AED]"
+          />
+          <span className="ml-3 text-[12px] text-gray-700">{mode}</span>
+        </label>
+      ))}
+    </div>
+
+    {/* Footer */}
+    <div className="flex justify-end border-t border-gray-200 px-3 py-2">
+      <button
+        type="button"
+        onClick={() => setIsInputModeDropdownOpen(false)}
+        className="rounded-md bg-[#7C3AED] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#6D28D9]"
+      >
+        Done
+      </button>
+    </div>
+  </div>
+)}
+
                     </div>
                   </div>
                   {/* Output Modes */}
@@ -802,7 +841,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                       Supported Output Formats{" "}
                       <span className="text-red-500">*</span>
                     </label>
-                    <div className="relative">
+                    <div className="relative" ref={outputDropdownRef}>
                       <button
                         type="button"
                         onClick={() =>
@@ -838,29 +877,39 @@ const ToolForm: React.FC<ToolFormProps> = ({
                         </span>
                       </button>
                       {isOutputModeDropdownOpen && (
-                        <div className="absolute z-20 bottom-full mb-2 max-h-56 w-full overflow-y-auto sm:max-h-60 rounded-lg border border-gray-100 bg-white shadow-xl">
-                          {availableOutputModes.map((mode) => (
-                            <label
-                              key={mode}
-                              className="flex cursor-pointer text-[12px] items-center px-4 py-2 hover:bg-gray-50"
-                            >
-                              <input
-                                type="checkbox"
-                                checked={formik.values.output_modes.includes(
-                                  mode,
-                                )}
-                                onChange={() =>
-                                  handleModeToggle(mode, "output")
-                                }
-                                className="h-4 w-4 rounded border-gray-300 text-[12px] text-[#7C3AED] focus:ring-[#7C3AED]"
-                              />
-                              <span className="ml-3 text-[12px] text-gray-700">
-                                {mode}
-                              </span>
-                            </label>
-                          ))}
-                        </div>
-                      )}
+  <div className="absolute z-20 bottom-full mb-2 w-full rounded-lg border border-gray-100 bg-white shadow-xl">
+    
+    {/* List */}
+    <div className="max-h-48 overflow-y-auto">
+      {availableOutputModes.map((mode) => (
+        <label
+          key={mode}
+          className="flex cursor-pointer items-center px-4 py-2 hover:bg-gray-50"
+        >
+          <input
+            type="checkbox"
+            checked={formik.values.output_modes.includes(mode)}
+            onChange={() => handleModeToggle(mode, "output")}
+            className="h-4 w-4 rounded border-gray-300 text-[#7C3AED] focus:ring-[#7C3AED]"
+          />
+          <span className="ml-3 text-[12px] text-gray-700">{mode}</span>
+        </label>
+      ))}
+    </div>
+
+    {/* Footer */}
+    <div className="flex justify-end border-t border-gray-200 px-3 py-2">
+      <button
+        type="button"
+        onClick={() => setIsOutputModeDropdownOpen(false)}
+        className="rounded-md bg-[#7C3AED] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#6D28D9]"
+      >
+        Done
+      </button>
+    </div>
+  </div>
+)}
+
                     </div>
                   </div>
                 </div>

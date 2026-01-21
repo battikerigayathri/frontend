@@ -107,7 +107,7 @@ function ToolsContainer() {
             <div className="flex w-full flex-row sm:w-auto">
               <button
                 onClick={() => router.push("/skill/create")}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2.5 text-sm font-medium text-white shadow-[0px_4px_6px_-4px_#7E43FF66,_0px_10px_15px_-3px_#7E43FF66] transition-all duration-300 hover:opacity-90 hover:shadow-lg focus:ring-4 focus:ring-[#D946EF]/30 focus:outline-none active:scale-[0.98] sm:w-auto sm:px-6 sm:py-3 sm:text-base"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2.5 text-sm font-medium text-white shadow-[0px_4px_6px_-4px_#7E43FF66,_0px_10px_15px_-3px_#7E43FF66] transition-all duration-300 sm:w-auto sm:px-6 sm:py-3 sm:text-base"
               >
                 <svg
                   className="h-4 w-4 sm:h-5 sm:w-5"

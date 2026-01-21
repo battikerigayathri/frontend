@@ -15,7 +15,7 @@ export default function ChatAssistantStore() {
         const userId = await getCookie("userId");
         const teamsUserId = localStorage.getItem("userId");
         const response = await serverFetch(
-          `/get-marketplace-agents/${userId && userId != "undefined" ? userId : teamsUserId}`,
+          `/get-marketplace-agents/ASSISTANT/${userId && userId != "undefined" ? userId : teamsUserId}`,
           {},
           {
             cache: "no-store",
