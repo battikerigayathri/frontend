@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useRef, useEffect } from "react";
-import { redirect, useRouter } from "next/navigation";
+import { redirect, useRouter, useSearchParams } from "next/navigation";
 import toast, { Toaster } from "react-hot-toast";
 import Sidebar from "./Sidebar";
 import MessageActions from "./MessageActions";
@@ -158,6 +158,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [chatId, setChatId] = useState<string | null>(null);
   const [chatConfig, setChatConfig] = useState<any>({});
   const [isOpen, setIsOpen] = useState(false);
@@ -427,6 +428,24 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       ),
     );
   }, [chatConfig]);
+
+  useEffect(() => {
+    const conversationId = searchParams.get("conversationId");
+    if (conversationId && conversations.length > 0) {
+      const targetConv = conversations.find((c) => c.id === conversationId);
+      if (targetConv) {
+        if (currentConversationId !== conversationId) {
+          console.log(`conversation-----------: ${conversationId}`);
+          setCurrentConversationId(conversationId);
+          // if (targetConv.messages && targetConv.messages.length > 0) {
+          //   setMessages(targetConv.messages);
+          // } else {
+          //   getSingleConversationMessages(conversationId);
+          // }
+        }
+      }
+    }
+  }, [searchParams, conversations, currentConversationId]);
 
   const getSingleConversationMessages = async (sessionId: string) => {
     if (
