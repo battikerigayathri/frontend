@@ -653,7 +653,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                               onClick={() => {
                                 router.push("/agent");
                                 handleLinkClick();
-                                
+
                               }}
                               className={getItemClass("/agent")}
                             >
@@ -665,7 +665,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                               onClick={() => {
                                 router.push("/skill");
                                 handleLinkClick();
-                                
+
                               }}
                               className={getItemClass("/skill")}
                             >
@@ -677,7 +677,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                               onClick={() => {
                                 router.push("/chatbots");
                                 handleLinkClick();
-                                
+
                               }}
                               className={getItemClass("/chatbots")}
                             >
@@ -882,8 +882,8 @@ const Sidebar: React.FC<SidebarProps> = ({
                     <div
                       key={conversation.id}
                       className={`group relative rounded-md transition-all duration-200 ${currentConversationId === conversation.id
-                          ? "bg-[#F3E8FF] text-gray-900 dark:bg-[#2a1d4a] dark:text-white"
-                          : "text-gray-600 hover:bg-[#F3E8FF] dark:text-gray-300 dark:hover:bg-gray-800"
+                        ? "bg-[#F3E8FF] text-gray-900 dark:bg-[#2a1d4a] dark:text-white"
+                        : "text-gray-600 hover:bg-[#F3E8FF] dark:text-gray-300 dark:hover:bg-gray-800"
                         }`}
                       onMouseEnter={() => setHoveredId(conversation.id)}
                       onMouseLeave={() => setHoveredId(null)}
@@ -900,8 +900,8 @@ const Sidebar: React.FC<SidebarProps> = ({
                         {!isContentVisible && (
                           <EllipsisVertical
                             className={`h-4 w-4 ${currentConversationId === conversation.id
-                                ? "text-[#7C3AED]"
-                                : "text-gray-400"
+                              ? "text-[#7C3AED]"
+                              : "text-gray-400"
                               } `}
                           />
                         )}
@@ -1172,7 +1172,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                             });
 
                             toast.success("Logged out!");
-                            router.replace("/login");
+                            router.replace("/");
                           }}
                           className="flex w-full cursor-pointer items-center space-x-2 px-3 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700"
                         >

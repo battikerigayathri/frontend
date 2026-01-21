@@ -7,12 +7,12 @@ export function middleware(request: NextRequest) {
     const searchParams = request.nextUrl.search;
 
 
-    const hasSession = request.cookies.has('rocSid');
+    // const hasSession = request.cookies.has('rocSid');
 
 
-    if (hasSession && (pathname === '/' || pathname === '/login')) {
-        return NextResponse.redirect(new URL('/chat', request.url));
-    }
+    // if (hasSession && (pathname === '/' || pathname === '/login')) {
+    //     return NextResponse.redirect(new URL('/chat', request.url));
+    // }
 
     // Create response
     const response = NextResponse.next();
