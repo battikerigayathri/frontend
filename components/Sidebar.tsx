@@ -76,9 +76,9 @@ const Sidebar: React.FC<SidebarProps> = ({
   onClose: propOnClose,
   conversations = [],
   currentConversationId,
-  onSelectConversation = () => {},
-  onNewConversation = () => {},
-  onDeleteConversation = () => {},
+  onSelectConversation = () => { },
+  onNewConversation = () => { },
+  onDeleteConversation = () => { },
   isCreatingSession = false,
   isDeletingSession = false,
   name,
@@ -120,11 +120,10 @@ const Sidebar: React.FC<SidebarProps> = ({
     const isActive = pathname === path;
     return `
           flex items-center p-2 rounded-md transition-all duration-200 group relative cursor-pointer text-sm
-          ${
-            isActive
-              ? "bg-[#F3E8FF] text-[#7C3AED]"
-              : "text-gray-700 dark:text-gray-200 hover:bg-[#F5F3FF] dark:hover:bg-[#241A3D]"
-          }
+          ${isActive
+        ? "bg-[#F3E8FF] text-[#7C3AED]"
+        : "text-gray-700 dark:text-gray-200 hover:bg-[#F5F3FF] dark:hover:bg-[#241A3D]"
+      }
           ${isContentVisible ? "justify-start gap-3 px-3 py-2" : "justify-center px-2 py-2"}
         `;
   };
@@ -611,16 +610,106 @@ const Sidebar: React.FC<SidebarProps> = ({
                 </button>
 
                 {/* Desktop Admin Menu (Flyout) */}
-                <div className="relative hidden lg:block">
-                  <div className="space-y-1">
+                {canViewMyAgents && (
+                  <div className="relative hidden lg:block">
+                    <div className="space-y-1">
+                      <div
+                        onClick={() => {
+                          if (!isAdminOpen) {
+                            setIsStoreOpen(false);
+                            setShowNewChatPopup(false);
+                            setShowProfileMenu(false);
+                          }
+                          setIsAdminOpen(!isAdminOpen);
+                        }}
+                        className={`flex items-center ${isContentVisible ? "justify-between" : "justify-center"} w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#F5F3FF] dark:text-gray-200 dark:hover:bg-[#241A3D]`}
+                        title={!isContentVisible ? "Admin" : ""}
+                      >
+                        <div
+                          className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"}`}
+                        >
+                          <Shield className="h-4 w-4 text-gray-500" />
+                          {isContentVisible && <span>Admin</span>}
+                        </div>
+                        {isContentVisible && (
+                          <ChevronDown
+                            className={`h-4 w-4 text-gray-400 transition-transform ${isAdminOpen ? "rotate-180" : ""}`}
+                          />
+                        )}
+                      </div>
+                    </div>
+                    <AnimatePresence>
+                      {isContentVisible && isAdminOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.2, ease: "easeOut" }}
+                          className="ml-6 mt-1 overflow-hidden"
+                        >
+                          {/* Admin Dropdown Content */}
+                          <div className="flex flex-col gap-1">
+                            <button
+                              onClick={() => {
+                                router.push("/agent");
+                                handleLinkClick();
+                                setIsAdminOpen(false);
+                              }}
+                              className={getItemClass("/agent")}
+                            >
+                              <LayoutGrid className="h-4 w-4" />
+                              <span>Agents</span>
+                            </button>
+
+                            <button
+                              onClick={() => {
+                                router.push("/skill");
+                                handleLinkClick();
+                                setIsAdminOpen(false);
+                              }}
+                              className={getItemClass("/skill")}
+                            >
+                              <Wrench className="h-4 w-4" />
+                              <span>Tools</span>
+                            </button>
+
+                            <button
+                              onClick={() => {
+                                router.push("/chatbots");
+                                handleLinkClick();
+                                setIsAdminOpen(false);
+                              }}
+                              className={getItemClass("/chatbots")}
+                            >
+                              <SquarePen className="h-4 w-4" />
+                              <span>Chat Assistant</span>
+                            </button>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                )}
+
+                {/* Mobile Admin Menu (Accordion) */}
+                {canViewMyAgents && (
+                  <div className="space-y-1 lg:hidden">
                     <div
                       onClick={() => {
-                        if (!isAdminOpen) {
+                        if (!isContentVisible) {
+                          setIsAdminOpen(true);
                           setIsStoreOpen(false);
                           setShowNewChatPopup(false);
                           setShowProfileMenu(false);
+                          if (!isOpen && onToggleDesktop) onToggleDesktop();
+                        } else {
+                          if (!isAdminOpen) {
+                            setIsStoreOpen(false);
+                            setShowNewChatPopup(false);
+                            setShowProfileMenu(false);
+                          }
+                          setIsAdminOpen((v) => !v);
                         }
-                        setIsAdminOpen(!isAdminOpen);
                       }}
                       className={`flex items-center ${isContentVisible ? "justify-between" : "justify-center"} w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#F5F3FF] dark:text-gray-200 dark:hover:bg-[#241A3D]`}
                       title={!isContentVisible ? "Admin" : ""}
@@ -637,141 +726,53 @@ const Sidebar: React.FC<SidebarProps> = ({
                         />
                       )}
                     </div>
+
+                    {/* Expanded Admin Menu */}
+                    <AnimatePresence>
+                      {isContentVisible && isAdminOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          className="overflow-hidden pl-2"
+                        >
+                          <div className="mt-1 ml-2 space-y-1 border-l-2 border-gray-100 pl-2 dark:border-gray-700">
+                            <button
+                              onClick={() => {
+                                router.push("/agent");
+                                handleLinkClick();
+                              }}
+                              className={getItemClass("/agent")}
+                            >
+                              <LayoutGrid className="h-4 w-4" />
+                              <span>Agents</span>
+                            </button>
+                            <button
+                              onClick={() => {
+                                router.push("/skill");
+                                handleLinkClick();
+                              }}
+                              className={getItemClass("/skill")}
+                            >
+                              <Wrench className="h-4 w-4" />
+                              <span>Tools</span>
+                            </button>
+                            <button
+                              onClick={() => {
+                                router.push("/chatbots");
+                                handleLinkClick();
+                              }}
+                              className={getItemClass("/chatbots")}
+                            >
+                              <SquarePen className="h-4 w-4" />
+                              <span>Chat Assistant</span>
+                            </button>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
-                  <AnimatePresence>
-  {isContentVisible && isAdminOpen && (
-    <motion.div
-      initial={{ opacity: 0, height: 0 }}
-      animate={{ opacity: 1, height: "auto" }}
-      exit={{ opacity: 0, height: 0 }}
-      transition={{ duration: 0.2, ease: "easeOut" }}
-      className="ml-6 mt-1 overflow-hidden"
-    >
-      {/* Admin Dropdown Content */}
-      <div className="flex flex-col gap-1">
-        <button
-          onClick={() => {
-            router.push("/agent");
-            handleLinkClick();
-            setIsAdminOpen(false);
-          }}
-          className={getItemClass("/agent")}
-        >
-          <LayoutGrid className="h-4 w-4" />
-          <span>Agents</span>
-        </button>
-
-        <button
-          onClick={() => {
-            router.push("/skill");
-            handleLinkClick();
-            setIsAdminOpen(false);
-          }}
-          className={getItemClass("/skill")}
-        >
-          <Wrench className="h-4 w-4" />
-          <span>Tools</span>
-        </button>
-
-        <button
-          onClick={() => {
-            router.push("/chatbots");
-            handleLinkClick();
-            setIsAdminOpen(false);
-          }}
-          className={getItemClass("/chatbots")}
-        >
-          <SquarePen className="h-4 w-4" />
-          <span>Chat Assistant</span>
-        </button>
-      </div>
-    </motion.div>
-  )}
-</AnimatePresence>
-
-
-                </div>
-
-                {/* Mobile Admin Menu (Accordion) */}
-                <div className="space-y-1 lg:hidden">
-                  <div
-                    onClick={() => {
-                      if (!isContentVisible) {
-                        setIsAdminOpen(true);
-                        setIsStoreOpen(false);
-                        setShowNewChatPopup(false);
-                        setShowProfileMenu(false);
-                        if (!isOpen && onToggleDesktop) onToggleDesktop();
-                      } else {
-                        if (!isAdminOpen) {
-                          setIsStoreOpen(false);
-                          setShowNewChatPopup(false);
-                          setShowProfileMenu(false);
-                        }
-                        setIsAdminOpen((v) => !v);
-                      }
-                    }}
-                    className={`flex items-center ${isContentVisible ? "justify-between" : "justify-center"} w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#F5F3FF] dark:text-gray-200 dark:hover:bg-[#241A3D]`}
-                    title={!isContentVisible ? "Admin" : ""}
-                  >
-                    <div
-                      className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"}`}
-                    >
-                      <Shield className="h-4 w-4 text-gray-500" />
-                      {isContentVisible && <span>Admin</span>}
-                    </div>
-                    {isContentVisible && (
-                      <ChevronDown
-                        className={`h-4 w-4 text-gray-400 transition-transform ${isAdminOpen ? "rotate-180" : ""}`}
-                      />
-                    )}
-                  </div>
-
-                  {/* Expanded Admin Menu */}
-                  <AnimatePresence>
-                    {isContentVisible && isAdminOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        className="overflow-hidden pl-2"
-                      >
-                        <div className="mt-1 ml-2 space-y-1 border-l-2 border-gray-100 pl-2 dark:border-gray-700">
-                          <button
-                            onClick={() => {
-                              router.push("/agent");
-                              handleLinkClick();
-                            }}
-                            className={getItemClass("/agent")}
-                          >
-                            <LayoutGrid className="h-4 w-4" />
-                            <span>Agents</span>
-                          </button>
-                          <button
-                            onClick={() => {
-                              router.push("/skill");
-                              handleLinkClick();
-                            }}
-                            className={getItemClass("/skill")}
-                          >
-                            <Wrench className="h-4 w-4" />
-                            <span>Tools</span>
-                          </button>
-                          <button
-                            onClick={() => {
-                              router.push("/chatbots");
-                              handleLinkClick();
-                            }}
-                            className={getItemClass("/chatbots")}
-                          >
-                            <SquarePen className="h-4 w-4" />
-                            <span>Chat Assistant</span>
-                          </button>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
+                )}
               </>
             )}
             <AnimatePresence>
@@ -880,11 +881,10 @@ const Sidebar: React.FC<SidebarProps> = ({
                   filteredConversations.map((conversation) => (
                     <div
                       key={conversation.id}
-                      className={`group relative rounded-md transition-all duration-200 ${
-                        currentConversationId === conversation.id
+                      className={`group relative rounded-md transition-all duration-200 ${currentConversationId === conversation.id
                           ? "bg-[#F3E8FF] text-gray-900 dark:bg-[#2a1d4a] dark:text-white"
                           : "text-gray-600 hover:bg-[#F3E8FF] dark:text-gray-300 dark:hover:bg-gray-800"
-                      }`}
+                        }`}
                       onMouseEnter={() => setHoveredId(conversation.id)}
                       onMouseLeave={() => setHoveredId(null)}
                     >
@@ -899,11 +899,10 @@ const Sidebar: React.FC<SidebarProps> = ({
                         {/* ICON (always visible) */}
                         {!isContentVisible && (
                           <EllipsisVertical
-                            className={`h-4 w-4 ${
-                              currentConversationId === conversation.id
+                            className={`h-4 w-4 ${currentConversationId === conversation.id
                                 ? "text-[#7C3AED]"
                                 : "text-gray-400"
-                            } `}
+                              } `}
                           />
                         )}
 
