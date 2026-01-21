@@ -431,21 +431,14 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
   useEffect(() => {
     const conversationId = searchParams.get("conversationId");
-    if (conversationId && conversations.length > 0) {
-      const targetConv = conversations.find((c) => c.id === conversationId);
-      if (targetConv) {
-        if (currentConversationId !== conversationId) {
-          console.log(`conversation-----------: ${conversationId}`);
-          setCurrentConversationId(conversationId);
-          // if (targetConv.messages && targetConv.messages.length > 0) {
-          //   setMessages(targetConv.messages);
-          // } else {
-          //   getSingleConversationMessages(conversationId);
-          // }
-        }
+    if (conversationId) {
+      if (currentConversationId !== conversationId) {
+        console.log(`conversation-----------: ${conversationId}`);
+        setCurrentConversationId(conversationId);
+        setConversationCreated(false);
       }
     }
-  }, [searchParams, conversations, currentConversationId]);
+  }, [searchParams, currentConversationId]);
 
   const getSingleConversationMessages = async (sessionId: string) => {
     if (
@@ -455,7 +448,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
     setConversationLoading(true);
     const chat = conversations.find((c) => c.id === sessionId)?.chat;
-    setChatConfig(chat);
+    if (chat) {
+      setChatConfig(chat);
+    }
     setInputValue("Loading previous messages...");
     const interactions = await serverFetch(
       `/query-records`,
