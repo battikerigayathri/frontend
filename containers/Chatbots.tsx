@@ -175,7 +175,7 @@ const Chatbots = () => {
             <div className="flex flex-row gap-2">
               <button
                 onClick={() => router.push("/chatbots/create")}
-                className="flex items-center gap-2 rounded-lg bg-[#7C3AED] px-4 py-2.5 text-sm font-medium text-white transition-all hover:bg-[#6D28D9] hover:shadow-lg focus:ring-2 focus:ring-[#7C3AED] focus:ring-offset-2 focus:outline-none"
+                className="flex items-center gap-2 rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] shadow-[0px_4px_6px_-4px_#7E43FF66,0px_10px_15px_-3px_#7E43FF66] px-4 py-2.5 text-sm font-medium text-white transition-all cursor-pointer"
               >
                 <Plus className="h-4 w-4" />
                 Create New

@@ -124,7 +124,8 @@ function AgentsContainer() {
             <div className="flex flex-row gap-2">
               <button
                 onClick={() => router.push("/agent/create")}
-                className="inline-flex w-full items-center justify-center rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2.5 text-sm font-medium text-white transition-all duration-300 sm:w-auto sm:px-6 sm:py-3 sm:text-base cursor-pointer"
+                className="inline-flex w-full items-center justify-center rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2.5 text-sm font-medium text-white transition-all duration-300 sm:w-auto sm:px-6 sm:py-3 sm:text-base cursor-pointer shadow-[0px_4px_6px_-4px_#7E43FF66,0px_10px_15px_-3px_#7E43FF66]
+"
               >
                 <svg
                   className="mr-2 h-4 w-4"
@@ -248,7 +249,7 @@ export default AgentsContainer;
 
     {/* Button */}
     <button
-      onClick={() => router.push("/agent")}
+      onClick={() => router.push("/agent/create")}
       className="focus:ring-opacity-20 inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] px-6 py-3 text-sm font-medium text-white shadow-md transition-all duration-300 hover:opacity-90 focus:ring-2 focus:ring-[#bab9ff]/50 focus:outline-none"
     >
       <svg

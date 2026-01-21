@@ -21,7 +21,7 @@ export default function ChatAssistantDetailsPage({
         const userId = await getCookie("userId");
         const teamsUserId = localStorage.getItem("userId");
         const response = await serverFetch(
-          `/get-agent-details/${id}/${userId && userId != "undefined" ? userId : teamsUserId}`,
+          `/get-agent-details/assistant/${id}/${userId && userId != "undefined" ? userId : teamsUserId}`,
           {},
           {
             cache: "no-store",

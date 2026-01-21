@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useRouter } from "next/navigation";
@@ -57,6 +57,25 @@ const AgentForm: React.FC<AgentFormProps> = ({
   const [rolesInput, setRolesInput] = useState<string>(
     (agentData?.roles && agentData.roles.join(", ")) || "",
   );
+
+  const toolDropdownRef = useRef(null);
+  useEffect(() => {
+  const handleClickOutside = (event) => {
+    if (
+      toolDropdownRef.current &&
+      !toolDropdownRef.current.contains(event.target)
+    ) {
+      setIsToolDropdownOpen(false);
+    }
+  };
+
+  document.addEventListener("mousedown", handleClickOutside);
+  return () => {
+    document.removeEventListener("mousedown", handleClickOutside);
+  };
+}, []);
+
+
   useEffect(() => {
     setRolesInput((agentData?.roles && agentData.roles.join(", ")) || "");
     console.log(agentData, "agentData in useeffect");
@@ -385,10 +404,10 @@ const AgentForm: React.FC<AgentFormProps> = ({
   return (
     <div className="flex items-center bg-[#FCFAFF]">
       <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 p-8">
-          {/* <div className="flex items-center gap-2 py-6">
+          <div className="flex items-center gap-2 pb-6 cursor-pointer" onClick={()=> router.push("/agent")}>
             <FiArrowLeft className="h-5 w-5 text-[#AB85FF]" />
             <p className="text-[#AB85FF]">My Agents</p>
-          </div> */}
+          </div>
         <div className="rounded-[20px] border border-[#F2ECFF] shadow-[0px_10px_20px_-4px_#7E43FF0F]  bg-[#FFFFFF]">
           <div className="flex justify-between border-b border-[#F2ECFF] px-6 py-4">
             <h1 className="text-[18px] font-normal text-[#4C2899] dark:text-white">
@@ -721,7 +740,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
                           <div className="mt-2 h-4 w-32 rounded bg-[#bab9ff]/20 dark:bg-gray-700"></div>
                         </div>
                       ) : (
-                        <div className="relative">
+                        <div className="relative" ref={toolDropdownRef}>
                           <button
                             type="button"
                             onClick={() =>
@@ -759,29 +778,41 @@ const AgentForm: React.FC<AgentFormProps> = ({
                           </button>
 
                           {isToolDropdownOpen && (
-                            <div className="shadow-primary-medium/10 absolute z-10 mt-2 w-full rounded-lg border border-[#bab9ff]/30 bg-white shadow-lg dark:border-gray-600 dark:bg-gray-700">
-                              <div className="max-h-60 overflow-y-auto p-2">
-                                {availableTools.map((tool: Tool) => (
-                                  <label
-                                    key={tool.id}
-                                    className="flex cursor-pointer items-center rounded-md px-3 py-2 transition-colors duration-150 hover:bg-[#bab9ff]/10 dark:hover:bg-gray-600"
-                                  >
-                                    <input
-                                      type="checkbox"
-                                      checked={formik.values.skills.includes(
-                                        tool.id,
-                                      )}
-                                      onChange={() => handleToolToggle(tool.id)}
-                                      className="text-primary-medium dark:focus:ring-primary-medium h-4 w-4 rounded border-[#bab9ff]/30 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-500 dark:bg-gray-600"
-                                    />
-                                    <span className="ml-3 text-[12px] font-medium text-gray-900 dark:text-white">
-                                      {tool.name}
-                                    </span>
-                                  </label>
-                                ))}
-                              </div>
-                            </div>
-                          )}
+  <div className="shadow-primary-medium/10 absolute z-10 mt-2 w-full rounded-lg border border-[#bab9ff]/30 bg-white shadow-lg dark:border-gray-600 dark:bg-gray-700">
+    
+    {/* Tool list */}
+    <div className="max-h-52 overflow-y-auto p-2">
+      {availableTools.map((tool: Tool) => (
+        <label
+          key={tool.id}
+          className="flex cursor-pointer items-center rounded-md px-3 py-2 transition-colors duration-150 hover:bg-[#bab9ff]/10 dark:hover:bg-gray-600"
+        >
+          <input
+            type="checkbox"
+            checked={formik.values.skills.includes(tool.id)}
+            onChange={() => handleToolToggle(tool.id)}
+            className="h-4 w-4 rounded border-[#bab9ff]/30 text-[#7C3AED] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-500 dark:bg-gray-600"
+          />
+          <span className="ml-3 text-[12px] font-medium text-gray-900 dark:text-white">
+            {tool.name}
+          </span>
+        </label>
+      ))}
+    </div>
+
+    {/* Done footer */}
+    <div className="flex justify-end border-t border-[#bab9ff]/20 px-3 py-2 dark:border-gray-600">
+      <button
+        type="button"
+        onClick={() => setIsToolDropdownOpen(false)}
+        className="rounded-md bg-[#bab9ff] px-3 py-1.5 text-[12px] font-medium text-white transition hover:bg-[#a3a2ff]"
+      >
+        Done
+      </button>
+    </div>
+  </div>
+)}
+
                         </div>
                       )}
                       {formik.touched.skills && formik.errors.skills && (
