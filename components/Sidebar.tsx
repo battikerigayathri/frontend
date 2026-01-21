@@ -1094,14 +1094,31 @@ const Sidebar: React.FC<SidebarProps> = ({
                             deleteCookie("res-ai-session", {
                               path: "/",
                               domain: process.env.NEXT_PUBLIC_RES_AI_URL
-                                ? `.${process.env.NEXT_PUBLIC_RES_AI_URL.split("/")[2].split(":")[0]}`
+                                ? `.${process.env.NEXT_PUBLIC_RES_AI_URL.split(
+                                  "/"
+                                )[2].split(":")[0]
+                                }`
                                 : "",
                             });
 
-                            deleteCookie("rocSid", {
-                              path: "/",
-                              domain: ".vithiit.com",
+                            const domain = window.location.hostname === "localhost" ? "localhost" : "vithiit.com";
+                            const cookiesToDelete = [
+                              "rocSid",
+                              "userId",
+                              "userRole",
+                              "userLogin",
+                              "RegionCode",
+                              "username",
+                              "b2bFirstName",
+                              "rocEmail",
+                              "rocServ",
+                            ];
+
+                            cookiesToDelete.forEach((cookie) => {
+                              deleteCookie(cookie, { path: "/", domain });
+                              deleteCookie(cookie, { path: "/" });
                             });
+
                             toast.success("Logged out!");
                             router.replace("/");
                           }}

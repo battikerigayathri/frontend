@@ -26,7 +26,7 @@ const layout = async ({ children }: { children: ReactNode }) => {
   const data = await response.json();
 
   if (!data?.data?.me?.id) {
-    return redirect(`/login`);
+    return redirect(`/`);
   }
 
   return <>{children}</>;

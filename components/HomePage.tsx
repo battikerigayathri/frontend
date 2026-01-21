@@ -72,7 +72,7 @@ export default function Home() {
     if (isLoggedIn) {
       window.open("/chat", "chatWindow");
     } else {
-      window.open("/login?mode=chat", "loginWindow");
+      window.open("/", "loginWindow");
     }
   };
 

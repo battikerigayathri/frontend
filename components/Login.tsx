@@ -1,10 +1,10 @@
-"use client";
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { setCookie } from "cookies-next";
 import { useSearchParams } from "next/navigation";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -98,7 +98,7 @@ export default function LoginPage() {
       if (mode === "chat") {
         // Stay in this window and go to /session (or /chat)
         router.push(`/session?sessionId=${sessionId}&redirectTo=/chat`);
-      } else if(mode === "navbar") {
+      } else if (mode === "navbar") {
         // Default: navbar-style flow
         if (window.opener) {
           window.opener.location.href = `/session?sessionId=${sessionId}`;
@@ -107,63 +107,119 @@ export default function LoginPage() {
           router.push(`/session?sessionId=${sessionId}`);
         }
       }
-      else{
+      else {
         router.push(`/session?sessionId=${sessionId}&redirectTo=/chat`);
       }
     } catch (err: any) {
       alert(err.message);
-    } finally {
       setLoading(false);
     }
   };
 
+  const [showPassword, setShowPassword] = useState(false);
+
   return (
-    <div className="grid min-h-screen grid-cols-1 bg-[#F7F5FF] lg:grid-cols-2">
-      {/* LEFT SIDE */}
-      <div className="flex items-center justify-center px-6">
-        <div className="relative w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl">
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-purple-600 shadow-lg">
-              <span className="text-xl font-bold text-white">V</span>
+    <div className="grid min-h-screen grid-cols-1 bg-white lg:grid-cols-2">
+      {/* LEFT SIDE: Centered Card */}
+      <div className="flex items-center justify-center px-6 py-12 bg-[#F3E8FF]/30">
+        <div className="w-full max-w-[480px] rounded-[32px] bg-white p-8 shadow-2xl relative">
+
+          {/* Logo */}
+          <div className="absolute -top-10 left-1/2 -translate-x-1/2">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-lg">
+              <div className="relative h-12 w-12">
+                <Image
+                  src="/assets/Vlogo.png"
+                  alt="VGen Logo"
+                  fill
+                  className="object-contain"
+                />
+              </div>
             </div>
           </div>
 
-          <h2 className="mt-6 text-center text-xl font-semibold">
-            VGen AI Login
-          </h2>
+          <div className="mt-10 text-center">
+            <h1 className="text-3xl font-bold text-[#2D2D2D]">
+              <span className="text-[#7C3AED] font-funnel">VGen AI</span> Login
+            </h1>
+            <p className="mt-2 text-sm text-gray-500">
+              Hey, Enter your details to get sign in to your account
+            </p>
+          </div>
 
-          <form onSubmit={handleLogin} className="mt-6 space-y-4">
-            <input
-              type="email"
-              placeholder="Email Address"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="w-full rounded-lg bg-gray-100 px-4 py-3 focus:ring-2 focus:ring-purple-500"
-            />
+          <form onSubmit={handleLogin} className="mt-8 space-y-5">
+            <div>
+              <input
+                type="email"
+                placeholder="Email Address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="w-full rounded-xl bg-[#F8F9FE] px-4 py-3.5 text-sm text-gray-700 placeholder-gray-400 outline-none focus:ring-2 focus:ring-[#7C3AED]/20 transition-all"
+              />
+            </div>
 
-            <input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="w-full rounded-lg bg-gray-100 px-4 py-3 focus:ring-2 focus:ring-purple-500"
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                className="w-full rounded-xl bg-[#F8F9FE] px-4 py-3.5 text-sm text-gray-700 placeholder-gray-400 outline-none focus:ring-2 focus:ring-[#7C3AED]/20 transition-all"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+              >
+                {showPassword ? (
+                  <EyeOff className="h-5 w-5" />
+                ) : (
+                  <Eye className="h-5 w-5" />
+                )}
+              </button>
+            </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-purple-600 py-3 font-medium text-white hover:bg-purple-700 disabled:opacity-60"
+              className="w-full rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] py-3.5 text-sm font-semibold text-white shadow-lg transition-all hover:shadow-xl disabled:opacity-70 disabled:cursor-not-allowed"
             >
               {loading ? "Signing in..." : "SIGN IN"}
             </button>
           </form>
+
+          {/* <div className="my-8 flex items-center justify-center gap-4">
+            <div className="h-[1px] w-20 bg-gray-200"></div>
+            <span className="text-sm text-gray-400">or sign in with</span>
+            <div className="h-[1px] w-20 bg-gray-200"></div>
+          </div>
+
+          <div className="space-y-3">
+            <button type="button" className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#F8F9FE] py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100">
+              <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" className="h-5 w-5" />
+              Continue with Google
+            </button>
+            <button type="button" className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#F8F9FE] py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100">
+              <img src="https://www.svgrepo.com/show/452263/microsoft.svg" alt="Microsoft" className="h-5 w-5" />
+              Continue with Microsoft
+            </button>
+            <button type="button" className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#F8F9FE] py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100">
+              <img src="https://www.svgrepo.com/show/445136/apple.svg" alt="Apple" className="h-5 w-5" />
+              Continue with Apple
+            </button>
+          </div> */}
+
+          <p className="mt-8 text-center text-xs text-[#E9D5FF]">
+            Copyright © VGen AI 2025
+          </p>
+
         </div>
       </div>
 
       {/* RIGHT SIDE */}
-      <div className="relative hidden lg:block">
+      <div className="relative hidden lg:block h-full w-full">
         <Image
           src="/assets/newloginimage.png"
           alt="Login Illustration"
@@ -173,7 +229,7 @@ export default function LoginPage() {
         />
 
         <div className="absolute inset-0 flex items-center justify-center px-12">
-          <h1 className="text-4xl leading-tight font-bold text-white xl:text-5xl">
+          <h1 className="text-4xl leading-tight font-funnel font-bold text-white xl:text-5xl">
             Move Beyond <br />
             Generic AI <br />
             <span className="text-purple-200">

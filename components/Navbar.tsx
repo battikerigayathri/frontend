@@ -86,12 +86,12 @@ export default function Navbar() {
     document.documentElement.classList.toggle("dark", newTheme === "dark");
   };
 
-const handleLogin = () => {
-  window.open(
-    "/login?mode=navbar",
-    "loginWindow",
-  );
-};
+  const handleLogin = () => {
+    window.open(
+      "/",
+      "loginWindow",
+    );
+  };
 
 
 
@@ -121,13 +121,11 @@ const handleLogin = () => {
         className={`
           fixed top-0 w-full z-50
           transition-all duration-300
-          ${
-            showNavbar ? "translate-y-0" : "-translate-y-full"
+          ${showNavbar ? "translate-y-0" : "-translate-y-full"
           }
-          ${
-            scrolled
-              ? "bg-white/70 backdrop-blur-xl shadow-sm border-b border-white/30"
-              : "bg-transparent"
+          ${scrolled
+            ? "bg-white/70 backdrop-blur-xl shadow-sm border-b border-white/30"
+            : "bg-transparent"
           }
           dark:bg-black
         `}
@@ -174,7 +172,7 @@ const handleLogin = () => {
                   Login
                 </button>
               )}
-{/* 
+              {/* 
               <button
                 onClick={toggleTheme}
                 className="rounded-full p-2 shadow"
