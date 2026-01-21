@@ -302,7 +302,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
     // return data.users; // assume each user is { name: string, id: string }
   };
   return (
-    <div className="px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="px-4 py-3">
       {/* Header */}
       <div className="flex flex-col items-start">
         <div className="flex items-center justify-center gap-3 pb-6">
@@ -335,7 +335,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
           <button
             type="button"
             onClick={handleResetForm}
-            className="self-start text-[12px] font-normal text-[#AB85FF] underline transition-opacity hover:opacity-80 sm:self-auto dark:bg-gray-700"
+            className="self-start text-[12px] font-normal text-[#AB85FF] underline transition-opacity hover:opacity-80 sm:self-auto dark:bg-gray-700 cursro-pointer"
           >
             Reset Form
           </button>

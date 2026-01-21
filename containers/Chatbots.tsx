@@ -147,7 +147,7 @@ const Chatbots = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFAFF] py-8 dark:bg-gray-900">
+    <div className="min-h-screen bg-[#FCFAFF] px-4 py-3 dark:bg-gray-900">
       <div className="px-8">
         {/* <div className="py-4 text-center sm:text-left ">
           <button

@@ -388,7 +388,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
           <button
             type="button"
             onClick={handleResetForm}
-            className="text-[12px] font-medium text-[#AB85FF] underline underline-offset-4 hover:text-[#7C3AED]"
+            className="text-[12px] font-medium text-[#AB85FF] underline underline-offset-4 hover:text-[#7C3AED] cursor-pointer"
           >
             Reset Form
           </button>

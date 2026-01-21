@@ -80,7 +80,7 @@ function AgentsContainer() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFAFF] px-4 py-6 sm:px-6 md:px-8 dark:bg-[#0B0B14]
+    <div className="min-h-screen bg-[#FCFAFF] px-4 py-3 dark:bg-[#0B0B14]
 ">
       {/* <div className="mb-4 flex items-center gap-2 sm:mb-8">
         <button
@@ -98,10 +98,10 @@ function AgentsContainer() {
   rounded-lg
   border border-[#F2ECFF]
   bg-white
-  pb-8
+  
   dark:border-[#2A2A3A]
   dark:bg-[#111827]
-  mt-5 sm:mt-0
+  px-4 py-3
 ">
 
         {/* Header */}

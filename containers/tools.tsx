@@ -76,7 +76,7 @@ function ToolsContainer() {
     router.push(`/skill/${id}/edit`);
   };
   return (
-    <div className="min-h-screen bg-[#FCFAFF] px-4 pb-8 sm:px-6 lg:px-8 pt-8 dark:bg-gray-900">
+    <div className="min-h-screen bg-[#FCFAFF] px-4 py-3 dark:bg-gray-900">
       {/* <div className="py-4 text-left sm:py-6">
         <button
           onClick={() => {
@@ -91,7 +91,7 @@ function ToolsContainer() {
           <span className="text-sm font-medium text-[#AB85FF]">My Agents</span>
         </button>
       </div> */}
-      <div className="mx-auto max-w-7xl rounded-xl border border-[#F2ECFF] bg-[#FFFFFF] pb-4 shadow-[0px_10px_20px_-4px_#7E43FF0F] sm:rounded-2xl mt-5 sm:mt-0">
+      <div className="mx-auto max-w-7xl rounded-xl border border-[#F2ECFF] bg-[#FFFFFF] px-4 py-3 shadow-[0px_10px_20px_-4px_#7E43FF0F] sm:rounded-2xl">
         {/* Header */}
         <div className="mb-8 border-b border-[#F2ECFF] px-6 py-4">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
