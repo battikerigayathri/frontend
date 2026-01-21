@@ -161,7 +161,7 @@ const Chatbots = () => {
           </button>
         </div> */}
         {/* container */}
-        <div className="mt-5 sm:mt-0 min-h-[650px] rounded-lg bg-[#FFFFFF] border border-[#F2ECFF]">
+        <div className="min-h-screen px-4 py-3 rounded-lg bg-[#FFFFFF] border border-[#F2ECFF]">
           <div className="flex items-center justify-between gap-4 border-b border-[#F2ECFF] p-4">
             <div className="flex flex-col items-center justify-center">
               <h1 className="mb-2 text-2xl font-bold text-[#7C3AED] dark:text-white">
