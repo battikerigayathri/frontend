@@ -80,7 +80,7 @@ function AgentsContainer() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFAFF] px-4 py-6 sm:px-6 md:px-8 dark:bg-[#0B0B14]
+    <div className="min-h-screen bg-[#FCFAFF] px-4 py-3 dark:bg-[#0B0B14]
 ">
       {/* <div className="mb-4 flex items-center gap-2 sm:mb-8">
         <button
@@ -98,10 +98,10 @@ function AgentsContainer() {
   rounded-lg
   border border-[#F2ECFF]
   bg-white
-  pb-8
+  
   dark:border-[#2A2A3A]
   dark:bg-[#111827]
-  mt-5 sm:mt-0
+  px-4 py-3
 ">
 
         {/* Header */}
@@ -124,7 +124,8 @@ function AgentsContainer() {
             <div className="flex flex-row gap-2">
               <button
                 onClick={() => router.push("/agent/create")}
-                className="inline-flex w-full items-center justify-center rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2.5 text-sm font-medium text-white transition-all duration-300 sm:w-auto sm:px-6 sm:py-3 sm:text-base cursor-pointer"
+                className="inline-flex w-full items-center justify-center rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2.5 text-sm font-medium text-white transition-all duration-300 sm:w-auto sm:px-6 sm:py-3 sm:text-base cursor-pointer shadow-[0px_4px_6px_-4px_#7E43FF66,0px_10px_15px_-3px_#7E43FF66]
+"
               >
                 <svg
                   className="mr-2 h-4 w-4"
@@ -147,13 +148,13 @@ function AgentsContainer() {
 
         {/* Chat Bots Grid */}
         {isLoading("chatbots") ? (
-          <div className="grid grid-cols-1 gap-4 px-4 sm:gap-6 sm:px-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 px-4 sm:gap-6 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <SkeletonCard key={i} />
             ))}
           </div>
         ) : agents && agents.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 px-6 text-sm md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 px-6 text-sm md:grid-cols-2 lg:grid-cols-4">
             {agents.map((agent) => (
               <Bot
                 key={agent._id["$oid"]}
@@ -248,7 +249,7 @@ export default AgentsContainer;
 
     {/* Button */}
     <button
-      onClick={() => router.push("/agent")}
+      onClick={() => router.push("/agent/create")}
       className="focus:ring-opacity-20 inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] px-6 py-3 text-sm font-medium text-white shadow-md transition-all duration-300 hover:opacity-90 focus:ring-2 focus:ring-[#bab9ff]/50 focus:outline-none"
     >
       <svg

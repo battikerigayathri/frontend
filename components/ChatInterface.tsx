@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useRef, useEffect } from "react";
-import { redirect, useRouter } from "next/navigation";
+import { redirect, useRouter, useSearchParams } from "next/navigation";
 import toast, { Toaster } from "react-hot-toast";
 import Sidebar from "./Sidebar";
 import MessageActions from "./MessageActions";
@@ -158,6 +158,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [chatId, setChatId] = useState<string | null>(null);
   const [chatConfig, setChatConfig] = useState<any>({});
   const [isOpen, setIsOpen] = useState(false);
@@ -428,6 +429,22 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     );
   }, [chatConfig]);
 
+  useEffect(() => {
+    const conversationId = searchParams.get("conversationId");
+    if (conversationId) {
+      if (currentConversationId !== conversationId) {
+        console.log(`conversation-----------: ${conversationId}`);
+        setCurrentConversationId(conversationId);
+        setConversationCreated(false);
+
+        //Clear the conversationId from the URL after using it
+        const newSearchParams = new URLSearchParams(searchParams.toString());
+        newSearchParams.delete("conversationId");
+        router.replace(`${window.location.pathname}?${newSearchParams.toString()}`, { scroll: false });
+      }
+    }
+  }, [searchParams, currentConversationId, router]);
+
   const getSingleConversationMessages = async (sessionId: string) => {
     if (
       (conversations.find((c) => c.id === sessionId)?.messages?.length ?? 0) > 2
@@ -436,7 +453,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
     setConversationLoading(true);
     const chat = conversations.find((c) => c.id === sessionId)?.chat;
-    setChatConfig(chat);
+    if (chat) {
+      setChatConfig(chat);
+    }
     setInputValue("Loading previous messages...");
     const interactions = await serverFetch(
       `/query-records`,

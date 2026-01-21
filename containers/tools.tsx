@@ -76,7 +76,7 @@ function ToolsContainer() {
     router.push(`/skill/${id}/edit`);
   };
   return (
-    <div className="min-h-screen bg-[#FCFAFF] px-4 pb-8 sm:px-6 lg:px-8 pt-8 dark:bg-gray-900">
+    <div className="min-h-screen bg-[#FCFAFF] px-4 py-3 dark:bg-gray-900">
       {/* <div className="py-4 text-left sm:py-6">
         <button
           onClick={() => {
@@ -91,7 +91,7 @@ function ToolsContainer() {
           <span className="text-sm font-medium text-[#AB85FF]">My Agents</span>
         </button>
       </div> */}
-      <div className="mx-auto max-w-7xl rounded-xl border border-[#F2ECFF] bg-[#FFFFFF] pb-4 shadow-[0px_10px_20px_-4px_#7E43FF0F] sm:rounded-2xl mt-5 sm:mt-0">
+      <div className="mx-auto max-w-7xl rounded-xl border border-[#F2ECFF] bg-[#FFFFFF] px-4 py-3 shadow-[0px_10px_20px_-4px_#7E43FF0F] sm:rounded-2xl">
         {/* Header */}
         <div className="mb-8 border-b border-[#F2ECFF] px-6 py-4">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -107,7 +107,7 @@ function ToolsContainer() {
             <div className="flex w-full flex-row sm:w-auto">
               <button
                 onClick={() => router.push("/skill/create")}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2.5 text-sm font-medium text-white shadow-[0px_4px_6px_-4px_#7E43FF66,_0px_10px_15px_-3px_#7E43FF66] transition-all duration-300 hover:opacity-90 hover:shadow-lg focus:ring-4 focus:ring-[#D946EF]/30 focus:outline-none active:scale-[0.98] sm:w-auto sm:px-6 sm:py-3 sm:text-base"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2.5 text-sm font-medium text-white shadow-[0px_4px_6px_-4px_#7E43FF66,_0px_10px_15px_-3px_#7E43FF66] transition-all duration-300 sm:w-auto sm:px-6 sm:py-3 sm:text-base"
               >
                 <svg
                   className="h-4 w-4 sm:h-5 sm:w-5"
@@ -131,13 +131,13 @@ function ToolsContainer() {
 
         {/* Chat Bots Grid */}
         {isLoading("chatbots") ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <SkeletonCard key={i} />
             ))}
           </div>
         ) : tools && tools.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 px-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 px-6 md:grid-cols-2 lg:grid-cols-4">
             {tools?.map((tools) => (
               <Bot
                 key={tools._id["$oid"]}

@@ -147,7 +147,7 @@ const Chatbots = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFAFF] py-8 dark:bg-gray-900">
+    <div className="min-h-screen bg-[#FCFAFF] px-4 py-3 dark:bg-gray-900">
       <div className="px-8">
         {/* <div className="py-4 text-center sm:text-left ">
           <button
@@ -161,7 +161,7 @@ const Chatbots = () => {
           </button>
         </div> */}
         {/* container */}
-        <div className="mt-5 sm:mt-0 min-h-[650px] rounded-lg bg-[#FFFFFF] border border-[#F2ECFF]">
+        <div className="min-h-screen px-4 py-3 rounded-lg bg-[#FFFFFF] border border-[#F2ECFF]">
           <div className="flex items-center justify-between gap-4 border-b border-[#F2ECFF] p-4">
             <div className="flex flex-col items-center justify-center">
               <h1 className="mb-2 text-2xl font-bold text-[#7C3AED] dark:text-white">
@@ -175,7 +175,7 @@ const Chatbots = () => {
             <div className="flex flex-row gap-2">
               <button
                 onClick={() => router.push("/chatbots/create")}
-                className="flex items-center gap-2 rounded-lg bg-[#7C3AED] px-4 py-2.5 text-sm font-medium text-white transition-all hover:bg-[#6D28D9] hover:shadow-lg focus:ring-2 focus:ring-[#7C3AED] focus:ring-offset-2 focus:outline-none"
+                className="flex items-center gap-2 rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] shadow-[0px_4px_6px_-4px_#7E43FF66,0px_10px_15px_-3px_#7E43FF66] px-4 py-2.5 text-sm font-medium text-white transition-all cursor-pointer"
               >
                 <Plus className="h-4 w-4" />
                 Create New
@@ -185,13 +185,13 @@ const Chatbots = () => {
           <div className="p-4">
             {/* Chat Bots Grid */}
             {isLoading("chatbots") ? (
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
                 {[1, 2, 3, 4, 5, 6].map((i) => (
                   <SkeletonCard key={i} />
                 ))}
               </div>
             ) : chatBots && chatBots.length > 0 ? (
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
                 {chatBots.map((chatBot) => {
                   const managed = isManagedBy(chatBot);
                   return (

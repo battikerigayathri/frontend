@@ -12,12 +12,13 @@ interface AdminLayoutWrapperProps {
     authCheck: ReactNode;
 }
 
-const AdminLayoutWrapper: React.FC<AdminLayoutWrapperProps> = ({ children, authCheck }) => {
+const AdminLayoutWrapper: React.FC<AdminLayoutWrapperProps> = ({ children, authCheck: authCheckProp }) => {
     const [isCollapsed, setIsCollapsed] = useState(false);
     const [isMobileOpen, setIsMobileOpen] = useState(false);
     const [darkMode, setDarkMode] = useState(false);
     const [conversations, setConversations] = useState<Conversation[]>([]);
     const [isInitialLoading, setIsInitialLoading] = useState(true);
+    const [userRoles, setUserRoles] = useState<string[]>([]);
     const router = useRouter();
 
     const toggleSidebar = () => {
@@ -110,6 +111,22 @@ const AdminLayoutWrapper: React.FC<AdminLayoutWrapperProps> = ({ children, authC
             }
         };
 
+        const fetchUserRoles = async () => {
+            try {
+                const { authCheck } = await import("@/utils/functions");
+                const data = await authCheck();
+                if (data?.data?.me?.roleAttribute) {
+                    const roles = data.data.me.roleAttribute
+                        .filter((r: any) => r.value?.type === "APPROVED")
+                        .map((r: any) => r.roleAttributeConfigId?.slug);
+                    setUserRoles(roles);
+                }
+            } catch (error) {
+                console.error("Failed to fetch user roles", error);
+            }
+        };
+
+        fetchUserRoles();
         fetchConversations();
     }, []);
 
@@ -124,11 +141,12 @@ const AdminLayoutWrapper: React.FC<AdminLayoutWrapperProps> = ({ children, authC
                 setDarkMode={setDarkMode}
                 conversations={conversations}
                 isInitialLoading={isInitialLoading}
-                onSelectConversation={() => router.push("/chat")}
+                onSelectConversation={(id) => router.push(`/chat?conversationId=${id}`)}
                 onNewConversation={() => router.push("/chat")}
+                userRoles={userRoles}
             />
 
-            {authCheck}
+            {authCheckProp}
 
             <main className="flex-1 h-full overflow-hidden flex flex-col relative">
                 <MobileHeader onToggle={toggleMobileSidebar} />
