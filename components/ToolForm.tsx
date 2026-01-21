@@ -8,6 +8,7 @@ import { serverSideAction } from "@/utils/server-action";
 import { getCookie } from "cookies-next";
 import { rocserverSideAction } from "@/utils/roc-backend";
 import { IoArrowBack, IoArrowForward } from "react-icons/io5";
+import { FiArrowLeft } from "react-icons/fi";
 
 interface ToolFormValues {
   name: string;
@@ -366,9 +367,9 @@ const ToolForm: React.FC<ToolFormProps> = ({
   };
 
   return (
-    <div className="mx-auto max-w-full px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full px-4 py-3">
       
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+      {/* <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
         
         <button
           onClick={() => router.push("/skill")}
@@ -377,22 +378,47 @@ const ToolForm: React.FC<ToolFormProps> = ({
           <IoArrowBack size={20} />
           Create New Agent
         </button>
-      </div>
+      </div> */}
 
       {/* Form Container */}
       <div className="rounded-3xl border border-gray-100 bg-white py-8 shadow-[0px_10px_20px_-4px_rgba(126,67,255,0.06)]">
-        <div className="mb-6 flex gap-3 border-b border-[#F2ECFF] px-4 pb-4 flex-row sm:items-end justify-between sm:px-8">
-          <h1 className="text-[20px] font-normal text-[#4C2899] dark:text-white">
-            {skillData ? "Update" : "Create"} Tool
-          </h1>
-          <button
-            type="button"
-            onClick={handleResetForm}
-            className="text-[12px] font-medium text-[#AB85FF] underline underline-offset-4 hover:text-[#7C3AED] cursor-pointer"
-          >
-            Reset Form
-          </button>
-        </div>
+        <div className="flex items-center justify-between border-b border-[#F2ECFF] px-8 pb-4 mb-4 dark:border-[#2A1D4A]">
+  {/* Left: Arrow + Title */}
+  <div className="flex items-center gap-3">
+    <button
+      type="button"
+      onClick={() => router.push("/skill")}
+      className="
+        flex h-7 w-7 items-center justify-center
+        rounded-full
+        border border-[#F2ECFF]
+        text-[#AB85FF]
+        transition
+        hover:bg-gray-100
+        hover:translate-x-0.5
+        dark:border-gray-500
+        dark:text-gray-300
+        dark:hover:bg-[#2A1D4A]
+      "
+      title="Go to Agents"
+    >
+      <FiArrowLeft className="h-4 w-4" />
+    </button>
+ 
+    <h1 className="text-[18px] font-bold text-[#AB85FF] dark:text-white">
+      {skillData ? "Update" : "Create"} Tool
+    </h1>
+  </div>
+ 
+  {/* Right: Reset */}
+  <button
+    type="button"
+    onClick={handleResetForm}
+    className="text-[12px] text-[#AB85FF] underline underline-offset-4 hover:opacity-80 dark:text-gray-300"
+  >
+    Reset Form
+  </button>
+</div>
         <div className="grid grid-cols-1 gap-8 px-4 sm:px-6 xl:grid-cols-2 lg:gap-12 lg:px-8 dark:border-gray-700 dark:bg-gray-800">
           <form onSubmit={formik.handleSubmit} className="contents">
             {/* LEFT COLUMN */}

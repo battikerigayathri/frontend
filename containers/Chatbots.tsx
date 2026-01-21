@@ -185,13 +185,13 @@ const Chatbots = () => {
           <div className="p-4">
             {/* Chat Bots Grid */}
             {isLoading("chatbots") ? (
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
                 {[1, 2, 3, 4, 5, 6].map((i) => (
                   <SkeletonCard key={i} />
                 ))}
               </div>
             ) : chatBots && chatBots.length > 0 ? (
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
                 {chatBots.map((chatBot) => {
                   const managed = isManagedBy(chatBot);
                   return (

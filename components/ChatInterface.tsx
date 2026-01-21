@@ -436,9 +436,14 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         console.log(`conversation-----------: ${conversationId}`);
         setCurrentConversationId(conversationId);
         setConversationCreated(false);
+
+        //Clear the conversationId from the URL after using it
+        const newSearchParams = new URLSearchParams(searchParams.toString());
+        newSearchParams.delete("conversationId");
+        router.replace(`${window.location.pathname}?${newSearchParams.toString()}`, { scroll: false });
       }
     }
-  }, [searchParams, currentConversationId]);
+  }, [searchParams, currentConversationId, router]);
 
   const getSingleConversationMessages = async (sessionId: string) => {
     if (

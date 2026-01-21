@@ -131,13 +131,13 @@ function ToolsContainer() {
 
         {/* Chat Bots Grid */}
         {isLoading("chatbots") ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <SkeletonCard key={i} />
             ))}
           </div>
         ) : tools && tools.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 px-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 px-6 md:grid-cols-2 lg:grid-cols-4">
             {tools?.map((tools) => (
               <Bot
                 key={tools._id["$oid"]}

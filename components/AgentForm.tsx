@@ -403,22 +403,50 @@ const AgentForm: React.FC<AgentFormProps> = ({
   // console.log(formik.values.managedBy,"managedBy")
   return (
     <div className="flex items-center bg-[#FCFAFF] ">
-      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 p-8">
+      <div className="mx-auto w-full px-4 py-3">
           {/* <div className="flex items-center gap-2 pb-6 cursor-pointer" onClick={()=> router.push("/agent")}>
             <FiArrowLeft className="h-5 w-5 text-[#AB85FF]" />
             <p className="text-[#AB85FF]">My Agents</p>
           </div> */}
         <div className="rounded-[20px] border border-[#F2ECFF] shadow-[0px_10px_20px_-4px_#7E43FF0F]  bg-[#FFFFFF]">
-          <div className="flex justify-between border-b border-[#F2ECFF] px-6 py-4">
-            <h1 className="text-[18px] font-normal text-[#4C2899] dark:text-white">
-              {agentData ? "Update" : "Create New"} Agent
-            </h1>
-            <button type="button" onClick={handleResetForm} className="cursor-pointer">
-              <span className="text-[12px] text-[#AB85FF] underline">
-                Reset Form
-              </span>
-            </button>
-          </div>
+          <div className="flex items-center justify-between border-b border-[#F2ECFF] px-8 py-4 dark:border-[#2A1D4A]">
+  {/* Left: Arrow + Title */}
+  <div className="flex items-center gap-3">
+    <button
+      type="button"
+      onClick={() => router.push("/agent")}
+      className="
+        flex h-7 w-7 items-center justify-center
+        rounded-full
+        border border-[#F2ECFF]
+        text-[#AB85FF]
+        transition
+        hover:bg-gray-100
+        hover:translate-x-0.5
+        dark:border-gray-500
+        dark:text-gray-300
+        dark:hover:bg-[#2A1D4A]
+      "
+      title="Go to Agents"
+    >
+      <FiArrowLeft className="h-4 w-4" />
+    </button>
+ 
+    <h1 className="text-[18px] font-bold text-[#AB85FF] dark:text-white">
+      {agentData ? "Update" : "Create New"} Agent
+    </h1>
+  </div>
+ 
+  {/* Right: Reset */}
+  <button
+    type="button"
+    onClick={handleResetForm}
+    className="text-[12px] text-[#AB85FF] underline underline-offset-4 hover:opacity-80 dark:text-gray-300"
+  >
+    Reset Form
+  </button>
+</div>
+ 
 
           {/* Form Container */}
           <div className="">

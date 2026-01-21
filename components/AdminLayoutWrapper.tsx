@@ -141,7 +141,7 @@ const AdminLayoutWrapper: React.FC<AdminLayoutWrapperProps> = ({ children, authC
                 setDarkMode={setDarkMode}
                 conversations={conversations}
                 isInitialLoading={isInitialLoading}
-                onSelectConversation={() => router.push("/chat")}
+                onSelectConversation={(id) => router.push(`/chat?conversationId=${id}`)}
                 onNewConversation={() => router.push("/chat")}
                 userRoles={userRoles}
             />

@@ -113,7 +113,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           toggleMobileSidebar={toggleMobileSidebar}
           conversations={conversations}
           isInitialLoading={isInitialLoading}
-          onSelectConversation={() => router.push("/chat")}
+          onSelectConversation={(id) => router.push(`/chat?conversationId=${id}`)}
           onNewConversation={() => router.push("/chat")}
         />
         <div className="flex-1 h-full overflow-hidden flex flex-col relative">

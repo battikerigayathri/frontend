@@ -653,7 +653,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                               onClick={() => {
                                 router.push("/agent");
                                 handleLinkClick();
-                                setIsAdminOpen(false);
+                                
                               }}
                               className={getItemClass("/agent")}
                             >
@@ -665,7 +665,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                               onClick={() => {
                                 router.push("/skill");
                                 handleLinkClick();
-                                setIsAdminOpen(false);
+                                
                               }}
                               className={getItemClass("/skill")}
                             >
@@ -677,7 +677,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                               onClick={() => {
                                 router.push("/chatbots");
                                 handleLinkClick();
-                                setIsAdminOpen(false);
+                                
                               }}
                               className={getItemClass("/chatbots")}
                             >

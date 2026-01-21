@@ -170,7 +170,7 @@ export default function MyAgentsContainer() {
                 const userId = await getCookie("userId");
                 const teamsUserId = localStorage.getItem("userId");
                 const response = await serverFetch(
-                    `/get-marketplace-agents/${userId && userId != "undefined" ? userId : teamsUserId}`,
+                    `/get-marketplace-agents/AGENT/${userId && userId != "undefined" ? userId : teamsUserId}`,
                     {
                     },
                     {
