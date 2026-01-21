@@ -490,7 +490,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               (fr: any) => fr.skill_id?.endsWith("HITLConfig")
             );
 
-            const parsed = hitlResult?.result ? JSON.parse(hitlResult.result) : null;
+            const parsed = hitlResult?.result ? JSON.parse(hitlResult?.result) : null;
 
             // Return postMessage first, fallback to preMessage
             return parsed?.postMessage || undefined;
@@ -622,7 +622,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               (fr: any) => fr.skill_id?.endsWith("HITLConfig")
             );
 
-            const parsed = hitlResult?.result ? JSON.parse(hitlResult.result) : null;
+            const parsed = hitlResult?.result ? JSON.parse(hitlResult?.result) : null;
             return parsed?.postMessage || undefined;
           } catch {
             return undefined;
@@ -636,6 +636,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         )
       ) {
         setIsAdaptiveCard(true);
+        setShowAdaptiveCard((prev) => ({ ...prev, [response?.["_id"]["$oid"]]: true }));
       }
       const finalMessages = [...newMessages, assistantMessage];
       setMessages(finalMessages);
@@ -1514,7 +1515,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                               const functionResult = message.functionsResults?.find(
                                 (result: FunctionResult) => result.skill_id?.endsWith("HITLConfig")
                               );
-                              const parsedResult = functionResult?.result ? JSON.parse(functionResult.result) : null;
+                              const parsedResult = functionResult?.result ? JSON.parse(functionResult?.result) : null;
                               const hasPreOrPost = !!(parsedResult?.preMessage || parsedResult?.postMessage);
                               return hasPreOrPost ? "max-w-full" : "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800";
                             } catch (e) {
@@ -1554,7 +1555,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                   (result: FunctionResult) =>
                                     result.skill_id?.endsWith("HITLConfig"),
                                 );
-                                const parsedResult = functionResult?.result ? JSON.parse(functionResult.result) : null;
+
+                                const parsedResult = functionResult?.result ? JSON.parse(functionResult?.result) : null;
                                 const preMessage = parsedResult?.preMessage;
                                 const postMessage = parsedResult?.postMessage;
                                 const hasPreOrPost = preMessage || postMessage;
@@ -1608,9 +1610,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                                 return {};
                                               }
 
-                                              const parsedResult = JSON.parse(
-                                                hitlFunctionResult.result,
-                                              );
+                                              const parsedResult =
+                                                hitlFunctionResult.result;
 
                                               if (!parsedResult?.config) {
                                                 return {};
@@ -1657,7 +1658,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                   (result: FunctionResult) =>
                                     result.skill_id?.endsWith("HITLConfig"),
                                 );
-                                const parsedResult = functionResult?.result ? JSON.parse(functionResult.result) : null;
+                                const parsedResult = functionResult?.result ? JSON.parse(functionResult?.result) : null;
                                 const preMessage = parsedResult?.preMessage;
                                 const postMessage = parsedResult?.postMessage;
 

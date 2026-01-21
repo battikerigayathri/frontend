@@ -6,9 +6,8 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const { endPoint, options, payload, method = "POST" } = body;
-  const cookieStore = cookies();
-  const rocSid = (await cookieStore).get("rocSid");
-console.log(rocSid, "rocSid from cookie");
+    const cookieStore = cookies();
+    const rocSid = (await cookieStore).get("rocSid");
     const data = await fetch(
       `${process.env.NEXT_PUBLIC_RES_AI_BACKEND_URL}${endPoint}`,
       {
@@ -24,7 +23,6 @@ console.log(rocSid, "rocSid from cookie");
         ...options,
       },
     );
-console.log(data, "response from backend");
     if (!data.status.toString().startsWith("2")) {
       let parseData = await data.json();
       console.log(parseData, "error from backend");
