@@ -133,7 +133,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           toggleMobileSidebar={toggleMobileSidebar}
           conversations={conversations}
           isInitialLoading={isInitialLoading}
-          onSelectConversation={() => router.push("/chat")}
+          onSelectConversation={(id) => router.push(`/chat?conversationId=${id}`)}
           onNewConversation={() => router.push("/chat")}
           userRoles={userRoles}
         />
