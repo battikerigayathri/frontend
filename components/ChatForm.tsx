@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState, useRef  } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import Multiselect from "multiselect-react-dropdown";
@@ -50,25 +50,25 @@ const ChatForm: React.FC<ChatFormProps> = ({
 }) => {
   const [isAgentDropdownOpen, setIsAgentDropdownOpen] =
     useState<boolean>(false);
-    const router = useRouter();
-    const agentDropdownRef = useRef(null);
+  const router = useRouter();
+  const agentDropdownRef = useRef(null);
 
-    useEffect(() => {
-  const handleClickOutside = (event) => {
-    if (
-      agentDropdownRef.current &&
-      !agentDropdownRef.current.contains(event.target)
-    ) {
-      setIsAgentDropdownOpen(false);
-    }
-  };
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        agentDropdownRef.current &&
+        !agentDropdownRef.current.contains(event.target)
+      ) {
+        setIsAgentDropdownOpen(false);
+      }
+    };
 
-  document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
 
-  return () => {
-    document.removeEventListener("mousedown", handleClickOutside);
-  };
-}, []);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
 
   const validationSchema = Yup.object({
@@ -92,10 +92,10 @@ const ChatForm: React.FC<ChatFormProps> = ({
       .oneOf(["assistant", "chatbot", "agent"])
       .required("Type is required"),
     agents: Yup.array().of(Yup.string()),
-     guardrailsContext: Yup.string().required("Guardrails context is required"),
-  guardrailsViolationFallback: Yup.string().required(
-    "Violation fallback message is required"
-  ),
+    guardrailsContext: Yup.string().required("Guardrails context is required"),
+    guardrailsViolationFallback: Yup.string().required(
+      "Violation fallback message is required"
+    ),
   });
   useEffect(() => {
     if (chatData?.managedBy?.length > 0) {
@@ -141,6 +141,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
             response?.listUsers?.docs?.map((user: any) => ({
               name: `${user.firstName} ${user.lastName}`,
               id: user.id,
+              email: user.email,
             })) || [];
 
           formik.setFieldValue("managedBy", managedUser);
@@ -166,7 +167,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
       managedBy: chatData?.managedBy || [],
       guardrailsContext: chatData?.guardrailsContext || "",
       guardrailsViolationFallback:
-      chatData?.guardrailsViolationFallback || "",
+        chatData?.guardrailsViolationFallback || "",
 
       ...initialValues,
     },
@@ -184,8 +185,10 @@ const ChatForm: React.FC<ChatFormProps> = ({
       };
       if (onSubmit) {
         onSubmit(submitValues);
+        router.push("/chatbots");
       } else {
         console.log("Form submitted:", submitValues);
+
       }
     },
   });
@@ -328,13 +331,13 @@ const ChatForm: React.FC<ChatFormProps> = ({
 
       {/* Form Container */}
       <div className="rounded-2xl border border-[#F2ECFF]  bg-[#FFFFFF] shadow-[0px_10px_20px_-4px_#7E43FF0F] dark:bg-black">
-<div className="flex items-center justify-between border-b border-[#F2ECFF] px-8 py-4 dark:border-[#2A1D4A]">
-  {/* Left: Arrow + Title */}
-  <div className="flex items-center gap-3">
-    <button
-      type="button"
-      onClick={() => router.push("/chatbots")}
-      className="
+        <div className="flex items-center justify-between border-b border-[#F2ECFF] px-8 py-4 dark:border-[#2A1D4A]">
+          {/* Left: Arrow + Title */}
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => router.push("/chatbots")}
+              className="
         flex h-7 w-7 items-center justify-center
         rounded-full
         border border-[#F2ECFF]
@@ -346,25 +349,25 @@ const ChatForm: React.FC<ChatFormProps> = ({
         dark:text-gray-300
         dark:hover:bg-[#2A1D4A]
       "
-      title="Go to Agents"
-    >
-      <FiArrowLeft className="h-4 w-4" />
-    </button>
- 
-    <h1 className="text-[18px] font-bold text-[#AB85FF] dark:text-white">
-      {chatData ? "Update" : "Create"} Chat Assistant
-    </h1>
-  </div>
- 
-  {/* Right: Reset */}
-  <button
-    type="button"
-    onClick={handleResetForm}
-    className="text-[12px] text-[#AB85FF] underline underline-offset-4 hover:opacity-80 dark:text-gray-300"
-  >
-    Reset Form
-  </button>
-</div>
+              title="Go to Agents"
+            >
+              <FiArrowLeft className="h-4 w-4" />
+            </button>
+
+            <h1 className="text-[18px] font-bold text-[#AB85FF] dark:text-white">
+              {chatData ? "Update" : "Create"} Chat Assistant
+            </h1>
+          </div>
+
+          {/* Right: Reset */}
+          <button
+            type="button"
+            onClick={handleResetForm}
+            className="text-[12px] text-[#AB85FF] underline underline-offset-4 hover:opacity-80 dark:text-gray-300"
+          >
+            Reset Form
+          </button>
+        </div>
         <form onSubmit={formik.handleSubmit} className="px-4 pt-4 pb-8 sm:px-8">
           <div className="flex flex-col gap-8 lg:flex-row">
             <div className="flex-1">
@@ -527,51 +530,51 @@ const ChatForm: React.FC<ChatFormProps> = ({
                   </div>
 
                   <div className="mb-4 space-y-1">
-  <label className="block text-[12px] font-normal text-[#201140]">
-    Guardrails Context <span className="text-red-500">*</span>
-  </label>
+                    <label className="block text-[12px] font-normal text-[#201140]">
+                      Guardrails Context <span className="text-red-500">*</span>
+                    </label>
 
-  <textarea
-    name="guardrailsContext"
-    rows={3}
-    value={formik.values.guardrailsContext}
-    onChange={formik.handleChange}
-    onBlur={formik.handleBlur}
-    className="w-full rounded-md border border-[#E0E3EA] px-4 py-3 text-[12px] focus:ring-2 focus:ring-[#bab9ff]/50"
-    placeholder="Define safety rules, boundaries, and restrictions for this assistant..."
-  />
+                    <textarea
+                      name="guardrailsContext"
+                      rows={3}
+                      value={formik.values.guardrailsContext}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      className="w-full rounded-md border border-[#E0E3EA] px-4 py-3 text-[12px] focus:ring-2 focus:ring-[#bab9ff]/50"
+                      placeholder="Define safety rules, boundaries, and restrictions for this assistant..."
+                    />
 
-  {formik.touched.guardrailsContext &&
-    formik.errors.guardrailsContext && (
-      <p className="text-[12px] text-red-600">
-        {formik.errors.guardrailsContext}
-      </p>
-    )}
-</div>
+                    {formik.touched.guardrailsContext &&
+                      formik.errors.guardrailsContext && (
+                        <p className="text-[12px] text-red-600">
+                          {formik.errors.guardrailsContext}
+                        </p>
+                      )}
+                  </div>
 
 
-<div className="mb-4 space-y-1">
-  <label className="block text-[12px] font-normal text-[#201140]">
-    Guardrails Violation Fallback <span className="text-red-500">*</span>
-  </label>
+                  <div className="mb-4 space-y-1">
+                    <label className="block text-[12px] font-normal text-[#201140]">
+                      Guardrails Violation Fallback <span className="text-red-500">*</span>
+                    </label>
 
-  <textarea
-    name="guardrailsViolationFallback"
-    rows={2}
-    value={formik.values.guardrailsViolationFallback}
-    onChange={formik.handleChange}
-    onBlur={formik.handleBlur}
-    className="w-full rounded-md border border-[#E0E3EA] px-4 py-3 text-[12px] focus:ring-2 focus:ring-[#bab9ff]/50"
-    placeholder="Message shown when a request violates guardrails..."
-  />
+                    <textarea
+                      name="guardrailsViolationFallback"
+                      rows={2}
+                      value={formik.values.guardrailsViolationFallback}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      className="w-full rounded-md border border-[#E0E3EA] px-4 py-3 text-[12px] focus:ring-2 focus:ring-[#bab9ff]/50"
+                      placeholder="Message shown when a request violates guardrails..."
+                    />
 
-  {formik.touched.guardrailsViolationFallback &&
-    formik.errors.guardrailsViolationFallback && (
-      <p className="text-[12px] text-red-600">
-        {formik.errors.guardrailsViolationFallback}
-      </p>
-    )}
-</div>
+                    {formik.touched.guardrailsViolationFallback &&
+                      formik.errors.guardrailsViolationFallback && (
+                        <p className="text-[12px] text-red-600">
+                          {formik.errors.guardrailsViolationFallback}
+                        </p>
+                      )}
+                  </div>
 
                 </div>
               </div>
@@ -680,7 +683,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                         className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-[12px] text-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
                       >
                         <option value="" disabled hidden>
-                        Select visibility
+                          Select visibility
                         </option>
                         <option value="private">Private</option>
                         <option value="public">Public</option>
@@ -774,9 +777,8 @@ const ChatForm: React.FC<ChatFormProps> = ({
                       </span>
                       <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4">
                         <svg
-                          className={`h-5 w-5 text-[#A894D1] transition-transform duration-200 ${
-                            isAgentDropdownOpen ? "rotate-180" : ""
-                          }`}
+                          className={`h-5 w-5 text-[#A894D1] transition-transform duration-200 ${isAgentDropdownOpen ? "rotate-180" : ""
+                            }`}
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 20 20"
                           fill="currentColor"
@@ -791,40 +793,40 @@ const ChatForm: React.FC<ChatFormProps> = ({
                     </button>
 
                     {isAgentDropdownOpen && (
-  <div className="shadow-primary-medium/10 absolute z-10 mt-2 w-full rounded-lg border border-[#bab9ff]/30 bg-white shadow-lg dark:border-gray-600 dark:bg-gray-700">
-    
-    {/* Agent list */}
-    <div className="max-h-52 overflow-y-auto p-2">
-      {availableAgents.map((agent: Agent) => (
-        <label
-          key={agent.id}
-          className="flex cursor-pointer items-center rounded-md px-3 py-2 transition-colors duration-150 hover:bg-[#bab9ff]/10 dark:hover:bg-gray-600"
-        >
-          <input
-            type="checkbox"
-            checked={formik.values.agents.includes(agent.id)}
-            onChange={() => handleAgentToggle(agent.id)}
-            className="h-4 w-4 rounded border-[#bab9ff]/30 text-[#A894D1] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-500 dark:bg-gray-600"
-          />
-          <span className="ml-3 text-[12px] font-medium text-[#A894D1] dark:text-white">
-            {agent.name}
-          </span>
-        </label>
-      ))}
-    </div>
+                      <div className="shadow-primary-medium/10 absolute z-10 mt-2 w-full rounded-lg border border-[#bab9ff]/30 bg-white shadow-lg dark:border-gray-600 dark:bg-gray-700">
 
-    {/* Done footer */}
-    <div className="flex justify-end border-t border-[#bab9ff]/20 px-3 py-2 dark:border-gray-600">
-      <button
-        type="button"
-        onClick={() => setIsAgentDropdownOpen(false)}
-        className="rounded-md bg-[#bab9ff] px-3 py-1.5 text-[12px] font-medium text-white transition hover:bg-[#a3a2ff]"
-      >
-        Done
-      </button>
-    </div>
-  </div>
-)}
+                        {/* Agent list */}
+                        <div className="max-h-52 overflow-y-auto p-2">
+                          {availableAgents.map((agent: Agent) => (
+                            <label
+                              key={agent.id}
+                              className="flex cursor-pointer items-center rounded-md px-3 py-2 transition-colors duration-150 hover:bg-[#bab9ff]/10 dark:hover:bg-gray-600"
+                            >
+                              <input
+                                type="checkbox"
+                                checked={formik.values.agents.includes(agent.id)}
+                                onChange={() => handleAgentToggle(agent.id)}
+                                className="h-4 w-4 rounded border-[#bab9ff]/30 text-[#A894D1] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-500 dark:bg-gray-600"
+                              />
+                              <span className="ml-3 text-[12px] font-medium text-[#A894D1] dark:text-white">
+                                {agent.name}
+                              </span>
+                            </label>
+                          ))}
+                        </div>
+
+                        {/* Done footer */}
+                        <div className="flex justify-end border-t border-[#bab9ff]/20 px-3 py-2 dark:border-gray-600">
+                          <button
+                            type="button"
+                            onClick={() => setIsAgentDropdownOpen(false)}
+                            className="rounded-md bg-[#bab9ff] px-3 py-1.5 text-[12px] font-medium text-white transition hover:bg-[#a3a2ff]"
+                          >
+                            Done
+                          </button>
+                        </div>
+                      </div>
+                    )}
 
                   </div>
                   {formik.touched.agents && formik.errors.agents && (
@@ -875,17 +877,17 @@ const ChatForm: React.FC<ChatFormProps> = ({
               </div>
             </div>
           </div>
-                {/* Form Actions */}
-      <div className="flex flex-col gap-4 pt-6 sm:flex-row sm:items-center">
-        <button
-          type="submit"
-          disabled={!formik.isValid}
-          className="focus:ring-opacity-20 flex cursor-pointer text-[14px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-3 font-medium text-white shadow-[0px_3.34px_5px_-3.34px_#7E43FF66,_0px_8.34px_12.51px_-2.5px_#7E43FF66] transition-all duration-300 hover:opacity-90 focus:ring-2 focus:ring-[#bab9ff]/50"
-        >
-          {chatData ? "Update Chat Assistant" : "Create Chat Assistant"}
-          <FiArrowRight className="h-4 w-4" />
-        </button>
-      </div>
+          {/* Form Actions */}
+          <div className="flex flex-col gap-4 pt-6 sm:flex-row sm:items-center">
+            <button
+              type="submit"
+              disabled={!formik.isValid}
+              className="focus:ring-opacity-20 flex cursor-pointer text-[14px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-3 font-medium text-white shadow-[0px_3.34px_5px_-3.34px_#7E43FF66,_0px_8.34px_12.51px_-2.5px_#7E43FF66] transition-all duration-300 hover:opacity-90 focus:ring-2 focus:ring-[#bab9ff]/50"
+            >
+              {chatData ? "Update Chat Assistant" : "Create Chat Assistant"}
+              <FiArrowRight className="h-4 w-4" />
+            </button>
+          </div>
         </form>
       </div>
 

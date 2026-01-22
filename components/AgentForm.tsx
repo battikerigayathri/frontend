@@ -25,6 +25,8 @@ interface AgentFormValues {
   roles: string[];
   managedBy: string[];
   admins: string[];
+  guardrailsContext: string;
+  guardrailsViolationFallback: string;
 }
 
 interface AgentFormProps {
@@ -60,20 +62,20 @@ const AgentForm: React.FC<AgentFormProps> = ({
 
   const toolDropdownRef = useRef(null);
   useEffect(() => {
-  const handleClickOutside = (event) => {
-    if (
-      toolDropdownRef.current &&
-      !toolDropdownRef.current.contains(event.target)
-    ) {
-      setIsToolDropdownOpen(false);
-    }
-  };
+    const handleClickOutside = (event) => {
+      if (
+        toolDropdownRef.current &&
+        !toolDropdownRef.current.contains(event.target)
+      ) {
+        setIsToolDropdownOpen(false);
+      }
+    };
 
-  document.addEventListener("mousedown", handleClickOutside);
-  return () => {
-    document.removeEventListener("mousedown", handleClickOutside);
-  };
-}, []);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
 
   useEffect(() => {
@@ -122,6 +124,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
             response?.listUsers?.docs?.map((user: any) => ({
               name: `${user.firstName} ${user.lastName}`,
               id: user.id,
+              email: user.email,
             })) || [];
 
           formik.setFieldValue("managedBy", managedUser);
@@ -204,6 +207,10 @@ const AgentForm: React.FC<AgentFormProps> = ({
     skills: Yup.array().of(Yup.string()),
     is_public: Yup.boolean(),
     //  managedBy: Yup.array().of(Yup.string()).optional(),
+    guardrailsContext: Yup.string().required("Guardrails context is required"),
+    guardrailsViolationFallback: Yup.string().required(
+      "Violation fallback message is required"
+    ),
   });
   const options = [
     { name: "Option 1️⃣", id: 1 },
@@ -220,6 +227,9 @@ const AgentForm: React.FC<AgentFormProps> = ({
       skills: agentData?.skills?.map((item) => item?.$oid) || [],
       is_public: agentData?.is_public || false,
       roles: agentData?.roles || [],
+      guardrailsContext: agentData?.guardrailsContext || "",
+      guardrailsViolationFallback: agentData?.guardrailsViolationFallback || "",
+
 
       ...initialValues,
     },
@@ -257,8 +267,10 @@ const AgentForm: React.FC<AgentFormProps> = ({
 
         if (onSubmit) {
           await onSubmit(submitValues);
+          router.push("/agent");
         } else {
           console.log("Form submitted:", submitValues);
+
         }
       } catch (error) {
         console.error("Form submission failed:", error);
@@ -404,18 +416,18 @@ const AgentForm: React.FC<AgentFormProps> = ({
   return (
     <div className="flex items-center bg-[#FCFAFF] ">
       <div className="mx-auto w-full px-4 py-3">
-          {/* <div className="flex items-center gap-2 pb-6 cursor-pointer" onClick={()=> router.push("/agent")}>
+        {/* <div className="flex items-center gap-2 pb-6 cursor-pointer" onClick={()=> router.push("/agent")}>
             <FiArrowLeft className="h-5 w-5 text-[#AB85FF]" />
             <p className="text-[#AB85FF]">My Agents</p>
           </div> */}
         <div className="rounded-[20px] border border-[#F2ECFF] shadow-[0px_10px_20px_-4px_#7E43FF0F]  bg-[#FFFFFF]">
           <div className="flex items-center justify-between border-b border-[#F2ECFF] px-8 py-4 dark:border-[#2A1D4A]">
-  {/* Left: Arrow + Title */}
-  <div className="flex items-center gap-3">
-    <button
-      type="button"
-      onClick={() => router.push("/agent")}
-      className="
+            {/* Left: Arrow + Title */}
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => router.push("/agent")}
+                className="
         flex h-7 w-7 items-center justify-center
         rounded-full
         border border-[#F2ECFF]
@@ -427,26 +439,26 @@ const AgentForm: React.FC<AgentFormProps> = ({
         dark:text-gray-300
         dark:hover:bg-[#2A1D4A]
       "
-      title="Go to Agents"
-    >
-      <FiArrowLeft className="h-4 w-4" />
-    </button>
- 
-    <h1 className="text-[18px] font-bold text-[#AB85FF] dark:text-white">
-      {agentData ? "Update" : "Create New"} Agent
-    </h1>
-  </div>
- 
-  {/* Right: Reset */}
-  <button
-    type="button"
-    onClick={handleResetForm}
-    className="text-[12px] text-[#AB85FF] underline underline-offset-4 hover:opacity-80 dark:text-gray-300"
-  >
-    Reset Form
-  </button>
-</div>
- 
+                title="Go to Agents"
+              >
+                <FiArrowLeft className="h-4 w-4" />
+              </button>
+
+              <h1 className="text-[18px] font-bold text-[#AB85FF] dark:text-white">
+                {agentData ? "Update" : "Create New"} Agent
+              </h1>
+            </div>
+
+            {/* Right: Reset */}
+            <button
+              type="button"
+              onClick={handleResetForm}
+              className="text-[12px] text-[#AB85FF] underline underline-offset-4 hover:opacity-80 dark:text-gray-300"
+            >
+              Reset Form
+            </button>
+          </div>
+
 
           {/* Form Container */}
           <div className="">
@@ -789,9 +801,8 @@ const AgentForm: React.FC<AgentFormProps> = ({
                             </span>
                             <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4">
                               <svg
-                                className={`h-5 w-5 text-gray-400 transition-transform duration-200 ${
-                                  isToolDropdownOpen ? "rotate-180" : ""
-                                }`}
+                                className={`h-5 w-5 text-gray-400 transition-transform duration-200 ${isToolDropdownOpen ? "rotate-180" : ""
+                                  }`}
                                 xmlns="http://www.w3.org/2000/svg"
                                 viewBox="0 0 20 20"
                                 fill="currentColor"
@@ -806,40 +817,40 @@ const AgentForm: React.FC<AgentFormProps> = ({
                           </button>
 
                           {isToolDropdownOpen && (
-  <div className="shadow-primary-medium/10 absolute z-10 mt-2 w-full rounded-lg border border-[#bab9ff]/30 bg-white shadow-lg dark:border-gray-600 dark:bg-gray-700">
-    
-    {/* Tool list */}
-    <div className="max-h-52 overflow-y-auto p-2">
-      {availableTools.map((tool: Tool) => (
-        <label
-          key={tool.id}
-          className="flex cursor-pointer items-center rounded-md px-3 py-2 transition-colors duration-150 hover:bg-[#bab9ff]/10 dark:hover:bg-gray-600"
-        >
-          <input
-            type="checkbox"
-            checked={formik.values.skills.includes(tool.id)}
-            onChange={() => handleToolToggle(tool.id)}
-            className="h-4 w-4 rounded border-[#bab9ff]/30 text-[#7C3AED] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-500 dark:bg-gray-600"
-          />
-          <span className="ml-3 text-[12px] font-medium text-gray-900 dark:text-white">
-            {tool.name}
-          </span>
-        </label>
-      ))}
-    </div>
+                            <div className="shadow-primary-medium/10 absolute z-10 mt-2 w-full rounded-lg border border-[#bab9ff]/30 bg-white shadow-lg dark:border-gray-600 dark:bg-gray-700">
 
-    {/* Done footer */}
-    <div className="flex justify-end border-t border-[#bab9ff]/20 px-3 py-2 dark:border-gray-600">
-      <button
-        type="button"
-        onClick={() => setIsToolDropdownOpen(false)}
-        className="rounded-md bg-[#bab9ff] px-3 py-1.5 text-[12px] font-medium text-white transition hover:bg-[#a3a2ff]"
-      >
-        Done
-      </button>
-    </div>
-  </div>
-)}
+                              {/* Tool list */}
+                              <div className="max-h-52 overflow-y-auto p-2">
+                                {availableTools.map((tool: Tool) => (
+                                  <label
+                                    key={tool.id}
+                                    className="flex cursor-pointer items-center rounded-md px-3 py-2 transition-colors duration-150 hover:bg-[#bab9ff]/10 dark:hover:bg-gray-600"
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      checked={formik.values.skills.includes(tool.id)}
+                                      onChange={() => handleToolToggle(tool.id)}
+                                      className="h-4 w-4 rounded border-[#bab9ff]/30 text-[#7C3AED] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-500 dark:bg-gray-600"
+                                    />
+                                    <span className="ml-3 text-[12px] font-medium text-gray-900 dark:text-white">
+                                      {tool.name}
+                                    </span>
+                                  </label>
+                                ))}
+                              </div>
+
+                              {/* Done footer */}
+                              <div className="flex justify-end border-t border-[#bab9ff]/20 px-3 py-2 dark:border-gray-600">
+                                <button
+                                  type="button"
+                                  onClick={() => setIsToolDropdownOpen(false)}
+                                  className="rounded-md bg-[#bab9ff] px-3 py-1.5 text-[12px] font-medium text-white transition hover:bg-[#a3a2ff]"
+                                >
+                                  Done
+                                </button>
+                              </div>
+                            </div>
+                          )}
 
                         </div>
                       )}
@@ -875,22 +886,21 @@ const AgentForm: React.FC<AgentFormProps> = ({
                         className="absolute z-20 h-5 w-5 cursor-pointer opacity-0"
                       />
 
-                     
+
                       <div className="h-5 w-5 bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] p-[1.5px]">
-                        
+
                         <div className="flex h-full w-full items-center justify-center bg-white dark:bg-gray-800">
-                          
+
                           <svg
-                            className={`pointer-events-none h-3.5 w-3.5 transition-opacity duration-200 ${
-                              formik.values.is_public
-                                ? "opacity-100"
-                                : "opacity-0"
-                            }`}
+                            className={`pointer-events-none h-3.5 w-3.5 transition-opacity duration-200 ${formik.values.is_public
+                              ? "opacity-100"
+                              : "opacity-0"
+                              }`}
                             viewBox="0 0 24 24"
                             fill="none"
                             xmlns="http://www.w3.org/2000/svg"
                           >
-                              
+
                             <defs>
                               <linearGradient
                                 id="tick-gradient"
@@ -986,56 +996,101 @@ const AgentForm: React.FC<AgentFormProps> = ({
                       }}
                     />
                   </div>
-                  
+                  <div className="mb-4 space-y-1">
+                    <label className="block text-[12px] font-normal text-[#201140]">
+                      Guardrails Context <span className="text-red-500">*</span>
+                    </label>
+
+                    <textarea
+                      name="guardrailsContext"
+                      rows={3}
+                      value={formik.values.guardrailsContext}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      className="w-full rounded-md border border-[#E0E3EA] px-4 py-3 text-[12px] focus:ring-2 focus:ring-[#bab9ff]/50"
+                      placeholder="Define safety rules, boundaries, and restrictions for this assistant..."
+                    />
+
+                    {formik.touched.guardrailsContext &&
+                      formik.errors.guardrailsContext && (
+                        <p className="text-[12px] text-red-600">
+                          {formik.errors.guardrailsContext}
+                        </p>
+                      )}
+                  </div>
+
+
+                  <div className="mb-4 space-y-1">
+                    <label className="block text-[12px] font-normal text-[#201140]">
+                      Guardrails Violation Fallback <span className="text-red-500">*</span>
+                    </label>
+
+                    <textarea
+                      name="guardrailsViolationFallback"
+                      rows={2}
+                      value={formik.values.guardrailsViolationFallback}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      className="w-full rounded-md border border-[#E0E3EA] px-4 py-3 text-[12px] focus:ring-2 focus:ring-[#bab9ff]/50"
+                      placeholder="Message shown when a request violates guardrails..."
+                    />
+
+                    {formik.touched.guardrailsViolationFallback &&
+                      formik.errors.guardrailsViolationFallback && (
+                        <p className="text-[12px] text-red-600">
+                          {formik.errors.guardrailsViolationFallback}
+                        </p>
+                      )}
+                  </div>
                 </div>
               </div>
-        <div className="dark:border-primary-dark/30 flex justify-between sm:justify-start items-center space-x-4 py-10">
-          <button
-            type="button"
-            onClick={() => router.push("/chatbots/create")}
-            className="focus:ring-opacity-20 rounded-md border border-[#5F32BF] bg-white p-4 sm:px-6 sm:py-3 text-sm font-semibold transition-all duration-200 hover:bg-[#bab9ff]/10 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:hover:bg-gray-600"
-          >
-            <span className="bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] bg-clip-text text-transparent">
-              Go to Chat Create
-            </span>
-          </button>
-
-          <button
-            type="submit"
-            disabled={!formik.isValid || isLoading}
-            className={`focus:ring-opacity-20 inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] p-4 sm:px-8 sm:py-3 text-sm font-medium text-white transition-all duration-300 hover:scale-105 hover:opacity-90 hover:shadow-lg hover:shadow-[#A855F7]/30 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50`}
-          >
-            {isLoading ? (
-              <>
-                <svg
-                  className="mr-2 h-4 w-4 animate-spin text-white"
-                  fill="none"
-                  viewBox="0 0 24 24"
+              <div className="dark:border-primary-dark/30 flex justify-between sm:justify-start items-center space-x-4 py-10">
+                <button
+                  type="button"
+                  onClick={() => router.push("/chatbots/create")}
+                  className="focus:ring-opacity-20 rounded-md border border-[#5F32BF] bg-white p-4 sm:px-6 sm:py-3 text-sm font-semibold transition-all duration-200 hover:bg-[#bab9ff]/10 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:hover:bg-gray-600"
                 >
-                  <circle
-                    className="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  />
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                  />
-                </svg>
-                {agentData ? "Updating..." : "Creating..."}
-              </>
-            ) : agentData ? (
-              "Update Agent"
-            ) : (
-              "Create Agent"
-            )}
-            <FiArrowRight className=" h-4 w-4" />
-          </button>
-        </div>
+                  <span className="bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] bg-clip-text text-transparent">
+                    Go to Chat Create
+                  </span>
+                </button>
+
+                <button
+                  type="submit"
+                  disabled={!formik.isValid || isLoading}
+                  className={`focus:ring-opacity-20 inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] p-4 sm:px-8 sm:py-3 text-sm font-medium text-white transition-all duration-300 hover:scale-105 hover:opacity-90 hover:shadow-lg hover:shadow-[#A855F7]/30 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50`}
+                >
+                  {isLoading ? (
+                    <>
+                      <svg
+                        className="mr-2 h-4 w-4 animate-spin text-white"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        />
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                        />
+                      </svg>
+                      {agentData ? "Updating..." : "Creating..."}
+                    </>
+                  ) : agentData ? (
+                    "Update Agent"
+                  ) : (
+                    "Create Agent"
+                  )}
+                  <FiArrowRight className=" h-4 w-4" />
+                </button>
+              </div>
               {/* Form Actions */}
             </form>
           </div>

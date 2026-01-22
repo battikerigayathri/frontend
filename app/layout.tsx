@@ -1,4 +1,5 @@
 import { ThemeModeScript } from "flowbite-react";
+import NextTopLoader from "nextjs-toploader";
 import type { Metadata } from "next";
 import { Funnel_Display, Geist_Mono, Instrument_Sans } from "next/font/google";
 
@@ -42,6 +43,7 @@ export default function RootLayout({
       className={`${funnelDisplay.variable} ${instrumentSans.variable} antialiased`}
     >
       <body>
+        <NextTopLoader />
         <script
           dangerouslySetInnerHTML={{
             __html: `

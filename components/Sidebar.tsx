@@ -352,7 +352,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                   //   setShowProfileMenu(false);
                   // }
                   // setShowNewChatPopup((v) => !v);
-                  router.push("/chat")
+                  onNewConversation();
                 }}
                 disabled={isCreatingSession}
                 className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full rounded-md bg-[#F5F3FF] px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#EDE9FE] dark:bg-[#1A132B] dark:text-gray-200 dark:hover:bg-[#241A3D]`}

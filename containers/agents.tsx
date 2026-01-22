@@ -94,7 +94,7 @@ function AgentsContainer() {
           <p className="text-[#AB85FF]">My Agents</p>
         </button>
       </div> */}
-<div className="
+      <div className="
   rounded-lg
   border border-[#F2ECFF]
   bg-white
@@ -167,7 +167,7 @@ function AgentsContainer() {
                   authCheckData?.roleAttribute?.some(
                     (role: any) =>
                       role?.roleAttributeConfigId?.slug ===
-                        "VGEN_AI_SUPER_ADMIN" &&
+                      "VGEN_AI_SUPER_ADMIN" &&
                       role?.value?.type === "APPROVED",
                   ) ||
                   agent?.managedBy?.some(

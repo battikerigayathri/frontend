@@ -172,6 +172,70 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [authLoading, setAuthLoading] = useState(true);
   const [selectedChatbotForNew, setSelectedChatbotForNew] = useState<any>(null);
   const [showAdaptiveCard, setShowAdaptiveCard] = useState<{ [key: string]: boolean }>({});
+  const [chatAssistants, setChatAssistants] = useState<any[]>([]);
+  const [loadingAssistants, setLoadingAssistants] = useState(false);
+  const isGeneralAssistant = chatConfig?.slug === "general-assistant";
+
+  const approvedAuthRoleSlugs = React.useMemo(() => {
+    return (
+      authCheckData?.roleAttribute
+        ?.filter((r: any) => r.value?.type === "APPROVED")
+        ?.map((r: any) => r.roleAttributeConfigId?.slug)
+        ?.filter(Boolean) || []
+    );
+  }, [authCheckData]);
+
+  const fetchChatAssistants = async () => {
+    try {
+      setLoadingAssistants(true);
+      const response = await serverFetch(
+        "/query-records",
+        {
+          documentQueries: [
+            {
+              collectionName: "chat",
+              query: {},
+              options: {
+                populate: [{ path: "agents", from: "agentConfig" }],
+              },
+            },
+          ],
+        },
+        { cache: "no-store" }
+      );
+
+      setChatAssistants(response?.data?.[0] || []);
+    } catch {
+      toast.error("Failed to load chat assistants");
+    } finally {
+      setLoadingAssistants(false);
+    }
+  };
+
+  useEffect(() => {
+    if (showAutoMenu && chatAssistants.length === 0) {
+      fetchChatAssistants();
+    }
+  }, [showAutoMenu]);
+
+
+  const toVgenAiRoleSlug = (slug?: string) => {
+    if (!slug) return "";
+    return `VGEN_AI_${slug.toUpperCase().replaceAll("-", "_")}`;
+  };
+
+  const allowedChatAssistants = React.useMemo(() => {
+    if (!chatAssistants.length || !approvedAuthRoleSlugs.length) return [];
+
+    return chatAssistants.filter((assistant) =>
+      approvedAuthRoleSlugs.includes(toVgenAiRoleSlug(assistant.slug))
+    );
+  }, [chatAssistants, approvedAuthRoleSlugs]);
+
+
+  const AUTO_AGENT_LIMIT = 3;
+  const visibleAgents = listAgents.slice(0, AUTO_AGENT_LIMIT);
+  const hasMoreAgents = listAgents.length > AUTO_AGENT_LIMIT;
 
   function MenuItem({
     icon,
@@ -377,6 +441,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 session?.startedAt.$date && new Date(session?.startedAt.$date),
               messageCount: 2,
               messages,
+              chat: chats?.data?.[0][0],
             };
           }) || [],
         );
@@ -414,10 +479,24 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       chat: chatConfig,
     };
 
-    setConversations([newConversation]);
-    setCurrentConversationId("NEW");
-    setMessages([]);
-    setConversationCreated(true);
+    // setConversations([newConversation]);
+
+
+    const urlConversationId = searchParams.get("conversationId");
+    const storedConversationId = sessionStorage.getItem("activeConversationId");
+
+    if (!urlConversationId) {
+      if (storedConversationId) {
+
+        setCurrentConversationId(storedConversationId);
+        setConversationCreated(false);
+      } else {
+
+        setCurrentConversationId("NEW");
+        setMessages([]);
+        setConversationCreated(true);
+      }
+    }
   }, []);
 
   useEffect(() => {
@@ -428,6 +507,16 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       ),
     );
   }, [chatConfig]);
+
+  useEffect(() => {
+    if (currentConversationId) {
+      if (currentConversationId === "NEW") {
+        sessionStorage.removeItem("activeConversationId");
+      } else {
+        sessionStorage.setItem("activeConversationId", currentConversationId);
+      }
+    }
+  }, [currentConversationId]);
 
   useEffect(() => {
     const conversationId = searchParams.get("conversationId");
@@ -441,6 +530,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         const newSearchParams = new URLSearchParams(searchParams.toString());
         newSearchParams.delete("conversationId");
         router.replace(`${window.location.pathname}?${newSearchParams.toString()}`, { scroll: false });
+
       }
     }
   }, [searchParams, currentConversationId, router]);
@@ -448,8 +538,11 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const getSingleConversationMessages = async (sessionId: string) => {
     if (
       (conversations.find((c) => c.id === sessionId)?.messages?.length ?? 0) > 2
-    )
+    ) {
+      const cachedMessages = conversations.find((c) => c.id === sessionId)?.messages || [];
+      setMessages(cachedMessages);
       return;
+    }
 
     setConversationLoading(true);
     const chat = conversations.find((c) => c.id === sessionId)?.chat;
@@ -724,6 +817,12 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         ),
       );
 
+      if (activeConversationId) {
+        const newSearchParams = new URLSearchParams(searchParams.toString());
+        newSearchParams.set("conversationId", activeConversationId);
+        router.replace(`${window.location.pathname}?${newSearchParams.toString()}`, { scroll: false });
+      }
+
       // Update in database
       serverFetch(
         `/update-record`,
@@ -851,28 +950,22 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   };
 
   const handleSelectConversation = (id: string) => {
-    const conversation = conversations.find((c) => c.id === id);
-    if (conversation) {
-      setCurrentConversationId(id);
-      setMessages(conversation.messages);
-      setIsSidebarOpen(false);
+    if (id === "NEW") {
+      const newSearchParams = new URLSearchParams(searchParams.toString());
+      newSearchParams.delete("conversationId");
+      router.replace(`${window.location.pathname}?${newSearchParams.toString()}`, { scroll: false });
 
-      // Set conversationCreated flag based on whether it's a NEW conversation
-      if (id === "NEW") {
-        setChatConfig(chatConfig || {});
-        setConversations((prev) =>
-          prev.map((conv) =>
-            conv.id === "NEW" ? { ...conv, chat: chatConfig } : conv,
-          ),
-        );
-        setCurrentConversationId(id);
-        setConversationCreated(true);
-      } else {
-        setChatConfig(conversation.chat || {});
-        setCurrentConversationId(id);
-        setConversationCreated(false);
-      }
+
+      setCurrentConversationId("NEW");
+      setMessages([]);
+      setConversationCreated(true);
+      setChatConfig(chatConfig || {});
+    } else {
+      const newSearchParams = new URLSearchParams(searchParams.toString());
+      newSearchParams.set("conversationId", id);
+      router.replace(`${window.location.pathname}?${newSearchParams.toString()}`, { scroll: false });
     }
+    setIsSidebarOpen(false);
   };
 
   const handleDeleteConversation = async (id: string) => {
@@ -1106,7 +1199,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       setInputValue("");
     }
   };
-  const creatingDummyConversation = () => {
+  const creatingDummyConversation = (chatOverride?: any) => {
+    const activeChat = chatOverride || chatConfig;
     // Check if NEW conversation already exists
     const hasNewConversation = conversations.some((conv) => conv.id === "NEW");
     if (hasNewConversation) {
@@ -1125,10 +1219,10 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       timestamp: new Date(),
       messageCount: 0,
       messages: [],
-      chat: { ...chatConfig },
+      chat: activeChat,
     };
 
-    setConversations((prev) => [newConversation, ...prev]);
+    // setConversations((prev) => [newConversation, ...prev]);
     setMessages([]);
     setCurrentConversationId("NEW");
   };
@@ -1348,13 +1442,13 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                   {isActive ? "Private" : "Public"}
                 </span>
               </div> */}
-              {chatSlug == "general-assistant" &&
+              {/* {chatSlug == "general-assistant" &&
                 selectedAgents?.length > 0 && (
                   <AnimatedTooltip
                     setIsOpen={setIsOpen}
                     items={selectedAgents}
                   />
-                )}
+                )} */}
 
               {/* Add Agent button */}
               {/* {chatSlug == "general-assistant" && !selectedAgents?.length && (
@@ -1897,120 +1991,250 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                     rows={1}
                     className="no-scrollbar flex-1 resize-none bg-transparent text-[14px] leading-[22px] text-gray-800 outline-none placeholder:text-gray-400 dark:text-white"
                   />
-                  {conversations.find((c) => c.id === currentConversationId)?.chat?.slug === "general-assistant" &&
-                    <div className="relative">
-                      <button
-                        onClick={() => setShowAutoMenu((v) => !v)}
-                        className="flex items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-[#7D3AED] transition"
+                  {/* {conversations.find((c) => c.id === currentConversationId)?.chat?.slug === "general-assistant" && */}
+                  <div className="relative">
+                    <button
+                      onClick={() => setShowAutoMenu((v) => !v)}
+                      className="flex items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-[#7D3AED] transition"
+                    >
+                      <Zap size={14} /> Auto
+                      <svg
+                        className={`h-4 w-4 transition-transform ${showAutoMenu ? "rotate-180" : ""
+                          }`}
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
                       >
-                        <Zap size={14} /> Auto
-                        <svg
-                          className={`h-4 w-4 transition-transform ${showAutoMenu ? "rotate-180" : ""
-                            }`}
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                            d="M19 9l-7 7-7-7"
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="M19 9l-7 7-7-7"
+                        />
+                      </svg>
+                    </button>
+                    <AnimatePresence>
+                      {showAutoMenu && (
+                        <>
+                          {/* Click outside overlay */}
+                          <div
+                            className="fixed inset-0 z-10"
+                            onClick={() => setShowAutoMenu(false)}
                           />
-                        </svg>
-                      </button>
-                      <AnimatePresence>
-                        {showAutoMenu && (
-                          <>
-                            {/* Click outside overlay */}
-                            <div
-                              className="fixed inset-0 z-10"
-                              onClick={() => setShowAutoMenu(false)}
-                            />
 
-                            <motion.div
-                              initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                              animate={{ opacity: 1, y: 0, scale: 1 }}
-                              exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                              transition={{ duration: 0.15, ease: "easeOut" }}
-                              className="absolute right-0 bottom-12 z-20 w-64 rounded-xl border border-[#ECE3FF] bg-white py-2 shadow-xl"
-                            >
-                              {listAgents.length === 0 ? (
-                                <div className="px-4 py-2 text-xs text-gray-500">
-                                  No agents available
-                                </div>
-                              ) : (
-                                listAgents.map((agent) => {
-                                  const isSelected = selectedAgents.some(
-                                    (item) => item.id === agent.id,
-                                  );
+                          <motion.div
+                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                            transition={{ duration: 0.15, ease: "easeOut" }}
+                            className="absolute right-0 bottom-12 z-20 w-64 rounded-xl border border-[#ECE3FF] bg-white py-2 shadow-xl"
+                          >
+                            {/* ================= CHAT ASSISTANTS ================= */}
+                            <div className="px-4 py-1 text-[10px] font-semibold uppercase text-gray-600">
+                              Chat Assistants
+                            </div>
+                            {loadingAssistants ? (
+                              <div className="px-4 py-2 text-xs text-gray-500">Loading...</div>
+                            ) : (
+                              <>
+                                {/* ===== GENERAL ASSISTANT ===== */}
+                                <button
+                                  onClick={() => {
+                                    const generalAssistant = chatAssistants.find(
+                                      (a) => a.slug === "general-assistant"
+                                    );
 
-                                  return (
-                                    <button
-                                      key={agent.id}
-                                      onClick={() => handleAutoAgentSelect(agent)}
-                                      className={`flex w-full items-start gap-3 px-4 py-2 text-[12px] transition ${isSelected
-                                        ? "bg-[#EDE9FE] text-[#6D28D9]"
-                                        : "text-gray-700 hover:bg-[#F3EDFF]"
-                                        } `}
+                                    if (generalAssistant) {
+                                      setChatConfig(generalAssistant);
+                                    } else {
+                                      setChatConfig({});
+                                    }
+
+                                    setSelectedAgents([]);
+                                    creatingDummyConversation(generalAssistant);
+                                    setShowAutoMenu(false);
+                                  }}
+                                  className={`flex w-full items-center gap-3 px-4 py-2 text-[12px] transition ${chatConfig?.slug === "general-assistant"
+                                    ? "bg-gray-200 text-black"
+                                    : "text-gray-700 hover:bg-gray-100"
+                                    }`}
+                                >
+                                  <Zap size={14} />
+                                  <span className="flex-1 text-left font-medium">
+                                    General Assistant
+                                  </span>
+
+                                  {chatConfig?.slug === "general-assistant" && (
+                                    <svg
+                                      className="h-4 w-4 text-black"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      viewBox="0 0 24 24"
                                     >
-                                      <img
-                                        src={agent.image}
-                                        alt={agent.name}
-                                        className="h-4 w-4 flex-shrink-0 rounded"
+                                      <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth="2"
+                                        d="M5 13l4 4L19 7"
                                       />
+                                    </svg>
+                                  )}
+                                </button>
 
-                                      <span className="flex-1 text-left">
-                                        {agent.name}
-                                      </span>
+                                {/* <div className="my-1 h-px bg-[#ECE3FF]" /> */}
 
-                                      {isSelected && (
-                                        <svg
-                                          className="mt-0.5 h-4 w-4 text-[#6D28D9]"
-                                          fill="none"
-                                          stroke="currentColor"
-                                          viewBox="0 0 24 24"
+                                {/* ===== OTHER CHAT ASSISTANTS ===== */}
+                                {allowedChatAssistants.length === 0 ? (
+                                  <div className="px-4 py-2 text-xs text-gray-500">
+                                    No chat assistants available
+                                  </div>
+                                ) : (
+                                  allowedChatAssistants
+                                    .filter((a) => a.slug !== "general-assistant")
+                                    .map((assistant) => {
+                                      const isSelected =
+                                        chatConfig?._id?.["$oid"] === assistant._id?.["$oid"];
+
+                                      return (
+                                        <button
+                                          key={assistant._id?.["$oid"]}
+                                          onClick={() => {
+                                            setChatConfig(assistant);
+                                            setSelectedAgents([]);
+                                            creatingDummyConversation(assistant);
+                                            setShowAutoMenu(false);
+                                          }}
+                                          className={`flex w-full items-center gap-3 px-4 py-2 text-[12px] transition ${isSelected
+                                            ? "bg-gray-200 text-black"
+                                            : "text-gray-700 hover:bg-gray-100"
+                                            }`}
                                         >
-                                          <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            strokeWidth="2"
-                                            d="M5 13l4 4L19 7"
+                                          <Zap size={14} />
+                                          <span className="flex-1 text-left">
+                                            {assistant.name}
+                                          </span>
+
+                                          {isSelected && (
+                                            <svg
+                                              className="h-4 w-4 text-black"
+                                              fill="none"
+                                              stroke="currentColor"
+                                              viewBox="0 0 24 24"
+                                            >
+                                              <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                strokeWidth="2"
+                                                d="M5 13l4 4L19 7"
+                                              />
+                                            </svg>
+                                          )}
+                                        </button>
+                                      );
+                                    })
+                                )}
+                              </>
+                            )}
+
+                            <div className="my-2 h-px bg-[#ECE3FF]" />
+
+
+                            {/* ================= AGENTS ================= */}
+                            {isGeneralAssistant && (
+                              <>
+                                <div className="px-4 py-1 text-[10px] font-semibold uppercase text-gray-600">
+                                  Agents
+                                </div>
+
+                                {listAgents.length === 0 ? (
+                                  <div className="px-4 py-2 text-xs text-gray-500">
+                                    No agents available
+                                  </div>
+                                ) : (
+                                  <>
+                                    {visibleAgents.map((agent) => {
+                                      const isSelected = selectedAgents.some(
+                                        (item) => item.id === agent.id
+                                      );
+
+                                      return (
+                                        <button
+                                          key={agent.id}
+                                          onClick={() => handleAutoAgentSelect(agent)}
+                                          className={`flex w-full items-start gap-3 px-4 py-2 text-[12px] transition ${isSelected
+                                            ? "bg-gray-200 text-black"
+                                            : "text-gray-700 hover:bg-gray-100"
+                                            }`}
+                                        >
+                                          <img
+                                            src={agent.image}
+                                            alt={agent.name}
+                                            className="h-4 w-4 rounded"
                                           />
-                                        </svg>
-                                      )}
-                                    </button>
-                                  );
-                                })
-                              )}
+                                          <span className="flex-1 text-left">{agent.name}</span>
 
-                              <div className="my-1 h-px bg-[#ECE3FF]" />
+                                          {isSelected && (
+                                            <svg
+                                              className="mt-0.5 h-4 w-4 text-black"
+                                              fill="none"
+                                              stroke="currentColor"
+                                              viewBox="0 0 24 24"
+                                            >
+                                              <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                strokeWidth="2"
+                                                d="M5 13l4 4L19 7"
+                                              />
+                                            </svg>
+                                          )}
+                                        </button>
+                                      );
+                                    })}
 
-                              <button
-                                onClick={() => {
-                                  setShowAutoMenu(false);
-                                  router.push("/agent/create");
-                                }}
-                                className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-[#7D3AED] transition hover:bg-[#F3EDFF]"
-                              >
-                                <Plus size={14} /> Create a new agent
-                              </button>
+                                    {hasMoreAgents && (
+                                      <button
+                                        onClick={() => {
+                                          setShowAutoMenu(false);
+                                          setIsOpen(true);
+                                        }}
+                                        className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-[#000] hover:bg-[#F5F6F7]"
+                                      >
+                                        <span>More</span>
+                                      </button>
+                                    )}
+                                  </>
+                                )}
+                              </>
+                            )}
 
-                              <button
-                                onClick={() => {
-                                  setShowAutoMenu(false);
-                                  router.push("/agent-store");
-                                }}
-                                className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-gray-700 transition hover:bg-[#F3EDFF]"
-                              >
-                                🛒 <span>View Agent Store</span>
-                              </button>
-                            </motion.div>
-                          </>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  }
+                            <div className="my-1 h-px bg-[#ECE3FF]" />
+
+                            {/* ================= FOOTER ACTIONS ================= */}
+                            <button
+                              onClick={() => {
+                                setShowAutoMenu(false);
+                                router.push("/agent/create");
+                              }}
+                              className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-[#768692] hover:bg-[#F5F6F7]"
+                            >
+                              <Plus size={14} /> Create a new agent
+                            </button>
+
+                            <button
+                              onClick={() => {
+                                setShowAutoMenu(false);
+                                router.push("/agent-store");
+                              }}
+                              className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-gray-700 hover:bg-[#F5F6F7]"
+                            >
+                              🛒 <span>View Agent Store</span>
+                            </button>
+                          </motion.div>
+                        </>
+                      )}
+                    </AnimatePresence>
+                  </div>
 
                   {/* Mic */}
                   <button
@@ -2123,6 +2347,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         setSelectedAgents={setSelectedAgents}
         conversationId={currentConversationId}
         loading={isInitialLoading}
+        authCheckData={authCheckData}
       />
     </div>
   );

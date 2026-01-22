@@ -15,6 +15,8 @@ import Link from "next/link";
 import _, { set } from "lodash";
 import Loader from "@/components/Loader";
 import { useRouter } from "next/navigation";
+import { getCookie } from "cookies-next";
+import { serverFetch } from "@/utils/action";
 
 interface Agent {
   id: number;
@@ -40,12 +42,12 @@ const StatusButton = ({
   onAction,
 }: {
   status:
-    | "available"
-    | "requested"
-    | "PENDING"
-    | "APPROVED"
-    | "loading"
-    | "REJECTED";
+  | "available"
+  | "requested"
+  | "PENDING"
+  | "APPROVED"
+  | "loading"
+  | "REJECTED";
   onAction: () => void;
 }) => {
   const getButtonProps = () => {
@@ -224,7 +226,7 @@ const AgentCard = ({
     ? "Approved"
     : agent?.access?.value && agent.access.value.toUpperCase() !== "NOT_FOUND"
       ? agent.access.value.charAt(0).toUpperCase() +
-        agent.access.value.slice(1).toLowerCase()
+      agent.access.value.slice(1).toLowerCase()
       : "Available";
 
   return (
@@ -306,17 +308,25 @@ export default function AgentStoreContent({
 }: AgentStoreContentProps) {
   const router = useRouter();
   const [searchTerm, setSearchTerm] = useState("");
+  const [storeFilter, setStoreFilter] = useState<
+    "All" | "Agent" | "ChatAssistant"
+  >("Agent");
   const [filterType, setFilterType] = useState<
     "All" | "Public" | "Restricted" | "Limited"
   >("All");
   const [filterStatus, setFilterStatus] = useState<
     "all" | "available" | "requested" | "pending" | "approved"
   >("all");
-
+  const [agentsStore, setAgentsStore] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
   // Local state for optimistic updates on the agent list
   const [localAgents, setLocalAgents] = useState<any[]>([]);
   const [Reqloading, setReqLoading] = useState<string | null>(null);
+  const isAgentStore = storeFilter === "Agent" || storeFilter === "All";
+  const isChatAssistantStore = storeFilter === "ChatAssistant";
 
+  const visibleAgents =
+    storeFilter === "ChatAssistant" ? agentsStore : localAgents;
   // Sync local agents with prop agents when they change
   useEffect(() => {
     setLocalAgents(agents);
@@ -361,34 +371,75 @@ export default function AgentStoreContent({
       setReqLoading(null);
     }
   };
-  const filteredAgents = localAgents.filter((agent) => {
+  const filteredAgents = visibleAgents.filter((agent) => {
     const agentStatus = (agent?.access?.value ?? "available").toLowerCase();
+
     const matchesSearch =
-      agent?.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      agent?.description.toLowerCase().includes(searchTerm.toLowerCase());
+      agent?.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      agent?.description?.toLowerCase().includes(searchTerm.toLowerCase());
 
     const matchesType =
       filterType === "All" ||
       (agent?.is_public ? "Public" : "Restricted") === filterType;
 
-    // Corrected status filter logic
     const matchesStatus =
       filterStatus === "all" || agentStatus === filterStatus;
 
     return matchesSearch && matchesType && matchesStatus;
   });
 
+
   const approvedAgents = filteredAgents
-  .filter(
-    (agent) => agent?.is_public || agent?.access?.value === "APPROVED"
-  )
-  .slice(0, 4);
+    .filter(
+      (agent) => agent?.is_public || agent?.access?.value === "APPROVED"
+    )
+    .slice(0, 4);
 
 
-const otherAgents = filteredAgents.filter(
-  (agent) => !(agent?.is_public || agent?.access?.value === "APPROVED")
-);
+  const otherAgents = filteredAgents.filter(
+    (agent) => !(agent?.is_public || agent?.access?.value === "APPROVED")
+  );
+  useEffect(() => {
+    (async () => {
+      try {
+        setLoading(true);
+        const userId = await getCookie("userId");
+        const teamsUserId = localStorage.getItem("userId");
+        const response = await serverFetch(
+          `/get-marketplace-agents/ASSISTANT/${userId && userId != "undefined" ? userId : teamsUserId}`,
+          {},
+          {
+            cache: "no-store",
+          },
+          "GET",
+        );
+        if (response.error) {
+          console.error(response.error.message);
+        }
+        setAgentsStore(response?.data?.agents[0] || []);
+      } catch (error: any) {
+        console.error(error.message);
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, []);
 
+  const handleAccessRequest = async (slug: string) => {
+    const userId = await getCookie("userId");
+    const teamsUserId = localStorage.getItem("userId");
+
+    return await serverFetch(
+      `/create-agent-access-request`,
+      {
+        slug: slug,
+        user: userId && userId != "undefined" ? userId : teamsUserId,
+      },
+      {
+        cache: "no-store",
+      },
+    );
+  };
 
   if (isLoading) {
     return (
@@ -433,7 +484,7 @@ const otherAgents = filteredAgents.filter(
         </div>
       </div>
       <div className="px-4 sm:px-6 lg:px-8">
-        
+
 
         <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           {/* Search */}
@@ -450,6 +501,15 @@ const otherAgents = filteredAgents.filter(
 
           {/* Filters */}
           <div className="flex gap-3">
+            <select
+              value={storeFilter}
+              onChange={(e) => setStoreFilter(e.target.value as any)}
+              className="rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm"
+            >
+              <option value="All">All Agents</option>
+              <option value="Agent">Agent</option>
+              <option value="ChatAssistant">Chat Assistant</option>
+            </select>
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value as any)}
@@ -475,45 +535,65 @@ const otherAgents = filteredAgents.filter(
           </div>
         </div>
         {approvedAgents.length > 0 && (
-  <div className="mb-4 flex items-center justify-between">
-    <h2 className="text-lg font-semibold text-gray-900">
-      Approved Agents
-    </h2>
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-lg font-semibold text-gray-900">
+              Approved Agents
+            </h2>
 
-    <Link
-      href="/myagents"
-      className="text-sm font-medium text-indigo-600 hover:underline"
-    >
-      View all
-    </Link>
-  </div>
-)}
+            <Link
+              href="/myagents"
+              className="text-sm font-medium text-indigo-600 hover:underline"
+            >
+              View all
+            </Link>
+          </div>
+        )}
 
         <div className="mb-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-  {/* Approved agents first */}
-  {approvedAgents.map((agent) => (
-    <AgentCard
-      key={agent._id?.$oid}
-      agent={agent}
-      basePath={basePath}
-      Reqloading={Reqloading}
-      handleStatusAction={handleStatusAction}
-    />
-  ))}
+          {isAgentStore && (
+            <>
+              {approvedAgents.map((agent) => (
+                <AgentCard
+                  key={agent._id?.$oid}
+                  agent={agent}
+                  basePath={basePath}
+                  Reqloading={Reqloading}
+                  handleStatusAction={handleStatusAction}
+                />
+              ))}
 
-  {/* Other agents below */}
-  {otherAgents.map((agent) => (
-    <AgentCard
-      key={agent._id?.$oid}
-      agent={agent}
-      basePath={basePath}
-      Reqloading={Reqloading}
-      handleStatusAction={handleStatusAction}
-    />
-  ))}
-</div>
+              {otherAgents.map((agent) => (
+                <AgentCard
+                  key={agent._id?.$oid}
+                  agent={agent}
+                  basePath={basePath}
+                  Reqloading={Reqloading}
+                  handleStatusAction={handleStatusAction}
+                />
+              ))}
+            </>
+          )}
+
+          {isChatAssistantStore &&
+            filteredAgents.map((agent) => (
+              <AgentCard
+                key={agent._id?.$oid}
+                agent={agent}
+                basePath="/chatassistant-store"
+                Reqloading={Reqloading}
+                handleStatusAction={handleStatusAction}
+              />
+            ))}
+        </div>
 
 
+
+        {/* <AgentStoreContent
+          basePath="/chatassistant-store"
+          agents={agents}
+          isLoading={loading}
+          onAccessRequest={handleAccessRequest}
+        /> */}
         {/* {filteredAgents?.length > 0 && (
           <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm font-medium text-gray-600">
             <button onClick={() => setFilterStatus('available')} className={`px-4 py-2 rounded-lg transition-colors duration-200 ${filterStatus === 'available' ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-300'}`}>

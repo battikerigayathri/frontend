@@ -178,7 +178,7 @@ const Chatbots = () => {
                 className="flex items-center gap-2 rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] shadow-[0px_4px_6px_-4px_#7E43FF66,0px_10px_15px_-3px_#7E43FF66] px-4 py-2.5 text-sm font-medium text-white transition-all cursor-pointer"
               >
                 <Plus className="h-4 w-4" />
-                Create New
+                Create Assistant
               </button>
             </div>
           </div>

@@ -1,11 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { GridItem } from "./acertinityComponents/border-animation-card";
 import { BiSearch } from "react-icons/bi";
 import Link from "next/link";
 import { set } from "lodash";
+import { serverFetch } from "@/utils/action";
+import toast from "react-hot-toast";
 
 type Agent = {
   id: string;
@@ -22,6 +24,7 @@ export default function AddAgentPopup({
   setSelectedAgents,
   conversationId,
   loading,
+  authCheckData,
 }: {
   isOpen: boolean;
   setIsOpen: (value: boolean) => void;
@@ -30,11 +33,85 @@ export default function AddAgentPopup({
   setSelectedAgents?: any;
   conversationId?: any;
   loading?: boolean;
+  authCheckData?: any;
 }) {
   const [viewType, setViewType] = useState<"tab" | "card">("card");
   const previousConversationIdRef = useRef<string | null>(null);
   const agentBeforeRef = useRef<Agent[] | null>([]);
+  const [chatAssistants, setChatAssistants] = useState<Agent[]>([]);
+  console.log("chatAssistants", chatAssistants);
+  const [loadingChatAssistants, setLoadingChatAssistants] = useState(false);
 
+
+  const approvedAuthRoleSlugs = useMemo(() => {
+    return (
+      authCheckData?.roleAttribute
+        ?.filter((r: any) => r.value?.type === "APPROVED")
+        ?.map((r: any) => r.roleAttributeConfigId?.slug)
+        ?.filter(Boolean) || []
+    );
+  }, [authCheckData]);
+
+  const toVgenAiRoleSlug = (slug?: string) => {
+    if (!slug) return "";
+    return `VGEN_AI_${slug.toUpperCase().replaceAll("-", "_")}`;
+  };
+
+
+  const allowedChatAssistants: Agent[] = useMemo(() => {
+    if (!chatAssistants.length || !approvedAuthRoleSlugs.length) return [];
+
+    return chatAssistants.filter((assistant: any) =>
+      approvedAuthRoleSlugs.includes(
+        toVgenAiRoleSlug(assistant.slug)
+      ),
+    );
+  }, [chatAssistants, approvedAuthRoleSlugs]);
+
+
+  const fetchChatAssistants = async () => {
+    try {
+      setLoadingChatAssistants(true);
+      const response = await serverFetch(
+        "/query-records",
+        {
+          documentQueries: [
+            {
+              collectionName: "chat",
+              query: {},
+              options: {
+                populate: [
+                  {
+                    path: "agents",
+                    from: "agentConfig",
+                  },
+                ],
+              },
+            },
+          ],
+        },
+        { cache: "no-store" },
+      );
+
+      setChatAssistants(response?.data?.[0] || []);
+    } catch (err) {
+      toast.error("Failed to load chat assistants");
+    } finally {
+      setLoadingChatAssistants(false);
+    }
+  };
+
+
+  useEffect(() => {
+    if (isOpen) {
+      fetchChatAssistants();
+    }
+  }, [isOpen]);
+
+
+  const combinedAgents: Agent[] = useMemo(() => {
+    return [...listAgents, ...allowedChatAssistants];
+  }, [listAgents, allowedChatAssistants]);
   //  useEffect(() => {
   //     console.log('Selected Agents:', selectedAgents);
   //     localStorage.setItem(conversationId, JSON.stringify(selectedAgents));
@@ -104,7 +181,7 @@ export default function AddAgentPopup({
     <>
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center overflow-x-hidden overflow-y-auto bg-black/70">
-          <div className="relative max-h-full w-full max-w-2xl p-4">
+          <div className="relative max-h-full w-full max-w-3xl p-4">
             <GridItem
               area="md:[grid-area:3/1/4/13] xl:[grid-area:2/8/3/13]"
               children={
@@ -190,146 +267,152 @@ export default function AddAgentPopup({
                   </div>
 
                   {/* Body */}
-                  {viewType == "tab" && (
+                  {viewType === "tab" && (
                     <div className="max-h-60 space-y-2 overflow-y-auto px-4 py-2 md:px-5 md:py-2">
-                      {loading
-                        ? [...Array(5)].map((_, idx) => (
-                            <div
-                              key={idx}
-                              className="flex animate-pulse items-center space-x-3 rounded-md bg-[#F6F5FF] px-3 py-2"
-                            >
-                              <div className="h-[35px] w-[35px] rounded-full bg-gray-300 dark:bg-gray-700" />
-                              <div className="h-4 w-2/3 rounded bg-gray-300 dark:bg-gray-700" />
+                      {loading || loadingChatAssistants ? (
+                        [...Array(5)].map((_, idx) => (
+                          <div
+                            key={idx}
+                            className="flex animate-pulse items-center space-x-3 rounded-md bg-[#F6F5FF] px-3 py-2"
+                          >
+                            <div className="h-[35px] w-[35px] rounded-full bg-gray-300 dark:bg-gray-700" />
+                            <div className="h-4 w-2/3 rounded bg-gray-300 dark:bg-gray-700" />
+                          </div>
+                        ))
+                      ) : combinedAgents.length > 0 ? (
+                        combinedAgents.map((agent) => (
+                          <label
+                            key={agent.id}
+                            className={`flex cursor-pointer items-center space-x-3 rounded-md px-3 py-2 transition
+            ${selectedAgents?.some((a) => a.id === agent.id)
+                                ? "bg-[#ECEBFF] dark:bg-[#B9B9FF]"
+                                : ""
+                              }
+            hover:bg-[#F6F5FF] dark:text-black dark:hover:bg-[#e3e3fc]
+          `}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={isAgentSelected(agent)}
+                              onChange={() => handleAgentToggle(agent)}
+                              className="hidden"
+                            />
+
+                            <div className="flex items-center gap-3">
+                              <div className="relative h-[35px] w-[35px] rounded-full flex items-center justify-center bg-[#ECEBFF] text-[#4C2899] font-semibold">
+                                {agent.image ? (
+                                  <img
+                                    src={agent.image}
+                                    alt={agent.name}
+                                    className="h-full w-full rounded-full border-2 border-white object-cover shadow-md"
+                                  />
+                                ) : (
+                                  <span className="uppercase">
+                                    {agent.name?.charAt(0)}
+                                  </span>
+                                )}
+                              </div>
+
+
+                              <span className="text-sm text-gray-700 dark:text-white">
+                                {agent.name}
+                              </span>
                             </div>
-                          ))
-                        : listAgents.map((agent) => (
+                          </label>
+                        ))
+                      ) : (
+                        <div className="text-center text-sm text-gray-600 dark:text-gray-300">
+                          No agents found
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* grid */}
+                  {viewType === "card" && (
+                    <div className="grid max-h-80 grid-cols-2 gap-4 overflow-y-auto px-4 py-2 sm:grid-cols-3 md:grid-cols-4 md:px-5 md:py-2">
+                      {loading || loadingChatAssistants ? (
+                        [...Array(6)].map((_, idx) => (
+                          <div
+                            key={idx}
+                            className="flex animate-pulse flex-col items-center rounded-lg bg-[#F6F5FF] px-4 py-4"
+                          >
+                            <div className="mb-2 h-[45px] w-[45px] rounded-full bg-gray-300 dark:bg-gray-700" />
+                            <div className="h-4 w-2/3 rounded bg-gray-300 dark:bg-gray-700" />
+                          </div>
+                        ))
+                      ) : combinedAgents.length > 0 ? (
+                        combinedAgents.map((agent) => {
+                          const isSelected = isAgentSelected(agent);
+
+                          return (
                             <label
                               key={agent.id}
-                              className={`flex cursor-pointer items-center space-x-3 rounded-md px-3 py-2 transition ${selectedAgents?.find((singleAgent) => singleAgent?.id == agent?.id) && "bg-[#ECEBFF] dark:bg-[#B9B9FF]"} hover:bg-[#F6F5FF] dark:text-black dark:hover:bg-[#e3e3fc]`}
+                              className={`relative flex cursor-pointer flex-col items-center rounded-lg border px-4 py-4 text-center transition
+              ${isSelected
+                                  ? "bg-[#ECEBFF] dark:bg-[#B9B9FF]"
+                                  : "border-[#F6F5FF]"
+                                }
+              shadow hover:bg-[#F6F5FF] dark:hover:bg-[#e3e3fc]
+            `}
                             >
+                              {isSelected && (
+                                <div className="absolute right-2 top-2 rounded-full bg-green-500 p-[3px]">
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    className="h-[12px] w-[12px] text-white"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    strokeWidth="3"
+                                    fill="none"
+                                  >
+                                    <path
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      d="M5 13l4 4L19 7"
+                                    />
+                                  </svg>
+                                </div>
+                              )}
+
                               <input
                                 type="checkbox"
-                                checked={isAgentSelected(agent)}
+                                checked={isSelected}
                                 onChange={() => handleAgentToggle(agent)}
-                                className="hidden h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-2 focus:ring-blue-500 dark:border-gray-500 dark:bg-gray-600"
+                                className="hidden"
                               />
-                              <div className="flex flex-row items-center gap-3 text-center">
-                                <div className="relative h-[35px] w-[35px] rounded-full">
+
+                              <div className="mb-2 h-[45px] w-[45px] rounded-full flex items-center justify-center bg-[#ECEBFF] text-[#4C2899] font-semibold text-lg">
+                                {agent.image ? (
                                   <img
                                     src={agent.image}
                                     alt={agent.name}
-                                    className="h-full w-full rounded-full border-2 border-white object-cover shadow-md transition-transform duration-300 group-hover:scale-105"
+                                    className="h-full w-full rounded-full border-2 border-white object-cover shadow-md"
                                   />
-                                  {selectedAgents?.find(
-                                    (singleAgent) =>
-                                      singleAgent?.id == agent?.id,
-                                  ) && (
-                                    <div className="absolute right-0 bottom-0 rounded-full bg-green-500 p-[2px]">
-                                      <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        className={`h-[10px] w-[10px] transform text-white transition-all duration-300 ease-out ${
-                                          selectedAgents?.find(
-                                            (singleAgent) =>
-                                              singleAgent?.id === agent?.id,
-                                          )
-                                            ? "scale-100 opacity-100"
-                                            : "scale-0 opacity-0"
-                                        }`}
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                        strokeWidth="3"
-                                      >
-                                        <path
-                                          strokeLinecap="round"
-                                          strokeLinejoin="round"
-                                          d="M5 13l4 4L19 7"
-                                        />
-                                      </svg>
-                                    </div>
-                                  )}
-                                </div>
-
-                                <span className="text-sm text-gray-700 dark:text-white">
-                                  {agent.name}
-                                </span>
-                              </div>
-                            </label>
-                          ))}
-                    </div>
-                  )}
-                  {/* grid */}
-                  {viewType == "card" && (
-                    <div className="grid max-h-60 grid-cols-2 gap-4 overflow-y-auto px-4 py-2 sm:grid-cols-3 md:grid-cols-4 md:px-5 md:py-2">
-                      {loading
-                        ? [...Array(6)].map((_, idx) => (
-                            <div
-                              key={idx}
-                              className="flex animate-pulse flex-col items-center rounded-lg bg-[#F6F5FF] px-4 py-4 text-center"
-                            >
-                              <div className="mb-2 h-[45px] w-[45px] rounded-full bg-gray-300 dark:bg-gray-700" />
-                              <div className="h-4 w-2/3 rounded bg-gray-300 dark:bg-gray-700" />
-                            </div>
-                          ))
-                        : listAgents.map((agent) => {
-                            const isSelected = selectedAgents?.some(
-                              (a) => a?.id === agent?.id,
-                            );
-                            return (
-                              <label
-                                key={agent.id}
-                                className={`relative flex cursor-pointer flex-col items-center rounded-lg border border-[#F6F5FF] px-4 py-4 text-center transition ${
-                                  isSelected && "bg-[#ECEBFF] dark:bg-[#B9B9FF]"
-                                } shadow hover:bg-[#F6F5FF] dark:hover:bg-[#e3e3fc]`}
-                              >
-                                {/* Check Icon */}
-                                {isSelected && (
-                                  <div className="absolute top-2 right-2 rounded-full bg-green-500 p-[3px]">
-                                    <svg
-                                      xmlns="http://www.w3.org/2000/svg"
-                                      className="h-[12px] w-[12px] transform text-white transition-all duration-300 ease-out"
-                                      fill="none"
-                                      viewBox="0 0 24 24"
-                                      stroke="currentColor"
-                                      strokeWidth="3"
-                                    >
-                                      <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        d="M5 13l4 4L19 7"
-                                      />
-                                    </svg>
-                                  </div>
+                                ) : (
+                                  <span className="uppercase">
+                                    {agent.name?.charAt(0)}
+                                  </span>
                                 )}
+                              </div>
 
-                                {/* Hidden checkbox */}
-                                <input
-                                  type="checkbox"
-                                  checked={isAgentSelected(agent)}
-                                  onChange={() => handleAgentToggle(agent)}
-                                  className="hidden"
-                                />
 
-                                {/* Avatar */}
-                                <div className="mb-2 h-[45px] w-[45px] rounded-full">
-                                  <img
-                                    src={agent.image}
-                                    alt={agent.name}
-                                    className="h-full w-full rounded-full border-2 border-white object-cover shadow-md transition-transform duration-300 group-hover:scale-105"
-                                  />
-                                </div>
-
-                                {/* Name */}
-                                <span className="text-sm text-gray-700 dark:text-white">
-                                  {agent.name}
-                                </span>
-                              </label>
-                            );
-                          })}
+                              <span className="text-sm text-gray-700 dark:text-white">
+                                {agent.name}
+                              </span>
+                            </label>
+                          );
+                        })
+                      ) : (
+                        <div className="col-span-full text-center text-sm text-gray-600 dark:text-gray-300">
+                          No agents found
+                        </div>
+                      )}
                     </div>
                   )}
 
-                  {listAgents?.length <= 0 && !loading && (
+
+                  {combinedAgents.length === 0 && !loading && !loadingChatAssistants && (
                     <div className="flex flex-row justify-center pb-2 text-sm text-gray-600 dark:text-gray-300">
                       No agents found
                     </div>
@@ -338,21 +421,21 @@ export default function AddAgentPopup({
                   {/* Footer */}
                   <div className="flex items-center justify-between rounded-b border-t border-gray-200 px-4 py-2 md:px-5 md:py-2 dark:border-gray-600">
                     <div>
-                      {/* 
+                      {/*
                 <div className="text-sm text-gray-600 dark:text-gray-300">
                   Selected: {selectedAgents.length || 'None'}
                 </div> */}
-                      <Link
+                      {/* <Link
                         href="/agent-store"
-                        className="text-sm text-blue-600 hover:underline"
+                        className="text-sm text-black hover:underline"
                       >
                         View Market Place
-                      </Link>
+                      </Link> */}
                     </div>
 
                     <button
                       onClick={() => setIsOpen(false)}
-                      className="bg-primary-dark rounded-lg px-3 py-2 text-sm font-medium text-white hover:bg-[#BCABFF] focus:ring-4 focus:ring-blue-300 focus:outline-none dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+                      className="bg-black rounded-lg px-3 py-2 text-sm font-medium text-white hover:bg-[#000] focus:ring-4 focus:ring-blue-300 focus:outline-none dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 cursor-pointer"
                     >
                       Done
                     </button>

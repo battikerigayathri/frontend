@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState,useRef  } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useRouter } from "next/navigation";
@@ -50,27 +50,27 @@ const ToolForm: React.FC<ToolFormProps> = ({
   const inputDropdownRef = useRef(null);
   const outputDropdownRef = useRef(null);
   useEffect(() => {
-  const handleClickOutside = (event) => {
-    if (
-      inputDropdownRef.current &&
-      !inputDropdownRef.current.contains(event.target)
-    ) {
-      setIsInputModeDropdownOpen(false);
-    }
+    const handleClickOutside = (event) => {
+      if (
+        inputDropdownRef.current &&
+        !inputDropdownRef.current.contains(event.target)
+      ) {
+        setIsInputModeDropdownOpen(false);
+      }
 
-    if (
-      outputDropdownRef.current &&
-      !outputDropdownRef.current.contains(event.target)
-    ) {
-      setIsOutputModeDropdownOpen(false);
-    }
-  };
+      if (
+        outputDropdownRef.current &&
+        !outputDropdownRef.current.contains(event.target)
+      ) {
+        setIsOutputModeDropdownOpen(false);
+      }
+    };
 
-  document.addEventListener("mousedown", handleClickOutside);
-  return () => {
-    document.removeEventListener("mousedown", handleClickOutside);
-  };
-}, []);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
 
   const availableInputModes = [
@@ -161,6 +161,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
             response?.listUsers?.docs?.map((user: any) => ({
               name: `${user.firstName} ${user.lastName}`,
               id: user.id,
+              email: user.email,
             })) || [];
 
           formik.setFieldValue("managedBy", managedUser);
@@ -204,8 +205,10 @@ const ToolForm: React.FC<ToolFormProps> = ({
 
       if (onSubmit) {
         await onSubmit(submitValues);
+        router.push("/skill");
       } else {
         console.log("Form submitted:", submitValues);
+
       }
     },
   });
@@ -368,7 +371,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
 
   return (
     <div className="mx-auto w-full px-4 py-3">
-      
+
       {/* <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
         
         <button
@@ -383,12 +386,12 @@ const ToolForm: React.FC<ToolFormProps> = ({
       {/* Form Container */}
       <div className="rounded-3xl border border-gray-100 bg-white py-8 shadow-[0px_10px_20px_-4px_rgba(126,67,255,0.06)]">
         <div className="flex items-center justify-between border-b border-[#F2ECFF] px-8 pb-4 mb-4 dark:border-[#2A1D4A]">
-  {/* Left: Arrow + Title */}
-  <div className="flex items-center gap-3">
-    <button
-      type="button"
-      onClick={() => router.push("/skill")}
-      className="
+          {/* Left: Arrow + Title */}
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => router.push("/skill")}
+              className="
         flex h-7 w-7 items-center justify-center
         rounded-full
         border border-[#F2ECFF]
@@ -400,25 +403,25 @@ const ToolForm: React.FC<ToolFormProps> = ({
         dark:text-gray-300
         dark:hover:bg-[#2A1D4A]
       "
-      title="Go to Agents"
-    >
-      <FiArrowLeft className="h-4 w-4" />
-    </button>
- 
-    <h1 className="text-[18px] font-bold text-[#AB85FF] dark:text-white">
-      {skillData ? "Update" : "Create"} Tool
-    </h1>
-  </div>
- 
-  {/* Right: Reset */}
-  <button
-    type="button"
-    onClick={handleResetForm}
-    className="text-[12px] text-[#AB85FF] underline underline-offset-4 hover:opacity-80 dark:text-gray-300"
-  >
-    Reset Form
-  </button>
-</div>
+              title="Go to Agents"
+            >
+              <FiArrowLeft className="h-4 w-4" />
+            </button>
+
+            <h1 className="text-[18px] font-bold text-[#AB85FF] dark:text-white">
+              {skillData ? "Update" : "Create"} Tool
+            </h1>
+          </div>
+
+          {/* Right: Reset */}
+          <button
+            type="button"
+            onClick={handleResetForm}
+            className="text-[12px] text-[#AB85FF] underline underline-offset-4 hover:opacity-80 dark:text-gray-300"
+          >
+            Reset Form
+          </button>
+        </div>
         <div className="grid grid-cols-1 gap-8 px-4 sm:px-6 xl:grid-cols-2 lg:gap-12 lg:px-8 dark:border-gray-700 dark:bg-gray-800">
           <form onSubmit={formik.handleSubmit} className="contents">
             {/* LEFT COLUMN */}
@@ -826,38 +829,38 @@ const ToolForm: React.FC<ToolFormProps> = ({
                         </span>
                       </button>
                       {isInputModeDropdownOpen && (
-  <div className="absolute z-20 bottom-full mb-2 w-full rounded-lg border border-gray-100 bg-white shadow-xl">
-    
-    {/* List */}
-    <div className="max-h-48 overflow-y-auto">
-      {availableInputModes.map((mode) => (
-        <label
-          key={mode}
-          className="flex cursor-pointer items-center px-4 py-2 hover:bg-gray-50"
-        >
-          <input
-            type="checkbox"
-            checked={formik.values.input_modes.includes(mode)}
-            onChange={() => handleModeToggle(mode, "input")}
-            className="h-4 w-4 rounded border-gray-300 text-[#7C3AED] focus:ring-[#7C3AED]"
-          />
-          <span className="ml-3 text-[12px] text-gray-700">{mode}</span>
-        </label>
-      ))}
-    </div>
+                        <div className="absolute z-20 bottom-full mb-2 w-full rounded-lg border border-gray-100 bg-white shadow-xl">
 
-    {/* Footer */}
-    <div className="flex justify-end border-t border-gray-200 px-3 py-2">
-      <button
-        type="button"
-        onClick={() => setIsInputModeDropdownOpen(false)}
-        className="rounded-md bg-[#7C3AED] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#6D28D9]"
-      >
-        Done
-      </button>
-    </div>
-  </div>
-)}
+                          {/* List */}
+                          <div className="max-h-48 overflow-y-auto">
+                            {availableInputModes.map((mode) => (
+                              <label
+                                key={mode}
+                                className="flex cursor-pointer items-center px-4 py-2 hover:bg-gray-50"
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={formik.values.input_modes.includes(mode)}
+                                  onChange={() => handleModeToggle(mode, "input")}
+                                  className="h-4 w-4 rounded border-gray-300 text-[#7C3AED] focus:ring-[#7C3AED]"
+                                />
+                                <span className="ml-3 text-[12px] text-gray-700">{mode}</span>
+                              </label>
+                            ))}
+                          </div>
+
+                          {/* Footer */}
+                          <div className="flex justify-end border-t border-gray-200 px-3 py-2">
+                            <button
+                              type="button"
+                              onClick={() => setIsInputModeDropdownOpen(false)}
+                              className="rounded-md bg-[#7C3AED] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#6D28D9]"
+                            >
+                              Done
+                            </button>
+                          </div>
+                        </div>
+                      )}
 
                     </div>
                   </div>
@@ -903,38 +906,38 @@ const ToolForm: React.FC<ToolFormProps> = ({
                         </span>
                       </button>
                       {isOutputModeDropdownOpen && (
-  <div className="absolute z-20 bottom-full mb-2 w-full rounded-lg border border-gray-100 bg-white shadow-xl">
-    
-    {/* List */}
-    <div className="max-h-48 overflow-y-auto">
-      {availableOutputModes.map((mode) => (
-        <label
-          key={mode}
-          className="flex cursor-pointer items-center px-4 py-2 hover:bg-gray-50"
-        >
-          <input
-            type="checkbox"
-            checked={formik.values.output_modes.includes(mode)}
-            onChange={() => handleModeToggle(mode, "output")}
-            className="h-4 w-4 rounded border-gray-300 text-[#7C3AED] focus:ring-[#7C3AED]"
-          />
-          <span className="ml-3 text-[12px] text-gray-700">{mode}</span>
-        </label>
-      ))}
-    </div>
+                        <div className="absolute z-20 bottom-full mb-2 w-full rounded-lg border border-gray-100 bg-white shadow-xl">
 
-    {/* Footer */}
-    <div className="flex justify-end border-t border-gray-200 px-3 py-2">
-      <button
-        type="button"
-        onClick={() => setIsOutputModeDropdownOpen(false)}
-        className="rounded-md bg-[#7C3AED] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#6D28D9]"
-      >
-        Done
-      </button>
-    </div>
-  </div>
-)}
+                          {/* List */}
+                          <div className="max-h-48 overflow-y-auto">
+                            {availableOutputModes.map((mode) => (
+                              <label
+                                key={mode}
+                                className="flex cursor-pointer items-center px-4 py-2 hover:bg-gray-50"
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={formik.values.output_modes.includes(mode)}
+                                  onChange={() => handleModeToggle(mode, "output")}
+                                  className="h-4 w-4 rounded border-gray-300 text-[#7C3AED] focus:ring-[#7C3AED]"
+                                />
+                                <span className="ml-3 text-[12px] text-gray-700">{mode}</span>
+                              </label>
+                            ))}
+                          </div>
+
+                          {/* Footer */}
+                          <div className="flex justify-end border-t border-gray-200 px-3 py-2">
+                            <button
+                              type="button"
+                              onClick={() => setIsOutputModeDropdownOpen(false)}
+                              className="rounded-md bg-[#7C3AED] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#6D28D9]"
+                            >
+                              Done
+                            </button>
+                          </div>
+                        </div>
+                      )}
 
                     </div>
                   </div>
@@ -1071,54 +1074,54 @@ const ToolForm: React.FC<ToolFormProps> = ({
                 </div>
               </div>
             </div>
-            
-      {/* Footer Actions */}
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <button
-          type="button"
-          onClick={() => router.push("/agent/create")}
-          className="rounded-md border border-[#7E43FF] bg-[#FFFFFF] px-6 py-2.5 text-[12px] font-medium text-[#7C3AED] transition-colors hover:bg-[#F3E8FF]"
-        >
-          Go to Agent Creation
-        </button>
-        <button
-          type="button"
-          onClick={() => formik.submitForm()}
-          disabled={!formik.isValid || isLoading}
-          className="flex items-center justify-center gap-2 rounded-md bg-[#7C3AED] bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-6 py-2.5 text-[12px] font-medium text-white shadow-[0px_3.34px_5px_-3.34px_rgba(126,67,255,0.4),_0px_8.34px_12.51px_-2.5px_rgba(126,67,255,0.4)] transition-colors hover:bg-[#6D28D9] disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {isLoading ? (
-            <>
-              <svg
-                className="h-4 w-4 animate-spin text-white"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
+
+            {/* Footer Actions */}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <button
+                type="button"
+                onClick={() => router.push("/agent/create")}
+                className="rounded-md border border-[#7E43FF] bg-[#FFFFFF] px-6 py-2.5 text-[12px] font-medium text-[#7C3AED] transition-colors hover:bg-[#F3E8FF]"
               >
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                ></circle>
-                <path
-                  className="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                ></path>
-              </svg>
-              {skillData ? "Updating..." : "Creating..."}
-            </>
-          ) : (
-            <>
-              {skillData ? "Update Tool" : "Create Tool"}
-              <IoArrowForward />
-            </>
-          )}
-        </button>
-      </div>
+                Go to Agent Creation
+              </button>
+              <button
+                type="button"
+                onClick={() => formik.submitForm()}
+                disabled={!formik.isValid || isLoading}
+                className="flex items-center justify-center gap-2 rounded-md bg-[#7C3AED] bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-6 py-2.5 text-[12px] font-medium text-white shadow-[0px_3.34px_5px_-3.34px_rgba(126,67,255,0.4),_0px_8.34px_12.51px_-2.5px_rgba(126,67,255,0.4)] transition-colors hover:bg-[#6D28D9] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isLoading ? (
+                  <>
+                    <svg
+                      className="h-4 w-4 animate-spin text-white"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      ></circle>
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                      ></path>
+                    </svg>
+                    {skillData ? "Updating..." : "Creating..."}
+                  </>
+                ) : (
+                  <>
+                    {skillData ? "Update Tool" : "Create Tool"}
+                    <IoArrowForward />
+                  </>
+                )}
+              </button>
+            </div>
           </form>
         </div>
       </div>
