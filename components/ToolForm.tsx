@@ -362,6 +362,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
       ?.map((user: any) => ({
         name: `${user.firstName} ${user.lastName}`,
         id: user.id,
+        email: user.email,
       }));
     // Replace this with your actual API call
     // const response = await fetch(`/api/users?search=${query}`);

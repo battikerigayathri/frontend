@@ -124,6 +124,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
             response?.listUsers?.docs?.map((user: any) => ({
               name: `${user.firstName} ${user.lastName}`,
               id: user.id,
+              name: `${user.firstName} ${user.lastName}`,
               email: user.email,
             })) || [];
 
@@ -405,6 +406,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
       )
       ?.map((user: any) => ({
         name: `${user.firstName} ${user.lastName}`,
+        email: user.email,
         id: user.id,
       }));
     // Replace this with your actual API call
