@@ -1611,8 +1611,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                               }
 
                                               const parsedResult =
-                                                hitlFunctionResult.result;
-
+                                                hitlFunctionResult.result ? JSON.parse(hitlFunctionResult.result) : null;
+                                              console.log("parsedResult", parsedResult?.config, parsedResult);
                                               if (!parsedResult?.config) {
                                                 return {};
                                               }
