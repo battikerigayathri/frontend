@@ -228,11 +228,15 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   };
 
   const allowedChatAssistants = React.useMemo(() => {
-    if (!chatAssistants.length || !approvedAuthRoleSlugs.length) return [];
+    if (!chatAssistants.length) return [];
 
-    return chatAssistants.filter((assistant) =>
-      approvedAuthRoleSlugs.includes(toVgenAiRoleSlug(assistant.slug))
-    );
+    return chatAssistants.filter((assistant) => {
+
+      if (assistant.is_public) return true;
+
+      const roleSlug = toVgenAiRoleSlug(assistant.slug);
+      return approvedAuthRoleSlugs.includes(roleSlug);
+    });
   }, [chatAssistants, approvedAuthRoleSlugs]);
 
 

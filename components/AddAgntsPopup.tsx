@@ -64,13 +64,14 @@ export default function AddAgentPopup({
 
 
   const allowedChatAssistants: Agent[] = useMemo(() => {
-    if (!chatAssistants.length || !approvedAuthRoleSlugs.length) return [];
+    if (!chatAssistants.length) return [];
 
-    return chatAssistants.filter((assistant: any) =>
-      approvedAuthRoleSlugs.includes(
-        toVgenAiRoleSlug(assistant.slug)
-      ),
-    );
+    return chatAssistants.filter((assistant: any) => {
+      if (assistant.is_public) return true;
+
+      const roleSlug = toVgenAiRoleSlug(assistant.slug);
+      return approvedAuthRoleSlugs.includes(roleSlug);
+    });
   }, [chatAssistants, approvedAuthRoleSlugs]);
 
 
