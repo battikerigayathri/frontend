@@ -1040,7 +1040,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
               {/* Managed By Section */}
               <div className="space-y-6">
                 <h2 className="border-b border-[#E0E3EA] pb-2 text-[14px] font-medium text-[#AB85FF]">
-                  Managed By
+                  Admin
                 </h2>
                 <div className="space-y-2">
                   <Multiselect
