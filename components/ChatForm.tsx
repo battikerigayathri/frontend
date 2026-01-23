@@ -547,7 +547,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
 
                   <div className="mb-4 space-y-1">
                     <label className="block text-[12px] font-normal text-[#201140]">
-                      Guardrails Context <span className="text-red-500">*</span>
+                      Guardrails Context
                     </label>
 
                     <textarea
@@ -571,7 +571,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
 
                   <div className="mb-4 space-y-1">
                     <label className="block text-[12px] font-normal text-[#201140]">
-                      Guardrails Violation Fallback <span className="text-red-500">*</span>
+                      Guardrails Violation Fallback
                     </label>
 
                     <textarea

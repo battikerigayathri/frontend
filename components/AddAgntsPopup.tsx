@@ -14,6 +14,13 @@ type Agent = {
   name: string;
   slug: string;
   image: string;
+  is_public?: boolean;
+  _id?: any;
+};
+
+const getAgentId = (agent: any) => {
+  if (!agent) return null;
+  return agent.id || agent._id?.$oid || agent._id || null;
 };
 
 export default function AddAgentPopup({
@@ -99,7 +106,13 @@ export default function AddAgentPopup({
         { cache: "no-store" },
       );
 
-      setChatAssistants(response?.data?.[0] || []);
+      const fetchedAgents = response?.data?.[0] || [];
+      const mappedAgents = fetchedAgents.map((agent: any) => ({
+        ...agent,
+        id: getAgentId(agent),
+      }));
+
+      setChatAssistants(mappedAgents);
     } catch (err) {
       toast.error("Failed to load chat assistants");
     } finally {
@@ -179,13 +192,19 @@ export default function AddAgentPopup({
     }
   }, [selectedAgents, conversationId, hydratedConversationId]);
 
-  const isAgentSelected = (agent: Agent) =>
-    selectedAgents?.some((a) => a.id === agent.id) ||
-    (chatConfig?.id === agent.id && chatConfig?.slug !== "general-assistant");
+  const isAgentSelected = (agent: Agent) => {
+    const agentId = getAgentId(agent);
+    const chatConfigId = getAgentId(chatConfig);
+
+    return (
+      selectedAgents?.some((a) => getAgentId(a) === agentId) ||
+      (chatConfigId === agentId && chatConfig?.slug !== "general-assistant")
+    );
+  };
 
   const handleAgentToggle = (agent: Agent) => {
     // Check if the selected item is an Assistant
-    const isAssistant = allowedChatAssistants.some((a) => a.id === agent.id);
+    const isAssistant = allowedChatAssistants.some((a) => getAgentId(a) === getAgentId(agent));
 
     if (isAssistant) {
       // If selecting an assistant, set it as chat config and clear agents
@@ -207,11 +226,12 @@ export default function AddAgentPopup({
     }
 
     // Normal Agent toggle
-    setSelectedAgents((prev: Agent[]) =>
-      isAgentSelected(agent)
-        ? prev.filter((a) => a.id !== agent.id)
-        : [...prev, agent],
-    );
+    setSelectedAgents((prev: Agent[]) => {
+      const agentId = getAgentId(agent);
+      return isAgentSelected(agent)
+        ? prev.filter((a) => getAgentId(a) !== agentId)
+        : [...prev, agent];
+    });
   };
 
   return (
