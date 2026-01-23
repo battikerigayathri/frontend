@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { deleteCookie, getCookie } from "cookies-next";
 import {
   PanelLeftOpen,
