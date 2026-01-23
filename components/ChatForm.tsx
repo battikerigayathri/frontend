@@ -821,7 +821,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                           <button
                             type="button"
                             onClick={() => setIsAgentDropdownOpen(false)}
-                            className="rounded-md bg-[#bab9ff] px-3 py-1.5 text-[12px] font-medium text-white transition hover:bg-[#a3a2ff]"
+                            className="rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-3 py-1.5 text-[12px] font-medium text-white transition cursor-pointer"
                           >
                             Done
                           </button>
@@ -853,7 +853,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                   htmlFor="roles"
                   className="block text-[12px] font-normal text-[#201140] dark:text-gray-300"
                 >
-                  ManagedBy
+                  Admins
                 </label>
                 <Multiselect
                   options={userOptions}
@@ -883,7 +883,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
             <button
               type="submit"
               disabled={!formik.isValid}
-              className="focus:ring-opacity-20 flex cursor-pointer text-[14px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-3 font-medium text-white shadow-[0px_3.34px_5px_-3.34px_#7E43FF66,_0px_8.34px_12.51px_-2.5px_#7E43FF66] transition-all duration-300 hover:opacity-90 focus:ring-2 focus:ring-[#bab9ff]/50"
+              className="focus:ring-opacity-20 flex cursor-pointer text-[14px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-3 font-medium text-white shadow-[0px_3.34px_5px_-3.34px_#7E43FF66,_0px_8.34px_12.51px_-2.5px_#7E43FF66] transition-all duration-300 hover:scale-105 hover:opacity-90 hover:shadow-lg hover:shadow-[#A855F7]/30 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {chatData ? "Update Chat Assistant" : "Create Chat Assistant"}
               <FiArrowRight className="h-4 w-4" />

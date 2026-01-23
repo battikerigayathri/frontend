@@ -33,6 +33,8 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import toast from "react-hot-toast";
 import { serverFetch } from "@/utils/action";
+import { usePathname } from "next/navigation";
+
 
 export interface Conversation {
   id: string;
@@ -113,8 +115,8 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [isStoreOpen, setIsStoreOpen] = useState(false);
-  const pathname =
-    typeof window !== "undefined" ? window.location.pathname : "";
+  const pathname = usePathname();
+
 
   const getItemClass = (path: string) => {
     const isActive = pathname === path;
@@ -1022,6 +1024,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
                           <button
                             onClick={() => {
+                              onNewConversation();
                               router.push("/chat");
                               handleLinkClick();
                             }}

@@ -846,7 +846,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => setIsToolDropdownOpen(false)}
-                                  className="rounded-md bg-[#bab9ff] px-3 py-1.5 text-[12px] font-medium text-white transition hover:bg-[#a3a2ff]"
+                                  className="rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-3 py-1.5 text-[12px] font-medium text-white transition cursor-pointer"
                                 >
                                   Done
                                 </button>

@@ -855,7 +855,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                             <button
                               type="button"
                               onClick={() => setIsInputModeDropdownOpen(false)}
-                              className="rounded-md bg-[#7C3AED] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#6D28D9]"
+                              className="rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-3 py-1.5 text-[12px] font-medium text-white cursor-pointer"
                             >
                               Done
                             </button>
@@ -932,7 +932,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                             <button
                               type="button"
                               onClick={() => setIsOutputModeDropdownOpen(false)}
-                              className="rounded-md bg-[#7C3AED] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#6D28D9]"
+                              className="rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-3 py-1.5 text-[12px] font-medium text-white cursor-pointer"
                             >
                               Done
                             </button>
@@ -1089,7 +1089,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
                 type="button"
                 onClick={() => formik.submitForm()}
                 disabled={!formik.isValid || isLoading}
-                className="flex items-center justify-center gap-2 rounded-md bg-[#7C3AED] bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-6 py-2.5 text-[12px] font-medium text-white shadow-[0px_3.34px_5px_-3.34px_rgba(126,67,255,0.4),_0px_8.34px_12.51px_-2.5px_rgba(126,67,255,0.4)] transition-colors hover:bg-[#6D28D9] disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex items-center justify-center gap-2 rounded-md bg-[#7C3AED] bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-6 py-2.5 text-[12px] font-medium text-white shadow-[0px_3.34px_5px_-3.34px_rgba(126,67,255,0.4),_0px_8.34px_12.51px_-2.5px_rgba(126,67,255,0.4)] cursor-pointer transition-all duration-300 hover:scale-105 hover:opacity-90 hover:shadow-lg hover:shadow-[#A855F7]/30 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isLoading ? (
                   <>
