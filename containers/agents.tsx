@@ -13,7 +13,7 @@ import { FaUser } from "react-icons/fa";
 import { FiArrowLeft } from "react-icons/fi";
 function AgentsContainer() {
   const { isLoading, withLoading } = useLoading();
-  const [agents, setAgents] = useState<any[]>([]);
+  const [agents, setAgents] = useState<any[] | null>(null);
   const [deletingAgent, setIsDeletingAgent] = useState(false);
   const [authCheckData, setAuthCheckData] = useState<any>(null);
 
@@ -147,7 +147,7 @@ function AgentsContainer() {
         </div>
 
         {/* Chat Bots Grid */}
-        {isLoading("chatbots") ? (
+        {isLoading("agents") || agents === null ? (
           <div className="grid grid-cols-1 gap-4 px-4 sm:gap-6 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <SkeletonCard key={i} />

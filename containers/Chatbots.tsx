@@ -21,7 +21,7 @@ import ConfirmationModal from "@/components/deleteConfirmationPopup";
 import { FiArrowLeft } from "react-icons/fi";
 
 const Chatbots = () => {
-  const [chatBots, setChatBots] = useState<any[]>([]);
+  const [chatBots, setChatBots] = useState<any[] | null>(null);
   const [currentChat, setCurrentChat] = useState<string>("");
   const [sessions, setSessions] = useState<any[]>([]);
   const { isLoading, withLoading } = useLoading();
@@ -184,7 +184,7 @@ const Chatbots = () => {
           </div>
           <div className="p-4">
             {/* Chat Bots Grid */}
-            {isLoading("chatbots") ? (
+            {isLoading("chatbots") || chatBots === null ? (
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
                 {[1, 2, 3, 4, 5, 6].map((i) => (
                   <SkeletonCard key={i} />

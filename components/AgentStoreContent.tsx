@@ -469,7 +469,7 @@ export default function AgentStoreContent({
             >
               <ArrowLeft
                 size={20}
-                className="text-gray-700 transition-transform duration-200 group-hover:-translate-x-1"
+                className="text-[#4C2899] transition-transform duration-200 group-hover:-translate-x-1"
               />
             </button>
 

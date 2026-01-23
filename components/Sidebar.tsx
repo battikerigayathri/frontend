@@ -33,6 +33,8 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import toast from "react-hot-toast";
 import { serverFetch } from "@/utils/action";
+import { usePathname } from "next/navigation";
+
 
 export interface Conversation {
   id: string;
@@ -1053,6 +1055,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
                           <button
                             onClick={() => {
+                              onNewConversation();
                               router.push("/chat");
                               handleLinkClick();
                             }}
