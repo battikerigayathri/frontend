@@ -25,6 +25,8 @@ export default function AddAgentPopup({
   conversationId,
   loading,
   authCheckData,
+  chatConfig,
+  setChatConfig,
 }: {
   isOpen: boolean;
   setIsOpen: (value: boolean) => void;
@@ -34,12 +36,14 @@ export default function AddAgentPopup({
   conversationId?: any;
   loading?: boolean;
   authCheckData?: any;
+  chatConfig?: any;
+  setChatConfig?: any;
 }) {
   const [viewType, setViewType] = useState<"tab" | "card">("card");
   const previousConversationIdRef = useRef<string | null>(null);
   const agentBeforeRef = useRef<Agent[] | null>([]);
   const [chatAssistants, setChatAssistants] = useState<Agent[]>([]);
-  console.log("chatAssistants", chatAssistants);
+  // console.log("chatAssistants", chatAssistants);
   const [loadingChatAssistants, setLoadingChatAssistants] = useState(false);
 
 
@@ -138,7 +142,7 @@ export default function AddAgentPopup({
   useEffect(() => {
     if (conversationId && conversationId !== hydratedConversationId) {
       const saved = localStorage.getItem(conversationId);
-      console.log("Hydrating from storage for:", conversationId, saved);
+      // console.log("Hydrating from storage for:", conversationId, saved);
       if (saved) {
         try {
           setSelectedAgents(JSON.parse(saved));
@@ -170,6 +174,29 @@ export default function AddAgentPopup({
     selectedAgents?.some((a) => a.id === agent.id);
 
   const handleAgentToggle = (agent: Agent) => {
+    // Check if the selected item is an Assistant
+    const isAssistant = allowedChatAssistants.some((a) => a.id === agent.id);
+
+    if (isAssistant) {
+      // If selecting an assistant, set it as chat config and clear agents
+      if (setChatConfig) setChatConfig(agent);
+      if (setSelectedAgents) setSelectedAgents([]);
+      return;
+    }
+
+    // If selecting an agent and current assistant is NOT General Assistant (e.g. HR Assistant), switch to General Assistant
+    if (chatConfig?.slug !== "general-assistant" && !isAgentSelected(agent)) {
+      const generalAssistant = chatAssistants.find(
+        (a) => a.slug === "general-assistant",
+      );
+      if (generalAssistant) {
+        if (setChatConfig) setChatConfig(generalAssistant);
+        if (setSelectedAgents) setSelectedAgents([agent]);
+        return;
+      }
+    }
+
+    // Normal Agent toggle
     setSelectedAgents((prev: Agent[]) =>
       isAgentSelected(agent)
         ? prev.filter((a) => a.id !== agent.id)

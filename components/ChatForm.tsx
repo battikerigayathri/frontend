@@ -25,9 +25,11 @@ interface ChatFormValues {
   type: "assistant" | "chatbot" | "agent";
   agents: string[];
   slug: string;
-  managedBy: string[];
+  managedBy: any[];
   guardrailsViolationFallback: string;
   guardrailsContext: string;
+  is_public?: boolean;
+  roles?: string[];
 }
 
 interface ChatFormProps {
@@ -50,6 +52,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
 }) => {
   const [isAgentDropdownOpen, setIsAgentDropdownOpen] =
     useState<boolean>(false);
+  const [rolesInput, setRolesInput] = useState<string>("");
   const router = useRouter();
   const agentDropdownRef = useRef(null);
 
@@ -92,10 +95,12 @@ const ChatForm: React.FC<ChatFormProps> = ({
       .oneOf(["assistant", "chatbot", "agent"])
       .required("Type is required"),
     agents: Yup.array().of(Yup.string()),
-    guardrailsContext: Yup.string().required("Guardrails context is required"),
-    guardrailsViolationFallback: Yup.string().required(
-      "Violation fallback message is required"
-    ),
+    // guardrailsContext: Yup.string().required("Guardrails context is required"),
+    // guardrailsViolationFallback: Yup.string().required(
+    //   "Violation fallback message is required"
+    // ),
+    is_public: Yup.boolean(),
+    roles: Yup.array().of(Yup.string()),
   });
   useEffect(() => {
     if (chatData?.managedBy?.length > 0) {
@@ -153,6 +158,12 @@ const ChatForm: React.FC<ChatFormProps> = ({
       fetchUsers();
     }
   }, [chatData]);
+
+  useEffect(() => {
+    if (chatData?.roles) {
+      setRolesInput(chatData.roles.join(", "));
+    }
+  }, [chatData]);
   const formik = useFormik<ChatFormValues>({
     initialValues: {
       name: chatData?.name || "",
@@ -163,6 +174,8 @@ const ChatForm: React.FC<ChatFormProps> = ({
       visibility: chatData?.visibility || "",
       owner: chatData?.owner || "",
       type: chatData?.type || "",
+      is_public: chatData?.is_public || false,
+      roles: chatData?.roles || [],
       agents: chatData?.agents.map((item) => item?.$oid) || [],
       managedBy: chatData?.managedBy || [],
       guardrailsContext: chatData?.guardrailsContext || "",
@@ -874,6 +887,93 @@ const ChatForm: React.FC<ChatFormProps> = ({
                   placeholder="Search and select users..."
                   className="rounded-md bg-white text-[#A894D1]"
                   emptyRecordMsg="Type to search users"
+                />
+              </div>
+              <div className=" flex flex-row gap-4 my-4">
+                <div className="relative flex items-center justify-center">
+                  <input
+                    type="checkbox"
+                    id="is_public"
+                    name="is_public"
+                    checked={formik.values.is_public}
+                    onChange={(e) =>
+                      formik.setFieldValue("is_public", e.target.checked)
+                    }
+                    className="absolute z-20 h-5 w-5 cursor-pointer opacity-0"
+                  />
+
+
+                  <div className="h-5 w-5 bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] p-[1.5px]">
+
+                    <div className="flex h-full w-full items-center justify-center bg-white dark:bg-gray-800">
+
+                      <svg
+                        className={`pointer-events-none h-3.5 w-3.5 transition-opacity duration-200 ${formik.values.is_public
+                          ? "opacity-100"
+                          : "opacity-0"
+                          }`}
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+
+                        <defs>
+                          <linearGradient
+                            id="tick-gradient"
+                            x1="0%"
+                            y1="0%"
+                            x2="100%"
+                            y2="0%"
+                          >
+                            <stop offset="0%" stopColor="#8B5CF6" />
+                            <stop offset="50%" stopColor="#A855F7" />
+                            <stop offset="100%" stopColor="#D946EF" />
+                          </linearGradient>
+                        </defs>
+
+                        <path
+                          d="M20 6L9 17L4 12"
+                          stroke="url(#tick-gradient)"
+                          strokeWidth="3"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <label
+                  htmlFor="is_public"
+                  className="block cursor-pointer text-sm font-normal text-[#201140] select-none dark:text-gray-300"
+                >
+                  Is Public
+                </label>
+              </div>
+
+              {/* Roles Field */}
+              <div className="space-y-2 lg:col-span-2">
+                <label
+                  htmlFor="roles"
+                  className="block text-[12px] font-normal text-[#201140] dark:text-gray-300"
+                >
+                  Roles (comma separated)
+                </label>
+                <input
+                  type="text"
+                  id="roles"
+                  name="roles"
+                  value={rolesInput}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setRolesInput(val);
+                    formik.setFieldValue(
+                      "roles",
+                      val.split(",").map((r) => r.trim()).filter(Boolean)
+                    );
+                  }}
+                  placeholder="e.g., admin, editor, viewer"
+                  className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-[12px] font-normal text-[#A894D1] transition-colors duration-200 placeholder:text-[#A894D1] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
                 />
               </div>
             </div>

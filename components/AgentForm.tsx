@@ -208,10 +208,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
     skills: Yup.array().of(Yup.string()),
     is_public: Yup.boolean(),
     //  managedBy: Yup.array().of(Yup.string()).optional(),
-    guardrailsContext: Yup.string().required("Guardrails context is required"),
-    guardrailsViolationFallback: Yup.string().required(
-      "Violation fallback message is required"
-    ),
+
   });
   const options = [
     { name: "Option 1️⃣", id: 1 },
@@ -1000,7 +997,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
                   </div>
                   <div className="mb-4 space-y-1">
                     <label className="block text-[12px] font-normal text-[#201140]">
-                      Guardrails Context <span className="text-red-500">*</span>
+                      Guardrails Context
                     </label>
 
                     <textarea
@@ -1024,7 +1021,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
 
                   <div className="mb-4 space-y-1">
                     <label className="block text-[12px] font-normal text-[#201140]">
-                      Guardrails Violation Fallback <span className="text-red-500">*</span>
+                      Guardrails Violation Fallback
                     </label>
 
                     <textarea

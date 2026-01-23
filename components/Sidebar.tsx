@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { deleteCookie, getCookie } from "cookies-next";
 import {
   PanelLeftOpen,
@@ -49,7 +49,7 @@ interface SidebarProps {
   conversations?: Conversation[];
   currentConversationId?: string;
   onSelectConversation?: (id: string) => void;
-  onNewConversation?: () => void;
+  onNewConversation?: (chat?: any) => void;
   onDeleteConversation?: (id: string) => void;
   isCreatingSession?: boolean;
   isDeletingSession?: boolean;
@@ -77,7 +77,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   conversations = [],
   currentConversationId,
   onSelectConversation = () => { },
-  onNewConversation = () => { },
+  onNewConversation = (chat?: any) => { },
   onDeleteConversation = () => { },
   isCreatingSession = false,
   isDeletingSession = false,
@@ -113,8 +113,8 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [isStoreOpen, setIsStoreOpen] = useState(false);
-  const pathname =
-    typeof window !== "undefined" ? window.location.pathname : "";
+
+  const pathname = usePathname();
 
   const getItemClass = (path: string) => {
     const isActive = pathname === path;
@@ -137,6 +137,10 @@ const Sidebar: React.FC<SidebarProps> = ({
   const [chatAssistants, setChatAssistants] = useState<any[]>([]);
   const [loadingAssistants, setLoadingAssistants] = useState(false);
   const [showNewChatPopup, setShowNewChatPopup] = useState(false);
+
+  React.useEffect(() => {
+    fetchChatAssistants();
+  }, []);
 
   const approvedAuthRoleSlugs = React.useMemo(() => {
     return (
@@ -248,43 +252,70 @@ const Sidebar: React.FC<SidebarProps> = ({
     conversation.title.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
-  const handleCreateNewChat = () => {
-    const generalAssistant = chatAssistants.find(
+  const handleCreateNewChat = async () => {
+    let assistants = chatAssistants;
+    if (assistants.length === 0) {
+      try {
+        setLoadingAssistants(true);
+        const response = await serverFetch(
+          "/query-records",
+          {
+            documentQueries: [
+              {
+                collectionName: "chat",
+                query: {},
+                options: {
+                  populate: [
+                    {
+                      path: "agents",
+                      from: "agentConfig",
+                    },
+                  ],
+                },
+              },
+            ],
+          },
+          { cache: "no-store" },
+        );
+        assistants = response?.data?.[0] || [];
+        setChatAssistants(assistants);
+      } catch (err) {
+        toast.error("Failed to load chat assistants");
+      } finally {
+        setLoadingAssistants(false);
+      }
+    }
+
+    const generalAssistant = assistants.find(
       (chatbot) => chatbot.slug === "general-assistant",
     );
     if (generalAssistant) {
       const generalAssistantRole = toVgenAiRoleSlug(generalAssistant.slug);
-      // const hasRole = userRoles?.includes(generalAssistantRole);
-      setSelectedChatbotForNew({
-        id: generalAssistant._id,
-        name: generalAssistant.name,
-      });
-      // const username = getCookie("username") || "User";
-      // const email = getCookie("email") || "";
-      // const processedWelcomeMessage = generalAssistant.welcomeMessage
-      //   ? generalAssistant.welcomeMessage
-      //       .replace(/\$\{username\}/g, username)
-      //       .replace(/\$\{email\}/g, email)
-      //   : "";
-      // const processedDescription = generalAssistant.welcomeDescription
-      //   ? generalAssistant.welcomeDescription
-      //       .replace(/\$\{username\}/g, username)
-      //       .replace(/\$\{email\}/g, email)
-      //   : "";
-      // setwelcomeTitle(processedWelcomeMessage || generalAssistant.name || "");
-      // setwelcomeDescription(
-      //   processedDescription ||
-      //     "I'm your intelligent assistant, ready to help with questions, provide information, and assist with various tasks.",
-      // );
-      setChatConfig(generalAssistant || {});
+      if (setSelectedChatbotForNew) {
+        setSelectedChatbotForNew({
+          id: generalAssistant._id,
+          name: generalAssistant.name,
+        });
+      }
+      if (setChatConfig) {
+        setChatConfig(generalAssistant || {});
+      }
     } else {
-      setSelectedChatbotForNew(null);
-      // setwelcomeTitle("");
-      // setwelcomeDescription("");
-      setChatConfig({});
+      if (setSelectedChatbotForNew) {
+        setSelectedChatbotForNew(null);
+      }
+      if (setChatConfig) {
+        setChatConfig({});
+      }
     }
     setShowNewChatPopup(false);
-    onNewConversation();
+
+    if (pathname !== "/chat") {
+      sessionStorage.removeItem("activeConversationId");
+      router.push("/chat");
+    } else {
+      onNewConversation(generalAssistant);
+    }
   };
   return (
     <>
@@ -352,7 +383,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                   //   setShowProfileMenu(false);
                   // }
                   // setShowNewChatPopup((v) => !v);
-                  onNewConversation();
+                  handleCreateNewChat();
                 }}
                 disabled={isCreatingSession}
                 className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full rounded-md bg-[#F5F3FF] px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#EDE9FE] dark:bg-[#1A132B] dark:text-gray-200 dark:hover:bg-[#241A3D]`}

@@ -226,7 +226,7 @@ const Chatbots = () => {
 
                       <div>
                         <div className="mb-4 flex items-start justify-between gap-2">
-                          <div className="flex flex-col gap-2">
+                          <div className="flex flex-col gap-2 min-w-0">
                             <h3 className="line-clamp-2 pr-12 text-[16px] font-semibold text-gray-900 dark:text-white">
                               {chatBot.name}
                             </h3>

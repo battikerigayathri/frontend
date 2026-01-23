@@ -228,7 +228,7 @@ const AgentCard = ({
       ? agent.access.value.charAt(0).toUpperCase() +
       agent.access.value.slice(1).toLowerCase()
       : "Available";
-
+  console.log(agent, "agent---------------------------------");
   return (
     <div
       key={agent._id?.$oid}
@@ -581,7 +581,7 @@ export default function AgentStoreContent({
                 agent={agent}
                 basePath="/chatassistant-store"
                 Reqloading={Reqloading}
-                handleStatusAction={handleStatusAction}
+                handleStatusAction={handleAccessRequest}
               />
             ))}
         </div>
