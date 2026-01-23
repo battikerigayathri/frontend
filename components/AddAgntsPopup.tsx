@@ -45,6 +45,7 @@ export default function AddAgentPopup({
   const [chatAssistants, setChatAssistants] = useState<Agent[]>([]);
   // console.log("chatAssistants", chatAssistants);
   const [loadingChatAssistants, setLoadingChatAssistants] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
 
 
   const approvedAuthRoleSlugs = useMemo(() => {
@@ -116,6 +117,13 @@ export default function AddAgentPopup({
   const combinedAgents: Agent[] = useMemo(() => {
     return [...listAgents, ...allowedChatAssistants];
   }, [listAgents, allowedChatAssistants]);
+
+  const filteredAgents = useMemo(() => {
+    if (!searchTerm) return combinedAgents;
+    return combinedAgents.filter((agent) =>
+      agent.name.toLowerCase().includes(searchTerm.toLowerCase()),
+    );
+  }, [combinedAgents, searchTerm]);
   //  useEffect(() => {
   //     console.log('Selected Agents:', selectedAgents);
   //     localStorage.setItem(conversationId, JSON.stringify(selectedAgents));
@@ -293,6 +301,20 @@ export default function AddAgentPopup({
                     </div>
                   </div>
 
+                  {/* Search Bar */}
+                  <div className="px-4 py-2 md:px-5">
+                    <div className="relative">
+                      <BiSearch className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                      <input
+                        type="text"
+                        placeholder="Search agents..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        className="w-full rounded-lg border border-gray-200 bg-gray-50 py-2 pr-4 pl-9 text-sm outline-none focus:border-[#4800B6] focus:ring-1 focus:ring-[#4800B6] dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+                      />
+                    </div>
+                  </div>
+
                   {/* Body */}
                   {viewType === "tab" && (
                     <div className="max-h-60 space-y-2 overflow-y-auto px-4 py-2 md:px-5 md:py-2">
@@ -306,8 +328,8 @@ export default function AddAgentPopup({
                             <div className="h-4 w-2/3 rounded bg-gray-300 dark:bg-gray-700" />
                           </div>
                         ))
-                      ) : combinedAgents.length > 0 ? (
-                        combinedAgents.map((agent) => (
+                      ) : filteredAgents.length > 0 ? (
+                        filteredAgents.map((agent) => (
                           <label
                             key={agent.id}
                             className={`flex cursor-pointer items-center space-x-3 rounded-md px-3 py-2 transition
@@ -368,8 +390,8 @@ export default function AddAgentPopup({
                             <div className="h-4 w-2/3 rounded bg-gray-300 dark:bg-gray-700" />
                           </div>
                         ))
-                      ) : combinedAgents.length > 0 ? (
-                        combinedAgents.map((agent) => {
+                      ) : filteredAgents.length > 0 ? (
+                        filteredAgents.map((agent) => {
                           const isSelected = isAgentSelected(agent);
 
                           return (
@@ -439,11 +461,7 @@ export default function AddAgentPopup({
                   )}
 
 
-                  {combinedAgents.length === 0 && !loading && !loadingChatAssistants && (
-                    <div className="flex flex-row justify-center pb-2 text-sm text-gray-600 dark:text-gray-300">
-                      No agents found
-                    </div>
-                  )}
+
 
                   {/* Footer */}
                   <div className="flex items-center justify-between rounded-b border-t border-gray-200 px-4 py-2 md:px-5 md:py-2 dark:border-gray-600">

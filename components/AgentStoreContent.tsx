@@ -371,6 +371,38 @@ export default function AgentStoreContent({
       setReqLoading(null);
     }
   };
+
+  const handleChatAssistantRequest = async (accessSlug: any) => {
+    try {
+      setReqLoading(accessSlug);
+      const response = await onAccessRequest(accessSlug);
+
+      if (response?.error) {
+        setReqLoading(null);
+        throw new Error(response.error.message);
+      }
+
+      setAgentsStore((prevAgents) =>
+        prevAgents?.map((agent) => {
+          if (agent?.access?.slug === accessSlug) {
+            return {
+              ...agent,
+              access: {
+                ...agent.access,
+                value: "PENDING",
+              },
+            };
+          }
+          return agent;
+        }),
+      );
+
+      setReqLoading(null);
+    } catch (error) {
+      console.error(error);
+      setReqLoading(null);
+    }
+  };
   const filteredAgents = visibleAgents.filter((agent) => {
     const agentStatus = (agent?.access?.value ?? "available").toLowerCase();
 
@@ -581,7 +613,7 @@ export default function AgentStoreContent({
                 agent={agent}
                 basePath="/chatassistant-store"
                 Reqloading={Reqloading}
-                handleStatusAction={handleAccessRequest}
+                handleStatusAction={handleChatAssistantRequest}
               />
             ))}
         </div>
