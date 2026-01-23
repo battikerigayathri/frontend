@@ -1053,7 +1053,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                             <span>Dashboard</span>
                           </button> */}
 
-                          <button
+                          {/* <button
                             onClick={() => {
                               onNewConversation();
                               router.push("/chat");
@@ -1063,7 +1063,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                           >
                             <Store className="h-4 w-4" />
                             <span>Home</span>
-                          </button>
+                          </button> */}
 
                           {/* <button
                             onClick={() => {
