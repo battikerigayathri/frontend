@@ -179,7 +179,8 @@ export default function AddAgentPopup({
   }, [selectedAgents, conversationId, hydratedConversationId]);
 
   const isAgentSelected = (agent: Agent) =>
-    selectedAgents?.some((a) => a.id === agent.id);
+    selectedAgents?.some((a) => a.id === agent.id) ||
+    (chatConfig?.id === agent.id && chatConfig?.slug !== "general-assistant");
 
   const handleAgentToggle = (agent: Agent) => {
     // Check if the selected item is an Assistant

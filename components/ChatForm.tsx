@@ -37,6 +37,7 @@ interface ChatFormProps {
   availableAgents?: Agent[];
   initialValues?: Partial<ChatFormValues>;
   chatData?: any;
+  isLoading?: boolean;
 }
 
 const ChatForm: React.FC<ChatFormProps> = ({
@@ -49,6 +50,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
   ],
   initialValues = {},
   chatData,
+  isLoading = false,
 }) => {
   const [isAgentDropdownOpen, setIsAgentDropdownOpen] =
     useState<boolean>(false);
@@ -982,11 +984,15 @@ const ChatForm: React.FC<ChatFormProps> = ({
           <div className="flex flex-col gap-4 pt-6 sm:flex-row sm:items-center">
             <button
               type="submit"
-              disabled={!formik.isValid}
+              disabled={!formik.isValid || isLoading}
               className="focus:ring-opacity-20 flex cursor-pointer text-[14px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-3 font-medium text-white shadow-[0px_3.34px_5px_-3.34px_#7E43FF66,_0px_8.34px_12.51px_-2.5px_#7E43FF66] transition-all duration-300 hover:scale-105 hover:opacity-90 hover:shadow-lg hover:shadow-[#A855F7]/30 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {chatData ? "Update Chat Assistant" : "Create Chat Assistant"}
-              <FiArrowRight className="h-4 w-4" />
+              {isLoading
+                ? "Processing..."
+                : chatData
+                  ? "Update Chat Assistant"
+                  : "Create Chat Assistant"}
+              {!isLoading && <FiArrowRight className="h-4 w-4" />}
             </button>
           </div>
         </form>

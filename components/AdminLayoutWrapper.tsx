@@ -46,14 +46,21 @@ const AdminLayoutWrapper: React.FC<AdminLayoutWrapperProps> = ({ children, authC
                     return;
                 }
 
-                const chats = await serverFetch(
+                const response = await serverFetch(
                     `/query-records`,
                     {
                         documentQueries: [
                             {
-                                collectionName: "chat",
+                                collectionName: "session",
                                 query: {
-                                    slug: "general-assistant",
+                                    userId,
+                                },
+                                options: {
+                                    sortBy: {
+                                        startedAt: "DESC",
+                                    },
+                                    limit: 20,
+                                    populate: [{ path: "chatId", from: "chat" }],
                                 },
                             },
                         ],
@@ -63,47 +70,19 @@ const AdminLayoutWrapper: React.FC<AdminLayoutWrapperProps> = ({ children, authC
                     },
                 );
 
-                const chatId = chats?.data?.[0][0]?.["_id"]?.["$oid"];
-
-                if (chatId) {
-                    const response = await serverFetch(
-                        `/query-records`,
-                        {
-                            documentQueries: [
-                                {
-                                    collectionName: "session",
-                                    query: {
-                                        chatId,
-                                        userId,
-                                    },
-                                    options: {
-                                        sortBy: {
-                                            startedAt: "DESC",
-                                        },
-                                        limit: 20,
-                                    },
-                                },
-                            ],
-                        },
-                        {
-                            cache: "no-store",
-                        },
-                    );
-
-                    const fetchedConversations = await Promise.all(
-                        response?.data?.[0]?.map(async (session: any) => {
-                            return {
-                                id: session._id?.["$oid"],
-                                title: session?.title,
-                                description: session?.description,
-                                timestamp:
-                                    session?.startedAt.$date && new Date(session?.startedAt.$date),
-                                messageCount: 0,
-                            };
-                        }) || [],
-                    );
-                    setConversations(fetchedConversations);
-                }
+                const fetchedConversations = await Promise.all(
+                    response?.data?.[0]?.map(async (session: any) => {
+                        return {
+                            id: session._id?.["$oid"],
+                            title: session?.title,
+                            description: session?.description,
+                            timestamp:
+                                session?.startedAt.$date && new Date(session?.startedAt.$date),
+                            messageCount: 0,
+                        };
+                    }) || [],
+                );
+                setConversations(fetchedConversations);
             } catch (error) {
                 console.error("Failed to fetch conversations", error);
             } finally {
