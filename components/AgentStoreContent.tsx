@@ -420,12 +420,16 @@ export default function AgentStoreContent({
     return matchesSearch && matchesType && matchesStatus;
   });
 
+const isChatAssistant = storeFilter === "ChatAssistant";
 
   const approvedAgents = filteredAgents
     .filter(
       (agent) => agent?.is_public || agent?.access?.value === "APPROVED"
     )
-    .slice(0, 4);
+  const approvedAgentsToRender = isChatAssistant
+  ? approvedAgents
+  : approvedAgents.slice(0, 4);
+
 
 
   const otherAgents = filteredAgents.filter(
@@ -472,6 +476,18 @@ export default function AgentStoreContent({
       },
     );
   };
+
+  const approvedSectionTitle = (() => {
+  if (storeFilter === "ChatAssistant") return "Approved Assistants";
+  return "Approved Agents";
+})();
+const otherSectionTitle =
+  storeFilter === "ChatAssistant"
+    ? "Requested Assistants"
+    : "Requested Agents";
+
+
+
 
   if (isLoading) {
     return (
@@ -567,56 +583,60 @@ export default function AgentStoreContent({
           </div>
         </div>
         {approvedAgents.length > 0 && (
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-gray-900">
-              Approved Agents
-            </h2>
+  <>
+    <div className="mb-4 flex items-center justify-between">
+  <h2 className="text-lg font-semibold text-gray-900">
+    {approvedSectionTitle}
+  </h2>
 
-            <Link
-              href="/myagents"
-              className="text-sm font-medium text-indigo-600 hover:underline"
-            >
-              View all
-            </Link>
-          </div>
-        )}
+  {storeFilter !== "ChatAssistant" && (
+    <Link
+      href="/myagents"
+      className="text-sm font-medium text-indigo-600 hover:underline"
+    >
+      View all
+    </Link>
+  )}
+</div>
 
-        <div className="mb-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {isAgentStore && (
-            <>
-              {approvedAgents.map((agent) => (
-                <AgentCard
-                  key={agent._id?.$oid}
-                  agent={agent}
-                  basePath={basePath}
-                  Reqloading={Reqloading}
-                  handleStatusAction={handleStatusAction}
-                />
-              ))}
 
-              {otherAgents.map((agent) => (
-                <AgentCard
-                  key={agent._id?.$oid}
-                  agent={agent}
-                  basePath={basePath}
-                  Reqloading={Reqloading}
-                  handleStatusAction={handleStatusAction}
-                />
-              ))}
-            </>
-          )}
+    <div className="mb-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+      {approvedAgentsToRender.map((agent) => (
+        <AgentCard
+          key={agent._id?.$oid}
+          agent={agent}
+          basePath={basePath}
+          Reqloading={Reqloading}
+          handleStatusAction={handleStatusAction}
+        />
+      ))}
+    </div>
+  </>
+)}
 
-          {isChatAssistantStore &&
-            filteredAgents.map((agent) => (
-              <AgentCard
-                key={agent._id?.$oid}
-                agent={agent}
-                basePath="/chatassistant-store"
-                Reqloading={Reqloading}
-                handleStatusAction={handleChatAssistantRequest}
-              />
-            ))}
-        </div>
+
+        {otherAgents.length > 0 && (
+  <>
+    <div className="mb-4">
+      <h2 className="text-lg font-semibold text-gray-900">
+        {otherSectionTitle}
+      </h2>
+    </div>
+
+    <div className="mb-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+      {otherAgents.map((agent) => (
+        <AgentCard
+          key={agent._id?.$oid}
+          agent={agent}
+          basePath={basePath}
+          Reqloading={Reqloading}
+          handleStatusAction={handleStatusAction}
+        />
+      ))}
+    </div>
+  </>
+)}
+
 
 
 
