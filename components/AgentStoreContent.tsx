@@ -363,7 +363,22 @@ export default function AgentStoreContent({
           return agent;
         }),
       );
+      setAgentsStore((prevAgents) =>
+        prevAgents?.map((agent) => {
+          if (agent?.access?.slug === accessSlug) {
+            console.log("✅ Updating agent:", agent.access.slug, "to pending");
 
+            return {
+              ...agent,
+              access: {
+                ...agent.access,
+                value: "PENDING",
+              },
+            };
+          }
+          return agent;
+        }),
+      );
       setReqLoading(null);
       return response;
     } catch (error: any) {
@@ -420,15 +435,15 @@ export default function AgentStoreContent({
     return matchesSearch && matchesType && matchesStatus;
   });
 
-const isChatAssistant = storeFilter === "ChatAssistant";
+  const isChatAssistant = storeFilter === "ChatAssistant";
 
   const approvedAgents = filteredAgents
     .filter(
       (agent) => agent?.is_public || agent?.access?.value === "APPROVED"
     )
   const approvedAgentsToRender = isChatAssistant
-  ? approvedAgents
-  : approvedAgents.slice(0, 4);
+    ? approvedAgents
+    : approvedAgents.slice(0, 4);
 
 
 
@@ -478,13 +493,13 @@ const isChatAssistant = storeFilter === "ChatAssistant";
   };
 
   const approvedSectionTitle = (() => {
-  if (storeFilter === "ChatAssistant") return "Approved Assistants";
-  return "Approved Agents";
-})();
-const otherSectionTitle =
-  storeFilter === "ChatAssistant"
-    ? "Requested Assistants"
-    : "Requested Agents";
+    if (storeFilter === "ChatAssistant") return "Approved Assistants";
+    return "Approved Agents";
+  })();
+  const otherSectionTitle =
+    storeFilter === "ChatAssistant"
+      ? "Assistants (Available & Requested)"
+      : "Agents (Available & Requested)";
 
 
 
@@ -583,59 +598,59 @@ const otherSectionTitle =
           </div>
         </div>
         {approvedAgents.length > 0 && (
-  <>
-    <div className="mb-4 flex items-center justify-between">
-  <h2 className="text-lg font-semibold text-gray-900">
-    {approvedSectionTitle}
-  </h2>
+          <>
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-lg font-semibold text-gray-900">
+                {approvedSectionTitle}
+              </h2>
 
-  {storeFilter !== "ChatAssistant" && (
-    <Link
-      href="/myagents"
-      className="text-sm font-medium text-indigo-600 hover:underline"
-    >
-      View all
-    </Link>
-  )}
-</div>
+              {storeFilter !== "ChatAssistant" && (
+                <Link
+                  href="/myagents"
+                  className="text-sm font-medium text-indigo-600 hover:underline"
+                >
+                  View all
+                </Link>
+              )}
+            </div>
 
 
-    <div className="mb-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-      {approvedAgentsToRender.map((agent) => (
-        <AgentCard
-          key={agent._id?.$oid}
-          agent={agent}
-          basePath={basePath}
-          Reqloading={Reqloading}
-          handleStatusAction={handleStatusAction}
-        />
-      ))}
-    </div>
-  </>
-)}
+            <div className="mb-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+              {approvedAgentsToRender.map((agent) => (
+                <AgentCard
+                  key={agent._id?.$oid}
+                  agent={agent}
+                  basePath={basePath}
+                  Reqloading={Reqloading}
+                  handleStatusAction={handleStatusAction}
+                />
+              ))}
+            </div>
+          </>
+        )}
 
 
         {otherAgents.length > 0 && (
-  <>
-    <div className="mb-4">
-      <h2 className="text-lg font-semibold text-gray-900">
-        {otherSectionTitle}
-      </h2>
-    </div>
+          <>
+            <div className="mb-4">
+              <h2 className="text-lg font-semibold text-gray-900">
+                {otherSectionTitle}
+              </h2>
+            </div>
 
-    <div className="mb-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-      {otherAgents.map((agent) => (
-        <AgentCard
-          key={agent._id?.$oid}
-          agent={agent}
-          basePath={basePath}
-          Reqloading={Reqloading}
-          handleStatusAction={handleStatusAction}
-        />
-      ))}
-    </div>
-  </>
-)}
+            <div className="mb-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+              {otherAgents.map((agent) => (
+                <AgentCard
+                  key={agent._id?.$oid}
+                  agent={agent}
+                  basePath={basePath}
+                  Reqloading={Reqloading}
+                  handleStatusAction={handleStatusAction}
+                />
+              ))}
+            </div>
+          </>
+        )}
 
 
 
