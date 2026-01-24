@@ -15,6 +15,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [userRoles, setUserRoles] = useState<string[]>([]);
   const router = useRouter();
+  const [isTeams, setIsTeams] = useState(false);
 
   const toggleSidebar = () => {
     setIsCollapsed(!isCollapsed);
@@ -28,7 +29,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     const fetchConversations = async () => {
       try {
         const userId = localStorage.getItem("userId") || getCookie("userId");
-
+        setIsTeams(getCookie("userId") && getCookie("userId") != "undefined" ? false : true);
         if (!userId || userId === "undefined") {
           setIsInitialLoading(false);
           router.replace("/");
@@ -113,8 +114,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           toggleMobileSidebar={toggleMobileSidebar}
           conversations={conversations}
           isInitialLoading={isInitialLoading}
-          onSelectConversation={(id) => getCookie("userId") == "undefined" ? router.push(`/teams?conversationId=${id}`) : router.push(`/chat?conversationId=${id}`)}
-          onNewConversation={() => getCookie("userId") == "undefined" ? router.push(`/teams`) : router.push("/chat")}
+          onSelectConversation={(id) => isTeams ? router.push(`/teams?conversationId=${id}`) : router.push(`/chat?conversationId=${id}`)}
+          onNewConversation={() => isTeams ? router.push(`/teams`) : router.push("/chat")}
           userRoles={userRoles}
         />
         <div className="flex-1 h-full overflow-hidden flex flex-col relative">
