@@ -27,7 +27,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const fetchConversations = async () => {
       try {
-        const userId = getCookie("userId");
+        const userId = getCookie("userId") || localStorage.getItem("userId");
         if (!userId) {
           setIsInitialLoading(false);
           return;
@@ -111,8 +111,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           toggleMobileSidebar={toggleMobileSidebar}
           conversations={conversations}
           isInitialLoading={isInitialLoading}
-          onSelectConversation={(id) => router.push(`/chat?conversationId=${id}`)}
-          onNewConversation={() => router.push("/chat")}
+          onSelectConversation={(id) => getCookie("userId") == "undefined" ? router.push(`/teams?conversationId=${id}`) : router.push(`/chat?conversationId=${id}`)}
+          onNewConversation={() => getCookie("userId") == "undefined" ? router.push(`/teams`) : router.push("/chat")}
           userRoles={userRoles}
         />
         <div className="flex-1 h-full overflow-hidden flex flex-col relative">
