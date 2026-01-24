@@ -311,10 +311,10 @@ const Sidebar: React.FC<SidebarProps> = ({
       }
     }
     setShowNewChatPopup(false);
-
-    if (pathname !== "/chat") {
+    const checkPath = isTeamsInterface ? "/teams" : "/chat";
+    if (pathname !== checkPath) {
       sessionStorage.removeItem("activeConversationId");
-      router.push("/chat");
+      router.push(checkPath);
     } else {
       onNewConversation(generalAssistant);
     }
