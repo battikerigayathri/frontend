@@ -526,7 +526,7 @@ export default function AgentStoreContent({
         <div className="px-4 py-6 sm:px-6 lg:px-8">
           <div className="mt-5 flex items-center gap-3 sm:mt-0">
             <button
-              onClick={() => router.push("/chat")}
+              onClick={() => router.back()}
               className="group rounded-full p-2 transition-colors hover:bg-gray-100"
               aria-label="Go back"
             >
