@@ -27,10 +27,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const fetchConversations = async () => {
       try {
-        const userId = getCookie("userId") || localStorage.getItem("userId");
+        const userId = getCookie("userId") ? (getCookie("userId") != "undefined" ? getCookie("userId") : localStorage.getItem("userId")) : null;
         if (!userId) {
           setIsInitialLoading(false);
-          return;
+          return router.replace("/");
         }
 
         const response = await serverFetch(

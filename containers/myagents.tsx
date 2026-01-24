@@ -80,8 +80,6 @@ export default function MyAgentsContainer() {
         setExpandedAgentId(prev => (prev === id ? null : id));
     };
 
-
-
     const handleStatusAction = async (accessSlug: any) => {
         console.log(`Action triggered for access slug: ${accessSlug}`);
 
@@ -90,7 +88,9 @@ export default function MyAgentsContainer() {
             setReqLoading(accessSlug);
             const userId = await getCookie("userId");
             const teamsUserId = localStorage.getItem("userId");
-
+            if (userId && userId == "undefined" && !teamsUserId) {
+                router.replace("/");
+            }
             const response = await serverFetch(
                 `/create-agent-access-request`,
                 {
@@ -226,33 +226,33 @@ export default function MyAgentsContainer() {
             <div className="px-4 sm:px-6 lg:px-8">
 
                 {/* Search & Filter Bar */}
-<div className="flex flex-col sm:flex-row gap-3 mb-6">
-  {/* Search */}
-  <div className="relative flex-1">
-    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-    <input
-      type="text"
-      placeholder="Search agents..."
-      value={searchTerm}
-      onChange={(e) => setSearchTerm(e.target.value)}
-      className="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-    />
-  </div>
+                <div className="flex flex-col sm:flex-row gap-3 mb-6">
+                    {/* Search */}
+                    <div className="relative flex-1">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                        <input
+                            type="text"
+                            placeholder="Search agents..."
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                            className="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        />
+                    </div>
 
-  {/* Filter */}
-  <div className="relative w-full sm:w-48">
-    <Filter className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-    <select
-      value={filterType}
-      onChange={(e) => setFilterType(e.target.value as any)}
-      className="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-    >
-      <option value="All">All Agents</option>
-      <option value="Public">Public</option>
-      <option value="Restricted">Restricted</option>
-    </select>
-  </div>
-</div>
+                    {/* Filter */}
+                    <div className="relative w-full sm:w-48">
+                        <Filter className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                        <select
+                            value={filterType}
+                            onChange={(e) => setFilterType(e.target.value as any)}
+                            className="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        >
+                            <option value="All">All Agents</option>
+                            <option value="Public">Public</option>
+                            <option value="Restricted">Restricted</option>
+                        </select>
+                    </div>
+                </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
                     {filteredAgents?.length === 0 ? (
@@ -294,8 +294,8 @@ export default function MyAgentsContainer() {
                                 {/* Description */}
                                 <p
                                     className={`mt-2 text-sm text-gray-600 transition-all duration-300 ${expandedAgentId === agent._id?.$oid
-                                            ? "line-clamp-none"
-                                            : "line-clamp-3"
+                                        ? "line-clamp-none"
+                                        : "line-clamp-3"
                                         }`}
                                 >
                                     {agent?.description}

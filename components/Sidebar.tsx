@@ -629,18 +629,18 @@ const Sidebar: React.FC<SidebarProps> = ({
               {isContentVisible && <span>Agent Store</span>}
             </button>
 
+            <button
+              onClick={() => {
+                router.push("/myagents");
+                handleLinkClick();
+              }}
+              className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#F5F3FF] dark:text-gray-200 dark:hover:bg-[#241A3D]`}
+            >
+              <LayoutGrid className="h-4 w-4 text-gray-500" />
+              {isContentVisible && <span>My Agents</span>}
+            </button>
             {!isTeamsInterface && (
               <>
-                <button
-                  onClick={() => {
-                    router.push("/myagents");
-                    handleLinkClick();
-                  }}
-                  className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#F5F3FF] dark:text-gray-200 dark:hover:bg-[#241A3D]`}
-                >
-                  <LayoutGrid className="h-4 w-4 text-gray-500" />
-                  {isContentVisible && <span>My Agents</span>}
-                </button>
 
                 {/* Desktop Admin Menu (Flyout) */}
                 {canViewMyAgents && (
