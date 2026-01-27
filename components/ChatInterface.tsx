@@ -426,8 +426,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                   sortBy: {
                     startedAt: "DESC",
                   },
-                  limit: 20,
-                  populate: [{ path: "chatId", from: "chat" }],
+                  limit: 1000,
+                  populate: [{ path: "chatId", from: "chat" }, { path: "agents", from: "agentConfig" }],
                 },
               },
             ],
@@ -450,6 +450,12 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               messageCount: 2,
               messages,
               chat: session?.chatId,
+              selectedAgents: session?.agents?.map((agent: any) => ({
+                id: agent._id?.$oid,
+                name: agent.name,
+                slug: agent.slug,
+                image: agent.icon,
+              })) || [], // ✅ Extract agents
             };
           }) || [],
         );
@@ -534,6 +540,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       }
     }
   }, [currentConversationId]);
+  
 
   useEffect(() => {
     const conversationId = searchParams.get("conversationId");
@@ -910,6 +917,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             title: question,
             description: "New Chat Conversation",
             isPrivate: isActive, // Add private flag
+            agents: selectedAgents.map(agent => agent.id),
           },
         },
         {
@@ -1276,6 +1284,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     setMessages([]);
     setCurrentConversationId("NEW");
     setConversationCreated(true);
+    
   };
   const TypingIndicator = () => (
     // <div className="flex items-center space-x-2 text-primary-medium">
