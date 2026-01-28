@@ -4,16 +4,32 @@ import { BackgroundBeams } from "@/components/acertinityComponents/background-be
 import LandingPage from "@/components/LandingPage";
 import { useState, useEffect, Suspense } from "react";
 import Login from "@/components/Login";
+import { getCookie } from "cookies-next";
+import { useRouter } from "next/navigation";
+
 export default function Home() {
   const [isInitialLoading, setIsInitialLoading] = useState(true);
+  const [isMounted, setIsMounted] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
+    setIsMounted(true);
+
+    const rocSid = getCookie('rocSid');
+    const userId = getCookie('userId');
+    const hasValidSession = rocSid && userId && rocSid !== 'undefined' && userId !== 'undefined';
+
+    if (hasValidSession) {
+      router.replace('/chat');
+      return;
+    }
+
     const timer = setTimeout(() => {
       setIsInitialLoading(false);
     }, 2000);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [router]);
 
   // if (isInitialLoading) {
   //   return (

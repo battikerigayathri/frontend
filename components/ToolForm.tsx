@@ -205,7 +205,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
 
       if (onSubmit) {
         await onSubmit(submitValues);
-        router.push("/skill");
+        // router.push("/skill");
       } else {
         console.log("Form submitted:", submitValues);
 

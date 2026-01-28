@@ -227,8 +227,6 @@ const AgentForm: React.FC<AgentFormProps> = ({
       roles: agentData?.roles || [],
       guardrailsContext: agentData?.guardrailsContext || "",
       guardrailsViolationFallback: agentData?.guardrailsViolationFallback || "",
-
-
       ...initialValues,
     },
     validationSchema,
@@ -265,7 +263,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
 
         if (onSubmit) {
           await onSubmit(submitValues);
-          router.push("/agent");
+          // router.push("/agent");
         } else {
           console.log("Form submitted:", submitValues);
 

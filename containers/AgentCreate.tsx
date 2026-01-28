@@ -81,7 +81,9 @@ try{
       console.log(response,"update skill ")
       if(response.data){
                   toast.success("Agent updated successfully");
-router.back()
+        setTimeout(() => {
+          router.push("/agent");
+        }, 1000);
       }
       else {
           toast.error("Something went wrong");

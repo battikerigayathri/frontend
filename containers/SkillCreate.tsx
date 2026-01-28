@@ -28,7 +28,7 @@ try {
       console.log(response,"update skill ")
       if(response.data){
                   toast.success("Tool updated successfully");
-router.back()
+setTimeout(() => router.push("/skill"), 1000);
       }
       else {
           toast.error("Something went wrong");

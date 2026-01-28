@@ -784,15 +784,17 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       }
     } catch (error) {
       setIsTyping(false);
+      const errorText = error instanceof Error ? error.message : "Sorry, I encountered an error. Please try again.";
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
-        content: "Sorry, I encountered an error. Please try again.",
+        content: `${errorText}`,
         role: "assistant",
         timestamp: new Date(),
       };
       const finalMessages = [...newMessages, errorMessage];
       setMessages(finalMessages);
       updateCurrentConversation(finalMessages, currentConversationId);
+      console.error("Chat error:", error);
     }
   };
 
@@ -801,69 +803,78 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   }, [messages]);
 
   const onSendMessage = async (question: string, files?: File[]) => {
-    console.log(currentConversationId, "currentConversationId");
-    let activeConversationId = currentConversationId;
+    try {
+      console.log(currentConversationId, "currentConversationId");
+      let activeConversationId = currentConversationId;
 
-    if (currentConversationId === "NEW") {
-      const newConversation = await handleNewConversation(question);
-      if (newConversation?.id) {
-        activeConversationId = newConversation.id;
-      } else {
-        // stop if conversation creation failed
-        return;
+      if (currentConversationId === "NEW") {
+        const newConversation = await handleNewConversation(question);
+        if (newConversation?.id) {
+          activeConversationId = newConversation.id;
+        } else {
+          // stop if conversation creation failed
+          throw new Error("Failed to create new conversation");
+        }
       }
-    }
-    const userMsg = await serverFetch(
-      `/chat/${chatConfig?._id?.["$oid"]}/session/${activeConversationId}/${chatConfig?.slug == "general-assistant" ? "general-chat" : "ask"}`,
-      {
-        question,
-        agents: selectedAgents?.map((item) => item?.id),
-      },
-      {
-        cache: "no-store",
-      },
-    );
-
-    if (currentConversationId === "NEW") {
-      const updatedTitle = generateConversationTitle(question);
-      const updatedDescription =
-        userMsg?.data?.agentResponse?.substring(0, 100) || "Chat conversation";
-      setCurrentConversationId(activeConversationId);
-      setConversations((prev) =>
-        prev.map((item) =>
-          item.id === activeConversationId
-            ? {
-              ...item,
-              title: updatedTitle,
-              description: updatedDescription,
-            }
-            : item,
-        ),
-      );
-
-      if (activeConversationId) {
-        const newSearchParams = new URLSearchParams(searchParams.toString());
-        newSearchParams.set("conversationId", activeConversationId);
-        router.replace(`${window.location.pathname}?${newSearchParams.toString()}`, { scroll: false });
-      }
-
-      // Update in database
-      serverFetch(
-        `/update-record`,
+      const userMsg = await serverFetch(
+        `/chat/${chatConfig?._id?.["$oid"]}/session/${activeConversationId}/${chatConfig?.slug == "general-assistant" ? "general-chat" : "ask"}`,
         {
-          collectionName: "session",
-          recordId: activeConversationId,
-          document: {
-            title: updatedTitle,
-            description: updatedDescription,
-          },
+          question,
+          agents: selectedAgents?.map((item) => item?.id),
         },
         {
           cache: "no-store",
         },
       );
+
+        if (!userMsg?.data) {
+          throw new Error("No response received from the server");
+        }
+
+      if (currentConversationId === "NEW") {
+        const updatedTitle = generateConversationTitle(question);
+        const updatedDescription =
+          userMsg?.data?.agentResponse?.substring(0, 100) || "Chat conversation";
+        setCurrentConversationId(activeConversationId);
+        setConversations((prev) =>
+          prev.map((item) =>
+            item.id === activeConversationId
+              ? {
+                ...item,
+                title: updatedTitle,
+                description: updatedDescription,
+              }
+              : item,
+          ),
+        );
+
+        if (activeConversationId) {
+          const newSearchParams = new URLSearchParams(searchParams.toString());
+          newSearchParams.set("conversationId", activeConversationId);
+          router.replace(`${window.location.pathname}?${newSearchParams.toString()}`, { scroll: false });
+        }
+
+        // Update in database
+        serverFetch(
+          `/update-record`,
+          {
+            collectionName: "session",
+            recordId: activeConversationId,
+            document: {
+              title: updatedTitle,
+              description: updatedDescription,
+            },
+          },
+          {
+            cache: "no-store",
+          },
+        );
+      }
+      return userMsg?.data;
+    } catch (error) {
+      console.error("onSendMessage error:", error);
+      throw error;
     }
-    return userMsg?.data;
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -1100,7 +1111,17 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       }, 1000);
     } catch (error) {
       setIsTyping(false);
-      toast.error("Failed to regenerate response");
+      const errorText = error instanceof Error ? error.message : "Failed to regenerate response";
+      const errorMessage: Message = {
+        id: (Date.now() + 2).toString(),
+        content: `${errorText}asdf`,
+        role: "assistant",
+        timestamp: new Date(),
+      };
+      const finalMessages = [...messages, errorMessage];
+      setMessages(finalMessages);
+      updateCurrentConversation(finalMessages);
+      console.error("Regenerate error:", error);
     }
   };
 

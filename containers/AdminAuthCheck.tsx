@@ -62,7 +62,11 @@ const AdminAuthCheck = async () => {
     }
     return <></>;
 
-  } catch (error) {
+  } catch (error: any) {
+    
+    if (error?.digest?.includes('NEXT_REDIRECT')) {
+      throw error;
+    }
     console.error("AdminAuthCheck error:", error);
 
     return <></>;

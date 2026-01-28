@@ -6,13 +6,16 @@ export function middleware(request: NextRequest) {
     const pathname = request.nextUrl.pathname;
     const searchParams = request.nextUrl.search;
 
+     const  rocSid =  request.cookies.get('rocSid')?.value;
+     const userId = request.cookies.get('userId')?.value;
 
+     const hasValidSession = rocSid && userId && rocSid !== 'undefined' && userId !== 'undefined';
     // const hasSession = request.cookies.has('rocSid');
 
 
-    // if (hasSession && (pathname === '/' || pathname === '/login')) {
-    //     return NextResponse.redirect(new URL('/chat', request.url));
-    // }
+    if (hasValidSession && (pathname === '/')) {
+        return NextResponse.redirect(new URL('/chat', request.url));
+    }
 
     // Create response
     const response = NextResponse.next();
