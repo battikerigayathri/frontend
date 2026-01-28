@@ -426,8 +426,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                   sortBy: {
                     startedAt: "DESC",
                   },
-                  limit: 20,
-                  populate: [{ path: "chatId", from: "chat" }],
+                  limit: 1000,
+                  populate: [{ path: "chatId", from: "chat" }, { path: "agents", from: "agentConfig" }],
                 },
               },
             ],
@@ -450,6 +450,12 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               messageCount: 2,
               messages,
               chat: session?.chatId,
+              selectedAgents: session?.agents?.map((agent: any) => ({
+                id: agent._id?.$oid,
+                name: agent.name,
+                slug: agent.slug,
+                image: agent.icon,
+              })) || [], // ✅ Extract agents
             };
           }) || [],
         );
@@ -534,6 +540,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       }
     }
   }, [currentConversationId]);
+  
 
   useEffect(() => {
     const conversationId = searchParams.get("conversationId");
@@ -921,6 +928,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             title: question,
             description: "New Chat Conversation",
             isPrivate: isActive, // Add private flag
+            agents: selectedAgents.map(agent => agent.id),
           },
         },
         {
@@ -1297,6 +1305,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     setMessages([]);
     setCurrentConversationId("NEW");
     setConversationCreated(true);
+    
   };
   const TypingIndicator = () => (
     // <div className="flex items-center space-x-2 text-primary-medium">
@@ -1625,7 +1634,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         </div>
 
         {/* Messages Area - Updated with proper dark mode */}
-        <div className="no-scrollbar flex-1 overflow-y-auto bg-white px-4 py-10 dark:bg-black">
+        <div className="no-scrollbar flex-1 overflow-y-auto bg-white px-4 py-10 pb-32 lg:pb-0 dark:bg-black">
           <div className="mx-auto max-w-6xl space-y-4">
             {messages?.length === 0 ? (
               <div className="flex flex-col items-center justify-center text-center">
