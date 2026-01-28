@@ -523,9 +523,9 @@ export default function AgentStoreContent({
   return (
     <div className="min-h-screen font-sans">
       <div className="">
-        <div className="px-4 py-6 sm:px-6 lg:px-8">
+        <div className="px-4 pb-6 sm:py-6 sm:px-6 lg:px-8">
           <div className="mt-5 flex items-center gap-3 sm:mt-0">
-            <button
+            {/* <button
               onClick={() => router.back()}
               className="group rounded-full p-2 transition-colors hover:bg-gray-100"
               aria-label="Go back"
@@ -534,14 +534,14 @@ export default function AgentStoreContent({
                 size={20}
                 className="text-[#4C2899] transition-transform duration-200 group-hover:-translate-x-1"
               />
-            </button>
+            </button> */}
 
             <h1 className="text-xl font-normal text-[#4C2899] sm:text-2xl md:text-3xl dark:text-[#E5D9FF]">
               Agent Store
             </h1>
           </div>
 
-          <p className="text-md mt-2 ml-[52px] text-gray-500">
+          <p className="text-md mt-2 text-gray-500">
             Discover and deploy AI agents to automate your business processes.
           </p>
         </div>
@@ -567,7 +567,7 @@ export default function AgentStoreContent({
             <select
               value={storeFilter}
               onChange={(e) => setStoreFilter(e.target.value as any)}
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm"
+              className="flex-1 min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm"
             >
               <option value="All">All Agents</option>
               <option value="Agent">Agent</option>
@@ -576,7 +576,7 @@ export default function AgentStoreContent({
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value as any)}
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm"
+              className="flex-1 min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm"
             >
               <option value="All">All Types</option>
               <option value="Public">Public</option>
@@ -588,7 +588,7 @@ export default function AgentStoreContent({
               onChange={(e) =>
                 setFilterStatus(e.target.value.toLowerCase() as any)
               }
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm"
+              className="flex-1 min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm"
             >
               <option value="all">All Status</option>
               {/* <option value="available">Available</option> */}

@@ -374,7 +374,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             </button>
           </div>
 
-          <div className="dark:border-primary-dark/30 flex flex-col gap-1 border-b border-gray-100 p-3">
+          <div className="dark:border-primary-dark/30 flex flex-col border-b border-gray-100 p-3">
             {/* New Chat */}
             <div className="relative">
               <button
@@ -514,7 +514,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             </div>
           </div>
 
-          <div className="dark:border-primary-dark/30 flex flex-col gap-1 border-b border-gray-100 p-3">
+          <div className="dark:border-primary-dark/30 flex flex-col border-b border-gray-100 p-3">
             {/* <div className="lg:hidden space-y-1">
               <div
                 onClick={() => {
@@ -862,7 +862,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto bg-gradient-to-b from-[#F8F5FF] to-[#FFFFFF] px-2 dark:bg-[#110821] dark:bg-none">
             {conversations && conversations.length > 0 && (
               <div
-                className={`flex items-center ${isContentVisible ? "gap-2" : "justify-center"} cursor-pointer rounded-md py-4 text-sm font-medium text-[#6D28D9] transition-colors`}
+                className={`sticky top-0 z-10 bg-[#F8F5FF] flex items-center ${isContentVisible ? "gap-2" : "justify-center"} cursor-pointer py-4 text-sm font-medium text-[#6D28D9] transition-colors`}
                 onClick={() => {
                   if (!isDesktopOpen && onToggleDesktop) {
                     onToggleDesktop();
@@ -931,7 +931,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                       >
                         {/* ICON (always visible) */}
                         {!isContentVisible && (
-                          <EllipsisVertical
+                          <MessageCircleMore
                             className={`h-4 w-4 ${currentConversationId === conversation.id
                               ? "text-[#7C3AED]"
                               : "text-gray-400"
