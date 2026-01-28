@@ -2244,7 +2244,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
                             {/* ================= AGENTS ================= */}
 
-                            <>
+                            {/* <>
                               <div className="px-4 py-1 text-[10px] font-semibold uppercase text-gray-600">
                                 Agents
                               </div>
@@ -2307,9 +2307,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                   )}
                                 </>
                               )}
-                            </>
+                            </> */}
 
-                            <div className="my-1 h-px bg-[#ECE3FF]" />
+                            {/* <div className="my-1 h-px bg-[#ECE3FF]" /> */}
 
                             {/* ================= FOOTER ACTIONS ================= */}
                             <button
