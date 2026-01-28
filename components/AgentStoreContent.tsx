@@ -563,7 +563,7 @@ export default function AgentStoreContent({
           </div>
 
           {/* Filters */}
-          <div className="flex gap-3">
+          <div className="flex flex-nowrap gap-3">
             <select
               value={storeFilter}
               onChange={(e) => setStoreFilter(e.target.value as any)}
