@@ -19,6 +19,7 @@ import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import ConfirmationModal from "@/components/deleteConfirmationPopup";
 import { FiArrowLeft } from "react-icons/fi";
+import { MdDelete, MdEdit } from "react-icons/md";
 
 const Chatbots = () => {
   const [chatBots, setChatBots] = useState<any[] | null>(null);
@@ -148,7 +149,7 @@ const Chatbots = () => {
 
   return (
     <div className="min-h-screen bg-[#FCFAFF] px-4 py-3 dark:bg-gray-900">
-      <div className="px-8">
+ 
         {/* <div className="py-4 text-center sm:text-left ">
           <button
             onClick={() => {
@@ -161,37 +162,55 @@ const Chatbots = () => {
           </button>
         </div> */}
         {/* container */}
-        <div className="min-h-screen px-4 py-3 rounded-lg bg-[#FFFFFF] border border-[#F2ECFF]">
-          <div className="flex items-center justify-between gap-4 border-b border-[#F2ECFF] p-4">
-            <div className="flex flex-col items-center justify-center">
-              <h1 className="mb-2 text-2xl font-bold text-[#7C3AED] dark:text-white">
-                Chat Assistant
+        <div className="rounded-lg
+  border border-[#F2ECFF]
+  bg-white
+  
+  dark:border-[#2A2A3A]
+  dark:bg-[#111827] py-4">
+                {/* Header */}
+        <div className="mb-8 border-b border-[#F2ECFF] px-6 py-4 dark:border-[#2A2A3A]
+">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col">
+              <h1 className="mb-2 text-xl font-normal text-[#4C2899] dark:text-[#E5D9FF]
+">
+               Chat Assistant
               </h1>
-              {/* <p className="text-gray-500 dark:text-gray-400 text-sm">
-                Interact with your specialized AI assistants
-              </p> */}
             </div>
-
             <div className="flex flex-row gap-2">
               <button
                 onClick={() => router.push("/chatbots/create")}
-                className="flex items-center gap-2 rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] shadow-[0px_4px_6px_-4px_#7E43FF66,0px_10px_15px_-3px_#7E43FF66] px-4 py-2.5 text-sm font-medium text-white transition-all cursor-pointer"
+                className="inline-flex w-full items-center justify-center rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2.5 text-sm font-medium text-white transition-all duration-300 sm:w-auto sm:px-6 sm:py-3 sm:text-base cursor-pointer shadow-[0px_4px_6px_-4px_#7E43FF66,0px_10px_15px_-3px_#7E43FF66]
+"
               >
-                <Plus className="h-4 w-4" />
-                Create Assistant
+                <svg
+                  className="mr-2 h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                  />
+                </svg>
+                Create Chat Assistant
               </button>
             </div>
           </div>
-          <div className="p-4">
+        </div>
             {/* Chat Bots Grid */}
             {isLoading("chatbots") || chatBots === null ? (
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-4 px-4 sm:gap-6 sm:px-6 md:grid-cols-2 lg:grid-cols-3">
                 {[1, 2, 3, 4, 5, 6].map((i) => (
                   <SkeletonCard key={i} />
                 ))}
               </div>
             ) : chatBots && chatBots.length > 0 ? (
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-6 px-6 text-sm md:grid-cols-2 lg:grid-cols-3">
                 {chatBots.map((chatBot) => {
                   const managed = isManagedBy(chatBot);
                   return (
@@ -199,30 +218,39 @@ const Chatbots = () => {
                       key={chatBot._id["$oid"]}
                       className="group relative flex flex-col justify-between rounded-[20px] border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md dark:border-gray-700 dark:bg-gray-800 pb-14"
                     >
-                      {managed && (
-                        <div className="absolute bottom-4 right-4 hidden gap-2 group-hover:flex">
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleEdit(chatBot._id["$oid"]);
-                            }}
-                            className="rounded-full border border-gray-100 bg-white p-1.5 text-gray-400 shadow-sm hover:text-[#7C3AED]"
-                            title="Edit"
-                          >
-                            <Pencil className="h-3.5 w-3.5" />
-                          </button>
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setDeleteId(chatBot._id["$oid"]);
-                            }}
-                            className="rounded-full border border-gray-100 bg-white p-1.5 text-gray-400 shadow-sm hover:text-red-500"
-                            title="Delete"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
-                      )}
+{managed && (
+  <div className="absolute bottom-4 right-4 flex gap-2">
+    {/* Edit */}
+    <div className="h-7 w-7 items-center rounded-full bg-transparent border border-[#bab9ff] p-1 text-center sm:h-[27px] sm:w-[27px] dark:bg-[#312E81]">
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          handleEdit(chatBot._id["$oid"]);
+        }}
+        title="Edit"
+        className="hover:text-primary-medium cursor-pointer text-gray-500 transition-colors dark:bg-[#312E81]
+ dark:hover:text-[#bab9ff]"
+      >
+        <MdEdit className="text-primary-medium h-4 w-4 dark:text-[#C4B5FD]" />
+      </button>
+    </div>
+
+    {/* Delete */}
+    <div className="h-[27px] w-[27px] items-center rounded-full bg-transparent border border-[#bab9ff] p-1 text-center dark:bg-[#312E81]">
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          setDeleteId(chatBot._id["$oid"]);
+        }}
+        title="Delete"
+        className="cursor-pointer text-gray-500 transition-colors hover:text-red-500 dark:bg-[#312E81]"
+      >
+        <MdDelete className="h-4 w-4 text-red-600" />
+      </button>
+    </div>
+  </div>
+)}
+
 
                       <div>
                         <div className="mb-4 flex items-start justify-between gap-2">
@@ -333,8 +361,6 @@ const Chatbots = () => {
             />
           </div>
         </div>
-      </div>
-    </div>
   );
 };
 

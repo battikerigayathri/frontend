@@ -39,6 +39,7 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { chat } from "@microsoft/teams-js";
+import DotLoader from "./DotLoader";
 interface Message {
   id: string;
   content: string;
@@ -1507,14 +1508,17 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 <div className="h-3 w-3 rounded-full bg-green-500" />
 
                 <div>
-                  <h1 className="text-[12px] font-semibold text-gray-800 lg:text-[14px] dark:text-white">
-                    {selectedAgents?.length > 0
-                      ? selectedAgents.length > 2
-                        ? `${selectedAgents[0].name}, ${selectedAgents[1].name} +${selectedAgents.length - 2}`
-                        : selectedAgents.map((item) => item.name).join(", ")
-                      : chatConfig?.name}{" "}
+<h1 className="flex items-center gap-2 text-[12px] font-semibold text-gray-800 lg:text-[14px] dark:text-white">
+  {selectedAgents?.length > 0
+    ? selectedAgents.length > 2
+      ? `${selectedAgents[0].name}, ${selectedAgents[1].name} +${selectedAgents.length - 2}`
+      : selectedAgents.map((item) => item.name).join(", ")
+    : chatConfig?.name}
 
-                  </h1>
+  {(isTyping || conversationLoading || isInitialLoading) && (
+    <DotLoader />
+  )}
+</h1>
                   <p className="text-[10px] text-gray-600 lg:text-[12px] dark:text-gray-300">
                     Online • {messages?.length} messages
                   </p>
@@ -2181,8 +2185,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                     setShowAutoMenu(false);
                                   }}
                                   className={`flex w-full items-center gap-3 px-4 py-2 text-[12px] transition ${chatConfig?.slug === "general-assistant"
-                                    ? "bg-gray-200 text-black"
-                                    : "text-gray-700 hover:bg-gray-100"
+                                    ? "bg-[#F5F3FF] text-black"
+                                    : "text-gray-700 hover:bg-[#F5F3FF]"
                                     }`}
                                 >
                                   <Zap size={14} />
@@ -2238,8 +2242,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                             setShowAutoMenu(false);
                                           }}
                                           className={`flex w-full items-center gap-3 px-4 py-2 text-[12px] transition ${isSelected
-                                            ? "bg-gray-200 text-black"
-                                            : "text-gray-700 hover:bg-gray-100"
+                                            ? "bg-[#F5F3FF] text-black"
+                                            : "text-gray-700 hover:bg-[#F5F3FF]"
                                             }`}
                                         >
                                           <Zap size={14} />
@@ -2347,7 +2351,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                 setShowAutoMenu(false);
                                 router.push("/agent/create");
                               }}
-                              className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-[#768692] hover:bg-[#F5F6F7]"
+                              className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-[#768692] hover:bg-[#F5F3FF]"
                             >
                               <Plus size={14} /> Create a new agent
                             </button>
@@ -2357,7 +2361,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                 setShowAutoMenu(false);
                                 router.push("/agent-store");
                               }}
-                              className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-gray-700 hover:bg-[#F5F6F7]"
+                              className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-gray-700 hover:bg-[#F5F3FF]"
                             >
                               🛒 <span>View Agent Store</span>
                             </button>

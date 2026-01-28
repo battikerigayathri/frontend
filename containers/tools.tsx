@@ -91,26 +91,36 @@ function ToolsContainer() {
           <span className="text-sm font-medium text-[#AB85FF]">My Agents</span>
         </button>
       </div> */}
-      <div className="mx-auto max-w-7xl rounded-xl border border-[#F2ECFF] bg-[#FFFFFF] px-4 py-3 shadow-[0px_10px_20px_-4px_#7E43FF0F] sm:rounded-2xl">
-        {/* Header */}
-        <div className="mb-8 border-b border-[#F2ECFF] px-6 py-4">
+      <div className="  rounded-lg
+  border border-[#F2ECFF]
+  bg-white
+  
+  dark:border-[#2A2A3A]
+  dark:bg-[#111827] py-4">
+                {/* Header */}
+        <div className="mb-8 border-b border-[#F2ECFF] px-6 py-4 dark:border-[#2A2A3A]
+">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col">
-              <h1 className="mb-2 text-xl font-normal text-[#4C2899] sm:text-2xl lg:text-3xl">
-                Tools
+              <h1 className="mb-2 text-xl font-normal text-[#4C2899] dark:text-[#E5D9FF]
+">
+               Tools
               </h1>
-              <p className="text-sm text-[#A894D1] sm:text-base dark:text-gray-300">
+
+              <p className="max-w-2xl text-sm text-[#A894D1] dark:text-[#9CA3AF]
+">
                 Develop enterprise-ready tools that combine internal knowledge,
                 business rules, and advanced capabilities.
               </p>
             </div>
-            <div className="flex w-full flex-row sm:w-auto">
+            <div className="flex flex-row gap-2">
               <button
                 onClick={() => router.push("/skill/create")}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2.5 text-sm font-medium text-white shadow-[0px_4px_6px_-4px_#7E43FF66,_0px_10px_15px_-3px_#7E43FF66] transition-all duration-300 sm:w-auto sm:px-6 sm:py-3 sm:text-base"
+                className="inline-flex w-full items-center justify-center rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2.5 text-sm font-medium text-white transition-all duration-300 sm:w-auto sm:px-6 sm:py-3 sm:text-base cursor-pointer shadow-[0px_4px_6px_-4px_#7E43FF66,0px_10px_15px_-3px_#7E43FF66]
+"
               >
                 <svg
-                  className="h-4 w-4 sm:h-5 sm:w-5"
+                  className="mr-2 h-4 w-4"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -122,8 +132,7 @@ function ToolsContainer() {
                     d="M12 6v6m0 0v6m0-6h6m-6 0H6"
                   />
                 </svg>
-
-                <span className="whitespace-nowrap">Create Tool</span>
+                Create New Tool
               </button>
             </div>
           </div>
@@ -131,13 +140,13 @@ function ToolsContainer() {
 
         {/* Chat Bots Grid */}
         {isLoading("chatbots") ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 px-4 sm:gap-6 sm:px-6 md:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <SkeletonCard key={i} />
             ))}
           </div>
         ) : tools && tools.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 px-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 px-6 text-sm md:grid-cols-2 lg:grid-cols-3">
             {tools?.map((tools) => (
               <Bot
                 key={tools._id["$oid"]}
@@ -166,11 +175,11 @@ function ToolsContainer() {
           </div>
         ) : (
           /* Empty State */
-          <div className="py-12 text-center">
+          <div className="px-4 py-8 text-center sm:px-6 sm:py-12">
             <div className="dark:bg-primary-dark/30 mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#D55AF1] bg-[#bab9ff]/30">
               <FaTools className="h-10 w-10 text-[#D55AF1] dark:text-[#bab9ff]" />
             </div>
-            <h3 className="mb-2 text-xl font-semibold text-[#D55AF1] dark:text-white">
+            <h3 className="mb-2 text-base font-semibold text-[#D55AF1] sm:text-lg md:text-xl dark:text-white">
               No Tools Yet
             </h3>
           </div>

@@ -40,53 +40,46 @@ const ChatCreate = ({ edit = false, id }: { edit?: boolean, id?: string }) => {
     })();
   }, []);
 
-  const handleSubmit = withLoading(edit ? "updateChat" : "createChat", async (data: any) => {
+const handleSubmit = withLoading(
+  edit ? "updateChat" : "createChat",
+  async (data: any) => {
     if (edit && id) {
-      try {
-        const response = await serverFetch(
-          "/update-record",
-          {
-            "collectionName": "chat",
-            "recordId": id,
-            "document": data
-          },
-          {
-            cache: "no-store",
-          },
-        );
-        console.log(response, "update chatbot ")
-        if (response.data) {
-          toast.success("Chatbot updated successfully");
-          router.back()
-        }
-        else {
-          toast.error("Something went wrong");
-        }
-      } catch (error) {
-        toast.error("Failed to update tool");
+      const response = await serverFetch(
+        "/update-record",
+        {
+          collectionName: "chat",
+          recordId: id,
+          document: data,
+        },
+        { cache: "no-store" }
+      );
 
+      if (!response?.data) {
+        throw new Error("Update failed");
       }
-    } else {
 
-      const response: any = await serverFetch(
+      toast.success("Chatbot updated successfully");
+      return response; 
+    } else {
+      const response = await serverFetch(
         "/create-record",
         {
           collectionName: "chat",
           payload: data,
         },
-        {
-          cache: "no-store",
-        },
+        { cache: "no-store" }
       );
-      if (!_.isEmpty(response.data)) {
-        toast.success("Chatbot created successfully");
-        router.push("/chatbots")
-        // router.push(`/chatbots/${response.data._id.$oid}/session/create`);
-      } else {
-        toast.error("Something went wrong");
+
+      if (!response?.data) {
+        throw new Error("Create failed");
       }
+
+      toast.success("Chatbot created successfully");
+      return response; 
     }
-  });
+  }
+);
+
 
   useEffect(() => {
     if (edit && id) {

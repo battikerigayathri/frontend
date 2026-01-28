@@ -208,7 +208,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
         // router.push("/skill");
       } else {
         console.log("Form submitted:", submitValues);
-
+        router.push("/skill");
       }
     },
   });
@@ -371,7 +371,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
   };
 
   return (
-    <div className="mx-auto w-full px-4 py-3">
+    <div className="mx-auto w-full px-4">
 
       {/* <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
         
@@ -385,8 +385,8 @@ const ToolForm: React.FC<ToolFormProps> = ({
       </div> */}
 
       {/* Form Container */}
-      <div className="rounded-3xl border border-gray-100 bg-white py-8 shadow-[0px_10px_20px_-4px_rgba(126,67,255,0.06)]">
-        <div className="flex items-center justify-between border-b border-[#F2ECFF] px-8 pb-4 mb-4 dark:border-[#2A1D4A]">
+      <div className="rounded-[20px] border border-gray-100 bg-white shadow-[0px_10px_20px_-4px_rgba(126,67,255,0.06)]">
+        <div className="flex items-center justify-between border-b border-[#F2ECFF] px-4 py-5 mb-4 dark:border-[#2A1D4A]">
           {/* Left: Arrow + Title */}
           <div className="flex items-center gap-3">
             <button
@@ -1077,7 +1077,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
             </div>
 
             {/* Footer Actions */}
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <button
                 type="button"
                 onClick={() => router.push("/agent/create")}
