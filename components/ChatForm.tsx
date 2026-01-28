@@ -200,7 +200,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
       };
       if (onSubmit) {
         onSubmit(submitValues);
-        router.push("/chatbots");
+        router.replace("/chatbots");
       } else {
         console.log("Form submitted:", submitValues);
 
