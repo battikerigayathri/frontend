@@ -206,9 +206,9 @@ focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20 focus:outline-none"
             iconsPosition
               ? iconsPosition
               : "right-2 bottom-2 sm:right-3 sm:bottom-3"
-          } hidden gap-2 transition-opacity duration-200 group-hover:flex`}
+          } flex gap-2`}
         >
-          <div className="h-7 w-7 items-center rounded-full bg-[#bab9ff] p-1 text-center sm:h-[27px] sm:w-[27px] dark:bg-[#312E81]">
+          <div className="h-7 w-7 items-center rounded-full bg-transparent border border-[#bab9ff] p-1 text-center sm:h-[27px] sm:w-[27px] dark:bg-[#312E81]">
             <button
               className="hover:text-primary-medium cursor-pointer text-gray-500 transition-colors dark:bg-[#312E81]
  dark:hover:text-[#bab9ff]"
@@ -219,7 +219,7 @@ focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20 focus:outline-none"
 " />
             </button>
           </div>
-          <div className="h-[27px] w-[27px] items-center rounded-full bg-[#bab9ff] p-1 text-center dark:bg-[#312E81]
+          <div className="h-[27px] w-[27px] items-center rounded-full bg-transparent border border-[#bab9ff] p-1 text-center dark:bg-[#312E81]
 ">
             <button
               className="cursor-pointer text-gray-500 transition-colors hover:text-red-500 dark:bg-[#312E81]

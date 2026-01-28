@@ -203,7 +203,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
         router.push("/chatbots");
       } else {
         console.log("Form submitted:", submitValues);
-
+        router.push("/chatbots");
       }
     },
   });
@@ -347,7 +347,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
 
       {/* Form Container */}
       <div className="rounded-2xl border border-[#F2ECFF]  bg-[#FFFFFF] shadow-[0px_10px_20px_-4px_#7E43FF0F] dark:bg-black">
-        <div className="flex items-center justify-between border-b border-[#F2ECFF] px-8 py-4 dark:border-[#2A1D4A]">
+        <div className="flex items-center justify-between border-b border-[#F2ECFF] px-4 py-5 dark:border-[#2A1D4A]">
           {/* Left: Arrow + Title */}
           <div className="flex items-center gap-3">
             <button

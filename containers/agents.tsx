@@ -100,21 +100,20 @@ function AgentsContainer() {
   bg-white
   
   dark:border-[#2A2A3A]
-  dark:bg-[#111827]
-  px-4 py-3
+  dark:bg-[#111827] py-4
 ">
 
         {/* Header */}
-        <div className="mb-8 border-b border-[#F2ECFF] px-6 py-3 dark:border-[#2A2A3A]
+        <div className="mb-8 border-b border-[#F2ECFF] px-6 py-4 dark:border-[#2A2A3A]
 ">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col">
-              <h1 className="mb-2 text-xl font-normal text-[#4C2899] sm:text-2xl md:text-3xl dark:text-[#E5D9FF]
+              <h1 className="mb-2 text-xl font-normal text-[#4C2899] dark:text-[#E5D9FF]
 ">
                 My Agents
               </h1>
 
-              <p className="max-w-2xl text-sm text-[#A894D1] sm:text-base dark:text-[#9CA3AF]
+              <p className="max-w-2xl text-sm text-[#A894D1] dark:text-[#9CA3AF]
 ">
                 Discover and develop customized AI agents tailored for
                 enterprise environments - combining organizational policies and
@@ -148,13 +147,13 @@ function AgentsContainer() {
 
         {/* Chat Bots Grid */}
         {isLoading("agents") || agents === null ? (
-          <div className="grid grid-cols-1 gap-4 px-4 sm:gap-6 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 px-4 sm:gap-6 sm:px-6 md:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <SkeletonCard key={i} />
             ))}
           </div>
         ) : agents && agents.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 px-6 text-sm md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 px-6 text-sm md:grid-cols-2 lg:grid-cols-3">
             {agents.map((agent) => (
               <Bot
                 key={agent._id["$oid"]}
