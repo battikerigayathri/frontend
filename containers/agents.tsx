@@ -104,27 +104,22 @@ function AgentsContainer() {
 ">
 
         {/* Header */}
-        <div className="mb-8 border-b border-[#F2ECFF] px-6 py-4 dark:border-[#2A2A3A]
-">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-8 border-b border-[#F2ECFF] px-6 py-4 dark:border-[#2A2A3A]">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between items-start gap-4">
             <div className="flex flex-col">
-              <h1 className="mb-2 text-xl font-normal text-[#4C2899] dark:text-[#E5D9FF]
-">
+              <h1 className="mb-2 text-xl font-normal text-[#4C2899] dark:text-[#E5D9FF]">
                 My Agents
               </h1>
 
-              <p className="max-w-2xl text-sm text-[#A894D1] dark:text-[#9CA3AF]
-">
+              <p className="max-w-[80%] text-sm text-[#A894D1] dark:text-[#9CA3AF]">
                 Discover and develop customized AI agents tailored for
-                enterprise environments - combining organizational policies and
-                specialized operational capabilities.
+                enterprise environments.
               </p>
             </div>
-            <div className="flex flex-row gap-2">
+            <div className="flex flex-row gap-2 shrink-0">
               <button
                 onClick={() => router.push("/agent/create")}
-                className="inline-flex w-full items-center justify-center rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2.5 text-sm font-medium text-white transition-all duration-300 sm:w-auto sm:px-6 sm:py-3 sm:text-base cursor-pointer shadow-[0px_4px_6px_-4px_#7E43FF66,0px_10px_15px_-3px_#7E43FF66]
-"
+                className="inline-flex items-center justify-center rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2 text-sm font-medium text-white transition-all duration-300 sm:px-6 sm:py-3 sm:text-base cursor-pointer shadow-[0px_4px_6px_-4px_#7E43FF66,0px_10px_15px_-3px_#7E43FF66] hover:shadow-lg whitespace-nowrap h-fit"
               >
                 <svg
                   className="mr-2 h-4 w-4"

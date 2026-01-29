@@ -43,7 +43,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
 
             if (!inline && language) {
               return (
-                <div className="relative">
+                <div className="relative max-w-full">
                   <div className="absolute top-3 right-3 z-10">
                     <button
                       onClick={() => {
@@ -77,6 +77,8 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
                       padding: "16px",
                       margin: "12px 0",
                       border: "1px solid rgba(186, 185, 255, 0.2)",
+                      maxWidth: "100%",
+                      overflowX: "auto",
                     }}
                     {...props}
                   >
@@ -134,7 +136,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
             </blockquote>
           ),
           table: ({ children }) => (
-            <div className="my-4 overflow-x-auto">
+            <div className="my-4 overflow-x-auto max-w-full">
               <table className="min-w-full overflow-hidden rounded-lg border border-[#bab9ff]/30 dark:border-primary-dark/30">
                 {children}
               </table>

@@ -36,6 +36,8 @@ import {
   Plus,
   Lock,
   LockOpen,
+  ChevronUp,
+  ChevronDown,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { chat } from "@microsoft/teams-js";
@@ -160,6 +162,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [isInitialLoading, setIsInitialLoading] = useState(true); // Keep track of background loading
   const [isDeletingSession, setIsDeletingSession] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -178,7 +181,22 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [showAdaptiveCard, setShowAdaptiveCard] = useState<{ [key: string]: boolean }>({});
   const [chatAssistants, setChatAssistants] = useState<any[]>([]);
   const [loadingAssistants, setLoadingAssistants] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  const [showScrollBottom, setShowScrollBottom] = useState(false);
   // const isGeneralAssistant = chatConfig?.slug === "general-assistant" || chatConfig?.slug === "hr-assistant";
+
+  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const { scrollTop, scrollHeight, clientHeight } = e.currentTarget;
+    setShowScrollTop(scrollTop > 200);
+    
+    setShowScrollBottom(scrollTop + clientHeight < scrollHeight - 100);
+  };
+
+  const scrollToTop = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   const approvedAuthRoleSlugs = React.useMemo(() => {
     return (
@@ -1494,9 +1512,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
       {/* Main Chat Area */}
       <div className="flex flex-1 flex-col transition-all duration-300 ease-in-out">
-{/* Header */}
-<div className="fixed top-0 left-0 right-0 z-40 bg-white backdrop-blur-sm lg:static">
-  <div className="flex items-center justify-between bg-white px-4 py-3 dark:bg-black">
+        {/* Header */}
+        <div className="fixed top-0 left-0 right-0 z-40 bg-white backdrop-blur-sm lg:static">
+          <div className="flex items-center justify-between bg-white px-4 py-3 dark:bg-black">
             <div className="flex items-center space-x-3">
               <button
                 onClick={() => {
@@ -1658,7 +1676,11 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         </div>
 
         {/* Messages Area - Updated with proper dark mode */}
-        <div className="no-scrollbar flex-1 overflow-y-auto bg-white px-4 py-10 pb-32 lg:pb-0 dark:bg-black">
+        <div
+          ref={scrollContainerRef}
+          onScroll={handleScroll}
+          className="no-scrollbar flex-1 overflow-y-auto overflow-x-hidden bg-white px-4 py-10 pb-32 lg:pb-0 dark:bg-black"
+        >
           <div className="mx-auto max-w-6xl space-y-4 mt-6 sm:mt-0 md:mt-6 lg:mt-0">
             {messages?.length === 0 ? (
               <div className="flex flex-col items-center justify-center text-center mt-6">
@@ -1757,7 +1779,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
                   {/* Message */}
                   <div
-                    className={`max-w-2xl ${message.role === "user" ? "text-right" : ""}`}
+                    className={`max-w-[85vw] sm:max-w-2xl min-w-0 ${message.role === "user" ? "text-right" : ""}`}
                   >
                     <div
                       className={`relative rounded-2xl px-4 py-3 ${message.role === "user"
@@ -1943,9 +1965,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                           />
                         )
                       ) : (
-<p className="w-full text-start break-words whitespace-pre-wrap text-sm md:text-base">
-  {message?.customeMessage || message.content}
-</p>
+                        <p className="w-full text-start break-words whitespace-pre-wrap text-sm md:text-base">
+                          {message?.customeMessage || message.content}
+                        </p>
                       )}
                       {message.files && message.files.length > 0 && (
                         <div className="mt-3 space-y-2">
@@ -2033,6 +2055,28 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             </div>
           </div>
         )}
+
+        <div className="absolute bottom-28 left-1/2 z-50 flex flex-row -translate-x-1/2 flex-col gap-2">
+          {/* {showScrollTop && (
+            <button
+              onClick={scrollToTop}
+              className="group flex h-8 w-8 items-center justify-center rounded-full bg-white/80 shadow-lg backdrop-blur-sm transition-all hover:bg-white hover:scale-110 border border-gray-200 dark:bg-gray-800/80 dark:border-gray-700 dark:hover:bg-gray-800"
+              title="Scroll to Top"
+            >
+              <ChevronUp className="h-5 w-5 text-gray-600 dark:text-gray-300" />
+            </button>
+          )} */}
+          {showScrollBottom && (
+            <button
+              onClick={scrollToBottom}
+              className="group flex h-8 w-8 items-center justify-center rounded-full bg-white/80  backdrop-blur-sm transition-all hover:bg-white hover:scale-110 border border-gray-200 dark:bg-gray-800/80 dark:border-gray-700 dark:hover:bg-gray-800"
+              title="Scroll to Bottom"
+            >
+              <ChevronDown className="h-5 w-5 text-gray-600 dark:text-gray-300" />
+            </button>
+          )}
+        </div>
+
         {/* Input Area - Updated for dark mode */}
         <div className="fixed right-0 bottom-0 left-0 z-30 bg-white p-4 lg:static lg:z-auto dark:bg-black">
           <div className="bottom-4 mx-auto max-w-4xl">
