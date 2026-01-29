@@ -214,7 +214,7 @@ export default function MyAgentsContainer() {
     return (
         <div className="min-h-screen font-sans">
             <div className="">
-                <div className="px-4 sm:px-6 lg:px-8 py-6">
+                <div className="px-4 sm:px-6 lg:px-8 pb-6 sm:py-6">
                     <div className="flex items-center gap-3 mt-5 sm:mt-0">
                         <h1 className="text-xl font-normal text-[#4C2899] sm:text-2xl md:text-3xl dark:text-[#E5D9FF]">
                             My Agents

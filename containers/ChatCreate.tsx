@@ -59,6 +59,7 @@ const handleSubmit = withLoading(
       }
 
       toast.success("Chatbot updated successfully");
+      setTimeout(()=>{router.push('/chatbots')},1000)
       return response; 
     } else {
       const response = await serverFetch(
@@ -127,22 +128,22 @@ const handleSubmit = withLoading(
           },
         }}
       />
-      {isLoading("createChat") && (
+      {/* {isLoading("createChat") && (
         <Loader
           fullScreen
           variant="spinner"
           size="lg"
           text="Creating your assistant..."
         />
-      )}
-      {isLoading("updateChat") && (
+      )} */}
+      {/* {isLoading("updateChat") && (
         <Loader
           fullScreen
           variant="spinner"
           size="lg"
           text="Updating your assistant..."
         />
-      )}
+      )} */}
       <ChatForm availableAgents={agents} onSubmit={handleSubmit} chatData={chatData} isLoading={isLoading("createChat") || isLoading("updateChat")} />
     </div>
   );

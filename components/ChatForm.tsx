@@ -58,6 +58,30 @@ const ChatForm: React.FC<ChatFormProps> = ({
   const router = useRouter();
   const agentDropdownRef = useRef(null);
 
+  const ArrowSpinner = () => (
+    <svg
+      className="h-4 w-4 animate-spin text-white"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+    >
+      <circle
+        className="opacity-25"
+        cx="12"
+        cy="12"
+        r="10"
+        stroke="currentColor"
+        strokeWidth="4"
+      />
+      <path
+        className="opacity-75"
+        fill="currentColor"
+        d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+      />
+    </svg>
+  );
+
+
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -982,18 +1006,18 @@ const ChatForm: React.FC<ChatFormProps> = ({
           </div>
           {/* Form Actions */}
           <div className="flex flex-col gap-4 pt-6 sm:flex-row sm:items-center">
-<button
-  type="submit"
-  disabled={!formik.isValid || isLoading}
-  className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-3 text-[14px] font-medium text-white shadow-[0px_3.34px_5px_-3.34px_#7E43FF66,_0px_8.34px_12.51px_-2.5px_#7E43FF66] transition-all duration-300 hover:scale-105 hover:opacity-90 hover:shadow-lg hover:shadow-[#A855F7]/30 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap"
->
-  {isLoading
-    ? "Processing..."
-    : chatData
-      ? "Update Chat Assistant"
-      : "Create Chat Assistant"}
-  {!isLoading && <FiArrowRight className="h-4 w-4" />}
-</button>
+            <button
+              type="submit"
+              disabled={!formik.isValid || isLoading}
+              className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-3 text-[14px] font-medium text-white shadow-[0px_3.34px_5px_-3.34px_#7E43FF66,_0px_8.34px_12.51px_-2.5px_#7E43FF66] transition-all duration-300 hover:scale-105 hover:opacity-90 hover:shadow-lg hover:shadow-[#A855F7]/30 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap"
+            >
+              {isLoading
+                ? "Processing..."
+                : chatData
+                  ? "Update Chat Assistant"
+                  : "Create Chat Assistant"}
+              {!isLoading && <FiArrowRight className="h-4 w-4" />}
+            </button>
 
           </div>
         </form>

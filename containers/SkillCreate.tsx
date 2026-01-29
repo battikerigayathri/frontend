@@ -100,15 +100,15 @@ if(edit&&id){
           },
         }}
       />
-      {isLoading("createTool") && (
+      {/* {isLoading("createTool") && (
         <Loader
           fullScreen
           variant="spinner"
           size="lg"
           text="Creating your tool..."
         />
-      )}
-      <ToolForm onSubmit={handleSubmit} isLoading={isLoading("createTool")} skillData={skillData}/>
+      )} */}
+      <ToolForm onSubmit={handleSubmit} isLoading={isLoading("createTool") || isLoading("updateTool")} skillData={skillData}/>
     </div>
   );
 }

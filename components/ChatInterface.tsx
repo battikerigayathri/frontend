@@ -1447,6 +1447,22 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     // Do NOT close menu to allow multiple selections
   };
 
+  if (isInitialLoading) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-white">
+        <img
+          src="/assets/VGen Logo.gif"
+          alt="VGen AI Logo Animation"
+          className="mb-6 h-32 w-32 object-contain"
+        />
+
+        <p className="px-4 text-center text-lg font-medium text-gray-700">
+          Smart agents on the way...
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="to-primary-medium/10 flex h-screen overflow-hidden bg-gradient-to-br from-[#bab9ff]/5 dark:from-gray-900 dark:to-gray-800">
       <Toaster position="top-center" />
