@@ -631,14 +631,7 @@ export default function AgentStoreContent({
           </>
         )}
 
-        {approvedAgentsToRender?.length === 0 && (
-          <div className="col-span-full text-center py-16">
-            <Search className="h-12 w-12 mx-auto text-gray-400 mb-3" />
-            <p className="text-md text-gray-500">
-              No assistants found matching your criteria
-            </p>
-          </div>
-        )}
+
         {otherAgents.length > 0 && (
           <>
             <div className="mb-4">
@@ -662,7 +655,14 @@ export default function AgentStoreContent({
         )}
 
 
-
+        {(approvedAgentsToRender?.length === 0 && otherAgents?.length === 0) && (
+          <div className="col-span-full text-center py-16">
+            <Search className="h-12 w-12 mx-auto text-gray-400 mb-3" />
+            <p className="text-md text-gray-500">
+              No assistants found matching your criteria
+            </p>
+          </div>
+        )}
 
 
         {/* <AgentStoreContent
