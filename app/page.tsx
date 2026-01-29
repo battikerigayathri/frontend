@@ -20,7 +20,7 @@ export default function Home() {
     const hasValidSession = rocSid && userId && rocSid !== 'undefined' && userId !== 'undefined';
 
     if (hasValidSession) {
-      router.replace('/chat');
+      // router.replace('/chat');
       return;
     }
 

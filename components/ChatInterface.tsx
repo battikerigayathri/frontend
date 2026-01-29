@@ -189,7 +189,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
     const { scrollTop, scrollHeight, clientHeight } = e.currentTarget;
     setShowScrollTop(scrollTop > 200);
-    
+
     setShowScrollBottom(scrollTop + clientHeight < scrollHeight - 100);
   };
 
@@ -879,11 +879,11 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
           ),
         );
 
-        if (activeConversationId) {
-          const newSearchParams = new URLSearchParams(searchParams.toString());
-          newSearchParams.set("conversationId", activeConversationId);
-          router.replace(`${window.location.pathname}?${newSearchParams.toString()}`, { scroll: false });
-        }
+        // if (activeConversationId) {
+        //   const newSearchParams = new URLSearchParams(searchParams.toString());
+        //   newSearchParams.set("conversationId", activeConversationId);
+        //   router.replace(`${window.location.pathname}?${newSearchParams.toString()}`, { scroll: false });
+        // }
 
         // Update in database
         serverFetch(
@@ -1227,7 +1227,23 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       console.error("Microphone access denied or not supported", err);
     }
   };
-
+  useEffect(() => {
+    if (
+      textareaRef.current &&
+      !isTyping &&
+      !isRecording &&
+      !recordingRes &&
+      !conversationLoading
+    ) {
+      textareaRef.current.focus();
+    }
+  }, [
+    currentConversationId,
+    isTyping,
+    isRecording,
+    recordingRes,
+    conversationLoading,
+  ]);
   const cleanupRecording = () => {
     // Stop all audio tracks to release microphone
     if (audioStreamRef.current) {
@@ -1785,25 +1801,25 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                     <div
                       className={`relative rounded-2xl px-4 py-3
     max-h-[520px] overflow-y-auto no-scrollbar ${message.role === "user"
-                        ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] text-white text-sm md:text-base"
-                        : (() => {
-                          const hasFetchHITL = message.functionsResults?.some(
-                            (result: FunctionResult) => result.skill_id?.endsWith("HITLConfig")
-                          );
-                          if (hasFetchHITL && isAdaptiveCard) {
-                            try {
-                              const functionResult = message.functionsResults?.find(
-                                (result: FunctionResult) => result.skill_id?.endsWith("HITLConfig")
-                              );
-                              const parsedResult = functionResult?.result ? JSON.parse(functionResult?.result) : null;
-                              const hasPreOrPost = !!(parsedResult?.preMessage || parsedResult?.postMessage);
-                              return hasPreOrPost ? "max-w-full" : "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800";
-                            } catch (e) {
-                              return "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800";
+                          ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] text-white text-sm md:text-base"
+                          : (() => {
+                            const hasFetchHITL = message.functionsResults?.some(
+                              (result: FunctionResult) => result.skill_id?.endsWith("HITLConfig")
+                            );
+                            if (hasFetchHITL && isAdaptiveCard) {
+                              try {
+                                const functionResult = message.functionsResults?.find(
+                                  (result: FunctionResult) => result.skill_id?.endsWith("HITLConfig")
+                                );
+                                const parsedResult = functionResult?.result ? JSON.parse(functionResult?.result) : null;
+                                const hasPreOrPost = !!(parsedResult?.preMessage || parsedResult?.postMessage);
+                                return hasPreOrPost ? "max-w-full" : "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800";
+                              } catch (e) {
+                                return "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800";
+                              }
                             }
-                          }
-                          return "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800";
-                        })()
+                            return "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800";
+                          })()
                         }`}
                     >
                       {message.role === "assistant" &&
@@ -2068,7 +2084,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
               <ChevronUp className="h-5 w-5 text-gray-600 dark:text-gray-300" />
             </button>
           )} */}
-          {showScrollBottom && (
+          {/* {showScrollBottom && (
             <button
               onClick={scrollToBottom}
               className="group flex h-8 w-8 items-center justify-center rounded-full bg-white/80  backdrop-blur-sm transition-all hover:bg-white hover:scale-110 border border-gray-200 dark:bg-gray-800/80 dark:border-gray-700 dark:hover:bg-gray-800"
@@ -2076,7 +2092,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             >
               <ChevronDown className="h-5 w-5 text-gray-600 dark:text-gray-300" />
             </button>
-          )}
+          )} */}
         </div>
 
         {/* Input Area - Updated for dark mode */}
@@ -2167,12 +2183,13 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                   <textarea
                     ref={textareaRef}
                     value={inputValue}
+                    autoFocus
                     onChange={handleInputChange}
                     onKeyDown={handleKeyPress}
                     placeholder="Ask anything about your business..."
                     disabled={
                       isLoading ||
-                      isTyping ||
+
                       isRecording ||
                       recordingRes ||
                       conversationLoading
@@ -2223,75 +2240,75 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                             </div>
                             {/* ================= CHAT ASSISTANTS ================= */}
                             <div className="max-h-[200px] overflow-y-auto no-scrollbar">
-                            
-                            {loadingAssistants ? (
-                              <div className="px-4 py-2 text-xs text-gray-500">Loading...</div>
-                            ) : (
-                              <>
-                                {/* ===== GENERAL ASSISTANT ===== */}
+
+                              {loadingAssistants ? (
+                                <div className="px-4 py-2 text-xs text-gray-500">Loading...</div>
+                              ) : (
+                                <>
+                                  {/* ===== GENERAL ASSISTANT ===== */}
 
 
-                                {/* <div className="my-1 h-px bg-[#ECE3FF]" /> */}
+                                  {/* <div className="my-1 h-px bg-[#ECE3FF]" /> */}
 
-                                {/* ===== OTHER CHAT ASSISTANTS ===== */}
-                                {allowedChatAssistants.length === 0 ? (
-                                  <div className="px-4 py-2 text-xs text-gray-500">
-                                    No chat assistants available
-                                  </div>
-                                ) : (
-                                  allowedChatAssistants
-                                    .map((assistant) => {
-                                      const isSelected =
-                                        chatConfig?._id?.["$oid"] === assistant._id?.["$oid"] ||
-                                        chatConfig?.slug === assistant.slug;
+                                  {/* ===== OTHER CHAT ASSISTANTS ===== */}
+                                  {allowedChatAssistants.length === 0 ? (
+                                    <div className="px-4 py-2 text-xs text-gray-500">
+                                      No chat assistants available
+                                    </div>
+                                  ) : (
+                                    allowedChatAssistants
+                                      .map((assistant) => {
+                                        const isSelected =
+                                          chatConfig?._id?.["$oid"] === assistant._id?.["$oid"] ||
+                                          chatConfig?.slug === assistant.slug;
 
-                                      return (
-                                        <button
-                                          key={assistant._id?.["$oid"]}
-                                          onClick={() => {
-                                            setChatConfig(assistant);
-                                            setSelectedAgents([]);
-                                            setConversationCreated(true);
+                                        return (
+                                          <button
+                                            key={assistant._id?.["$oid"]}
+                                            onClick={() => {
+                                              setChatConfig(assistant);
+                                              setSelectedAgents([]);
+                                              setConversationCreated(true);
 
-                                            // Force reset "NEW" conversation
-                                            setConversations((prev) => prev.filter(c => c.id !== "NEW"));
-                                            setCurrentConversationId("NEW");
-                                            setMessages([]);
+                                              // Force reset "NEW" conversation
+                                              setConversations((prev) => prev.filter(c => c.id !== "NEW"));
+                                              setCurrentConversationId("NEW");
+                                              setMessages([]);
 
-                                            creatingDummyConversation(assistant);
-                                            setShowAutoMenu(false);
-                                          }}
-                                          className={`flex w-full items-center gap-3 px-4 py-2 text-[12px] transition ${isSelected
-                                            ? "bg-[#F5F3FF] text-black"
-                                            : "text-gray-700 hover:bg-[#F5F3FF]"
-                                            }`}
-                                        >
-                                          <Zap size={14} />
-                                          <span className="flex-1 text-left">
-                                            {assistant.name}
-                                          </span>
+                                              creatingDummyConversation(assistant);
+                                              setShowAutoMenu(false);
+                                            }}
+                                            className={`flex w-full items-center gap-3 px-4 py-2 text-[12px] transition ${isSelected
+                                              ? "bg-[#F5F3FF] text-black"
+                                              : "text-gray-700 hover:bg-[#F5F3FF]"
+                                              }`}
+                                          >
+                                            <Zap size={14} />
+                                            <span className="flex-1 text-left">
+                                              {assistant.name}
+                                            </span>
 
-                                          {isSelected && (
-                                            <svg
-                                              className="h-4 w-4 text-black"
-                                              fill="none"
-                                              stroke="currentColor"
-                                              viewBox="0 0 24 24"
-                                            >
-                                              <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                strokeWidth="2"
-                                                d="M5 13l4 4L19 7"
-                                              />
-                                            </svg>
-                                          )}
-                                        </button>
-                                      );
-                                    })
-                                )}
-                              </>
-                            )}
+                                            {isSelected && (
+                                              <svg
+                                                className="h-4 w-4 text-black"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                viewBox="0 0 24 24"
+                                              >
+                                                <path
+                                                  strokeLinecap="round"
+                                                  strokeLinejoin="round"
+                                                  strokeWidth="2"
+                                                  d="M5 13l4 4L19 7"
+                                                />
+                                              </svg>
+                                            )}
+                                          </button>
+                                        );
+                                      })
+                                  )}
+                                </>
+                              )}
                             </div>
                             <div className="my-2 h-px bg-[#ECE3FF]" />
 
@@ -2439,7 +2456,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             </div>
 
             {/* Terms & Privacy */}
-           
+
             {showFileUpload && (
               <div className="mt-2 flex flex-col space-y-2 rounded-lg border border-[#bab9ff]/30 bg-gray-900 p-3 text-white">
                 {/* Example: You can replace with actual file input */}
