@@ -2,6 +2,7 @@
 import AgentDetailsContent from "@/components/AgentDetailsContent";
 import { serverFetch } from "@/utils/action";
 import { getCookie } from "cookies-next";
+import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { use } from "react";
 
@@ -13,7 +14,9 @@ export default function AgentDetailsPage({
   const { id } = use(params);
   const [agent, setAgent] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-
+const searchParams=useSearchParams();
+const type=searchParams.get("type")
+console.log(type,"type")
   useEffect(() => {
     (async () => {
       try {
@@ -21,7 +24,7 @@ export default function AgentDetailsPage({
         const userId = await getCookie("userId");
         const teamsUserId = localStorage.getItem("userId");
         const response = await serverFetch(
-          `/get-agent-details/agent/${id}/${userId && userId != "undefined" ? userId : teamsUserId}`,
+          `/get-agent-details/${type=="chat-assistants"?"assistant":"agent"}/${id}/${userId && userId != "undefined" ? userId : teamsUserId}`,
           {},
           {
             cache: "no-store",

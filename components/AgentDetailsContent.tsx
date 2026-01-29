@@ -10,7 +10,7 @@ import {
   Mail,
   Info,
 } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Loader from "@/components/Loader";
 import MarketplaceMarkdownRenderer from "@/components/market-place-mdxRender";
@@ -164,6 +164,10 @@ export default function AgentDetailsContent({
   const [localAgent, setLocalAgent] = useState<any>(null);
   const [Reqloading, setReqLoading] = useState<string | null>(null);
 
+  const pathname = usePathname();
+
+const isAssistantStore = pathname.includes("chatassistant-store");
+
   useEffect(() => {
     setLocalAgent(agent);
   }, [agent]);
@@ -279,7 +283,7 @@ export default function AgentDetailsContent({
         </div>
         <div className="mb-8">
           <h2 className="mb-4 text-2xl font-bold text-gray-900">
-            About This Agent
+            About This {isAssistantStore ? "Assistant" : "Agent"}
           </h2>
           {/* <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">{localAgent?.description}</p> */}
           <MarketplaceMarkdownRenderer content={localAgent?.description} />
