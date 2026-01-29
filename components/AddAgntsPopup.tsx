@@ -271,7 +271,7 @@ const handleAssistantSelect = (assistant: Agent) => {
                   {/* Header */}
                   <div className="flex flex-row items-center justify-between gap-3 rounded-t border-b border-gray-200 px-4 py-2 md:px-5 md:py-2 dark:border-gray-600">
                     <h3 className="text-primary-dark text-lg font-semibold dark:text-white">
-                      Select Agents
+                      Select Assistants
                     </h3>
 
                     <div className="flex flex-row items-center justify-center gap-2">
@@ -354,7 +354,7 @@ const handleAssistantSelect = (assistant: Agent) => {
                       <BiSearch className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
                       <input
                         type="text"
-                        placeholder="Search agents..."
+                        placeholder="Search assistants..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                         className="w-full rounded-lg border border-gray-200 bg-gray-50 py-2 pr-4 pl-9 text-sm outline-none focus:border-[#4800B6] focus:ring-1 focus:ring-[#4800B6] dark:border-gray-600 dark:bg-gray-800 dark:text-white"
