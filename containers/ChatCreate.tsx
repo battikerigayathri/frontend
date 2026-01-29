@@ -40,46 +40,46 @@ const ChatCreate = ({ edit = false, id }: { edit?: boolean, id?: string }) => {
     })();
   }, []);
 
-const handleSubmit = withLoading(
-  edit ? "updateChat" : "createChat",
-  async (data: any) => {
-    if (edit && id) {
-      const response = await serverFetch(
-        "/update-record",
-        {
-          collectionName: "chat",
-          recordId: id,
-          document: data,
-        },
-        { cache: "no-store" }
-      );
+  const handleSubmit = withLoading(
+    edit ? "updateChat" : "createChat",
+    async (data: any) => {
+      if (edit && id) {
+        const response = await serverFetch(
+          "/update-record",
+          {
+            collectionName: "chat",
+            recordId: id,
+            document: data,
+          },
+          { cache: "no-store" }
+        );
 
-      if (!response?.data) {
-        throw new Error("Update failed");
+        if (!response?.data) {
+          throw new Error("Update failed");
+        }
+
+        toast.success("Chatbot updated successfully");
+        setTimeout(() => { router.replace('/chatbots') }, 1000)
+        return response;
+      } else {
+        const response = await serverFetch(
+          "/create-record",
+          {
+            collectionName: "chat",
+            payload: data,
+          },
+          { cache: "no-store" }
+        );
+
+        if (!response?.data) {
+          throw new Error("Create failed");
+        }
+
+        toast.success("Chatbot created successfully");
+        return response;
       }
-
-      toast.success("Chatbot updated successfully");
-      setTimeout(()=>{router.push('/chatbots')},1000)
-      return response; 
-    } else {
-      const response = await serverFetch(
-        "/create-record",
-        {
-          collectionName: "chat",
-          payload: data,
-        },
-        { cache: "no-store" }
-      );
-
-      if (!response?.data) {
-        throw new Error("Create failed");
-      }
-
-      toast.success("Chatbot created successfully");
-      return response; 
     }
-  }
-);
+  );
 
 
   useEffect(() => {

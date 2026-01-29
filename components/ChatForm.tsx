@@ -6,7 +6,7 @@ import Multiselect from "multiselect-react-dropdown";
 import { serverSideAction } from "@/utils/server-action";
 import { getCookie } from "cookies-next";
 import { rocserverSideAction } from "@/utils/roc-backend";
-import { IoArrowBack } from "react-icons/io5";
+import { IoArrowBack, IoArrowForward } from "react-icons/io5";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { useRouter } from "next/navigation";
 
@@ -224,7 +224,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
       };
       if (onSubmit) {
         onSubmit(submitValues);
-        // router.replace("/chatbots");
+        setTimeout(() => { router.push("/chatbots"); }, 1000);
       } else {
         console.log("Form submitted:", submitValues);
         router.push("/chatbots");
@@ -1011,12 +1011,8 @@ const ChatForm: React.FC<ChatFormProps> = ({
               disabled={!formik.isValid || isLoading}
               className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-3 text-[14px] font-medium text-white shadow-[0px_3.34px_5px_-3.34px_#7E43FF66,_0px_8.34px_12.51px_-2.5px_#7E43FF66] transition-all duration-300 hover:scale-105 hover:opacity-90 hover:shadow-lg hover:shadow-[#A855F7]/30 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap"
             >
-              {isLoading
-                ? "Processing..."
-                : chatData
-                  ? "Update Chat Assistant"
-                  : "Create Chat Assistant"}
-              {!isLoading && <FiArrowRight className="h-4 w-4" />}
+              {chatData ? "Update Chat Assistant" : "Create Chat Assistant"}
+              {isLoading ? <ArrowSpinner /> : <IoArrowForward />}
             </button>
 
           </div>
