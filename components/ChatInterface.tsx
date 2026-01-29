@@ -1659,7 +1659,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
         {/* Messages Area - Updated with proper dark mode */}
         <div className="no-scrollbar flex-1 overflow-y-auto bg-white px-4 py-10 pb-32 lg:pb-0 dark:bg-black">
-          <div className="mx-auto max-w-6xl space-y-4 mt-6 sm:mt-0">
+          <div className="mx-auto max-w-6xl space-y-4 mt-6 sm:mt-0 md:mt-6 lg:mt-0">
             {messages?.length === 0 ? (
               <div className="flex flex-col items-center justify-center text-center mt-6">
                 <div className="mb-4 flex justify-center">
