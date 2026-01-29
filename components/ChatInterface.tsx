@@ -185,6 +185,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [showScrollBottom, setShowScrollBottom] = useState(false);
   // const isGeneralAssistant = chatConfig?.slug === "general-assistant" || chatConfig?.slug === "hr-assistant";
+  
 
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
     const { scrollTop, scrollHeight, clientHeight } = e.currentTarget;
@@ -258,6 +259,10 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       return approvedAuthRoleSlugs.includes(roleSlug);
     });
   }, [chatAssistants, approvedAuthRoleSlugs]);
+const AUTO_ASSISTANT_LIMIT = 5;
+
+const visibleChatAssistants = allowedChatAssistants.slice(0, AUTO_ASSISTANT_LIMIT);
+const hasMoreChatAssistants = allowedChatAssistants.length > AUTO_ASSISTANT_LIMIT;
 
 
   const AUTO_AGENT_LIMIT = 3;
@@ -2251,12 +2256,12 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                   {/* <div className="my-1 h-px bg-[#ECE3FF]" /> */}
 
                                   {/* ===== OTHER CHAT ASSISTANTS ===== */}
-                                  {allowedChatAssistants.length === 0 ? (
+                                  {visibleChatAssistants.length === 0 ? (
                                     <div className="px-4 py-2 text-xs text-gray-500">
                                       No chat assistants available
                                     </div>
                                   ) : (
-                                    allowedChatAssistants
+                                    visibleChatAssistants
                                       .map((assistant) => {
                                         const isSelected =
                                           chatConfig?._id?.["$oid"] === assistant._id?.["$oid"] ||
@@ -2307,6 +2312,18 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                         );
                                       })
                                   )}
+                                  {hasMoreChatAssistants && (
+  <button
+    onClick={() => {
+      setShowAutoMenu(false);
+      setIsOpen(true); // reuse existing popup state
+    }}
+    className="flex w-full items-center gap-3 px-4 py-2 text-[12px] font-medium text-[#7D3AED] hover:bg-[#F5F3FF]"
+  >
+    More
+  </button>
+)}
+
                                 </>
                               )}
                             </div>
@@ -2528,6 +2545,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         authCheckData={authCheckData}
         chatConfig={chatConfig}
         setChatConfig={setChatConfig}
+       chatAssistants={allowedChatAssistants}
       />
     </div>
   );

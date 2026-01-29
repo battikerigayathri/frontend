@@ -128,16 +128,26 @@ export default function AddAgentPopup({
   }, [isOpen]);
 
 
-  const combinedAgents: Agent[] = useMemo(() => {
-    return [...listAgents, ...allowedChatAssistants];
-  }, [listAgents, allowedChatAssistants]);
+  // const combinedAgents: Agent[] = useMemo(() => {
+  //   return [...listAgents, ...allowedChatAssistants];
+  // }, [listAgents, allowedChatAssistants]);
 
-  const filteredAgents = useMemo(() => {
-    if (!searchTerm) return combinedAgents;
-    return combinedAgents.filter((agent) =>
-      agent.name.toLowerCase().includes(searchTerm.toLowerCase()),
-    );
-  }, [combinedAgents, searchTerm]);
+  // const filteredAgents = useMemo(() => {
+  //   if (!searchTerm) return combinedAgents;
+  //   return combinedAgents.filter((agent) =>
+  //     agent.name.toLowerCase().includes(searchTerm.toLowerCase()),
+  //   );
+  // }, [combinedAgents, searchTerm]);
+
+  const filteredAssistants = useMemo(() => {
+  if (!searchTerm) return allowedChatAssistants;
+
+  return allowedChatAssistants.filter((assistant) =>
+    assistant.name.toLowerCase().includes(searchTerm.toLowerCase()),
+  );
+}, [allowedChatAssistants, searchTerm]);
+
+
   //  useEffect(() => {
   //     console.log('Selected Agents:', selectedAgents);
   //     localStorage.setItem(conversationId, JSON.stringify(selectedAgents));
@@ -192,16 +202,30 @@ export default function AddAgentPopup({
     }
   }, [selectedAgents, conversationId, hydratedConversationId]);
 
-  const isAgentSelected = (agent: Agent) => {
-    const agentId = getAgentId(agent);
-    const chatConfigId = getAgentId(chatConfig);
+  // const isAgentSelected = (agent: Agent) => {
+  //   const agentId = getAgentId(agent);
+  //   const chatConfigId = getAgentId(chatConfig);
 
-    return (
-      selectedAgents?.some((a) => getAgentId(a) === agentId) ||
-      (chatConfigId === agentId) ||
-      (chatConfig?.slug === agent?.slug)
-    );
-  };
+  //   return (
+  //     selectedAgents?.some((a) => getAgentId(a) === agentId) ||
+  //     (chatConfigId === agentId) ||
+  //     (chatConfig?.slug === agent?.slug)
+  //   );
+  // };
+
+  const isAssistantSelected = (assistant: Agent) => {
+  return (
+    chatConfig?.slug === assistant.slug ||
+    getAgentId(chatConfig) === getAgentId(assistant)
+  );
+};
+
+const handleAssistantSelect = (assistant: Agent) => {
+  if (setChatConfig) setChatConfig(assistant);
+  if (setSelectedAgents) setSelectedAgents([]); 
+  setIsOpen(false);
+};
+
 
   const handleAgentToggle = (agent: Agent) => {
     // Check if the selected item is an Assistant
@@ -215,7 +239,7 @@ export default function AddAgentPopup({
     }
 
     // If selecting an agent and current assistant is NOT General Assistant (e.g. HR Assistant), switch to General Assistant
-    if (chatConfig?.slug !== "general-assistant" && !isAgentSelected(agent)) {
+    if (chatConfig?.slug !== "general-assistant" && !isAssistantSelected(agent)) {
       const generalAssistant = chatAssistants.find(
         (a) => a.slug === "general-assistant",
       );
@@ -229,7 +253,7 @@ export default function AddAgentPopup({
     // Normal Agent toggle
     setSelectedAgents((prev: Agent[]) => {
       const agentId = getAgentId(agent);
-      return isAgentSelected(agent)
+      return isAssistantSelected(agent)
         ? prev.filter((a) => getAgentId(a) !== agentId)
         : [...prev, agent];
     });
@@ -247,7 +271,7 @@ export default function AddAgentPopup({
                   {/* Header */}
                   <div className="flex flex-row items-center justify-between gap-3 rounded-t border-b border-gray-200 px-4 py-2 md:px-5 md:py-2 dark:border-gray-600">
                     <h3 className="text-primary-dark text-lg font-semibold dark:text-white">
-                      Select Agents
+                      Select Assistants
                     </h3>
 
                     <div className="flex flex-row items-center justify-center gap-2">
@@ -330,7 +354,7 @@ export default function AddAgentPopup({
                       <BiSearch className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
                       <input
                         type="text"
-                        placeholder="Search agents..."
+                        placeholder="Search assistants..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                         className="w-full rounded-lg border border-gray-200 bg-gray-50 py-2 pr-4 pl-9 text-sm outline-none focus:border-[#4800B6] focus:ring-1 focus:ring-[#4800B6] dark:border-gray-600 dark:bg-gray-800 dark:text-white"
@@ -351,12 +375,12 @@ export default function AddAgentPopup({
                             <div className="h-4 w-2/3 rounded bg-gray-300 dark:bg-gray-700" />
                           </div>
                         ))
-                      ) : filteredAgents.length > 0 ? (
-                        filteredAgents.map((agent) => (
+                      ) : filteredAssistants.length > 0 ? (
+                        filteredAssistants.map((assistant) => (
                           <label
-                            key={agent.id}
+                            key={assistant.id}
                             className={`flex cursor-pointer items-center space-x-3 rounded-md px-3 py-2 transition
-            ${selectedAgents?.some((a) => a.id === agent.id)
+            ${selectedAgents?.some((a) => a.id === assistant.id)
                                 ? "bg-[#ECEBFF] dark:bg-[#B9B9FF]"
                                 : ""
                               }
@@ -365,29 +389,29 @@ export default function AddAgentPopup({
                           >
                             <input
                               type="checkbox"
-                              checked={isAgentSelected(agent)}
-                              onChange={() => handleAgentToggle(agent)}
+                              checked={isAssistantSelected(assistant)}
+                              onChange={() => handleAssistantSelect(assistant)}
                               className="hidden"
                             />
 
                             <div className="flex items-center gap-3">
                               <div className="relative h-[35px] w-[35px] rounded-full flex items-center justify-center bg-[#ECEBFF] text-[#4C2899] font-semibold">
-                                {agent.image ? (
+                                {assistant.image ? (
                                   <img
-                                    src={agent.image}
-                                    alt={agent.name}
+                                    src={assistant.image}
+                                    alt={assistant.name}
                                     className="h-full w-full rounded-full border-2 border-white object-cover shadow-md"
                                   />
                                 ) : (
                                   <span className="uppercase">
-                                    {agent.name?.charAt(0)}
+                                    {assistant.name?.charAt(0)}
                                   </span>
                                 )}
                               </div>
 
 
                               <span className="text-sm text-gray-700 dark:text-white">
-                                {agent.name}
+                                {assistant.name}
                               </span>
                             </div>
                           </label>
@@ -413,13 +437,13 @@ export default function AddAgentPopup({
                             <div className="h-4 w-2/3 rounded bg-gray-300 dark:bg-gray-700" />
                           </div>
                         ))
-                      ) : filteredAgents.length > 0 ? (
-                        filteredAgents.map((agent) => {
-                          const isSelected = isAgentSelected(agent);
+                      ) : filteredAssistants.length > 0 ? (
+                        filteredAssistants.map((assistant) => {
+                          const isSelected = isAssistantSelected(assistant);
 
                           return (
                             <label
-                              key={agent.id}
+                              key={assistant.id}
                               className={`relative flex cursor-pointer flex-col items-center rounded-lg border px-4 py-4 text-center transition
               ${isSelected
                                   ? "bg-[#ECEBFF] dark:bg-[#B9B9FF]"
@@ -450,27 +474,27 @@ export default function AddAgentPopup({
                               <input
                                 type="checkbox"
                                 checked={isSelected}
-                                onChange={() => handleAgentToggle(agent)}
+                                onChange={() => handleAgentToggle(assistant)}
                                 className="hidden"
                               />
 
                               <div className="mb-2 h-[45px] w-[45px] rounded-full flex items-center justify-center bg-[#ECEBFF] text-[#4C2899] font-semibold text-lg">
-                                {agent.image ? (
+                                {assistant.image ? (
                                   <img
-                                    src={agent.image}
-                                    alt={agent.name}
+                                    src={assistant.image}
+                                    alt={assistant.name}
                                     className="h-full w-full rounded-full border-2 border-white object-cover shadow-md"
                                   />
                                 ) : (
                                   <span className="uppercase">
-                                    {agent.name?.charAt(0)}
+                                    {assistant.name?.charAt(0)}
                                   </span>
                                 )}
                               </div>
 
 
                               <span className="text-sm text-gray-700 dark:text-white">
-                                {agent.name}
+                                {assistant.name}
                               </span>
                             </label>
                           );
