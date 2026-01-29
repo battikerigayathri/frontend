@@ -133,18 +133,18 @@ try{
           },
         }}
       />
-      {isLoading("createAgent") && (
+      {/* {isLoading("createAgent") && (
         <Loader
           fullScreen
           variant="spinner"
           size="lg"
           text="Creating your agent..."
         />
-      )}
+      )} */}
       <AgentForm
         availableTools={tools}
         onSubmit={handleSubmit}
-        isLoading={isLoading("createAgent")}
+        isLoading={isLoading("createAgent") || isLoading("updateAgent")}
         isLoadingTools={isLoading("tools")}
         agentData={agentData}
       />

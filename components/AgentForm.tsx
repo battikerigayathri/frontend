@@ -61,6 +61,29 @@ const AgentForm: React.FC<AgentFormProps> = ({
   );
 
   const toolDropdownRef = useRef(null);
+
+    const ArrowSpinner = () => (
+  <svg
+    className="h-4 w-4 animate-spin text-white"
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+  >
+    <circle
+      className="opacity-25"
+      cx="12"
+      cy="12"
+      r="10"
+      stroke="currentColor"
+      strokeWidth="4"
+    />
+    <path
+      className="opacity-75"
+      fill="currentColor"
+      d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+    />
+  </svg>
+);
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -1057,35 +1080,8 @@ const AgentForm: React.FC<AgentFormProps> = ({
                   disabled={!formik.isValid || isLoading}
                   className={`focus:ring-opacity-20 inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] p-4 sm:px-8 sm:py-3 text-sm font-medium text-white transition-all duration-300 hover:scale-105 hover:opacity-90 hover:shadow-lg hover:shadow-[#A855F7]/30 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50`}
                 >
-                  {isLoading ? (
-                    <>
-                      <svg
-                        className="mr-2 h-4 w-4 animate-spin text-white"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                      >
-                        <circle
-                          className="opacity-25"
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          stroke="currentColor"
-                          strokeWidth="4"
-                        />
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                        />
-                      </svg>
-                      {agentData ? "Updating..." : "Creating..."}
-                    </>
-                  ) : agentData ? (
-                    "Update Agent"
-                  ) : (
-                    "Create Agent"
-                  )}
-                  <FiArrowRight className=" h-4 w-4" />
+                {agentData ? "Update Chat Assistant" : "Create Chat Assistant"}
+                {isLoading ?  <ArrowSpinner /> : <FiArrowRight className="h-4 w-4" />}
                 </button>
               </div>
               {/* Form Actions */}
