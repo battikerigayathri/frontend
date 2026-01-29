@@ -185,7 +185,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [showScrollBottom, setShowScrollBottom] = useState(false);
   // const isGeneralAssistant = chatConfig?.slug === "general-assistant" || chatConfig?.slug === "hr-assistant";
-  
+
 
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
     const { scrollTop, scrollHeight, clientHeight } = e.currentTarget;
@@ -259,15 +259,12 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       return approvedAuthRoleSlugs.includes(roleSlug);
     });
   }, [chatAssistants, approvedAuthRoleSlugs]);
-const AUTO_ASSISTANT_LIMIT = 5;
-
-const visibleChatAssistants = allowedChatAssistants.slice(0, AUTO_ASSISTANT_LIMIT);
-const hasMoreChatAssistants = allowedChatAssistants.length > AUTO_ASSISTANT_LIMIT;
-
+  const visibleChatAssistants = allowedChatAssistants;
 
   const AUTO_AGENT_LIMIT = 3;
   const visibleAgents = listAgents.slice(0, AUTO_AGENT_LIMIT);
   const hasMoreAgents = listAgents.length > AUTO_AGENT_LIMIT;
+
 
   function MenuItem({
     icon,
@@ -2312,7 +2309,7 @@ const hasMoreChatAssistants = allowedChatAssistants.length > AUTO_ASSISTANT_LIMI
                                         );
                                       })
                                   )}
-                                  {hasMoreChatAssistants && (
+                                  {/* {hasMoreChatAssistants && (
   <button
     onClick={() => {
       setShowAutoMenu(false);
@@ -2322,7 +2319,7 @@ const hasMoreChatAssistants = allowedChatAssistants.length > AUTO_ASSISTANT_LIMI
   >
     More
   </button>
-)}
+)} */}
 
                                 </>
                               )}
@@ -2417,7 +2414,7 @@ const hasMoreChatAssistants = allowedChatAssistants.length > AUTO_ASSISTANT_LIMI
                               }}
                               className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-gray-700 hover:bg-[#F5F3FF]"
                             >
-                              🛒 <span>View Agent Store</span>
+                              🛒 <span>View Assistant Store</span>
                             </button>
                           </motion.div>
                         </>
@@ -2545,7 +2542,7 @@ const hasMoreChatAssistants = allowedChatAssistants.length > AUTO_ASSISTANT_LIMI
         authCheckData={authCheckData}
         chatConfig={chatConfig}
         setChatConfig={setChatConfig}
-       chatAssistants={allowedChatAssistants}
+        chatAssistants={allowedChatAssistants}
       />
     </div>
   );

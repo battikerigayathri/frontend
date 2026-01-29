@@ -259,7 +259,7 @@ export default function MyAgentsContainer() {
                         <div className="col-span-full text-center py-16">
                             <Search className="h-12 w-12 mx-auto text-gray-400 mb-3" />
                             <p className="text-md text-gray-500">
-                                No agents found matching your criteria
+                                No assistants found matching your criteria
                             </p>
                         </div>
                     ) : (

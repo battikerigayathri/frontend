@@ -140,12 +140,12 @@ export default function AddAgentPopup({
   // }, [combinedAgents, searchTerm]);
 
   const filteredAssistants = useMemo(() => {
-  if (!searchTerm) return allowedChatAssistants;
+    if (!searchTerm) return allowedChatAssistants;
 
-  return allowedChatAssistants.filter((assistant) =>
-    assistant.name.toLowerCase().includes(searchTerm.toLowerCase()),
-  );
-}, [allowedChatAssistants, searchTerm]);
+    return allowedChatAssistants.filter((assistant) =>
+      assistant.name.toLowerCase().includes(searchTerm.toLowerCase()),
+    );
+  }, [allowedChatAssistants, searchTerm]);
 
 
   //  useEffect(() => {
@@ -214,17 +214,17 @@ export default function AddAgentPopup({
   // };
 
   const isAssistantSelected = (assistant: Agent) => {
-  return (
-    chatConfig?.slug === assistant.slug ||
-    getAgentId(chatConfig) === getAgentId(assistant)
-  );
-};
+    return (
+      chatConfig?.slug === assistant.slug ||
+      getAgentId(chatConfig) === getAgentId(assistant)
+    );
+  };
 
-const handleAssistantSelect = (assistant: Agent) => {
-  if (setChatConfig) setChatConfig(assistant);
-  if (setSelectedAgents) setSelectedAgents([]); 
-  setIsOpen(false);
-};
+  const handleAssistantSelect = (assistant: Agent) => {
+    if (setChatConfig) setChatConfig(assistant);
+    if (setSelectedAgents) setSelectedAgents([]);
+    setIsOpen(false);
+  };
 
 
   const handleAgentToggle = (agent: Agent) => {
@@ -418,7 +418,7 @@ const handleAssistantSelect = (assistant: Agent) => {
                         ))
                       ) : (
                         <div className="text-center text-sm text-gray-600 dark:text-gray-300">
-                          No agents found
+                          No assistants found
                         </div>
                       )}
                     </div>
@@ -501,7 +501,7 @@ const handleAssistantSelect = (assistant: Agent) => {
                         })
                       ) : (
                         <div className="col-span-full text-center text-sm text-gray-600 dark:text-gray-300">
-                          No agents found
+                          No assistants found
                         </div>
                       )}
                     </div>
