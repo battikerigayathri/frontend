@@ -42,6 +42,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import { chat } from "@microsoft/teams-js";
 import DotLoader from "./DotLoader";
+import Link from "next/link";
 interface Message {
   id: string;
   content: string;
@@ -2436,29 +2437,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             </div>
 
             {/* Terms & Privacy */}
-            <div className="mt-3 text-center text-[11px] text-gray-500 opacity-80 dark:text-gray-400">
-              By messaging{" "}
-              <span className="font-medium text-[#7D3AED]">VGen AI</span>, you
-              agree to our{" "}
-              <a
-                href="/terms"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline transition-colors hover:text-gray-700 dark:hover:text-gray-300"
-              >
-                Terms & Conditions
-              </a>{" "}
-              and{" "}
-              <a
-                href="/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline transition-colors hover:text-gray-700 dark:hover:text-gray-300"
-              >
-                Privacy Policy
-              </a>
-              .
-            </div>
+           
             {showFileUpload && (
               <div className="mt-2 flex flex-col space-y-2 rounded-lg border border-[#bab9ff]/30 bg-gray-900 p-3 text-white">
                 {/* Example: You can replace with actual file input */}
@@ -2487,6 +2466,34 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 </div>
               </div>
             )}
+          </div>
+          <div className="flex flex-row items-center justify-between mt-4">
+            <div className="mt-3 text-center flex-1 text-[11px] text-gray-500 opacity-80 dark:text-gray-400">
+              By messaging{" "}
+              <span className="font-medium text-[#7D3AED]">VGen AI</span>, you
+              agree to our{" "}
+              <a
+                href="/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline transition-colors hover:text-gray-700 dark:hover:text-gray-300"
+              >
+                Terms & Conditions
+              </a>{" "}
+              and{" "}
+              <a
+                href="/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline transition-colors hover:text-gray-700 dark:hover:text-gray-300"
+              >
+                Privacy Policy
+              </a>
+              .
+            </div>
+            <div className="text-[11px] text-gray-500 opacity-80 dark:text-gray-400 whitespace-nowrap ml-4">
+              Powered by <Link href="https://vgen.vithiit.com/" target="_blank" className="dark:text-white text-sm font-semibold text-[#6D28D9] cursor-pointer hover:underline font-funnel">VGen</Link>.
+            </div>
           </div>
         </div>
       </div>

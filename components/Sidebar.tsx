@@ -354,7 +354,7 @@ const [avatarError, setAvatarError] = useState(false);
                 />
               </div>
               {isContentVisible && (
-                <h2 className="dark:te xt-white text-sm font-semibold text-[#6D28D9]">
+                <h2 className="dark:text-white text-sm font-semibold text-[#6D28D9]">
                   VGen AI
                 </h2>
               )}
