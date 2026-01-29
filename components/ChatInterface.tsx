@@ -1696,7 +1696,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
                 <h1 className="mb-5 text-[20px] leading-[0.9] font-medium md:text-[30px] lg:text-[40px] dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)]">
                   <span className="font-funnel bg-[#4C2899] bg-clip-text text-transparent">
-                    How can I assist your business today?
+                    How can I assist you today?
                   </span>
                 </h1>
 
@@ -1782,7 +1782,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                     className={`max-w-[85vw] sm:max-w-2xl min-w-0 ${message.role === "user" ? "text-right" : ""}`}
                   >
                     <div
-                      className={`relative rounded-2xl px-4 py-3 ${message.role === "user"
+                      className={`relative rounded-2xl px-4 py-3
+    max-h-[520px] overflow-y-auto no-scrollbar ${message.role === "user"
                         ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] text-white text-sm md:text-base"
                         : (() => {
                           const hasFetchHITL = message.functionsResults?.some(
