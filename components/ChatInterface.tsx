@@ -1943,9 +1943,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                           />
                         )
                       ) : (
-<p className="w-full text-start break-words whitespace-pre-wrap text-sm md:text-base">
-  {message?.customeMessage || message.content}
-</p>
+                          <p className="w-full text-start break-words whitespace-pre-wrap text-sm md:text-base">
+                            {message?.customeMessage || message.content}
+                          </p>
                       )}
                       {message.files && message.files.length > 0 && (
                         <div className="mt-3 space-y-2">
@@ -2170,12 +2170,14 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 10, scale: 0.95 }}
                             transition={{ duration: 0.15, ease: "easeOut" }}
-                            className="absolute right-0 bottom-12 z-20 w-64 rounded-xl border border-[#ECE3FF] bg-white py-2 shadow-xl"
+                            className="absolute right-0 bottom-12 z-20 w-64 max-h-[450px] rounded-xl border border-[#ECE3FF] bg-white py-2 shadow-xl"
                           >
-                            {/* ================= CHAT ASSISTANTS ================= */}
                             <div className="px-4 py-1 text-[10px] font-semibold uppercase text-gray-600">
                               Chat Assistants
                             </div>
+                            {/* ================= CHAT ASSISTANTS ================= */}
+                            <div className="max-h-[200px] overflow-y-auto no-scrollbar">
+                            
                             {loadingAssistants ? (
                               <div className="px-4 py-2 text-xs text-gray-500">Loading...</div>
                             ) : (
@@ -2244,7 +2246,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                 )}
                               </>
                             )}
-
+                            </div>
                             <div className="my-2 h-px bg-[#ECE3FF]" />
 
 
