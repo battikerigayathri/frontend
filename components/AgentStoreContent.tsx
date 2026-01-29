@@ -436,6 +436,8 @@ export default function AgentStoreContent({
   });
 
   const isChatAssistant = storeFilter === "ChatAssistant";
+  const resolvedType = isChatAssistant ? "chatassistant" : "agent";
+
 
   const approvedAgents = filteredAgents
     .filter(
@@ -620,7 +622,7 @@ export default function AgentStoreContent({
                 <AgentCard
                   key={agent._id?.$oid}
                   agent={agent}
-                  basePath={basePath}
+                  basePath={`/${resolvedType}-store`}
                   Reqloading={Reqloading}
                   handleStatusAction={handleStatusAction}
                 />
@@ -643,7 +645,7 @@ export default function AgentStoreContent({
                 <AgentCard
                   key={agent._id?.$oid}
                   agent={agent}
-                  basePath={basePath}
+                  basePath={`/${resolvedType}-store`}
                   Reqloading={Reqloading}
                   handleStatusAction={handleStatusAction}
                 />
