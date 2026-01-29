@@ -34,6 +34,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import toast from "react-hot-toast";
 import { serverFetch } from "@/utils/action";
 import { usePathname } from "next/navigation";
+import DotLoader from "./DotLoader";
 
 
 export interface Conversation {
@@ -139,6 +140,9 @@ const Sidebar: React.FC<SidebarProps> = ({
   const [chatAssistants, setChatAssistants] = useState<any[]>([]);
   const [loadingAssistants, setLoadingAssistants] = useState(false);
   const [showNewChatPopup, setShowNewChatPopup] = useState(false);
+  const [avatarLoading, setAvatarLoading] = useState(true);
+const [avatarError, setAvatarError] = useState(false);
+
 
   React.useEffect(() => {
     fetchChatAssistants();
@@ -1020,18 +1024,41 @@ const Sidebar: React.FC<SidebarProps> = ({
                     className={`absolute bottom-full z-20 mb-2 ${isContentVisible ? "left-0 w-full" : "left-0 ml-2 w-64"} overflow-hidden rounded-xl border border-gray-100 bg-white p-2 shadow-2xl dark:border-gray-700 dark:bg-gray-800`}
                   >
                     <div className="mb-2 flex items-center gap-3 border-b border-gray-100 p-2 dark:border-gray-700">
-                      <div className="h-8 w-8 overflow-hidden rounded-full border border-gray-100 bg-gray-200">
-                        <img
-                          src="/assets/user-avatar.png"
-                          onError={(e) => {
-                            const initials = getInitials(resolvedName);
-                            (e.target as HTMLImageElement).src =
-                              `https://ui-avatars.com/api/?name=${initials}&background=7C3AED&color=fff`;
-                          }}
-                          alt="User"
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
+<div className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-white bg-gray-200 dark:border-[#2A1D4A] dark:bg-gray-700">
+  
+  {/* Loader */}
+{avatarLoading && !avatarError && (
+  <div className="absolute inset-0 flex items-center justify-center">
+    <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#7C3AED] border-t-transparent" />
+  </div>
+)}
+
+
+  {/* Image */}
+  {!avatarError && (
+    <img
+      src="/assets/user-avatar.png"
+      alt="User"
+      className={`h-full w-full object-cover transition-opacity duration-200 ${
+        avatarLoading ? "opacity-0" : "opacity-100"
+      }`}
+      onLoad={() => setAvatarLoading(false)}
+      onError={() => {
+        setAvatarLoading(false);
+        setAvatarError(true);
+      }}
+    />
+  )}
+
+  {/* Fallback initials */}
+  {avatarError && (
+    <div className="flex h-full w-full items-center justify-center bg-[#7C3AED] text-xs font-semibold text-white">
+      {getInitials(resolvedName)}
+    </div>
+  )}
+</div>
+
+
                       <div className="flex flex-col">
                         <span className="text-sm text-[#6D28D9] dark:text-white">
                           {resolvedName}
@@ -1234,18 +1261,37 @@ const Sidebar: React.FC<SidebarProps> = ({
               }}
               className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} cursor-pointer rounded-[12px] bg-[#F2ECFF] p-3 transition-colors hover:bg-[#EDE9FE] dark:bg-[#1F1635] dark:hover:bg-[#2A1D4A]`}
             >
-              <div className="h-10 w-10 overflow-hidden rounded-full border-2 border-white bg-gray-200 dark:border-[#2A1D4A] dark:bg-gray-700">
-                <img
-                  src="/assets/user-avatar.png"
-                  onError={(e) => {
-                    const initials = getInitials(resolvedName);
-                    (e.target as HTMLImageElement).src =
-                      `https://ui-avatars.com/api/?name=${initials}&background=7C3AED&color=fff`;
-                  }}
-                  alt="User"
-                  className="h-full w-full object-cover"
-                />
-              </div>
+<div className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-white bg-gray-200 dark:border-[#2A1D4A] dark:bg-gray-700 flex items-center justify-center">
+{avatarLoading && !avatarError && (
+  <div className="absolute inset-0 flex items-center justify-center">
+    <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#7C3AED] border-t-transparent" />
+  </div>
+)}
+
+
+  {!avatarError && (
+    <img
+      src="/assets/user-avatar.png"
+      alt="User"
+      className={`h-full w-full object-cover transition-opacity duration-200 ${
+        avatarLoading ? "opacity-0" : "opacity-100"
+      }`}
+      onLoad={() => setAvatarLoading(false)}
+      onError={() => {
+        setAvatarLoading(false);
+        setAvatarError(true);
+      }}
+    />
+  )}
+
+  {/* Fallback initials */}
+  {avatarError && (
+    <div className="flex h-full w-full items-center justify-center bg-[#7C3AED] text-xs font-semibold text-white">
+      {getInitials(resolvedName)}
+    </div>
+  )}
+</div>
+
               {isContentVisible && (
                 <div className="flex flex-col">
                   <span className="text-xs text-[#6D28D9] dark:text-white">

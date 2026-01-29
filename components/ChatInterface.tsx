@@ -1478,9 +1478,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
       {/* Main Chat Area */}
       <div className="flex flex-1 flex-col transition-all duration-300 ease-in-out">
-        {/* Header - Updated with proper dark mode colors */}
-        <div className="bg-white backdrop-blur-sm">
-          <div className="flex items-center justify-between bg-white px-4 py-3 dark:bg-black">
+{/* Header */}
+<div className="fixed top-0 left-0 right-0 z-40 bg-white backdrop-blur-sm lg:static">
+  <div className="flex items-center justify-between bg-white px-4 py-3 dark:bg-black">
             <div className="flex items-center space-x-3">
               <button
                 onClick={() => {
@@ -1643,9 +1643,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
         {/* Messages Area - Updated with proper dark mode */}
         <div className="no-scrollbar flex-1 overflow-y-auto bg-white px-4 py-10 pb-32 lg:pb-0 dark:bg-black">
-          <div className="mx-auto max-w-6xl space-y-4">
+          <div className="mx-auto max-w-6xl space-y-4 mt-6 sm:mt-0">
             {messages?.length === 0 ? (
-              <div className="flex flex-col items-center justify-center text-center">
+              <div className="flex flex-col items-center justify-center text-center mt-6">
                 <div className="mb-4 flex justify-center">
                   <Image
                     src={darkMode ? "/assets/Vlogo.png" : "/assets/WVlogo.png"}
@@ -1745,7 +1745,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                   >
                     <div
                       className={`relative rounded-2xl px-4 py-3 ${message.role === "user"
-                        ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] text-white"
+                        ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] text-white text-sm md:text-base"
                         : (() => {
                           const hasFetchHITL = message.functionsResults?.some(
                             (result: FunctionResult) => result.skill_id?.endsWith("HITLConfig")
@@ -1923,13 +1923,13 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                           <MarkdownRenderer
                             content={message?.customeMessage || message.content}
 
-                            className="text-[#4800b6] dark:text-gray-200"
+                            className="text-gray-800 dark:text-gray-200 break-words whitespace-normal"
                           />
                         )
                       ) : (
-                        <p className="w-full text-start break-words whitespace-pre-wrap">
-                          {message?.customeMessage || message.content}
-                        </p>
+<p className="w-full text-start break-words whitespace-pre-wrap text-sm md:text-base">
+  {message?.customeMessage || message.content}
+</p>
                       )}
                       {message.files && message.files.length > 0 && (
                         <div className="mt-3 space-y-2">

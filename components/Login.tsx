@@ -14,7 +14,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
 
   const searchParams = useSearchParams();
-  const mode = searchParams?.get("mode"); // "navbar" or "chat"
+  const mode = searchParams?.get("mode"); 
 
   const domain =
     typeof window !== "undefined" && window.location.hostname === "localhost"
@@ -119,7 +119,7 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <div className="grid min-h-screen grid-cols-1 bg-white lg:grid-cols-2">
+    <div className="grid min-h-[100dvh] grid-cols-1 bg-white lg:grid-cols-2">
       {/* LEFT SIDE: Centered Card */}
       <div className="flex items-center justify-center px-6 py-12 bg-[#F3E8FF]/30">
         <div className="w-full max-w-[480px] rounded-[32px] bg-white p-8 shadow-2xl relative">
