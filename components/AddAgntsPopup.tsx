@@ -34,6 +34,12 @@ export default function AddAgentPopup({
   authCheckData,
   chatConfig,
   setChatConfig,
+  chatAssistants: passedChatAssistants,
+  setConversationCreated,
+  setConversations,
+  setCurrentConversationId,
+  setMessages,
+  creatingDummyConversation
 }: {
   isOpen: boolean;
   setIsOpen: (value: boolean) => void;
@@ -45,6 +51,12 @@ export default function AddAgentPopup({
   authCheckData?: any;
   chatConfig?: any;
   setChatConfig?: any;
+  chatAssistants?: Agent[];
+  setConversationCreated?: (value: boolean) => void;
+  setConversations?: React.Dispatch<React.SetStateAction<any[]>>;
+  setCurrentConversationId?: (value: string | null) => void;
+  setMessages?: (value: any[]) => void;
+  creatingDummyConversation?: (assistant: any) => void;
 }) {
   const [viewType, setViewType] = useState<"tab" | "card">("card");
   const previousConversationIdRef = useRef<string | null>(null);
@@ -123,9 +135,13 @@ export default function AddAgentPopup({
 
   useEffect(() => {
     if (isOpen) {
-      fetchChatAssistants();
+      if (passedChatAssistants && passedChatAssistants.length > 0) {
+        setChatAssistants(passedChatAssistants);
+      } else {
+        fetchChatAssistants();
+      }
     }
-  }, [isOpen]);
+  }, [isOpen, passedChatAssistants]);
 
 
   // const combinedAgents: Agent[] = useMemo(() => {
@@ -223,6 +239,11 @@ export default function AddAgentPopup({
   const handleAssistantSelect = (assistant: Agent) => {
     if (setChatConfig) setChatConfig(assistant);
     if (setSelectedAgents) setSelectedAgents([]);
+
+    if (setConversations) setConversations((prev: any[]) => prev.filter((c: any) => c.id !== "NEW"));
+    if (setMessages) setMessages([]);
+    if (creatingDummyConversation) creatingDummyConversation(assistant);
+
     setIsOpen(false);
   };
 
@@ -235,6 +256,12 @@ export default function AddAgentPopup({
       // If selecting an assistant, set it as chat config and clear agents
       if (setChatConfig) setChatConfig(agent);
       if (setSelectedAgents) setSelectedAgents([]);
+
+      if (setConversations) setConversations((prev: any[]) => prev.filter((c: any) => c.id !== "NEW"));
+      if (setMessages) setMessages([]);
+      if (creatingDummyConversation) creatingDummyConversation(agent);
+
+      setIsOpen(false);
       return;
     }
 

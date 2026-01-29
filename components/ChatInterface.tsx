@@ -259,7 +259,10 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       return approvedAuthRoleSlugs.includes(roleSlug);
     });
   }, [chatAssistants, approvedAuthRoleSlugs]);
-  const visibleChatAssistants = allowedChatAssistants;
+  const AUTO_ASSISTANT_LIMIT = 5;
+
+  const visibleChatAssistants = allowedChatAssistants.slice(0, AUTO_ASSISTANT_LIMIT);
+  const hasMoreChatAssistants = allowedChatAssistants.length > AUTO_ASSISTANT_LIMIT;
 
   const AUTO_AGENT_LIMIT = 3;
   const visibleAgents = listAgents.slice(0, AUTO_AGENT_LIMIT);
@@ -2309,17 +2312,17 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                         );
                                       })
                                   )}
-                                  {/* {hasMoreChatAssistants && (
-  <button
-    onClick={() => {
-      setShowAutoMenu(false);
-      setIsOpen(true); // reuse existing popup state
-    }}
-    className="flex w-full items-center gap-3 px-4 py-2 text-[12px] font-medium text-[#7D3AED] hover:bg-[#F5F3FF]"
-  >
-    More
-  </button>
-)} */}
+                                  {hasMoreChatAssistants && (
+                                    <button
+                                      onClick={() => {
+                                        setShowAutoMenu(false);
+                                        setIsOpen(true); // reuse existing popup state
+                                      }}
+                                      className="flex w-full items-center gap-3 px-4 py-2 text-[12px] font-medium text-[#7D3AED] hover:bg-[#F5F3FF]"
+                                    >
+                                      More
+                                    </button>
+                                  )}
 
                                 </>
                               )}
@@ -2397,7 +2400,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                             {/* <div className="my-1 h-px bg-[#ECE3FF]" /> */}
 
                             {/* ================= FOOTER ACTIONS ================= */}
-                            <button
+                            {/* <button
                               onClick={() => {
                                 setShowAutoMenu(false);
                                 router.push("/agent/create");
@@ -2405,7 +2408,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                               className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-[#768692] hover:bg-[#F5F3FF]"
                             >
                               <Plus size={14} /> Create a new agent
-                            </button>
+                            </button> */}
 
                             <button
                               onClick={() => {
@@ -2543,6 +2546,11 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         chatConfig={chatConfig}
         setChatConfig={setChatConfig}
         chatAssistants={allowedChatAssistants}
+        setConversationCreated={setConversationCreated}
+        setConversations={setConversations}
+        setCurrentConversationId={setCurrentConversationId}
+        setMessages={setMessages}
+        creatingDummyConversation={creatingDummyConversation}
       />
     </div>
   );
