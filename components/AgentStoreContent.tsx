@@ -310,7 +310,7 @@ export default function AgentStoreContent({
   const [searchTerm, setSearchTerm] = useState("");
   const [storeFilter, setStoreFilter] = useState<
     "All" | "Agent" | "ChatAssistant"
-  >("Agent");
+  >("ChatAssistant");
   const [filterType, setFilterType] = useState<
     "All" | "Public" | "Restricted" | "Limited"
   >("All");
@@ -539,12 +539,12 @@ export default function AgentStoreContent({
             </button> */}
 
             <h1 className="text-xl font-normal text-[#4C2899] sm:text-2xl md:text-3xl dark:text-[#E5D9FF]">
-              Agent Store
+              Assistant Store
             </h1>
           </div>
 
           <p className="text-md mt-2 text-gray-500">
-            Discover and deploy AI agents to automate your business processes.
+            Discover and deploy AI assistants to automate your business processes.
           </p>
         </div>
       </div>
@@ -557,7 +557,7 @@ export default function AgentStoreContent({
             <Search className="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-gray-400" />
             <input
               type="text"
-              placeholder="Search agents..."
+              placeholder="Search assistants..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full rounded-lg border border-gray-300 py-2.5 pr-3 pl-10 text-sm focus:ring-2 focus:ring-blue-500"
@@ -566,7 +566,7 @@ export default function AgentStoreContent({
 
           {/* Filters */}
           <div className="flex flex-nowrap gap-3">
-            <select
+            {/* <select
               value={storeFilter}
               onChange={(e) => setStoreFilter(e.target.value as any)}
               className="flex-1 min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm"
@@ -574,7 +574,7 @@ export default function AgentStoreContent({
               <option value="All">All Agents</option>
               <option value="Agent">Agent</option>
               <option value="ChatAssistant">Chat Assistant</option>
-            </select>
+            </select> */}
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value as any)}
@@ -585,7 +585,7 @@ export default function AgentStoreContent({
               <option value="Restricted">Restricted</option>
             </select>
 
-            <select
+            {/* <select
               value={filterStatus}
               onChange={(e) =>
                 setFilterStatus(e.target.value.toLowerCase() as any)
@@ -593,10 +593,10 @@ export default function AgentStoreContent({
               className="flex-1 min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm"
             >
               <option value="all">All Status</option>
-              {/* <option value="available">Available</option> */}
+             
               <option value="pending">Requested</option>
-              {/* <option value="approved">Approved</option> */}
-            </select>
+             
+            </select> */}
           </div>
         </div>
         {approvedAgents.length > 0 && (
@@ -653,6 +653,7 @@ export default function AgentStoreContent({
             </div>
           </>
         )}
+        
 
 
 
