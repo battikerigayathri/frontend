@@ -29,12 +29,21 @@ const AdminLayoutWrapper: React.FC<AdminLayoutWrapperProps> = ({ children, authC
         setIsMobileOpen(!isMobileOpen);
     };
 
+
+    useEffect(() => {
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme === "dark") {
+            setDarkMode(true);
+        }
+    }, []);
+
     useEffect(() => {
         if (darkMode) {
             document.documentElement.classList.add("dark");
         } else {
             document.documentElement.classList.remove("dark");
         }
+        localStorage.setItem("theme", darkMode ? "dark" : "light");
     }, [darkMode]);
 
     useEffect(() => {

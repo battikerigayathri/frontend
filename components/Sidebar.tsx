@@ -121,10 +121,10 @@ const Sidebar: React.FC<SidebarProps> = ({
   const getItemClass = (path: string) => {
     const isActive = pathname === path;
     return `
-          flex items-center p-2 rounded-md transition-all duration-200 group relative cursor-pointer text-sm
+          flex items-center p-2 rounded-md transition-all duration-200 group relative cursor-pointer w-full text-start text-sm
           ${isActive
         ? "bg-[#F3E8FF] text-[#7C3AED]"
-        : "text-gray-700 dark:text-gray-200 hover:bg-[#F5F3FF] dark:hover:bg-[#241A3D]"
+        : "text-gray-700 dark:text-gray-200 w-full hover:bg-[#F5F3FF] dark:hover:bg-[#241A3D]"
       }
           ${isContentVisible ? "justify-start gap-3 px-3 py-2" : "justify-center px-2 py-2"}
         `;
@@ -307,7 +307,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         setSelectedChatbotForNew(null);
       }
       if (setChatConfig) {
-        setChatConfig({});
+        setChatConfig({ name: "VGen AI General Assistant", slug: "general-assistant" });
       }
     }
     setShowNewChatPopup(false);
@@ -778,7 +778,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                               className={getItemClass("/agent")}
                             >
                               <LayoutGrid className="h-4 w-4" />
-                              <span>Agents</span>
+                              <span className="w-full">Agents</span>
                             </button>
                             <button
                               onClick={() => {
@@ -862,7 +862,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto bg-gradient-to-b from-[#F8F5FF] to-[#FFFFFF] px-2 dark:bg-[#110821] dark:bg-none">
             {conversations && conversations.length > 0 && (
               <div
-                className={`sticky top-0 z-10 bg-[#F8F5FF] flex items-center ${isContentVisible ? "gap-2" : "justify-center"} cursor-pointer py-4 text-sm font-medium text-[#6D28D9] transition-colors`}
+                className={`sticky top-0 z-10 bg-[#F8F5FF] dark:bg-[#110821] flex items-center ${isContentVisible ? "gap-2" : "justify-center"} cursor-pointer py-4 text-sm font-medium text-[#6D28D9] transition-colors`}
                 onClick={() => {
                   if (!isDesktopOpen && onToggleDesktop) {
                     onToggleDesktop();
@@ -1174,6 +1174,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                         <Headphones className="h-4 w-4" />
                         <span>Customer Support</span>
                       </button> */}
+
                       {!isTeamsInterface && (
                         <button
                           onClick={() => {
@@ -1188,6 +1189,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                             });
 
                             const domain = window.location.hostname === "localhost" ? "localhost" : "vithiit.com";
+                            sessionStorage.removeItem("activeConversationId");
                             const cookiesToDelete = [
                               "rocSid",
                               "userId",

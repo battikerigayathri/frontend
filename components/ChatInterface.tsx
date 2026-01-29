@@ -390,7 +390,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         if (!getCookie("userId") && !userId) {
           deleteCookie("rocSid");
           deleteCookie("res-ai-session");
-          // router.push("/");
+          router.push("/");
         }
 
         const chats = await serverFetch(
@@ -471,6 +471,10 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
         setIsInitialLoading(false);
         const authResponse = await authCheck();
+        if (!authResponse?.data?.me?.id) {
+          router.push("/");
+          return;
+        }
         console.log("AUTH CHECK RESPONSE", authResponse);
         setAuthCheckData(authResponse?.data?.me);
         await getAllAgents(authResponse);
@@ -541,7 +545,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       }
     }
   }, [currentConversationId]);
-  
+
 
   useEffect(() => {
     const conversationId = searchParams.get("conversationId");
@@ -835,9 +839,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         },
       );
 
-        if (!userMsg?.data) {
-          throw new Error("No response received from the server");
-        }
+      if (!userMsg?.data) {
+        throw new Error("No response received from the server");
+      }
 
       if (currentConversationId === "NEW") {
         const updatedTitle = generateConversationTitle(question);
@@ -1306,7 +1310,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     setMessages([]);
     setCurrentConversationId("NEW");
     setConversationCreated(true);
-    
+
   };
   const TypingIndicator = () => (
     // <div className="flex items-center space-x-2 text-primary-medium">
@@ -1508,17 +1512,17 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 <div className="h-3 w-3 rounded-full bg-green-500" />
 
                 <div>
-<h1 className="flex items-center gap-2 text-[12px] font-semibold text-gray-800 lg:text-[14px] dark:text-white">
-  {selectedAgents?.length > 0
-    ? selectedAgents.length > 2
-      ? `${selectedAgents[0].name}, ${selectedAgents[1].name} +${selectedAgents.length - 2}`
-      : selectedAgents.map((item) => item.name).join(", ")
-    : chatConfig?.name}
+                  <h1 className="flex items-center gap-2 text-[12px] font-semibold text-gray-800 lg:text-[14px] dark:text-white">
+                    {selectedAgents?.length > 0
+                      ? selectedAgents.length > 2
+                        ? `${selectedAgents[0].name}, ${selectedAgents[1].name} +${selectedAgents.length - 2}`
+                        : selectedAgents.map((item) => item.name).join(", ")
+                      : chatConfig?.name || "VGen AI General Assistant"}
 
-  {(isTyping || conversationLoading || isInitialLoading) && (
-    <DotLoader />
-  )}
-</h1>
+                    {(isTyping || conversationLoading || isInitialLoading) && (
+                      <DotLoader />
+                    )}
+                  </h1>
                   <p className="text-[10px] text-gray-600 lg:text-[12px] dark:text-gray-300">
                     Online • {messages?.length} messages
                   </p>
@@ -2161,55 +2165,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                             ) : (
                               <>
                                 {/* ===== GENERAL ASSISTANT ===== */}
-                                <button
-                                  onClick={() => {
-                                    const generalAssistant = chatAssistants.find(
-                                      (a) => a.slug === "general-assistant"
-                                    );
 
-                                    if (generalAssistant) {
-                                      setChatConfig(generalAssistant);
-                                    } else {
-                                      setChatConfig({});
-                                    }
-
-                                    setSelectedAgents([]);
-                                    setConversationCreated(true);
-
-                                    // Force reset "NEW" conversation
-                                    setConversations((prev) => prev.filter(c => c.id !== "NEW"));
-                                    setCurrentConversationId("NEW");
-                                    setMessages([]);
-
-                                    creatingDummyConversation(generalAssistant);
-                                    setShowAutoMenu(false);
-                                  }}
-                                  className={`flex w-full items-center gap-3 px-4 py-2 text-[12px] transition ${chatConfig?.slug === "general-assistant"
-                                    ? "bg-[#F5F3FF] text-black"
-                                    : "text-gray-700 hover:bg-[#F5F3FF]"
-                                    }`}
-                                >
-                                  <Zap size={14} />
-                                  <span className="flex-1 text-left font-medium">
-                                    General Assistant
-                                  </span>
-
-                                  {chatConfig?.slug === "general-assistant" && (
-                                    <svg
-                                      className="h-4 w-4 text-black"
-                                      fill="none"
-                                      stroke="currentColor"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth="2"
-                                        d="M5 13l4 4L19 7"
-                                      />
-                                    </svg>
-                                  )}
-                                </button>
 
                                 {/* <div className="my-1 h-px bg-[#ECE3FF]" /> */}
 
@@ -2220,10 +2176,10 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                   </div>
                                 ) : (
                                   allowedChatAssistants
-                                    .filter((a) => a.slug !== "general-assistant")
                                     .map((assistant) => {
                                       const isSelected =
-                                        chatConfig?._id?.["$oid"] === assistant._id?.["$oid"];
+                                        chatConfig?._id?.["$oid"] === assistant._id?.["$oid"] ||
+                                        chatConfig?.slug === assistant.slug;
 
                                       return (
                                         <button

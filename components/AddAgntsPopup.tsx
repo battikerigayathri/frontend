@@ -198,7 +198,8 @@ export default function AddAgentPopup({
 
     return (
       selectedAgents?.some((a) => getAgentId(a) === agentId) ||
-      (chatConfigId === agentId && chatConfig?.slug !== "general-assistant")
+      (chatConfigId === agentId) ||
+      (chatConfig?.slug === agent?.slug)
     );
   };
 

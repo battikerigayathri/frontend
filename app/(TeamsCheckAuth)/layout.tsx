@@ -25,6 +25,24 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     setIsMobileOpen(!isMobileOpen);
   };
 
+  
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") {
+      setDarkMode(true);
+    }
+  }, []);
+
+  
+  useEffect(() => {
+    localStorage.setItem("theme", darkMode ? "dark" : "light");
+    if (darkMode) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [darkMode]);
+
   useEffect(() => {
     const fetchConversations = async () => {
       try {
