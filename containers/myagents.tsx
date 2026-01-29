@@ -170,7 +170,7 @@ export default function MyAgentsContainer() {
                 const userId = await getCookie("userId");
                 const teamsUserId = localStorage.getItem("userId");
                 const response = await serverFetch(
-                    `/get-marketplace-agents/AGENT/${userId && userId != "undefined" ? userId : teamsUserId}`,
+                    `/get-marketplace-agents/ASSISTANT/${userId && userId != "undefined" ? userId : teamsUserId}`,
                     {
                     },
                     {
@@ -217,7 +217,7 @@ export default function MyAgentsContainer() {
                 <div className="px-4 sm:px-6 lg:px-8 pb-6 sm:py-6">
                     <div className="flex items-center gap-3 mt-5 sm:mt-0">
                         <h1 className="text-xl font-normal text-[#4C2899] sm:text-2xl md:text-3xl dark:text-[#E5D9FF]">
-                            My Agents
+                            My Assistant
                         </h1>
                     </div>
 
@@ -232,7 +232,7 @@ export default function MyAgentsContainer() {
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
                         <input
                             type="text"
-                            placeholder="Search agents..."
+                            placeholder="Search assistants..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                             className="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
@@ -247,7 +247,7 @@ export default function MyAgentsContainer() {
                             onChange={(e) => setFilterType(e.target.value as any)}
                             className="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
                         >
-                            <option value="All">All Agents</option>
+                            <option value="All">All Assistants</option>
                             <option value="Public">Public</option>
                             <option value="Restricted">Restricted</option>
                         </select>
