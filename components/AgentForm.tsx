@@ -672,7 +672,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
                         <button
                           type="button"
                           onClick={handleAddInstruction}
-                          className="focus:ring-opacity-20 flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-3 font-medium text-white transition-all duration-300 hover:opacity-90 focus:ring-2 focus:ring-[#bab9ff]/50 shadow-[0px_3.34px_5px_-3.34px_#7E43FF66,_0px_8.34px_12.51px_-2.5px_#7E43FF66] cursor-pointer"
+                          className="focus:ring-opacity-20 flex items-center gap-2 rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-3 font-medium text-white transition-all duration-300 hover:opacity-90 focus:ring-2 focus:ring-[#bab9ff]/50 shadow-[0px_3.34px_5px_-3.34px_#7E43FF66,_0px_8.34px_12.51px_-2.5px_#7E43FF66] cursor-pointer"
                         >
                           <FiPlus size={16} className="text-white" />
                           Add
