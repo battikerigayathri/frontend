@@ -154,6 +154,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [converstioncreated, setConversationCreated] = useState<boolean>(false);
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+  const [requestingConversationId, setRequestingConversationId] = useState<string | null>(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isDesktopSidebarOpen, setIsDesktopSidebarOpen] = useState(true);
   const [hoveredMessageId, setHoveredMessageId] = useState<string | null>(null);
@@ -751,6 +752,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     // Store the original conversation ID before potential change
     const originalConversationId = currentConversationId;
 
+    // Set the requesting conversation ID to track which conversation is processing
+    setRequestingConversationId(originalConversationId);
+
     const inputContent = contentToSend;
     setInputValue("");
     setSelectedFiles([]);
@@ -814,12 +818,14 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       setMessages(finalMessages);
       updateCurrentConversation(finalMessages, currentConversationId);
       setIsTyping(false);
+      setRequestingConversationId(null);
 
       if (originalConversationId === "NEW" || converstioncreated) {
         setConversationCreated(false);
       }
     } catch (error) {
       setIsTyping(false);
+      setRequestingConversationId(null);
       const errorText = error instanceof Error ? error.message : "Sorry, I encountered an error. Please try again.";
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
@@ -2045,7 +2051,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             )}
 
             {/* Typing Indicator */}
-            {isTyping && (
+            {isTyping && requestingConversationId === currentConversationId && (
               <div className="flex items-start space-x-3">
                 <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gray-200 dark:bg-gray-700">
                   <Image
@@ -2194,7 +2200,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                     placeholder="Ask anything about your business..."
                     disabled={
                       isLoading ||
-
+                      isTyping ||
                       isRecording ||
                       recordingRes ||
                       conversationLoading

@@ -407,7 +407,7 @@ export default function AddAgentPopup({
                           <label
                             key={assistant.id}
                             className={`flex cursor-pointer items-center space-x-3 rounded-md px-3 py-2 transition
-            ${selectedAgents?.some((a) => a.id === assistant.id)
+            ${isAssistantSelected(assistant)
                                 ? "bg-[#ECEBFF] dark:bg-[#B9B9FF]"
                                 : ""
                               }
