@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
           "content-type": "application/json",
           "x-api-key": process.env.X_API_KEY,
           Authorization: getAuthorizationHeader(),
-          "roc-session": rocSid?.value || rocUser || undefined,
+          "roc-session": rocSid?.value && rocSid?.value !== "undefined" ? rocSid?.value : rocUser
 
         },
         body: method === "GET" ? undefined : JSON.stringify(payload),
