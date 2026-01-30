@@ -415,7 +415,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         if (!getCookie("userId") && !userId) {
           deleteCookie("rocSid");
           deleteCookie("res-ai-session");
-          router.push("/");
+          !teamRoles?.length && router.push("/");
         }
 
         const chats = await serverFetch(
@@ -497,7 +497,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         setIsInitialLoading(false);
         const authResponse = await authCheck();
         if (!authResponse?.data?.me?.id) {
-          router.push("/");
+          !teamRoles?.length && router.push("/");
           return;
         }
         console.log("AUTH CHECK RESPONSE", authResponse);
