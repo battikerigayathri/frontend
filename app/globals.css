@@ -380,61 +380,13 @@ body {
 
 /* Hide scrollbar but keep scroll */
 .no-scrollbar {
-  -ms-overflow-style: none;  /* IE & Edge */
-  scrollbar-width: none;     /* Firefox */
+  -ms-overflow-style: none;
+  /* IE & Edge */
+  scrollbar-width: none;
+  /* Firefox */
 }
 
 .no-scrollbar::-webkit-scrollbar {
-  display: none;             /* Chrome, Safari */
-}
-
-/* ========================================
-   PERMANENTLY DISABLE DARK MODE
-   ======================================== */
-
-/* Force light mode by preventing dark class from applying dark styles */
-html.dark,
-html.dark *,
-.dark,
-.dark * {
-  color-scheme: light !important;
-}
-
-/* Override all dark mode background colors */
-html.dark,
-html.dark body,
-.dark,
-.dark body {
-  background-color: white !important;
-  color: black !important;
-}
-
-/* Disable dark mode for all elements */
-html.dark *,
-.dark * {
-  background-color: inherit !important;
-  border-color: inherit !important;
-}
-
-/* Force light mode text colors */
-.dark .text-white,
-.dark .text-gray-100,
-.dark .text-gray-200 {
-  color: #1f2937 !important;
-}
-
-/* Force light mode backgrounds */
-.dark .bg-gray-800,
-.dark .bg-gray-900,
-.dark .dark\:bg-gray-800,
-.dark .dark\:bg-gray-900 {
-  background-color: white !important;
-}
-
-/* Force light mode borders */
-.dark .border-gray-700,
-.dark .border-gray-600,
-.dark .dark\:border-gray-700,
-.dark .dark\:border-gray-600 {
-  border-color: #e5e7eb !important;
+  display: none;
+  /* Chrome, Safari */
 }
