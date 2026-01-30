@@ -89,6 +89,7 @@ export default function HubState() {
           userId={userId || undefined}
           teamRoles={roles}
           name={userName as string}
+          isTeamsInterface={true}
         />
       )
         : (

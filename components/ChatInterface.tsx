@@ -89,6 +89,7 @@ interface ChatInterfaceProps {
   userId?: string;
   teamRoles?: any[];
   name?: string;
+  isTeamsInterface?: boolean;
 }
 const promptCards = [
   {
@@ -133,6 +134,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   chatSlug = "general-assistant",
   userId,
   teamRoles = [],
+  isTeamsInterface = false,
   name,
 }) => {
   const [messages, setMessages] = useState<Message[]>(initialMessages);
@@ -415,7 +417,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         if (!getCookie("userId") && !userId) {
           deleteCookie("rocSid");
           deleteCookie("res-ai-session");
-          !teamRoles?.length && router.push("/");
+          !isTeamsInterface && router.push("/");
         }
 
         const chats = await serverFetch(
@@ -497,7 +499,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         setIsInitialLoading(false);
         const authResponse = await authCheck();
         if (!authResponse?.data?.me?.id) {
-          !teamRoles?.length && router.push("/");
+          !isTeamsInterface && router.push("/");
           return;
         }
         console.log("AUTH CHECK RESPONSE", authResponse);
