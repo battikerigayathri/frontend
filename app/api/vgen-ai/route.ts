@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
+    const rocUser = req.headers.get("roc-user")
     const { endPoint, options, payload, method = "POST" } = body;
     const cookieStore = cookies();
     const rocSid = (await cookieStore).get("rocSid");
@@ -16,7 +17,7 @@ export async function POST(req: NextRequest) {
           "content-type": "application/json",
           "x-api-key": process.env.X_API_KEY,
           Authorization: getAuthorizationHeader(),
-          "roc-session": rocSid?.value || undefined,
+          "roc-session": rocSid?.value || rocUser || undefined,
 
         },
         body: method === "GET" ? undefined : JSON.stringify(payload),
