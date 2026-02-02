@@ -1080,7 +1080,7 @@ const AgentForm: React.FC<AgentFormProps> = ({
                   disabled={!formik.isValid || isLoading}
                   className={`focus:ring-opacity-20 inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] p-4 sm:px-8 sm:py-3 text-sm font-medium text-white transition-all duration-300 hover:scale-105 hover:opacity-90 hover:shadow-lg hover:shadow-[#A855F7]/30 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50`}
                 >
-                  {agentData ? "Update Chat Assistant" : "Create Chat Assistant"}
+                  {agentData ? "Update Chat Agent" : "Create Chat Agent"}
                   {isLoading ? <ArrowSpinner /> : <FiArrowRight className="h-4 w-4" />}
                 </button>
               </div>
