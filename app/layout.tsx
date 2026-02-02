@@ -5,6 +5,7 @@ import { Funnel_Display, Geist_Mono, Instrument_Sans } from "next/font/google";
 
 
 import "./globals.css";
+import ThemeInitializer from "@/components/themeinitializer";
 
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
@@ -57,6 +58,7 @@ export default function RootLayout({
             `,
           }}
         />
+         <ThemeInitializer />
         {children}
       </body>
     </html>

@@ -5,6 +5,24 @@
 @custom-variant dark (&:where(.dark, .dark *));
 @layer theme;
 @import "./theme.css" layer(theme);
+@theme {
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-bg: var(--primary-bg);
+  --color-primary-border: var(--primary-border);
+  --color-primary-ring: var(--primary-ring);
+  --color-primary-rgb: var(--primary-rgb);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-bg: var(--secondary-bg);
+  --color-secondary-border: var(--secondary-border);
+
+  --font-heading: var(--heading-font);
+  /* Extend sans font stack with our dynamic font */
+  --font-sans: var(--font-family);
+}
 
 @font-face {
   font-family: "Plus Jakarta Sans";

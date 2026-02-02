@@ -5,6 +5,7 @@ import { useState } from "react";
 import { setCookie } from "cookies-next";
 import { useSearchParams } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
+import themeJson from "@/theme.json"; // Import theme configuration
 
 export default function LoginPage() {
   const router = useRouter();
@@ -14,7 +15,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
 
   const searchParams = useSearchParams();
-  const mode = searchParams?.get("mode"); 
+  const mode = searchParams?.get("mode");
 
   const domain =
     typeof window !== "undefined" && window.location.hostname === "localhost"
@@ -121,18 +122,18 @@ export default function LoginPage() {
   return (
     <div className="grid min-h-[100dvh] grid-cols-1 bg-white lg:grid-cols-2">
       {/* LEFT SIDE: Centered Card */}
-      <div className="flex items-center justify-center px-6 py-12 bg-[#F3E8FF]/30">
+      <div className="flex items-center justify-center px-6 py-12 bg-primary/5">
         <div className="w-full max-w-[480px] rounded-[32px] bg-white p-8 shadow-2xl relative">
 
           {/* Logo */}
           <div className="absolute -top-10 left-1/2 -translate-x-1/2">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-lg">
-              <div className="relative h-12 w-12">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-lg overflow-hidden">
+              <div className="relative h-full w-full">
                 <Image
-                  src="/assets/Vlogo.png"
-                  alt="VGen Logo"
+                  src={themeJson.assets.logo}
+                  alt={`${themeJson.meta.title} Logo`}
                   fill
-                  className="object-contain"
+                  className="object-contain p-2"
                 />
               </div>
             </div>
@@ -140,7 +141,7 @@ export default function LoginPage() {
 
           <div className="mt-10 text-center">
             <h1 className="text-3xl font-bold text-[#2D2D2D]">
-              <span className="text-[#7C3AED] font-funnel">VGen AI</span> Login
+              <span className="text-primary font-heading">{themeJson.meta.title}</span> Login
             </h1>
             <p className="mt-2 text-sm text-gray-500">
               Hey, Enter your details to get sign in to your account
@@ -155,7 +156,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full rounded-xl bg-[#F8F9FE] px-4 py-3.5 text-sm text-gray-700 placeholder-gray-400 outline-none focus:ring-2 focus:ring-[#7C3AED]/20 transition-all"
+                className="w-full rounded-xl bg-[#F8F9FE] px-4 py-3.5 text-sm text-gray-700 placeholder-gray-400 outline-none focus:ring-2 focus:ring-primary/20 transition-all"
               />
             </div>
 
@@ -166,7 +167,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full rounded-xl bg-[#F8F9FE] px-4 py-3.5 text-sm text-gray-700 placeholder-gray-400 outline-none focus:ring-2 focus:ring-[#7C3AED]/20 transition-all"
+                className="w-full rounded-xl bg-[#F8F9FE] px-4 py-3.5 text-sm text-gray-700 placeholder-gray-400 outline-none focus:ring-2 focus:ring-primary/20 transition-all"
               />
               <button
                 type="button"
@@ -184,7 +185,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] py-3.5 text-sm font-semibold text-white shadow-lg transition-all hover:shadow-xl disabled:opacity-70 disabled:cursor-not-allowed"
+              className="w-full rounded-xl bg-primary hover:bg-primary-hover py-3.5 text-sm font-semibold text-white shadow-lg transition-all hover:shadow-xl disabled:opacity-70 disabled:cursor-not-allowed"
             >
               {loading ? "Signing in..." : "SIGN IN"}
             </button>
@@ -211,8 +212,8 @@ export default function LoginPage() {
             </button>
           </div> */}
 
-          <p className="mt-8 text-center text-xs text-[#E9D5FF]">
-            Copyright © VGen AI 2025
+          <p className="mt-8 text-center text-xs text-primary/40">
+            Copyright © {themeJson.meta.title} 2025
           </p>
 
         </div>
@@ -221,18 +222,18 @@ export default function LoginPage() {
       {/* RIGHT SIDE */}
       <div className="relative hidden lg:block h-full w-full">
         <Image
-          src="/assets/newloginimage.png"
+          src={themeJson.assets.loginBanner}
           alt="Login Illustration"
           fill
           className="object-cover"
           priority
         />
 
-        <div className="absolute inset-0 flex items-center justify-center px-12">
-          <h1 className="text-4xl leading-tight font-funnel font-bold text-white xl:text-5xl">
+        <div className="absolute inset-0 flex items-center justify-center px-12 bg-black/30">
+          <h1 className="text-4xl leading-tight font-heading font-bold text-white xl:text-5xl drop-shadow-lg">
             Move Beyond <br />
             Generic AI <br />
-            <span className="text-purple-200">
+            <span className="text-primary-bg">
               Build Your Own <br /> Specialists.
             </span>
           </h1>

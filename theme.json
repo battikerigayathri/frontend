@@ -1,36 +1,18 @@
 {
   "colors": {
-    "primary": {
-      "light": "#6e8ef5",
-      "medium": "#4a74ff",
-      "dark": "#042fbd"
-    },
-    "secondary": {
-      "light": "#A5B4FC",
-      "medium": "#6366F1",
-      "dark": "#3730A3"
-    },
-    "background": {
-      "light": "#EFF6FF",
-      "medium": "#DBEAFE",
-      "dark": "#1E40AF"
-    },
-    "text": {
-      "light": "#93C5FD",
-      "medium": "#2563EB",
-      "dark": "#1E3A8A"
-    },
-    "success": "#10B981",
-    "warning": "#F59E0B",
-    "error": "#EF4444"
+    "primary": "#0D9488",
+    "secondary": "#E5E7EB"
   },
-  "font": {
-    "base": "Inter, sans-serif",
-    "heading": "Poppins, sans-serif"
+  "meta": {
+    "title": "SeaGen AI",
+    "description": "SeaGen AI"
   },
-  "radius": {
-    "sm": "4px",
-    "md": "8px",
-    "lg": "16px"
+  "assets": {
+    "logo": "/assets/SGENLOGO.png",
+    "loginBanner": "/assets/sealogo.jpg"
+  },
+  "typography": {
+    "fontFamily": "'Plus Jakarta Sans', sans-serif",
+    "headingFont": "'Plus Jakarta Sans', sans-serif"
   }
 }
