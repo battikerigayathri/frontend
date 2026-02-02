@@ -93,7 +93,10 @@ export function applyTheme() {
 
     /* ---------- TEXT ---------- */
     "--text": "hsl(222 47% 11%)",
-    "--text-muted": "hsl(215 16% 47%)"
+    "--text-muted": "hsl(215 16% 47%)",
+    "--text-primary-dark": hsl(primary.h, primary.s, clamp(primary.l - 20)),
+    "--text-primary-medium": hsl(primary.h, primary.s, primary.l),
+    "--text-primary-light": hsl(primary.h, primary.s, clamp(primary.l + 10))
   }
 
   Object.entries(tokens).forEach(([key, value]) => {

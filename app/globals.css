@@ -5,6 +5,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 @layer theme;
 @import "./theme.css" layer(theme);
+
 @theme {
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
@@ -13,6 +14,9 @@
   --color-primary-border: var(--primary-border);
   --color-primary-ring: var(--primary-ring);
   --color-primary-rgb: var(--primary-rgb);
+  --color-text-primary-dark: var(--text-primary-dark);
+  --color-text-primary-medium: var(--text-primary-medium);
+  --color-text-primary-light: var(--text-primary-light);
 
   --color-secondary: var(--secondary);
   --color-secondary-hover: var(--secondary-hover);
@@ -189,10 +193,10 @@
 
 /* Purple Theme Custom Styles */
 :root {
-  --purple-light: #7a58ff;
-  --purple-medium: #bab9ff;
-  --purple-dark: #4800b6;
-  --purple-extra-dark: #4800b6;
+  --purple-light: var(--primary);
+  --purple-medium: var(--primary-bg);
+  --purple-dark: var(--primary-dark);
+  --purple-extra-dark: var(--primary-dark);
 }
 
 /* Custom button animations */
