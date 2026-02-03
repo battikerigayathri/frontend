@@ -30,6 +30,8 @@ interface ChatFormValues {
   guardrailsContext: string;
   is_public?: boolean;
   roles?: string[];
+  welcomeMessage: string;
+  welcomeDescription: string;
 }
 
 interface ChatFormProps {
@@ -127,6 +129,8 @@ const ChatForm: React.FC<ChatFormProps> = ({
     // ),
     is_public: Yup.boolean(),
     roles: Yup.array().of(Yup.string()),
+    welcomeMessage: Yup.string().required("Welcome message is required"),
+    welcomeDescription: Yup.string().required("Welcome description is required"),
   });
   useEffect(() => {
     if (chatData?.managedBy?.length > 0) {
@@ -207,7 +211,8 @@ const ChatForm: React.FC<ChatFormProps> = ({
       guardrailsContext: chatData?.guardrailsContext || "",
       guardrailsViolationFallback:
         chatData?.guardrailsViolationFallback || "",
-
+      welcomeMessage: chatData?.welcomeMessage || "",
+      welcomeDescription: chatData?.welcomeDescription || "",
       ...initialValues,
     },
     validationSchema,
@@ -413,11 +418,11 @@ const ChatForm: React.FC<ChatFormProps> = ({
             <div className="flex-1">
               {/* Basic Information Section */}
               <div className="">
-                <h2 className="dark:border-primary-dark/30 mb-6 border-b border-[#bab9ff]/30 pb-3 text-[14px] font-normal text-[#AB85FF]">
+                <h2 className="dark:border-primary-dark/30 mb-2 border-b border-[#bab9ff]/30 pb-3 text-[14px] font-normal text-[#AB85FF]">
                   {" "}
                   Basic Information
                 </h2>
-                <div className="flex flex-col gap-6">
+                <div className="flex flex-col gap-4">
                   {/* Name Field */}
                   <div className="space-y-2">
                     <label
@@ -569,7 +574,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                       )}
                   </div>
 
-                  <div className="mb-4 space-y-1">
+                  <div className="space-y-1">
                     <label className="block text-[12px] font-normal text-[#201140]">
                       Guardrails Context
                     </label>
@@ -592,8 +597,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                       )}
                   </div>
 
-
-                  <div className="mb-4 space-y-1">
+                  <div className="space-y-1">
                     <label className="block text-[12px] font-normal text-[#201140]">
                       Guardrails Violation Fallback
                     </label>
@@ -787,7 +791,6 @@ const ChatForm: React.FC<ChatFormProps> = ({
                 </div>
               </div>
 
-              {/* Agents Section */}
               {/* Agent Selection Section */}
               <div className="mb-4">
                 <h2 className="dark:border-primary-dark/30 mb-4 border-b border-[#E0E3EA] pb-1 text-[14px] font-normal text-[#AB85FF]">
@@ -1002,6 +1005,53 @@ const ChatForm: React.FC<ChatFormProps> = ({
                   className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-[12px] font-normal text-[#A894D1] transition-colors duration-200 placeholder:text-[#A894D1] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
                 />
               </div>
+              
+              <div className="space-y-2 mt-4 mb-4">
+  <label className="block text-[12px] font-normal text-[#201140]">
+    Welcome Title <span className="text-red-500">*</span>
+  </label>
+
+  <input
+    type="text"
+    name="welcomeMessage"
+    value={formik.values.welcomeMessage}
+    onChange={formik.handleChange}
+    onBlur={formik.handleBlur}
+    placeholder="e.g., Welcome to Math Assistant 👋"
+    className="w-full rounded-md border border-[#E0E3EA] px-4 py-3 text-[12px] focus:ring-2 focus:ring-[#bab9ff]/50"
+  />
+
+  {formik.touched.welcomeMessage && formik.errors.welcomeMessage && (
+    <p className="text-[12px] text-red-600">
+      {formik.errors.welcomeMessage}
+    </p>
+  )}
+</div>
+
+<div className="space-y-2">
+  <label className="block text-[12px] font-normal text-[#201140]">
+    Welcome Description <span className="text-red-500">*</span>
+  </label>
+
+  <textarea
+    name="welcomeDescription"
+    rows={3}
+    value={formik.values.welcomeDescription}
+    onChange={formik.handleChange}
+    onBlur={formik.handleBlur}
+    placeholder="Short intro message shown when chat starts..."
+    className="w-full resize-none rounded-md border border-[#E0E3EA] px-4 py-3 text-[12px] focus:ring-2 focus:ring-[#bab9ff]/50"
+  />
+
+  {formik.touched.welcomeDescription &&
+    formik.errors.welcomeDescription && (
+      <p className="text-[12px] text-red-600">
+        {formik.errors.welcomeDescription}
+      </p>
+    )}
+</div>
+
+
             </div>
           </div>
           {/* Form Actions */}

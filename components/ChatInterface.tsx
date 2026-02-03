@@ -38,11 +38,15 @@ import {
   LockOpen,
   ChevronUp,
   ChevronDown,
+  MessageSquare,
+  ThumbsDown,
+  ThumbsUp,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { chat } from "@microsoft/teams-js";
 import DotLoader from "./DotLoader";
 import Link from "next/link";
+import PromptCard from "./PromptCard";
 interface Message {
   id: string;
   content: string;
@@ -52,7 +56,12 @@ interface Message {
   files?: File[];
   guardRailsReason?: string;
   functionsResults?: FunctionResult[];
+  predictedNextQuestions?: string[];
   customeMessage?: string;
+  feedback?: {
+    type: "LIKE" | "DISLIKE";
+    comment?: string;
+  };
 }
 
 type FunctionResult = {
@@ -138,6 +147,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   name,
 }) => {
   const [messages, setMessages] = useState<Message[]>(initialMessages);
+  console.log(messages, "messages---");
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [listAgents, setListAgents] = useState<ListAgents[]>([]);
   const [selectedAgents, setSelectedAgents] = useState<any[]>([]);
@@ -187,7 +197,75 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [loadingAssistants, setLoadingAssistants] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [showScrollBottom, setShowScrollBottom] = useState(false);
+  const [messageFeedback, setMessageFeedback] = useState<{
+  [messageId: string]: "like" | "dislike" | null;
+}>({});
+const [showFeedbackModal, setShowFeedbackModal] = useState(false);
+const [activeFeedbackMessageId, setActiveFeedbackMessageId] = useState<string | null>(null);
+const [activeFeedbackType, setActiveFeedbackType] = useState<"LIKE" | "DISLIKE" | null>(null);
+const [feedbackText, setFeedbackText] = useState("");
+const [messageFeedbackText, setMessageFeedbackText] = useState<{
+  [messageId: string]: string;
+}>({});
+
+
+
   // const isGeneralAssistant = chatConfig?.slug === "general-assistant" || chatConfig?.slug === "hr-assistant";
+  
+
+const welcomeText = chatConfig?.welcomeMessage || "How can I assist you today?";
+const descriptionText =
+  chatConfig?.welcomeDescription ||
+  "Choose a prompt below to get started, or type your own question";
+  const parsePromptGrid = (description: string) => {
+  const gridMatch = description.match(
+    /<promptgrid[^>]*>([\s\S]*?)<\/promptgrid>/
+  );
+
+  if (!gridMatch) {
+    return { text: description, cards: [] };
+  }
+
+  const cards: { title: string; description?: string }[] = [];
+
+  const cardRegex = /<promptcard[^>]*>([\s\S]*?)<\/promptcard>/g;
+  let match;
+
+  while ((match = cardRegex.exec(gridMatch[1])) !== null) {
+    const raw = match[1].trim();
+
+    const [titleLine, descLine] = raw
+      .replace(/<small>|<\/small>/g, "")
+      .split("\n")
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    cards.push({
+      title: titleLine,
+      description: descLine,
+    });
+  }
+
+  const cleanText = description.replace(gridMatch[0], "").trim();
+
+  return { text: cleanText, cards };
+};
+  const { text: cleanDescription, cards } = parsePromptGrid(descriptionText);
+
+  const hasBackendCards = cards.length > 0;
+
+const cardsToRender = hasBackendCards
+  ? cards.map((c) => ({
+      title: c.title,
+      description: c.description,
+    }))
+  : promptCards.map((c) => ({
+      title: c.title,
+      description: c.description,
+    }));
+
+
+
 
 
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
@@ -307,9 +385,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       localStorage.setItem("darkMode", "false");
     }
   }, [darkMode, isMounted]);
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView();
-    // messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+ const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
@@ -608,22 +685,31 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       setChatConfig(chat);
     }
     setInputValue("Loading previous messages...");
-    const interactions = await serverFetch(
-      `/query-records`,
+const interactions = await serverFetch(
+  "/query-records",
+  {
+    documentQueries: [
       {
-        documentQueries: [
-          {
-            collectionName: "agentInteractions",
-            query: {
-              session: sessionId,
+        collectionName: "agentInteractions",
+        query: {
+          session: sessionId,
+        },
+        options: {
+          populate: [
+            {
+              path: "feedbackId",           
+              from: "llm_response_feedback",  
             },
-          },
-        ],
+          ],
+        },
       },
-      {
-        cache: "no-store",
-      },
-    );
+    ],
+  },
+  {
+    cache: "no-store",
+  }
+);
+
     const messages: Message[] = [];
 
     interactions.data[0]?.forEach((interaction: any, index: number) => {
@@ -641,6 +727,13 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         timestamp: interaction.timeStamp && new Date(interaction.timeStamp),
         guardRailsReason: interaction?.guardRailsReason,
         functionsResults: interaction?.functionsResults,
+        predictedNextQuestions: interaction?.predictedNextQuestions,
+feedback: interaction.feedbackId
+  ? {
+      type: interaction.feedbackId.type,
+      comment: interaction.feedbackId.comment,
+    }
+  : undefined,
         customeMessage: (() => {
           if (!index || index <= 1) return undefined;
 
@@ -670,6 +763,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         })(),
       });
     });
+    console.log("interaction.feedback", interactions.feedback);
+
     setMessages(messages);
     setConversations((prev) =>
       prev.map((conv) => {
@@ -782,6 +877,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         timestamp: new Date(),
         guardRailsReason: response?.guardRailsReason,
         functionsResults: response?.functionsResults,
+        predictedNextQuestions: response?.predictedNextQuestions,
         customeMessage: isHITAL ? (() => {
           const index = messages?.length > 1 ? messages.length - 2 : null;
           if (index === null) return undefined;
@@ -1104,6 +1200,41 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       setIsDeletingSession(false);
     }
   };
+
+  const handleRenameConversation = async (id: string, title: string) => {
+  if (!id || id === "NEW") return;
+
+  try {
+    await serverFetch(
+      "/update-record",
+      {
+        collectionName: "session",
+        recordId: id,
+        document: {
+          title: title,
+        },
+      },
+      {
+        cache: "no-store",
+      }
+    );
+    setConversations((prev) =>
+      prev.map((conv) =>
+        conv.id === id
+          ? {
+              ...conv,
+              title,
+            }
+          : conv
+      )
+    );
+
+    toast.success("Conversation renamed");
+  } catch (error) {
+    toast.error("Failed to rename conversation");
+  }
+};
+
 
   const handleCopyMessage = (messageId: string) => {
     // Copy logic handled in MessageActions component
@@ -1510,6 +1641,27 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       </div>
     );
   }
+const submitFeedback = async ({
+  messageId,
+  feedbackType,
+  feedback,
+}: {
+  messageId: string;
+  feedbackType: "LIKE" | "DISLIKE";
+  feedback: string;
+}) => {
+  await serverFetch(
+    "/response-feedback",
+    {
+      userId: getCookie("userId") as string,
+      email: getCookie("rocEmail") as string,
+      responseId: messageId.match(/^[a-f0-9]{24}/)?.[0] || messageId,
+      type: feedbackType,
+      comment: feedback || "",
+    },
+    { cache: "no-store" }
+  );
+};
 
   return (
     <div className="to-primary-medium/10 flex h-screen overflow-hidden bg-gradient-to-br from-[#bab9ff]/5 dark:from-gray-900 dark:to-gray-800">
@@ -1538,10 +1690,11 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         authCheckData={authCheckData}
         setChatConfig={setChatConfig}
         setSelectedChatbotForNew={setSelectedChatbotForNew}
+        onRenameConversation={handleRenameConversation}
       />
 
       {/* Main Chat Area */}
-      <div className="flex flex-1 flex-col transition-all duration-300 ease-in-out">
+      <div className="relative flex flex-1 flex-col transition-all duration-300 ease-in-out">
         {/* Header */}
         <div className="fixed top-0 left-0 right-0 z-40 bg-white backdrop-blur-sm lg:static">
           <div className="flex items-center justify-between bg-white px-4 py-3 dark:bg-black">
@@ -1724,47 +1877,34 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                   />
                 </div>
 
-                <h1 className="mb-5 text-[20px] leading-[0.9] font-medium md:text-[30px] lg:text-[40px] dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)]">
-                  <span className="font-funnel bg-[#4C2899] bg-clip-text text-transparent">
-                    How can I assist you today?
-                  </span>
-                </h1>
+<h1 className="mb-2 text-[20px] leading-[0.9] font-medium md:text-[30px] lg:text-[40px] dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)]">
+  <span className="font-funnel bg-[#4C2899] bg-clip-text text-transparent">
+    {welcomeText}
+  </span>
+</h1>
+<MarkdownRenderer
+  content={cleanDescription}
+  className=" max-w-lg text-[12px]"
+/>
 
-                <p className="mb-4 max-w-lg text-[12px] text-[#A894D1] dark:text-white">
-                  Choose a prompt below to get started, or type your own
-                  question
-                </p>
+
 
                 {/* Prompt Cards Section - Updated for dark mode */}
-                <div className="grid w-full max-w-xl gap-3 grid-cols-2 lg:grid-cols-2">
-                  {promptCards.map((card) => (
-                    <div
-                      key={card.id}
-                      className="group relative flex cursor-pointer items-center gap-3 rounded-lg border border-[#F2ECFF] bg-white p-3 transition-transform duration-300 hover:scale-[1.02] dark:border-gray-600 dark:bg-gray-800"
-                    >
-                      <div className="flex flex-shrink-0 items-center justify-center overflow-hidden rounded-[9px] bg-[#F2ECFF] p-2 dark:bg-[#1F1635]">
-                        <Image
-                          src={darkMode ? card.iconDark : card.iconLight}
-                          alt={card.title}
-                          width={20}
-                          height={20}
-                          className="rounded-md object-cover transition-all duration-300"
-                        />
-                      </div>
+{cardsToRender.length > 0 && (
+  <div className="grid w-full max-w-xl gap-4 grid-cols-1 sm:grid-cols-2">
+    {cardsToRender.map((card, index) => (
+      <PromptCard
+        key={index}
+        title={card.title}
+        description={card.description}
+        onClick={() => handleSend(card.title)}
+      />
+    ))}
+  </div>
+)}
 
-                      <div className="flex flex-col text-left">
-                        <h3 className="mb-0.5 text-base text-[12px] font-medium font-semibold text-[#4C2899] dark:text-white">
-                          {card.title}
-                        </h3>
-                        <p className="text-xs text-[10px] text-[#A894D1] opacity-90 dark:text-gray-300">
-                          {card.description}
-                        </p>
-                      </div>
-                      <div className="absolute inset-0 rounded-lg bg-gray-200 opacity-0 transition-opacity duration-300 group-hover:opacity-10 dark:bg-white" />
-                    </div>
-                  ))}
+
                 </div>
-              </div>
             ) : (
               // Your existing messages rendering code...
               messages.map((message) => (
@@ -1838,18 +1978,11 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                       {message.role === "assistant" &&
                         message?.guardRailsReason && (
                           <div
-                            className="group absolute -top-0.5 -right-0.5 cursor-pointer"
+                            className="group absolute top-0 right-0 cursor-pointer"
                             title={message.guardRailsReason}
                           >
                             {/* Shield Icon */}
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              className="h-3 w-3 text-[#E6004A]"
-                              viewBox="0 0 24 24"
-                              fill="currentColor"
-                            >
-                              <path d="M12 1l9 4v6c0 5.25-3.4 10.74-9 12-5.6-1.26-9-6.75-9-12V5l9-4z" />
-                            </svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="text-[#753EED]"><path d="M19 5a2 2 0 0 0-2 2v11"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M7 13h10"/><path d="M7 9h10"/><path d="M9 5a2 2 0 0 0-2 2v11"/></svg>
                           </div>
                         )}
                       {message.role === "assistant" ? (
@@ -2027,26 +2160,165 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                       )}
                     </div>
 
-                    <div className="mt-1 flex items-center justify-between">
-                      <div
-                        className={`text-primary-dark/50 text-xs dark:text-gray-400 ${message.role === "user" ? "text-right" : ""
-                          }`}
-                      >
-                        {formatTime(message.timestamp)}
-                      </div>
+<div className="mt-1 flex items-center justify-between">
+  {/* Time */}
+  <div
+    className={`text-primary-dark/50 text-xs dark:text-gray-400 ${
+      message.role === "user" ? "text-right" : ""
+    }`}
+  >
+    {formatTime(message.timestamp)}
+  </div>
 
-                      {/* Message Actions */}
-                      <MessageActions
-                        messageId={message.id}
-                        content={message.content}
-                        onCopy={() => handleCopyMessage(message.id)}
-                        onDelete={handleDeleteMessage}
-                        onEdit={handleEditMessage}
-                        onRegenerate={handleRegenerateMessage}
-                        isAssistant={message.role === "assistant"}
-                        isVisible={hoveredMessageId === message.id}
-                      />
-                    </div>
+  <div className="flex items-center gap-2">
+    {message.role === "assistant" && hoveredMessageId === message.id && (
+      <div className="flex items-center gap-3 text-gray-400">
+        {/* Like */}
+<button
+  onClick={() => {
+    setActiveFeedbackMessageId(message.id);
+    setActiveFeedbackType("LIKE");
+    setShowFeedbackModal(true);
+  }}
+  className={`transition hover:text-[#7D3AED] ${
+    message.feedback?.type === "LIKE" ? "text-[#7D3AED]" : ""
+  }`}
+>
+  <ThumbsUp size={14} />
+</button>
+
+        {/* Dislike */}
+<button
+  onClick={() => {
+    setActiveFeedbackMessageId(message.id);
+    setActiveFeedbackType("DISLIKE");
+    setShowFeedbackModal(true);
+  }}
+  className={`transition hover:text-red-500 ${
+    message.feedback?.type === "DISLIKE" ? "text-red-500" : ""
+  }`}
+>
+  <ThumbsDown size={14} />
+</button>
+
+{showFeedbackModal && (
+  <div className="fixed inset-0 z-100 flex items-center justify-center bg-black/40">
+    <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl dark:bg-gray-900">
+      <h2 className="mb-2 text-lg font-semibold text-[#7D3AED] dark:text-white">
+        Feedback
+      </h2>
+
+      <p className="mb-3 text-sm text-gray-600 dark:text-gray-400">
+        {activeFeedbackType === "LIKE"
+          ? "What was satisfying about this response?"
+          : "What could be improved about this response?"}
+      </p>
+
+      <textarea
+        value={feedbackText}
+        onChange={(e) => setFeedbackText(e.target.value)}
+        placeholder="Optional feedback..."
+        className="w-full text-black rounded-lg border border-gray-300 p-3 text-sm outline-none focus:ring-2 focus:ring-[#7D3AED] dark:border-gray-700 dark:bg-gray-800 dark:text-white"
+        rows={4}
+      />
+
+      <div className="mt-4 flex justify-end gap-3">
+        <button
+          onClick={() => {
+            setShowFeedbackModal(false);
+            setFeedbackText("");
+            setActiveFeedbackMessageId(null);
+            setActiveFeedbackType(null);
+          }}
+          className="rounded-md px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800"
+        >
+          Cancel
+        </button>
+
+<button
+  onClick={async () => {
+    if (!activeFeedbackMessageId || !activeFeedbackType) return;
+
+    await submitFeedback({
+      messageId: activeFeedbackMessageId,
+      feedbackType: activeFeedbackType,
+      feedback: feedbackText,
+    });
+
+    setMessages((prevMessages) =>
+      prevMessages.map((msg) =>
+        msg.id === activeFeedbackMessageId
+          ? {
+              ...msg,
+              feedback: {
+                type: activeFeedbackType,
+                comment: feedbackText,
+              },
+            }
+          : msg
+      )
+    );
+
+    toast.success("Thanks for your feedback 🙌");
+
+    setShowFeedbackModal(false);
+    setFeedbackText("");
+    setActiveFeedbackMessageId(null);
+    setActiveFeedbackType(null);
+  }}
+  className="rounded-md bg-[#7D3AED] px-4 py-2 text-sm text-white hover:bg-[#6a2fca]"
+>
+  Submit
+</button>
+
+
+
+      </div>
+    </div>
+  </div>
+)}
+
+
+        {/* Feedback */}
+        {/* <button
+          onClick={() => toast("Feedback coming soon 🚀")}
+          className="transition hover:text-gray-600"
+          title="Give feedback"
+        >
+          <MessageSquare size={14} />
+        </button> */}
+      </div>
+    )}
+
+<div className="flex items-center gap-2">
+  <MessageActions
+    messageId={message.id}
+    content={message.content}
+    onCopy={() => handleCopyMessage(message.id)}
+    onDelete={handleDeleteMessage}
+    onEdit={handleEditMessage}
+    onRegenerate={handleRegenerateMessage}
+    isAssistant={message.role === "assistant"}
+    isVisible={hoveredMessageId === message.id}
+  />
+
+{message.feedback?.comment && (
+  <span
+    title={message.feedback.comment}
+    className="cursor-pointer text-gray-400 hover:text-[#7D3AED] text-xs"
+  >
+    ℹ️
+  </span>
+)}
+
+
+
+</div>
+
+  </div>
+</div>
+
+
                   </div>
                 </div>
               ))
@@ -2055,14 +2327,12 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             {/* Typing Indicator */}
             {isTyping && requestingConversationId === currentConversationId && (
               <div className="flex items-start space-x-3">
-                <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gray-200 dark:bg-gray-700">
-                  <Image
-                    src={LOGO_DOT}
-                    width={90}
-                    height={50}
-                    alt="logo"
-                    className="rounded-full"
-                  />
+                <div className="">
+                <img
+  src="/assets/VGen Logo.gif"
+  alt="VGen AI"
+  className="h-13 w-13 object-contain"
+/>
                 </div>
                 <div className="max-w-2xl">
                   <div className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-600 dark:bg-gray-800">
@@ -2074,6 +2344,18 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
             <div ref={messagesEndRef} />
           </div>
+             <div className="sticky bottom-4 w-full flex justify-center z-50">
+            {showScrollBottom && (
+              <button
+                onClick={scrollToBottom}
+                className="group flex h-8 w-8 items-center justify-center rounded-full bg-white/80  backdrop-blur-sm transition-all hover:bg-white hover:scale-110 border border-gray-200 dark:bg-gray-800/80 dark:border-gray-700 dark:hover:bg-gray-800"
+                title="Scroll to Bottom"
+              >
+                <ChevronDown className="h-5 w-5 text-gray-600 dark:text-gray-300" />
+              </button>
+            )}
+          </div>
+ 
         </div>
         {showFileUpload && (
           <div className="dark:border-primary-dark/30 border-t border-[#28065F] bg-black p-4 backdrop-blur-sm dark:bg-gray-800/80">
@@ -2112,6 +2394,31 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         <div className="fixed right-0 bottom-0 left-0 z-30 bg-white p-4 lg:static lg:z-auto dark:bg-black">
           <div className="bottom-4 mx-auto max-w-4xl">
             <div className="relative">
+              {(() => {
+                const lastMessage = messages[messages.length - 1];
+                if (
+                  lastMessage?.role === "assistant" &&
+                  lastMessage?.predictedNextQuestions &&
+                  lastMessage.predictedNextQuestions.length > 0
+                ) {
+                  return (
+                    <div className="mb-2 flex w-full space-x-2 overflow-x-auto no-scrollbar pb-1">
+                      {lastMessage.predictedNextQuestions
+                        .slice(0, 3)
+                        .map((question, idx) => (
+                          <button
+                            key={idx}
+                            onClick={() => handleSend(question)}
+                            className="whitespace-nowrap cursor-pointer rounded-full border border-[#7D3AED] bg-white/50 px-3 py-1 text-xs text-[#7D3AED] hover:bg-[#F3E8FF] backdrop-blur-sm transition hover:bg-primary/10 dark:border-primary-dark/30 dark:bg-gray-800/80 dark:text-primary-400 dark:hover:bg-gray-700"
+                          >
+                            {question}
+                          </button>
+                        ))}
+                    </div>
+                  );
+                }
+                return null;
+              })()}
               {/* Left Attachment Button */}
               {/* <button
                 onClick={() => setShowFileUpload(!showFileUpload)}

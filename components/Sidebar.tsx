@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { deleteCookie, getCookie } from "cookies-next";
 import {
@@ -29,6 +29,8 @@ import {
   Boxes,
   MessageSquare,
   EllipsisVertical,
+  Pencil,
+  Trash2,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import toast from "react-hot-toast";
@@ -72,6 +74,7 @@ interface SidebarProps {
   toggleMobileSidebar?: () => void;
   setChatConfig?: any;
   setSelectedChatbotForNew?: any;
+  onRenameConversation?:any;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -100,6 +103,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   authCheckData,
   setChatConfig,
   setSelectedChatbotForNew,
+  onRenameConversation
 }) => {
   const isOpen = isMobileOpen !== undefined ? isMobileOpen : propIsOpen;
   const onClose = toggleMobileSidebar || propOnClose;
@@ -116,6 +120,31 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [isStoreOpen, setIsStoreOpen] = useState(false);
+  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+const menuRef = useRef<HTMLDivElement | null>(null);
+const [editingId, setEditingId] = useState<string | null>(null);
+const [editTitle, setEditTitle] = useState("");
+
+
+useEffect(() => {
+  const handleClickOutside = (event: MouseEvent) => {
+    if (
+      menuRef.current &&
+      !menuRef.current.contains(event.target as Node)
+    ) {
+      setOpenMenuId(null);
+    }
+  };
+
+  if (openMenuId) {
+    document.addEventListener("mousedown", handleClickOutside);
+  }
+
+  return () => {
+    document.removeEventListener("mousedown", handleClickOutside);
+  };
+}, [openMenuId]);
+
 
   const pathname = usePathname();
 
@@ -943,39 +972,119 @@ const [avatarError, setAvatarError] = useState(false);
                           />
                         )}
 
-                        {isContentVisible && (
-                          <span className="ml-2 truncate text-sm font-normal text-gray-700 dark:text-gray-200">
-                            {truncateText(conversation.title, 30)}
-                          </span>
-                        )}
+{isContentVisible && (
+  editingId === conversation.id ? (
+    <input
+      autoFocus
+      value={editTitle}
+      onChange={(e) => setEditTitle(e.target.value)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (editTitle.trim() && editTitle !== conversation.title) {
+            onRenameConversation(conversation.id, editTitle.trim());
+          }
+          setEditingId(null);
+        }
+
+        if (e.key === "Escape") {
+          setEditTitle(conversation.title);
+          setEditingId(null);
+        }
+      }}
+      onBlur={() => {
+        if (editTitle.trim() && editTitle !== conversation.title) {
+          onRenameConversation(conversation.id, editTitle.trim());
+        }
+        setEditingId(null);
+      }}
+      className="
+        ml-2 w-full
+      rounded-md
+      border border-gray-300
+      bg-white
+      px-2 py-1.5
+      text-sm text-gray-800
+      outline-none
+      focus:border-gray-400
+      focus:ring-1 focus:ring-gray-300
+      dark:border-gray-600
+      dark:bg-[#1F1635]
+      dark:text-white
+      "
+    />
+  ) : (
+    <span className="ml-2 truncate text-sm font-normal text-gray-700 dark:text-gray-200">
+      {conversation.title}
+    </span>
+  )
+)}
+
+
+
                       </button>
 
                       {/* Delete Button */}
-                      {hoveredId === conversation.id && isContentVisible && (
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onDeleteConversation(conversation.id);
-                          }}
-                          disabled={isDeletingSession}
-                          className="absolute top-1/2 right-2 -translate-y-1/2 p-1 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100 hover:text-red-500"
-                          title="Delete conversation"
-                        >
-                          <svg
-                            className="h-3 w-3"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="2"
-                              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                            />
-                          </svg>
-                        </button>
-                      )}
+{hoveredId === conversation.id && isContentVisible && (
+  <button
+    onClick={(e) => {
+      e.stopPropagation();
+      setOpenMenuId(
+        openMenuId === conversation.id ? null : conversation.id
+      );
+    }}
+    className="absolute top-1/2 right-2 -translate-y-1/2 p-1 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100 hover:text-gray-600"
+  >
+    <EllipsisVertical className="h-4 w-4" />
+  </button>
+)}
+{openMenuId === conversation.id && (
+  <div
+    ref={menuRef}
+className="
+  absolute
+  right-0
+  top-8
+  mr-3
+  z-50
+  w-36
+  rounded-md
+  border border-gray-200
+  bg-white
+  shadow-lg
+  dark:border-gray-700
+  dark:bg-[#1F1635]
+"
+    onClick={(e) => e.stopPropagation()}
+  >
+    {/* Rename */}
+    <button
+onClick={() => {
+  setOpenMenuId(null);
+  setEditingId(conversation.id);
+  setEditTitle(conversation.title);
+}}
+      className="flex w-full items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-[#F3E8FF] dark:text-gray-200 dark:hover:bg-[#2A1D4A]"
+    >
+      <Pencil className="h-4 w-4 text-gray-500" />
+      Rename
+    </button>
+
+    {/* Delete */}
+    <button
+      onClick={() => {
+        setOpenMenuId(null);
+        onDeleteConversation(conversation.id);
+      }}
+      className="flex w-full items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
+    >
+      <Trash2 className="h-4 w-4 text-red-500" />
+      Delete
+    </button>
+  </div>
+)}
+
+
                     </div>
                   ))
                 )}
