@@ -1,8 +1,8 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { setCookie } from "cookies-next";
+import { useState, useEffect } from "react";
+import { setCookie, getCookie } from "cookies-next";
 import { useSearchParams } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
 
@@ -14,7 +14,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
 
   const searchParams = useSearchParams();
-  const mode = searchParams?.get("mode"); 
+  const mode = searchParams?.get("mode");
 
   const domain =
     typeof window !== "undefined" && window.location.hostname === "localhost"
@@ -116,6 +116,81 @@ export default function LoginPage() {
     }
   };
 
+  const handleLoginWithMicrosoft = () => {
+    const backendUrl = process.env.NEXT_PUBLIC_ROC_FRONTEND_URL?.replace(/\/$/, "")
+
+    const currentUrl =
+      typeof window !== "undefined" && window.location.hostname === "localhost"
+        ? "http://localhost:3000"
+        : "https://ai.vithiit.com";
+
+
+    const targetUrl = `${backendUrl}/sso-login-redirect?redirect_url=pmpo&redirect_to=${currentUrl}/session&sso=true`;
+
+    window.location.href = targetUrl;
+  };
+
+  useEffect(() => {
+    const checkSSOLogin = async () => {
+
+      const rawSessionId = getCookie("res-ai-session") || getCookie("rocSid");
+      const isLoginComplete = getCookie("userLogin");
+
+      if (rawSessionId && !isLoginComplete) {
+        setLoading(true);
+        try {
+          const query = `
+            query Me {
+              me {
+                id
+                role
+                region
+                firstName
+                lastName
+                email
+              }
+            }
+          `;
+
+          const res = await fetch("https://api-connect.vithiit.com/graphql", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-api-key": "121",
+              "session": String(rawSessionId)
+            },
+            body: JSON.stringify({ query }),
+          });
+
+          const data = await res.json();
+
+          if (data.data?.me) {
+            const userData = data.data.me;
+            const sessionId = rawSessionId;
+
+            setCookie("rocSid", sessionId, { domain, secure: true });
+            setCookie("userId", userData?.id, { domain, secure: true });
+            setCookie("userRole", userData?.role, { domain, secure: true });
+            setCookie("userLogin", "true", { domain, secure: true });
+            setCookie("RegionCode", userData?.region || "en-in", { domain, secure: true });
+            setCookie("username", `${userData?.firstName} ${userData?.lastName}`, { domain });
+            setCookie("b2bFirstName", userData?.firstName, { domain, secure: true });
+            setCookie("rocEmail", userData?.email, { domain, secure: true });
+
+            router.push(`/session?sessionId=${sessionId}&redirectTo=/chat`);
+          }
+        } catch (err) {
+          console.error("SSO Profile Fetch Error", err);
+        } finally {
+          setLoading(false);
+        }
+      } else if (rawSessionId && isLoginComplete) {
+      }
+    };
+
+    checkSSOLogin();
+  }, [router, domain]);
+
   const [showPassword, setShowPassword] = useState(false);
 
   return (
@@ -190,26 +265,29 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {/* <div className="my-8 flex items-center justify-center gap-4">
+          <div className="my-8 flex items-center justify-center gap-4">
             <div className="h-[1px] w-20 bg-gray-200"></div>
             <span className="text-sm text-gray-400">or sign in with</span>
             <div className="h-[1px] w-20 bg-gray-200"></div>
           </div>
 
           <div className="space-y-3">
-            <button type="button" className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#F8F9FE] py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100">
+            {/* <button type="button" className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#F8F9FE] py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100">
               <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" className="h-5 w-5" />
               Continue with Google
-            </button>
-            <button type="button" className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#F8F9FE] py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100">
-              <img src="https://www.svgrepo.com/show/452263/microsoft.svg" alt="Microsoft" className="h-5 w-5" />
+            </button> */}
+            <button
+              type="button"
+              onClick={() => handleLoginWithMicrosoft()}
+              className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#F8F9FE] py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100">
+              <img src="/assets/microsoft.svg" alt="Microsoft" className="h-5 w-5" />
               Continue with Microsoft
             </button>
-            <button type="button" className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#F8F9FE] py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100">
+            {/* <button type="button" className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#F8F9FE] py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100">
               <img src="https://www.svgrepo.com/show/445136/apple.svg" alt="Apple" className="h-5 w-5" />
               Continue with Apple
-            </button>
-          </div> */}
+            </button> */}
+          </div>
 
           <p className="mt-8 text-center text-xs text-[#E9D5FF]">
             Copyright © VGen AI 2025
