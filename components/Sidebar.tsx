@@ -1093,23 +1093,20 @@ const Sidebar: React.FC<SidebarProps> = ({
                 {isInitialLoading && (
                   <>
                     <div className="animate-pulse">
-                      {[...Array(3)].map((_, i) => (
+                      {[...Array(10)].map((_, i) => (
                         <div
                           key={i}
-                          className="h-16 rounded-xl bg-white/50 dark:bg-gray-800/50"
+                          className="animate-pulse rounded-xl  bg-white mb-5 dark:bg-[#212121]"
                         >
-                          <div className="h-full w-full p-3">
-                            <div className="dark:bg-primary-dark/30 mb-2 h-4 w-1/2 rounded bg-[#bab9ff]/30" />
-                            <div className="dark:bg-primary-dark/20 h-3 w-3/4 rounded bg-[#bab9ff]/20" />
-                          </div>
+                          <div className="h-4 w-full bg-gray-100 rounded dark:bg-gray-700"></div>
                         </div>
                       ))}
                     </div>
-                    <div className="mt-4 text-center">
+                    {/* <div className="mt-4 text-center">
                       <div className="text-primary-dark/50 flex items-center justify-center space-x-2 text-xs dark:text-gray-500">
                         <div className="border-primary-medium h-2 w-2 animate-spin rounded-full border border-t-transparent"></div>
                       </div>
-                    </div>
+                    </div> */}
                   </>
                 )}
               </div>

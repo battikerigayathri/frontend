@@ -47,9 +47,8 @@ const Loader: React.FC<LoaderProps> = ({
       {[0, 1, 2].map((i) => (
         <div
           key={i}
-          className={`${
-            size === "sm" ? "w-2 h-2" : size === "md" ? "w-3 h-3" : size === "lg" ? "w-4 h-4" : "w-5 h-5"
-          } animate-bounce rounded-full bg-primary-medium`}
+          className={`${size === "sm" ? "w-2 h-2" : size === "md" ? "w-3 h-3" : size === "lg" ? "w-4 h-4" : "w-5 h-5"
+            } animate-bounce rounded-full bg-primary-medium`}
           style={{
             animationDelay: `${i * 0.2}s`,
             animationDuration: "1.4s",
@@ -75,9 +74,8 @@ const Loader: React.FC<LoaderProps> = ({
       {[0, 1, 2, 3, 4].map((i) => (
         <div
           key={i}
-          className={`${
-            size === "sm" ? "w-1" : size === "md" ? "w-1.5" : size === "lg" ? "w-2" : "w-3"
-          } animate-wave rounded-full bg-primary-medium`}
+          className={`${size === "sm" ? "w-1" : size === "md" ? "w-1.5" : size === "lg" ? "w-2" : "w-3"
+            } animate-wave rounded-full bg-primary-medium`}
           style={{
             height: size === "sm" ? "16px" : size === "md" ? "24px" : size === "lg" ? "32px" : "40px",
             animationDelay: `${i * 0.1}s`,
@@ -105,7 +103,7 @@ const Loader: React.FC<LoaderProps> = ({
     <div className={`flex flex-col items-center justify-center space-y-4 ${className}`}>
       {renderLoader()}
       {text && (
-        <div className={`${textSizeClasses[size]} font-medium text-primary-dark dark:text-[#bab9ff]`} style={{fontFamily:"VastagoGroteskSemiBold"}}>
+        <div className={`${textSizeClasses[size]} font-medium text-primary-dark dark:text-[#bab9ff]`} style={{ fontFamily: "VastagoGroteskSemiBold" }}>
           {text}
         </div>
       )}
@@ -127,7 +125,7 @@ const Loader: React.FC<LoaderProps> = ({
 
 // Loading skeleton components
 export const SkeletonCard = () => (
-  <div className="animate-pulse rounded-xl border border-[#bab9ff]/30 bg-white p-6 shadow-sm dark:border-primary-dark/50 dark:bg-gray-800">
+  <div className="animate-pulse rounded-xl border border-[#bab9ff]/30 bg-white p-6 shadow-sm dark:border-[#313131] dark:bg-[#212121]">
     <div className="flex items-start justify-between">
       <div className="flex-1">
         <div className="mb-2 h-6 w-3/4 rounded bg-[#bab9ff]/30 dark:bg-gray-700"></div>
