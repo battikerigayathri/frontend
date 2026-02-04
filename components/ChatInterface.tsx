@@ -41,6 +41,7 @@ import {
   MessageSquare,
   ThumbsDown,
   ThumbsUp,
+  Info,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { chat } from "@microsoft/teams-js";
@@ -1664,6 +1665,11 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       { cache: "no-store" }
     );
   };
+  const isResponseGenerating =
+  isTyping ||
+  conversationLoading ||
+  requestingConversationId === currentConversationId;
+
 
   return (
     <div className="to-primary-medium/10 flex h-screen overflow-hidden bg-gradient-to-br from-[#bab9ff]/5 dark:from-gray-900 dark:to-gray-800">
@@ -1872,7 +1878,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         <div
           ref={scrollContainerRef}
           onScroll={handleScroll}
-          className="no-scrollbar flex-1 overflow-y-auto overflow-x-hidden bg-white px-4 py-10 pb-32 lg:pb-0 dark:bg-[#212121]"
+          className="no-scrollbar flex-1 overflow-y-auto overflow-x-hidden bg-white px-4 py-10 pb-46 lg:pb-0 dark:bg-[#212121]"
         >
           <div className="mx-auto max-w-6xl space-y-4 mt-6 sm:mt-0 md:mt-6 lg:mt-0">
             {messages?.length === 0 ? (
@@ -2180,7 +2186,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                       </div>
 
                       <div className="flex items-center gap-2">
-                        {message.role === "assistant" && hoveredMessageId === message.id && (
+                        {message.role === "assistant" && hoveredMessageId === message.id && !isResponseGenerating && (
                           <div className="flex items-center gap-3 text-gray-400">
                             {/* Like */}
                             <button
@@ -2314,16 +2320,27 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                             isVisible={hoveredMessageId === message.id}
                           />
 
-                          {message.feedback?.comment && (
-                            <span
-                              title={message.feedback.comment}
-                              className="cursor-pointer text-gray-400 hover:text-[#7D3AED] text-xs"
-                            >
-                              ℹ️
-                            </span>
-                          )}
+{message.feedback?.comment && (
+  <div className="relative group">
+    <span className="cursor-pointer text-gray-400 hover:text-[#7D3AED] text-xs">
+      <Info size={16} />
+    </span>
 
-
+    {/* Tooltip */}
+    <div
+      className="
+        pointer-events-none absolute bottom-full left-1/2 mb-2
+        w-max max-w-xs -translate-x-1/2 rounded-md
+        bg-gray-900 px-3 py-1.5 text-xs text-white
+        opacity-0 transition-opacity duration-200
+        group-hover:opacity-100
+        dark:bg-gray-700
+      "
+    >
+      {message.feedback.comment}
+    </div>
+  </div>
+)}
 
                         </div>
 
@@ -2421,7 +2438,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                           <button
                             key={idx}
                             onClick={() => handleSend(question)}
-                            className="whitespace-nowrap cursor-pointer rounded-full border border-[#7D3AED] bg-white/50 px-3 py-1 text-xs text-[#7D3AED] hover:bg-[#F3E8FF] backdrop-blur-sm transition hover:bg-primary/10 dark:border-primary-dark/30 dark:bg-gray-800/80 dark:text-primary-400 dark:hover:bg-gray-700"
+                            className="whitespace-nowrap cursor-pointer rounded-full border border-primary-dark/90 bg-white/50 px-3 py-1 text-xs text-primary-dark/90 hover:bg-[#F3E8FF] backdrop-blur-sm transition hover:bg-primary/10 dark:border-primary-dark/30 dark:bg-gray-800/80 dark:text-primary-400 dark:hover:bg-gray-700"
                           >
                             {question}
                           </button>
