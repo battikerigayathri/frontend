@@ -137,7 +137,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
           ),
           table: ({ children }) => (
             <div className="my-4 overflow-x-auto max-w-full">
-              <table className="min-w-full overflow-hidden rounded-lg border border-[#bab9ff]/30 dark:border-primary-dark/30">
+              <table className="min-w-full overflow-hidden rounded-lg border border-[#bab9ff]/30 dark:border-white">
                 {children}
               </table>
             </div>
@@ -148,12 +148,12 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
             </thead>
           ),
           th: ({ children }) => (
-            <th className="border border-[#bab9ff]/30 px-4 py-2 text-left font-semibold text-primary-dark dark:border-primary-dark/30 dark:text-white">
+            <th className="border border-[#bab9ff]/30 px-4 py-2 text-left font-semibold text-primary-dark dark:border-white dark:text-white">
               {children}
             </th>
           ),
           td: ({ children }) => (
-            <td className="border border-[#bab9ff]/30 px-4 py-2 text-primary-dark/90 dark:border-primary-dark/30 dark:text-gray-200">
+            <td className="border border-[#bab9ff]/30 px-4 py-2 text-primary-dark/90 dark:border-white dark:text-gray-200">
               {children}
             </td>
           ),
@@ -178,7 +178,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
             </em>
           ),
           hr: () => (
-            <hr className="my-6 border-t border-[#bab9ff]/30 dark:border-primary-dark/30" />
+            <hr className="my-6 border-t border-[#bab9ff]/30 dark:border-white" />
           ),
         }}
       >

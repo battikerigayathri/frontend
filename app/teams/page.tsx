@@ -73,14 +73,14 @@ export default function HubState() {
   return (
     <div id="hubState">
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-white">
+        <div className="flex flex-col items-center justify-center min-h-screen bg-white dark:bg-[#0B0B14]">
           <img
             src="/assets/VGen Logo.gif"
             alt="VGen AI Logo Animation"
             className="w-32 h-32 object-contain mb-6"
           />
 
-          <p className="text-lg text-gray-700 font-medium text-center px-4">
+          <p className="text-lg text-gray-700 dark:text-white font-medium text-center px-4">
             VGen AI — intelligent care, redefined.
           </p>
         </div>

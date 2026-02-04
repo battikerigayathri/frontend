@@ -87,7 +87,7 @@ const MessageActions: React.FC<MessageActionsProps> = ({
         {/* Copy Button */}
         <button
           onClick={handleCopy}
-          className="rounded-lg border border-[#bab9ff]/30 p-1.5 text-primary-medium transition-all duration-200 hover:scale-105 hover:border-primary-medium/50 hover:bg-[#bab9ff]/10 dark:border-primary-dark/30 dark:hover:bg-primary-dark/10"
+            className="rounded-lg border border-[#bab9ff]/30 p-1.5 text-primary-medium dark:text-white dark:border-white dark:hover:border-white transition-all duration-200 hover:scale-105 hover:border-primary-medium/50 hover:bg-[#bab9ff]/10"
           title="Copy message"
         >
           <svg

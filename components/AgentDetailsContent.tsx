@@ -217,11 +217,11 @@ const isAssistantStore = pathname.includes("chatassistant-store");
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans antialiased">
-      <div className="bg-opacity-90 sticky top-0 z-20 flex items-center border-b border-gray-200 bg-white px-6 py-4 backdrop-blur-sm md:px-8">
+    <div className="min-h-screen bg-gray-50 font-sans antialiased dark:bg-[#212121]">
+      <div className="bg-opacity-90 sticky top-0 z-20 flex items-center border-b border-gray-200 dark:border-[#313131] bg-white dark:bg-[#212121] px-6 py-4 backdrop-blur-sm md:px-8">
         <button
           onClick={() => router.back()}
-          className="flex cursor-pointer items-center text-gray-600 transition-colors duration-200 hover:text-gray-800"
+          className="flex cursor-pointer items-center text-gray-600 dark:text-white transition-colors duration-200 hover:text-gray-800 "
         >
           <ChevronLeft className="mr-1 h-6 w-6" />
           <span className="text-lg font-medium">Back</span>
@@ -245,10 +245,10 @@ const isAssistantStore = pathname.includes("chatassistant-store");
             />
           </div>
           <div className="mt-4 flex-1 text-center md:mt-0 md:text-left">
-            <h1 className="text-3xl leading-tight font-extrabold text-gray-900 md:text-4xl">
+            <h1 className="text-3xl leading-tight font-extrabold text-gray-900 dark:text-white md:text-4xl">
               {localAgent?.name}
             </h1>
-            <p className="mt-1 text-lg text-gray-600">
+            <p className="mt-1 text-lg text-gray-600 dark:text-white">
               Version {localAgent?.version} ·{" "}
               <TypeBadge
                 type={localAgent?.is_public ? "Public" : "Restricted"}
@@ -282,7 +282,7 @@ const isAssistantStore = pathname.includes("chatassistant-store");
           </div>
         </div>
         <div className="mb-8">
-          <h2 className="mb-4 text-2xl font-bold text-gray-900">
+          <h2 className="mb-4 text-2xl font-bold text-gray-900 dark:text-white">
             About This {isAssistantStore ? "Assistant" : "Agent"}
           </h2>
           {/* <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">{localAgent?.description}</p> */}

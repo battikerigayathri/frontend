@@ -62,7 +62,7 @@ const StatusButton = ({
         return {
           text: "Approved",
           className:
-            "bg-green-100 text-green-800 border-green-200 cursor-default",
+            "bg-green-100 text-green-800 border-green-200 cursor-default dark:text-black",
           icon: (
             <div className="mr-1.5 h-2 w-2 rounded-full bg-green-500"></div>
           ),
@@ -72,7 +72,7 @@ const StatusButton = ({
         return {
           text: "Requested",
           className:
-            "bg-yellow-100 text-yellow-800 border-yellow-200 cursor-default",
+            "bg-yellow-100 text-yellow-800 border-yellow-200 cursor-default dark:text-black",
           icon: <Clock className="mr-1.5 h-3 w-3" />,
           isButton: false,
         };
@@ -80,7 +80,7 @@ const StatusButton = ({
         return {
           text: "Pending",
           className:
-            "bg-yellow-100 text-yellow-800 border-yellow-200 cursor-default",
+            "bg-yellow-100 text-yellow-800 border-yellow-200 cursor-default dark:text-black",
           icon: <Clock className="mr-1.5 h-3 w-3" />,
           isButton: false,
         };
@@ -232,12 +232,12 @@ const AgentCard = ({
   return (
     <div
       key={agent._id?.$oid}
-      className="relative flex flex-col rounded-2xl border border-gray-200 bg-gradient-to-b from-white to-[#FCFAFF] p-6 transition-all duration-200 ease-out hover:scale-[0.9] hover:shadow-lg"
+      className="relative flex flex-col rounded-2xl border border-gray-200 dark:border-[#313131] bg-white dark:bg-[#373838] p-6 transition-all duration-200 ease-out hover:scale-[0.9] hover:shadow-lg"
     >
       {/* Top badges */}
       <div className="mb-6 flex items-center justify-between">
         <TypeBadge type={agent?.is_public ? "Public" : "Restricted"} />
-        <span className="text-xs font-semibold text-gray-500">
+        <span className="text-xs font-semibold text-gray-500 dark:text-white">
           {statusLabel}
         </span>
       </div>
@@ -257,12 +257,12 @@ const AgentCard = ({
       </div>
 
       {/* Title */}
-      <h3 className="text-center text-lg font-semibold text-gray-900">
+      <h3 className="text-center text-lg font-semibold text-gray-900 dark:text-[#AFAFAF]">
         {_.startCase(agent?.name)}
       </h3>
 
       {/* Description */}
-      <p className="mt-2 line-clamp-3 text-center text-sm text-gray-500">
+      <p className="mt-2 line-clamp-3 text-center text-sm text-gray-500 dark:text-white">
         {agent?.description}
       </p>
 
@@ -280,7 +280,8 @@ const AgentCard = ({
       <div className="mt-auto flex items-center justify-between">
         <Link
           href={`${basePath}/${agent?.slug}`}
-          className="text-sm font-medium text-indigo-600 hover:underline"
+          className="text-sm font-medium text-indigo-600 hover:underline dark:text-gray-300 dark:hover:text-gray-200
+"
         >
           View details
         </Link>
@@ -508,14 +509,14 @@ export default function AgentStoreContent({
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-white">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-white dark:bg-[#0B0B14]">
         <img
           src="/assets/VGen Logo.gif"
           alt="VGen AI Logo Animation"
           className="mb-6 h-32 w-32 object-contain"
         />
 
-        <p className="px-4 text-center text-lg font-medium text-gray-700">
+        <p className="px-4 text-center text-lg font-medium text-gray-700 dark:text-white">
           Smart agents on the way...
         </p>
       </div>
@@ -523,7 +524,7 @@ export default function AgentStoreContent({
   }
   // console.log(approvedAgentsToRender?.length == 0, "dd")
   return (
-    <div className="min-h-screen font-sans">
+    <div className="min-h-screen font-sans dark:bg-[#212121]">
       <div className="">
         <div className="px-4 pb-6 sm:py-6 sm:px-6 lg:px-8">
           <div className="mt-5 flex items-center gap-3 sm:mt-0">
@@ -538,12 +539,12 @@ export default function AgentStoreContent({
               />
             </button> */}
 
-            <h1 className="text-xl font-normal text-[#4C2899] sm:text-2xl md:text-3xl dark:text-[#E5D9FF]">
+            <h1 className="text-xl font-normal text-[#4C2899] dark:text-[#AFAFAF] sm:text-2xl md:text-3xl">
               Assistant Store
             </h1>
           </div>
 
-          <p className="text-md mt-2 text-gray-500">
+          <p className="text-md mt-2 text-gray-500 dark:text-white">
             Discover and deploy AI assistants to automate your business processes.
           </p>
         </div>
@@ -560,7 +561,7 @@ export default function AgentStoreContent({
               placeholder="Search assistants..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-lg border border-gray-300 py-2.5 pr-3 pl-10 text-sm focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-lg border border-gray-300 dark:border-[#313131] py-2.5 pr-3 pl-10 text-sm focus:ring-2 focus:ring-blue-500 dark:bg-[#2F2F2F] dark:placeholder:text-white dark:text-white dark:focus:ring-[#313131]"
             />
           </div>
 
@@ -578,7 +579,7 @@ export default function AgentStoreContent({
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value as any)}
-              className="flex-1 min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm"
+              className="flex-1 min-w-0 rounded-lg border border-gray-300 bg-white dark:bg-[#2F2F2F] dark:border-[#313131] dark:text-white px-3 py-2.5 text-sm"
             >
               <option value="All">All Types</option>
               <option value="Public">Public</option>
@@ -602,7 +603,7 @@ export default function AgentStoreContent({
         {approvedAgents.length > 0 && (
           <>
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-gray-900">
+              <h2 className="text-lg font-semibold text-gray-900 dark:text-[#AFAFAF]">
                 {approvedSectionTitle}
               </h2>
 
@@ -635,7 +636,7 @@ export default function AgentStoreContent({
         {otherAgents.length > 0 && (
           <>
             <div className="mb-4">
-              <h2 className="text-lg font-semibold text-gray-900">
+              <h2 className="text-lg font-semibold text-gray-900 dark:text-[#AFAFAF]">
                 {otherSectionTitle}
               </h2>
             </div>

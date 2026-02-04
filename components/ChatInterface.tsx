@@ -1408,12 +1408,12 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const ToggleButton = () => (
     <div
       onClick={() => setDarkMode(!darkMode)}
-      className="flex cursor-pointer items-center justify-center rounded-md border border-gray-200 bg-transparent p-2 transition-all duration-300 dark:border-[#2D007B]"
+      className="flex cursor-pointer items-center justify-center rounded-md border border-gray-200 bg-transparent p-2 transition-all duration-300 dark:border-[#313131]"
     >
       {darkMode ? (
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          className="h-4 w-4 rotate-0 transform text-[#2D007B] transition-all duration-300"
+          className="h-4 w-4 rotate-0 transform text-[#181818] transition-all duration-300"
           fill="currentColor"
           viewBox="0 0 24 24"
         >
@@ -1497,14 +1497,14 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
   if (isInitialLoading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-white">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-white dark:bg-[#0B0B14]">
         <img
           src="/assets/VGen Logo.gif"
           alt="VGen AI Logo Animation"
           className="mb-6 h-32 w-32 object-contain"
         />
 
-        <p className="px-4 text-center text-lg font-medium text-gray-700">
+        <p className="px-4 text-center text-lg font-medium text-gray-700 dark:text-white">
           Smart agents on the way...
         </p>
       </div>
@@ -1544,7 +1544,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       <div className="flex flex-1 flex-col transition-all duration-300 ease-in-out">
         {/* Header */}
         <div className="fixed top-0 left-0 right-0 z-40 bg-white backdrop-blur-sm lg:static">
-          <div className="flex items-center justify-between bg-white px-4 py-3 dark:bg-black">
+          <div className="flex items-center justify-between bg-white px-4 py-3 dark:bg-[#212121]">
             <div className="flex items-center space-x-3">
               <button
                 onClick={() => {
@@ -1667,7 +1667,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 </button>
 
                 {showUserMenu && (
-                  <div className="absolute right-0 mt-2 w-40 rounded-lg border border-gray-200 bg-white shadow-lg dark:border-gray-600 dark:bg-gray-800 z-20">
+                  <div className="absolute right-0 mt-2 w-40 rounded-lg border border-gray-200 bg-white shadow-lg dark:border-[#313131] dark:bg-[#303030] z-20">
                     <div className="py-1 text-sm text-gray-800 dark:text-white">
                       <button
                         onClick={() => {
@@ -1709,7 +1709,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         <div
           ref={scrollContainerRef}
           onScroll={handleScroll}
-          className="no-scrollbar flex-1 overflow-y-auto overflow-x-hidden bg-white px-4 py-10 pb-32 lg:pb-0 dark:bg-black"
+          className="no-scrollbar flex-1 overflow-y-auto overflow-x-hidden bg-white px-4 py-10 pb-32 lg:pb-0 dark:bg-[#212121]"
         >
           <div className="mx-auto max-w-6xl space-y-4 mt-6 sm:mt-0 md:mt-6 lg:mt-0">
             {messages?.length === 0 ? (
@@ -1725,7 +1725,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 </div>
 
                 <h1 className="mb-5 text-[20px] leading-[0.9] font-medium md:text-[30px] lg:text-[40px] dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)]">
-                  <span className="font-funnel bg-[#4C2899] bg-clip-text text-transparent">
+                  <span className="font-funnel bg-[#4C2899] bg-clip-text text-transparent dark:text-white">
                     How can I assist you today?
                   </span>
                 </h1>
@@ -1740,7 +1740,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                   {promptCards.map((card) => (
                     <div
                       key={card.id}
-                      className="group relative flex cursor-pointer items-center gap-3 rounded-lg border border-[#F2ECFF] bg-white p-3 transition-transform duration-300 hover:scale-[1.02] dark:border-gray-600 dark:bg-gray-800"
+                      className="group relative flex cursor-pointer items-center gap-3 rounded-lg border border-[#F2ECFF] bg-white p-3 transition-transform duration-300 hover:scale-[1.02] dark:border-[#313131] dark:bg-[#303030]"
                     >
                       <div className="flex flex-shrink-0 items-center justify-center overflow-hidden rounded-[9px] bg-[#F2ECFF] p-2 dark:bg-[#1F1635]">
                         <Image
@@ -1780,7 +1780,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                   {/* Avatar */}
                   <div
                     className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full ${message.role === "user"
-                      ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF]"
+                      ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] dark:bg-gray-500"
                       : ""
                       }`}
                   >
@@ -1814,7 +1814,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                     <div
                       className={`relative rounded-2xl px-4 py-3
     max-h-[520px] overflow-y-auto no-scrollbar ${message.role === "user"
-                          ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] text-white text-sm md:text-base"
+                          ? "bg-[#7E43FF] dark:bg-[#303030] text-white text-sm md:text-base"
                           : (() => {
                             const hasFetchHITL = message.functionsResults?.some(
                               (result: FunctionResult) => result.skill_id?.endsWith("HITLConfig")
@@ -1826,12 +1826,12 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                 );
                                 const parsedResult = functionResult?.result ? JSON.parse(functionResult?.result) : null;
                                 const hasPreOrPost = !!(parsedResult?.preMessage || parsedResult?.postMessage);
-                                return hasPreOrPost ? "max-w-full" : "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800";
+                                return hasPreOrPost ? "max-w-full" : "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#313131] dark:bg-[#303030]";
                               } catch (e) {
-                                return "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800";
+                                return "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#313131] dark:bg-[#303030]";
                               }
                             }
-                            return "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800";
+                            return "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#313131] dark:bg-[#303030]";
                           })()
                         }`}
                     >
@@ -1891,14 +1891,14 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                 return (
                                   <div className="space-y-3">
                                     {preMessage && showAdaptiveCard[message.id] ? (
-                                      <div className="rounded-2xl px-4 pt-3  max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800">
+                                      <div className="rounded-2xl px-4 pt-3  max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#313131] dark:bg-[#303030]">
                                         <MarkdownRenderer
                                           content={preMessage}
                                           className="text-sm text-[#4800b6] dark:text-gray-200 mb-0"
                                         />
                                       </div>
                                     ) : (
-                                      <div className="rounded-2xl px-4 pt-3  max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800">
+                                      <div className="rounded-2xl px-4 pt-3  max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#313131] dark:bg-[#303030]">
                                         <MarkdownRenderer
                                           content={postMessage}
                                           className="text-sm text-[#4800b6] dark:text-gray-200 mb-0"
@@ -1907,7 +1907,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                     )}
 
                                     {showAdaptiveCard[message.id] ? (
-                                      <div className="rounded-2xl border border-[#7a58ff]/30 bg-white p-4 shadow-sm dark:border-[#7a58ff]/40 dark:bg-gray-800">
+                                      <div className="rounded-2xl border border-[#7a58ff]/30 bg-white p-4 shadow-sm dark:border-[#7a58ff]/40 dark:bg-[#303030]">
                                         <AdaptiveCardRenderer
                                           config={(() => {
                                             try {
@@ -2065,7 +2065,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                   />
                 </div>
                 <div className="max-w-2xl">
-                  <div className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-600 dark:bg-gray-800">
+                  <div className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 dark:border-[#313131] dark:bg-[#303030]">
                     <TypingIndicator />
                   </div>
                 </div>
@@ -2076,7 +2076,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
           </div>
         </div>
         {showFileUpload && (
-          <div className="dark:border-primary-dark/30 border-t border-[#28065F] bg-black p-4 backdrop-blur-sm dark:bg-gray-800/80">
+          <div className="dark:border-[#313131] border-t border-[#28065F] bg-black p-4 backdrop-blur-sm dark:bg-[#303030]/80">
             <div className="mx-auto max-w-4xl">
               <FileUpload
                 onFileSelect={setSelectedFiles}
@@ -2091,7 +2091,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
           {/* {showScrollTop && (
             <button
               onClick={scrollToTop}
-              className="group flex h-8 w-8 items-center justify-center rounded-full bg-white/80 shadow-lg backdrop-blur-sm transition-all hover:bg-white hover:scale-110 border border-gray-200 dark:bg-gray-800/80 dark:border-gray-700 dark:hover:bg-gray-800"
+              className="group flex h-8 w-8 items-center justify-center rounded-full bg-white/80 shadow-lg backdrop-blur-sm transition-all hover:bg-white hover:scale-110 border border-gray-200 dark:bg-[#303030]/80 dark:border-gray-700 dark:hover:bg-gray-800"
               title="Scroll to Top"
             >
               <ChevronUp className="h-5 w-5 text-gray-600 dark:text-gray-300" />
@@ -2100,7 +2100,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
           {/* {showScrollBottom && (
             <button
               onClick={scrollToBottom}
-              className="group flex h-8 w-8 items-center justify-center rounded-full bg-white/80  backdrop-blur-sm transition-all hover:bg-white hover:scale-110 border border-gray-200 dark:bg-gray-800/80 dark:border-gray-700 dark:hover:bg-gray-800"
+              className="group flex h-8 w-8 items-center justify-center rounded-full bg-white/80  backdrop-blur-sm transition-all hover:bg-white hover:scale-110 border border-gray-200 dark:bg-[#303030]/80 dark:border-gray-700 dark:hover:bg-gray-800"
               title="Scroll to Bottom"
             >
               <ChevronDown className="h-5 w-5 text-gray-600 dark:text-gray-300" />
@@ -2109,7 +2109,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         </div>
 
         {/* Input Area - Updated for dark mode */}
-        <div className="fixed right-0 bottom-0 left-0 z-30 bg-white p-4 lg:static lg:z-auto dark:bg-black">
+        <div className="fixed right-0 bottom-0 left-0 z-30 bg-white p-4 lg:static lg:z-auto dark:bg-[#212121]">
           <div className="bottom-4 mx-auto max-w-4xl">
             <div className="relative">
               {/* Left Attachment Button */}
@@ -2147,11 +2147,11 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 {/* Glowing Background */}
                 <div className="" />
 
-                <div className="dark:border-primary-dark/30 relative z-10 flex min-h-[56px] h-auto w-full items-center gap-3 rounded-3xl border border-[#ECE3FF] bg-white px-4 py-2 shadow-sm focus-within:border-[#7D3AED] focus-within:ring-2 focus-within:ring-[#bab9ff]/50 dark:bg-black">
+                <div className=" relative z-10 flex min-h-[56px] h-auto w-full items-center gap-3 rounded-3xl border border-[#ECE3FF] bg-white px-4 py-2 shadow-sm focus-within:border-[#7D3AED] focus-within:ring-2 focus-within:ring-[#bab9ff]/50 dark:bg-[#303030] dark:focus-within:ring-none dark:focus-within:border-gray-600 dark:border-[#313131]">
                   {/* Plus Button */}
                   <button
                     onClick={() => setShowPlusMenu((v) => !v)}
-                    className="dark:bg-primary-dark/30 flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3EDFF] text-lg font-medium text-[#7D3AED] transition hover:bg-[#E6DAFF]"
+                    className=" flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3EDFF] text-lg font-medium text-[#7D3AED] dark:text-white dark:bg-[#212121] transition hover:bg-[#E6DAFF] dark:hover:bg-white dark:hover:text-black"
                   >
                     +
                   </button>
@@ -2208,13 +2208,13 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                       conversationLoading
                     }
                     rows={1}
-                    className="no-scrollbar flex-1 resize-none bg-transparent text-[14px] leading-[22px] text-gray-800 outline-none placeholder:text-gray-400 dark:text-white break-all"
+                    className="no-scrollbar flex-1 resize-none bg-transparent text-[14px] leading-[22px] text-gray-800 outline-none placeholder:text-gray-400 dark:placeholder:text-[#A6A6A6] dark:text-white break-all"
                   />
                   {/* {conversations.find((c) => c.id === currentConversationId)?.chat?.slug === "general-assistant" && */}
                   <div className="relative">
                     <button
                       onClick={() => setShowAutoMenu((v) => !v)}
-                      className="flex items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-[#7D3AED] transition"
+                      className="flex items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-[#7D3AED] dark:text-white transition"
                     >
                       <Zap size={14} /> Auto
                       <svg
@@ -2246,9 +2246,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 10, scale: 0.95 }}
                             transition={{ duration: 0.15, ease: "easeOut" }}
-                            className="absolute right-0 bottom-12 z-20 w-64 max-h-[450px] rounded-xl border border-[#ECE3FF] bg-white py-2 shadow-xl"
+                            className="absolute right-0 bottom-12 z-20 w-64 max-h-[450px] rounded-xl border border-[#ECE3FF] dark:border-[#313131] bg-white py-2 shadow-xl dark:bg-[#303030]"
                           >
-                            <div className="px-4 py-1 text-[10px] font-semibold uppercase text-gray-600">
+                            <div className="px-4 py-1 text-[10px] font-semibold uppercase text-gray-600 dark:text-white">
                               Chat Assistants
                             </div>
                             {/* ================= CHAT ASSISTANTS ================= */}
@@ -2292,8 +2292,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                               setShowAutoMenu(false);
                                             }}
                                             className={`flex w-full items-center gap-3 px-4 py-2 text-[12px] transition ${isSelected
-                                              ? "bg-[#F5F3FF] text-black"
-                                              : "text-gray-700 hover:bg-[#F5F3FF]"
+                                              ? "bg-[#F5F3FF] text-black dark:bg-white"
+                                              : "text-gray-700 hover:bg-[#F5F3FF] dark:text-white dark:hover:text-black dark:hover:bg-white"
                                               }`}
                                           >
                                             <Zap size={14} />
@@ -2326,7 +2326,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                         setShowAutoMenu(false);
                                         setIsOpen(true); // reuse existing popup state
                                       }}
-                                      className="flex w-full items-center gap-3 px-4 py-2 text-[12px] font-medium text-[#7D3AED] hover:bg-[#F5F3FF]"
+                                      className="flex w-full items-center gap-3 px-4 py-2 text-[12px] font-medium text-[#7D3AED] hover:bg-[#F5F3FF] dark:hover:bg-white dark:hover:text-black dark:text-white"
                                     >
                                       More
                                     </button>
@@ -2423,7 +2423,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                 setShowAutoMenu(false);
                                 router.push("/agent-store");
                               }}
-                              className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-gray-700 hover:bg-[#F5F3FF]"
+                              className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-gray-700 hover:bg-[#F5F3FF] dark:hover:bg-white dark:hover:text-black dark:text-white"
                             >
                               🛒 <span>View Assistant Store</span>
                             </button>
@@ -2443,7 +2443,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                     }
                     className={`flex cursor-pointer items-center justify-center rounded-full transition ${isRecording
                       ? "bg-red-100 text-red-500"
-                      : "text-[#7D3AED] hover:bg-[#F3EDFF]"
+                      : "text-[#7D3AED] hover:bg-[#F3EDFF] dark:text-white dark:hover:bg-white dark:hover:text-[#212121]"
                       } `}
                   >
                     <Mic size={20} />
@@ -2459,7 +2459,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                       recordingRes ||
                       conversationLoading
                     }
-                    className="flex cursor-pointer items-center justify-center rounded-[12px] bg-gradient-to-b from-[#D7C5FF] to-[#7E43FF] p-2 text-white transition hover:bg-[#6930d3] disabled:opacity-50"
+                    className="flex cursor-pointer items-center justify-center rounded-[12px] bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] p-2 text-white transition hover:bg-gradient-to-b from-[#D7C5FF] to-[#6930d3] disabled:opacity-50 dark:bg-[#212121] dark:hover:bg-white dark:hover:text-black"
                   >
                     <Send size={18} />
                   </button>

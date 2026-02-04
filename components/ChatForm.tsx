@@ -344,8 +344,12 @@ const ChatForm: React.FC<ChatFormProps> = ({
     // const data = await response.json();
     // return data.users; // assume each user is { name: string, id: string }
   };
+
+  const isDark =
+  typeof window !== "undefined" &&
+  document.documentElement.classList.contains("dark");
   return (
-    <div className="px-4 py-3">
+    <div className="px-4 py-3 dark:bg-[#0B0B14]">
       {/* Header */}
       <div className="flex flex-col items-start">
         {/* <div className="flex items-center justify-center gap-3 pb-6">
@@ -364,14 +368,14 @@ const ChatForm: React.FC<ChatFormProps> = ({
         </div> */}
 
         {/* 💬 Subtitle */}
-        {/* <p className="mt-2 text-primary-dark/70 dark:text-gray-300">
+        {/* <p className="mt-2 text-primary-dark/70 dark:text-[#A1A1AA]">
     Configure your new AI assistant with the required settings and agents
   </p> */}
       </div>
 
       {/* Form Container */}
-      <div className="rounded-2xl border border-[#F2ECFF]  bg-[#FFFFFF] shadow-[0px_10px_20px_-4px_#7E43FF0F] dark:bg-black">
-        <div className="flex items-center justify-between border-b border-[#F2ECFF] px-4 py-5 dark:border-[#2A1D4A]">
+      <div className="rounded-2xl border border-[#F2ECFF] dark:border-[#2A2A3A]  bg-[#FFFFFF] shadow-[0px_10px_20px_-4px_#7E43FF0F] dark:bg-[#212121]">
+        <div className="flex items-center justify-between border-b border-[#F2ECFF] px-4 py-5 dark:border-[#2A2A3A]">
           {/* Left: Arrow + Title */}
           <div className="flex items-center gap-3">
             <button
@@ -385,8 +389,8 @@ const ChatForm: React.FC<ChatFormProps> = ({
         transition
         hover:bg-gray-100
         hover:translate-x-0.5
-        dark:border-gray-500
-        dark:text-gray-300
+        dark:border-[#313131]
+        dark:text-[#A1A1AA]
         dark:hover:bg-[#2A1D4A]
       "
               title="Go to Agents"
@@ -394,7 +398,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
               <FiArrowLeft className="h-4 w-4" />
             </button>
 
-            <h1 className="text-[18px] font-bold text-[#AB85FF] dark:text-white">
+            <h1 className="text-[18px] font-bold text-[#AB85FF] dark:text-[#AFAFAF]">
               {chatData ? "Update" : "Create"} Chat Assistant
             </h1>
           </div>
@@ -403,7 +407,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
           <button
             type="button"
             onClick={handleResetForm}
-            className="text-[12px] text-[#AB85FF] underline underline-offset-4 hover:opacity-80 dark:text-gray-300"
+            className="text-[12px] text-[#AB85FF] underline underline-offset-4 hover:opacity-80 dark:text-[#AFAFAF] cursor-pointer"
           >
             Reset Form
           </button>
@@ -413,7 +417,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
             <div className="flex-1">
               {/* Basic Information Section */}
               <div className="">
-                <h2 className="dark:border-primary-dark/30 mb-6 border-b border-[#bab9ff]/30 pb-3 text-[14px] font-normal text-[#AB85FF]">
+                <h2 className="dark:border-[#313131] mb-6 border-b border-[#bab9ff]/30 pb-3 text-[14px] font-normal text-[#AB85FF] dark:text-[#EDEDED]">
                   {" "}
                   Basic Information
                 </h2>
@@ -422,7 +426,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                   <div className="space-y-2">
                     <label
                       htmlFor="name"
-                      className="block text-[12px] font-normal text-[#201140] dark:text-gray-300"
+                      className="block text-[12px] font-normal text-[#201140] dark:text-[#A1A1AA]"
                     >
                       Name <span className="text-red-500">*</span>
                     </label>
@@ -433,7 +437,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                       name="name"
                       onBlur={formik.handleBlur}
                       value={formik.values.name}
-                      className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-[12px] placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+                      className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-[12px] placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-[#313131] dark:bg-[#373838] dark:text-white dark:placeholder-white"
                       placeholder="e.g., Math Tutor Assistant"
                     />
                     {formik.touched.name && formik.errors.name && (
@@ -458,7 +462,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                   <div className="space-y-2">
                     <label
                       htmlFor="slug"
-                      className="block text-[12px] font-normal text-[#201140] dark:text-gray-300"
+                      className="block text-[12px] font-normal text-[#201140] dark:text-[#A1A1AA]"
                     >
                       Slug <span className="text-red-500">*</span>
                     </label>
@@ -470,7 +474,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                       onBlur={formik.handleBlur}
                       disabled
                       value={formik.values.slug}
-                      className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-[12px] placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+                      className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-[12px] placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-[#313131] dark:bg-[#373838] dark:text-white dark:placeholder-white"
                       placeholder="e.g., Math Tutor Assistant"
                     />
                     {formik.touched.slug && formik.errors.slug && (
@@ -495,7 +499,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                   <div className="space-y-2">
                     <label
                       htmlFor="type"
-                      className="block text-[12px] font-normal text-[#201140] dark:text-gray-300"
+                      className="block text-[12px] font-normal text-[#201140] dark:text-[#A1A1AA]"
                     >
                       Type <span className="text-red-500">*</span>
                     </label>
@@ -505,7 +509,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
                       value={formik.values.type}
-                      className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-[12px] text-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+                      className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-none block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-[12px] text-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:focus:ring-0 dark:border-[#313131] dark:bg-[#373838] dark:text-white dark:placeholder-white"
                     >
                       <option value="" disabled hidden>
                         Select type
@@ -536,7 +540,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                   <div className="space-y-2 lg:col-span-2">
                     <label
                       htmlFor="description"
-                      className="block text-[12px] font-normal text-[#201140] dark:text-gray-300"
+                      className="block text-[12px] font-normal text-[#201140] dark:text-[#A1A1AA]"
                     >
                       Description <span className="text-red-500">*</span>
                     </label>
@@ -547,7 +551,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
                       value={formik.values.description}
-                      className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full resize-none rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-[12px] placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+                      className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full resize-none rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-[12px] placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-[#313131] dark:bg-[#373838] dark:text-white dark:placeholder-white"
                       placeholder="Provide a brief description of what this assistant does..."
                     />
                     {formik.touched.description &&
@@ -570,7 +574,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                   </div>
 
                   <div className="mb-4 space-y-1">
-                    <label className="block text-[12px] font-normal text-[#201140]">
+                    <label className="block text-[12px] font-normal text-[#201140] dark:text-[#A1A1AA]">
                       Guardrails Context
                     </label>
 
@@ -580,7 +584,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                       value={formik.values.guardrailsContext}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
-                      className="w-full rounded-md border border-[#E0E3EA] px-4 py-3 text-[12px] focus:ring-2 focus:ring-[#bab9ff]/50"
+                      className="w-full rounded-md border border-[#E0E3EA] px-4 py-3 text-[12px] focus:ring-2 focus:ring-[#bab9ff]/50 dark:bg-[#373838] dark:text-white dark:placeholder-white dark:border-[#313131]"
                       placeholder="Define safety rules, boundaries, and restrictions for this assistant..."
                     />
 
@@ -594,7 +598,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
 
 
                   <div className="mb-4 space-y-1">
-                    <label className="block text-[12px] font-normal text-[#201140]">
+                    <label className="block text-[12px] font-normal text-[#201140] dark:text-[#A1A1AA]">
                       Guardrails Violation Fallback
                     </label>
 
@@ -604,7 +608,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                       value={formik.values.guardrailsViolationFallback}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
-                      className="w-full rounded-md border border-[#E0E3EA] px-4 py-3 text-[12px] focus:ring-2 focus:ring-[#bab9ff]/50"
+                      className="w-full rounded-md border border-[#E0E3EA] px-4 py-3 text-[12px] focus:ring-2 focus:ring-[#bab9ff]/50 dark:bg-[#373838] dark:text-white dark:placeholder-white dark:border-[#313131]"
                       placeholder="Message shown when a request violates guardrails..."
                     />
 
@@ -622,7 +626,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
             <div className="flex-1">
               {/* Configuration Section */}
               <div className="mb-4">
-                <h2 className="dark:border-primary-dark/30 mb-3 border-b border-[#E0E3EA] pb-3 text-[14px] font-normal text-[#AB85FF]">
+                <h2 className="dark:border-[#313131] mb-3 border-b border-[#E0E3EA] pb-3 text-[14px] font-normal text-[#AB85FF] dark:text-[#EDEDED]">
                   {" "}
                   Configuration
                 </h2>
@@ -631,7 +635,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                   <div className="mb-4 space-y-1">
                     <label
                       htmlFor="systemContext"
-                      className="block text-[12px] font-normal text-[#201140] dark:text-gray-300"
+                      className="block text-[12px] font-normal text-[#201140] dark:text-[#A1A1AA]"
                     >
                       System Context <span className="text-red-500">*</span>
                     </label>
@@ -642,7 +646,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
                       value={formik.values.systemContext}
-                      className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium relative w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-left text-[12px] placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                      className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium relative w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-left text-[12px] placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-[#313131] dark:placeholder-white dark:bg-[#373838] dark:text-white"
                       placeholder="Define the system context and instructions for the assistant..."
                     />
                     {formik.touched.systemContext &&
@@ -669,7 +673,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                     <div className="space-y-2">
                       <label
                         htmlFor="status"
-                        className="block text-[12px] font-normal text-[#201140] dark:text-gray-300"
+                        className="block text-[12px] font-normal text-[#201140] dark:text-[#A1A1AA]"
                       >
                         Status <span className="text-red-500">*</span>
                       </label>
@@ -679,7 +683,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                         onChange={formik.handleChange}
                         onBlur={formik.handleBlur}
                         value={formik.values.status}
-                        className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-[12px] text-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                        className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-[12px] text-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-[#313131] dark:bg-[#373838] dark:text-white"
                       >
                         <option value="" disabled hidden>
                           Select status
@@ -710,7 +714,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                     <div className="space-y-2">
                       <label
                         htmlFor="visibility"
-                        className="block text-[12px] font-normal text-[#201140] dark:text-gray-300"
+                        className="block text-[12px] font-normal text-[#201140] dark:text-[#A1A1AA]"
                       >
                         Visibility <span className="text-red-500">*</span>
                       </label>
@@ -720,7 +724,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                         onChange={formik.handleChange}
                         onBlur={formik.handleBlur}
                         value={formik.values.visibility}
-                        className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-[12px] text-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                        className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-[12px] text-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-[#313131] dark:bg-[#373838] dark:text-white"
                       >
                         <option value="" disabled hidden>
                           Select visibility
@@ -752,7 +756,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                     <div className="space-y-2">
                       <label
                         htmlFor="owner"
-                        className="block text-[12px] font-normal text-[#201140] dark:text-gray-300"
+                        className="block text-[12px] font-normal text-[#201140] dark:text-[#A1A1AA]"
                       >
                         Owner
                       </label>
@@ -763,7 +767,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                         onChange={formik.handleChange}
                         onBlur={formik.handleBlur}
                         value={formik.values.owner}
-                        className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-[12px] placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+                        className="focus:ring-opacity-20 text-primary-dark focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-[12px] placeholder-[#A894D1] transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-[#313131] dark:bg-[#373838] dark:text-white dark:placeholder-white"
                         placeholder="Owner or team name"
                       />
                       {formik.touched.owner && formik.errors.owner && (
@@ -790,24 +794,24 @@ const ChatForm: React.FC<ChatFormProps> = ({
               {/* Agents Section */}
               {/* Agent Selection Section */}
               <div className="mb-4">
-                <h2 className="dark:border-primary-dark/30 mb-4 border-b border-[#E0E3EA] pb-1 text-[14px] font-normal text-[#AB85FF]">
+                <h2 className="dark:border-[#313131] mb-4 border-b border-[#E0E3EA] pb-1 text-[14px] font-normal text-[#AB85FF] dark:text-[#EDEDED]">
                   {" "}
                   Agent Selection
                 </h2>
                 <div className="space-y-3">
-                  <label className="block text-[12px] font-normal text-[#201140] dark:text-gray-300">
+                  <label className="block text-[12px] font-normal text-[#201140] dark:text-[#A1A1AA]">
                     Available Agents
                   </label>
                   <div className="relative" ref={agentDropdownRef}>
                     <button
                       type="button"
                       onClick={handleDropdownToggle}
-                      className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium relative w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-left text-[12px] text-black transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                      className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-none relative w-full rounded-md border border-[#E0E3EA] bg-white px-4 py-3 text-left text-[12px] text-black transition-colors duration-200 focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-[#313131] dark:bg-[#373838] dark:text-white dark:placeholder-white"
                     >
                       <span
                         className={
                           formik.values.agents.length === 0
-                            ? "text-[#A894D1] dark:text-gray-400"
+                            ? "text-[#A894D1] dark:text-white"
                             : ""
                         }
                       >
@@ -833,7 +837,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                     </button>
 
                     {isAgentDropdownOpen && (
-                      <div className="shadow-primary-medium/10 absolute z-10 mt-2 w-full rounded-lg border border-[#bab9ff]/30 bg-white shadow-lg dark:border-gray-600 dark:bg-gray-700">
+                      <div className="shadow-primary-medium/10 absolute z-10 mt-2 w-full rounded-lg border border-[#bab9ff]/30 bg-white shadow-lg dark:border-[#313131] dark:bg-[#373838] dark:shadow-black">
 
                         {/* Agent list */}
                         <div className="max-h-52 overflow-y-auto p-2">
@@ -846,7 +850,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                                 type="checkbox"
                                 checked={formik.values.agents.includes(agent.id)}
                                 onChange={() => handleAgentToggle(agent.id)}
-                                className="h-4 w-4 rounded border-[#bab9ff]/30 text-[#A894D1] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-500 dark:bg-gray-600"
+                                className="h-4 w-4 rounded border-[#bab9ff]/30 text-[#A894D1] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-[#313131] dark:bg-gray-600"
                               />
                               <span className="ml-3 text-[12px] font-medium text-[#A894D1] dark:text-white">
                                 {agent.name}
@@ -856,11 +860,11 @@ const ChatForm: React.FC<ChatFormProps> = ({
                         </div>
 
                         {/* Done footer */}
-                        <div className="flex justify-end border-t border-[#bab9ff]/20 px-3 py-2 dark:border-gray-600">
+                        <div className="flex justify-end border-t border-[#bab9ff]/20 px-3 py-2 dark:border-[#313131]">
                           <button
                             type="button"
                             onClick={() => setIsAgentDropdownOpen(false)}
-                            className="rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-3 py-1.5 text-[12px] font-medium text-white transition cursor-pointer"
+                            className="rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] dark:from-black dark:to-black px-3 py-1.5 text-[12px] font-medium text-white transition cursor-pointer"
                           >
                             Done
                           </button>
@@ -890,7 +894,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
               <div className="space-y-3 lg:col-span-2">
                 <label
                   htmlFor="roles"
-                  className="block text-[12px] font-normal text-[#201140] dark:text-gray-300"
+                  className="block text-[12px] font-normal text-[#201140] dark:text-[#A1A1AA]"
                 >
                   Admins
                 </label>
@@ -911,8 +915,31 @@ const ChatForm: React.FC<ChatFormProps> = ({
                     }
                   }}
                   placeholder="Search and select users..."
-                  className="rounded-md bg-white text-[#A894D1]"
                   emptyRecordMsg="Type to search users"
+                  style={{
+    searchBox: {
+      backgroundColor: isDark ? "#373838" : "#ffffff",
+      color: isDark ? "#ffffff" : "#A894D1",
+      border: isDark
+        ? "1px solid #313131"
+        : "1px solid rgba(186,185,255,0.3)",
+      borderRadius: "0.375rem",
+      padding: "12px 16px",
+      fontSize: "12px",
+    },
+    placeholder: {
+      color: isDark ? "#A1A1AA" : "#A894D1",
+      opacity: 1,
+    },
+    optionContainer: {
+      backgroundColor: isDark ? "#373838" : "#ffffff",
+      border: isDark ? "1px solid #313131" : "1px solid #E5E7EB",
+    },
+    option: {
+      backgroundColor: isDark ? "#373838" : "#ffffff",
+      color: isDark ? "#ffffff" : "#111827",
+    },
+  }}
                 />
               </div>
               <div className=" flex flex-row gap-4 my-4">
@@ -931,7 +958,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
 
                   <div className="h-5 w-5 bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D946EF] p-[1.5px]">
 
-                    <div className="flex h-full w-full items-center justify-center bg-white dark:bg-gray-800">
+                    <div className="flex h-full w-full items-center justify-center bg-white dark:bg-gray-800 dark:border-[#313131]">
 
                       <svg
                         className={`pointer-events-none h-3.5 w-3.5 transition-opacity duration-200 ${formik.values.is_public
@@ -971,7 +998,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
 
                 <label
                   htmlFor="is_public"
-                  className="block cursor-pointer text-sm font-normal text-[#201140] select-none dark:text-gray-300"
+                  className="block cursor-pointer text-sm font-normal text-[#201140] select-none dark:text-[#A1A1AA]"
                 >
                   Is Public
                 </label>
@@ -981,7 +1008,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
               <div className="space-y-2 lg:col-span-2">
                 <label
                   htmlFor="roles"
-                  className="block text-[12px] font-normal text-[#201140] dark:text-gray-300"
+                  className="block text-[12px] font-normal text-[#201140] dark:text-[#A1A1AA]"
                 >
                   Roles (comma separated)
                 </label>
@@ -999,7 +1026,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                     );
                   }}
                   placeholder="e.g., admin, editor, viewer"
-                  className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-[12px] font-normal text-[#A894D1] transition-colors duration-200 placeholder:text-[#A894D1] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
+                  className="focus:ring-opacity-20 focus:border-primary-medium dark:focus:border-primary-medium block w-full rounded-md border border-[#bab9ff]/30 bg-white px-4 py-3 text-[12px] font-normal text-[#A894D1] transition-colors duration-200 placeholder:text-[#A894D1] focus:ring-2 focus:ring-[#bab9ff]/50 dark:border-[#313131] dark:bg-[#373838] dark:text-white dark:placeholder-white"
                 />
               </div>
             </div>
@@ -1009,7 +1036,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
             <button
               type="submit"
               disabled={!formik.isValid || isLoading}
-              className="flex w-full sm:w-auto items-center cursor-pointer justify-center gap-2 rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-3 text-[14px] font-medium text-white shadow-[0px_3.34px_5px_-3.34px_#7E43FF66,_0px_8.34px_12.51px_-2.5px_#7E43FF66] transition-all duration-300 hover:scale-105 hover:opacity-90 hover:shadow-lg hover:shadow-[#A855F7]/30 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap"
+              className="flex w-full sm:w-auto items-center cursor-pointer justify-center gap-2 rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] dark:from-[#373838] dark:to-[#373838] dark:shadow-black dark:hover:shadow-none px-4 py-3 text-[14px] font-medium text-white shadow-[0px_3.34px_5px_-3.34px_#7E43FF66,_0px_8.34px_12.51px_-2.5px_#7E43FF66] transition-all duration-300 hover:scale-105 hover:opacity-90 hover:shadow-lg hover:shadow-[#A855F7]/30 focus:ring-2 focus:ring-[#bab9ff]/50 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap"
             >
               {chatData ? "Update Chat Assistant" : "Create Chat Assistant"}
               {isLoading ? <ArrowSpinner /> : <IoArrowForward />}
