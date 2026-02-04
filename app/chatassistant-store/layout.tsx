@@ -78,6 +78,23 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     fetchConversations();
   }, []);
 
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") {
+      setDarkMode(true);
+    }
+  }, []);
+
+  
+  useEffect(() => {
+    localStorage.setItem("theme", darkMode ? "dark" : "light");
+    if (darkMode) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [darkMode]);
+
   return (
     <Suspense>
       <div className="flex w-full h-screen overflow-hidden">

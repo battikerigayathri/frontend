@@ -361,8 +361,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     label: string;
   }) {
     return (
-      <button className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-gray-700 transition hover:bg-[#F3EDFF]">
-        <span className="text-[#7D3AED]">{icon}</span>
+      <button className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-gray-700 transition hover:bg-[#F3EDFF] dark:hover:bg-[#424242] dark:text-white">
+        <span className="text-[#7D3AED] dark:text-white">{icon}</span>
         {label}
       </button>
     );
@@ -1666,9 +1666,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     );
   };
   const isResponseGenerating =
-  isTyping ||
-  conversationLoading ||
-  requestingConversationId === currentConversationId;
+    isTyping ||
+    conversationLoading ||
+    requestingConversationId === currentConversationId;
 
 
   return (
@@ -1894,7 +1894,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 </div>
 
                 <h1 className="mb-2 text-[20px] leading-[0.9] font-medium md:text-[30px] lg:text-[40px] dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)]">
-                  <span className="font-funnel bg-[#4C2899] bg-clip-text text-transparent">
+                  <span className="font-funnel bg-[#4C2899] bg-clip-text text-transparent dark:bg-[#AFAFAF]">
                     {welcomeText}
                   </span>
                 </h1>
@@ -1936,7 +1936,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                   {/* Avatar */}
                   <div
                     className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full ${message.role === "user"
-                      ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] dark:bg-gray-500"
+                      ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] dark:from-gray-500 dark:to-gray-500"
                       : ""
                       }`}
                   >
@@ -2216,7 +2216,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
                             {showFeedbackModal && (
                               <div className="fixed inset-0 z-100 flex items-center justify-center bg-black/40">
-                                <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl dark:bg-gray-900">
+                                <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl dark:bg-[#212121]">
                                   <h2 className="mb-2 text-lg font-semibold text-[#7D3AED] dark:text-white">
                                     Feedback
                                   </h2>
@@ -2231,7 +2231,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                     value={feedbackText}
                                     onChange={(e) => setFeedbackText(e.target.value)}
                                     placeholder="Optional feedback..."
-                                    className="w-full text-black rounded-lg border border-gray-300 p-3 text-sm outline-none focus:ring-2 focus:ring-[#7D3AED] dark:border-gray-700 dark:bg-gray-800 dark:text-white"
+                                    className="w-full text-black rounded-lg border border-gray-300 p-3 text-sm outline-none focus:ring-2 focus:ring-[#7D3AED] dark:border-gray-700 dark:bg-[#2F2F2F] dark:text-white dark:focus:ring-gray-500"
                                     rows={4}
                                   />
 
@@ -2243,7 +2243,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                         setActiveFeedbackMessageId(null);
                                         setActiveFeedbackType(null);
                                       }}
-                                      className="rounded-md px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800"
+                                      className="rounded-md px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-[#2A2A2A]"
                                     >
                                       Cancel
                                     </button>
@@ -2284,7 +2284,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                         setActiveFeedbackMessageId(null);
                                         setActiveFeedbackType(null);
                                       }}
-                                      className="rounded-md bg-[#7D3AED] px-4 py-2 text-sm text-white hover:bg-[#6a2fca]"
+                                      className="rounded-md bg-[#7D3AED] px-4 py-2 text-sm text-white hover:bg-[#6a2fca] dark:bg-[#EDEDED] dark:text-black dark:hover:bg-[#D6D6D6]"
                                     >
                                       Submit
                                     </button>
@@ -2320,15 +2320,15 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                             isVisible={hoveredMessageId === message.id}
                           />
 
-{message.feedback?.comment && (
-  <div className="relative group">
-    <span className="cursor-pointer text-gray-400 hover:text-[#7D3AED] text-xs">
-      <Info size={16} />
-    </span>
+                          {message.feedback?.comment && (
+                            <div className="relative group">
+                              <span className="cursor-pointer text-gray-400 hover:text-[#7D3AED] text-xs">
+                                <Info size={16} />
+                              </span>
 
-    {/* Tooltip */}
-    <div
-      className="
+                              {/* Tooltip */}
+                              <div
+                                className="
         pointer-events-none absolute bottom-full left-1/2 mb-2
         w-max max-w-xs -translate-x-1/2 rounded-md
         bg-gray-900 px-3 py-1.5 text-xs text-white
@@ -2336,11 +2336,11 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         group-hover:opacity-100
         dark:bg-gray-700
       "
-    >
-      {message.feedback.comment}
-    </div>
-  </div>
-)}
+                              >
+                                {message.feedback.comment}
+                              </div>
+                            </div>
+                          )}
 
                         </div>
 
@@ -2438,7 +2438,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                           <button
                             key={idx}
                             onClick={() => handleSend(question)}
-                            className="whitespace-nowrap cursor-pointer rounded-full border border-primary-dark/90 bg-white/50 px-3 py-1 text-xs text-primary-dark/90 hover:bg-[#F3E8FF] backdrop-blur-sm transition hover:bg-primary/10 dark:border-primary-dark/30 dark:bg-gray-800/80 dark:text-primary-400 dark:hover:bg-gray-700"
+                            className="whitespace-nowrap cursor-pointer rounded-full border border-[#7D3AED] bg-white/50 px-3 py-1 text-xs text-[#7D3AED] hover:bg-[#F3E8FF] backdrop-blur-sm transition hover:bg-primary/10 dark:bg-[#2F2F2F] dark:text-gray-200 dark:hover:bg-[#424242] dark:border-[#313131]"
                           >
                             {question}
                           </button>
@@ -2505,7 +2505,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 10, scale: 0.95 }}
                           transition={{ duration: 0.15, ease: "easeOut" }}
-                          className="absolute bottom-16 left-0 z-20 w-64 rounded-xl border border-[#ECE3FF] bg-white py-2 shadow-xl"
+                          className="absolute bottom-16 left-0 z-20 w-64 rounded-xl border border-[#ECE3FF] bg-white dark:border-[#313131] dark:bg-[#303030] py-2 shadow-xl"
                         >
                           <MenuItem
                             icon={<Upload size={14} />}
@@ -2795,7 +2795,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                       recordingRes ||
                       conversationLoading
                     }
-                    className="flex cursor-pointer items-center justify-center rounded-[12px] bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] p-2 text-white transition hover:bg-gradient-to-b from-[#D7C5FF] to-[#6930d3] disabled:opacity-50 dark:bg-[#212121] dark:hover:bg-white dark:hover:text-black"
+                    className="flex cursor-pointer items-center justify-center rounded-[12px] bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] p-2 text-white transition hover:bg-gradient-to-b hover:from-[#D7C5FF] hover:to-[#6930d3] disabled:opacity-50 dark:from-[#212121] dark:to-[#212121] dark:hover:bg-white dark:hover:text-black"
                   >
                     <Send size={18} />
                   </button>

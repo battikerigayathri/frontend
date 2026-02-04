@@ -373,7 +373,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           <div className="dark:border-[#313131] flex items-center justify-between border-b border-gray-100 p-4">
             <div className="flex items-center space-x-2">
               <div
-                className="flex items-center justify-center rounded-md bg-[#F3E8FF] p-1"
+                className="flex items-center justify-center rounded-md bg-[#F3E8FF] dark:bg-[#181818] p-1"
                 onClick={() => router.push("/chat")}
               >
                 <img
