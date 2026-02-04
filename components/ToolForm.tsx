@@ -455,7 +455,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
             <div className="flex flex-col gap-8">
               {/* Basic Information Section */}
               <div className="space-y-6">
-                <h2 className="border-b dark:border-[#313131] pb-2 text-[14px] font-medium text-[#AB85FF] dark:text-[#EDEDED]">
+                <h2 className="border-b border-[#E0E3EA] dark:border-[#313131] pb-2 text-[14px] font-medium text-[#AB85FF] dark:text-[#EDEDED]">
                   Basic Information
                 </h2>
 

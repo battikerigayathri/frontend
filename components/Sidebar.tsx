@@ -421,7 +421,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                   handleCreateNewChat();
                 }}
                 disabled={isCreatingSession}
-                className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full rounded-md bg-[#F5F3FF] px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#EDE9FE] dark:bg-[#2F2F2F] dark:text-gray-200 dark:hover:bg-[#424242]`}
+                className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full rounded-md bg-[#F5F3FF] px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#EDE9FE] dark:bg-[#2F2F2F] dark:text-gray-200 dark:hover:bg-[#424242] cursor-pointer`}
               >
                 <SquarePen className="h-4 w-4 text-gray-500" />
                 {isContentVisible && <span>New chat</span>}
@@ -959,7 +959,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                           onSelectConversation(conversation.id);
                           handleLinkClick();
                         }}
-                        className={`flex w-full items-center ${isContentVisible ? "justify-between px-3 py-2" : "justify-center py-3"} `}
+                        className={`flex w-full items-center cursor-pointer ${isContentVisible ? "justify-between px-3 py-2" : "justify-center py-3"} `}
                         title={!isContentVisible ? conversation.title : ""}
                       >
                         {/* ICON (always visible) */}
@@ -1033,7 +1033,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                               openMenuId === conversation.id ? null : conversation.id
                             );
                           }}
-                          className="absolute top-1/2 right-2 -translate-y-1/2 p-1 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100 hover:text-gray-600"
+                          className="absolute top-1/2 right-2 -translate-y-1/2 p-1 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100 hover:text-gray-600 cursor-pointer"
                         >
                           <EllipsisVertical className="h-4 w-4" />
                         </button>
@@ -1064,7 +1064,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                               setEditingId(conversation.id);
                               setEditTitle(conversation.title);
                             }}
-                            className="flex w-full items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-[#F3E8FF] dark:text-gray-200 dark:hover:bg-[#2A1D4A]"
+                            className="flex w-full items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-[#F3E8FF] dark:text-gray-200 dark:hover:bg-[#2A1D4A] cursor-pointer"
                           >
                             <Pencil className="h-4 w-4 text-gray-500" />
                             Rename
@@ -1076,7 +1076,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                               setOpenMenuId(null);
                               onDeleteConversation(conversation.id);
                             }}
-                            className="flex w-full items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
+                            className="flex w-full items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 cursor-pointeru"
                           >
                             <Trash2 className="h-4 w-4 text-red-500" />
                             Delete
