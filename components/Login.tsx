@@ -278,7 +278,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => handleLoginWithMicrosoft()}
-              className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#F8F9FE] py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100">
+              className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#F8F9FE] py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 dark:bg-[#2A2A2A] dark:text-gray-300 dark:border-white/10 dark:hover:bg-[#333333]">
               <img src="/assets/microsoft.svg" alt="Microsoft" className="h-5 w-5" />
               Continue with Microsoft
             </button>
