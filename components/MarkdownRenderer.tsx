@@ -3,7 +3,9 @@ import React from "react";
 import ReactMarkdown from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import Coy from "react-syntax-highlighter/dist/cjs/styles/prism/coy";
+import { vscDarkPlus } from "react-syntax-highlighter/dist/cjs/styles/prism";
 import remarkGfm from "remark-gfm";
+import { useEffect, useState } from "react";
 
 interface MarkdownRendererProps {
   content: string;
@@ -14,6 +16,24 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
   content,
   className = "",
 }) => {
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    const checkDarkMode = () => {
+      setIsDarkMode(document.documentElement.classList.contains("dark"));
+    };
+
+    checkDarkMode();
+
+    const observer = new MutationObserver(checkDarkMode);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   const customStyle: any = {
     ...Coy,
     'pre[class*="language-"]': {
@@ -68,18 +88,31 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
                     </button>
                   </div>
                   <SyntaxHighlighter
-                    style={customStyle}
+                    style={isDarkMode ? vscDarkPlus : customStyle}
                     language={language}
                     PreTag="div"
-                    customStyle={{
-                      background: "linear-gradient(135deg, #f8f9ff, #e6e8ff)",
-                      borderRadius: "12px",
-                      padding: "16px",
-                      margin: "12px 0",
-                      border: "1px solid rgba(186, 185, 255, 0.2)",
-                      maxWidth: "100%",
-                      overflowX: "auto",
-                    }}
+                    customStyle={
+                      isDarkMode
+                        ? {
+                          background: "#1e1e1e",
+                          borderRadius: "12px",
+                          padding: "16px",
+                          margin: "12px 0",
+                          border: "1px solid #333",
+                          maxWidth: "100%",
+                          overflowX: "auto",
+                        }
+                        : {
+                          background:
+                            "linear-gradient(135deg, #f8f9ff, #e6e8ff)",
+                          borderRadius: "12px",
+                          padding: "16px",
+                          margin: "12px 0",
+                          border: "1px solid rgba(186, 185, 255, 0.2)",
+                          maxWidth: "100%",
+                          overflowX: "auto",
+                        }
+                    }
                     {...props}
                   >
                     {String(children).replace(/\n$/, "")}

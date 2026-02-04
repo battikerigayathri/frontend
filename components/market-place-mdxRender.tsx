@@ -3,7 +3,9 @@ import React from "react";
 import ReactMarkdown from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import Coy from "react-syntax-highlighter/dist/cjs/styles/prism/coy";
+import { vscDarkPlus } from "react-syntax-highlighter/dist/cjs/styles/prism";
 import remarkGfm from "remark-gfm";
+import { useEffect, useState } from "react";
 
 interface MarkdownRendererProps {
   content: string;
@@ -14,6 +16,24 @@ const MarketplaceMarkdownRenderer: React.FC<MarkdownRendererProps> = ({
   content,
   className = "",
 }) => {
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    const checkDarkMode = () => {
+      setIsDarkMode(document.documentElement.classList.contains("dark"));
+    };
+
+    checkDarkMode();
+
+    const observer = new MutationObserver(checkDarkMode);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   // Use a different style for black and white, or modify Coy.
   // We'll override the key styles below for a pure B&W look.
   const customStyle: any = {
@@ -69,17 +89,28 @@ const MarketplaceMarkdownRenderer: React.FC<MarkdownRendererProps> = ({
                     </button>
                   </div>
                   <SyntaxHighlighter
-                    style={customStyle}
+                    style={isDarkMode ? vscDarkPlus : customStyle}
                     language={language}
                     PreTag="div"
-                    customStyle={{
-                      background: "#f0f0f0", // Light gray for the code block background
-                      borderRadius: "8px",
-                      padding: "16px",
-                      margin: "12px 0",
-                      border: "1px solid #e0e0e0",
-                      color: "#333", // Main text color for code
-                    }}
+                    customStyle={
+                      isDarkMode
+                        ? {
+                          background: "#1e1e1e",
+                          borderRadius: "8px",
+                          padding: "16px",
+                          margin: "12px 0",
+                          border: "1px solid #333",
+                          color: "#e4e4e4",
+                        }
+                        : {
+                          background: "#f0f0f0", // Light gray for the code block background
+                          borderRadius: "8px",
+                          padding: "16px",
+                          margin: "12px 0",
+                          border: "1px solid #e0e0e0",
+                          color: "#333", // Main text color for code
+                        }
+                    }
                     {...props}
                   >
                     {String(children).replace(/\n$/, "")}

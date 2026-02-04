@@ -30,21 +30,33 @@ const AdminLayoutWrapper: React.FC<AdminLayoutWrapperProps> = ({ children, authC
     };
 
 
+    /* ---------------- THEME LOGIC ---------------- */
+    const [isMounted, setIsMounted] = useState(false);
+
     useEffect(() => {
+        setIsMounted(true);
         const savedTheme = localStorage.getItem("theme");
         if (savedTheme === "dark") {
             setDarkMode(true);
+            document.documentElement.classList.add("dark");
+        } else {
+            setDarkMode(false);
+            document.documentElement.classList.remove("dark");
         }
     }, []);
 
     useEffect(() => {
+        if (!isMounted) return;
+
         if (darkMode) {
             document.documentElement.classList.add("dark");
+            localStorage.setItem("theme", "dark");
         } else {
             document.documentElement.classList.remove("dark");
+            localStorage.setItem("theme", "light");
         }
-        localStorage.setItem("theme", darkMode ? "dark" : "light");
-    }, [darkMode]);
+    }, [darkMode, isMounted]);
+    /* --------------------------------------------- */
 
     useEffect(() => {
         const fetchConversations = async () => {

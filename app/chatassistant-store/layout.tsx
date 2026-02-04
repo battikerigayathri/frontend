@@ -11,11 +11,11 @@ import { authCheck } from "@/utils/functions";
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
+  // const [darkMode, setDarkMode] = useState(false); // Moved to theme logic block
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [userRoles, setUserRoles] = useState<string[]>([]);
-  
+
   const router = useRouter();
 
   const toggleSidebar = () => {
@@ -27,23 +27,23 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
-  const fetchUserRoles = async () => {
-    try {
-      const data = await authCheck();
-      if (data?.data?.me?.roleAttribute) {
-        const roles = data.data.me.roleAttribute
-          .filter((r: any) => r.value?.type === "APPROVED")
-          .map((r: any) => r.roleAttributeConfigId?.slug);
+    const fetchUserRoles = async () => {
+      try {
+        const data = await authCheck();
+        if (data?.data?.me?.roleAttribute) {
+          const roles = data.data.me.roleAttribute
+            .filter((r: any) => r.value?.type === "APPROVED")
+            .map((r: any) => r.roleAttributeConfigId?.slug);
 
-        setUserRoles(roles);
+          setUserRoles(roles);
+        }
+      } catch (error) {
+        console.error("Failed to fetch user roles", error);
       }
-    } catch (error) {
-      console.error("Failed to fetch user roles", error);
-    }
-  };
+    };
 
-  fetchUserRoles();
-}, []);
+    fetchUserRoles();
+  }, []);
 
 
   useEffect(() => {
@@ -102,22 +102,34 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     fetchConversations();
   }, []);
 
+  /* ---------------- THEME LOGIC ---------------- */
+  const [darkMode, setDarkMode] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
   useEffect(() => {
+    setIsMounted(true);
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme === "dark") {
       setDarkMode(true);
+      document.documentElement.classList.add("dark");
+    } else {
+      setDarkMode(false);
+      document.documentElement.classList.remove("dark");
     }
   }, []);
 
-  
   useEffect(() => {
-    localStorage.setItem("theme", darkMode ? "dark" : "light");
+    if (!isMounted) return;
+
     if (darkMode) {
       document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
     } else {
       document.documentElement.classList.remove("dark");
+      localStorage.setItem("theme", "light");
     }
-  }, [darkMode]);
+  }, [darkMode, isMounted]);
+  /* --------------------------------------------- */
 
   return (
     <Suspense>
