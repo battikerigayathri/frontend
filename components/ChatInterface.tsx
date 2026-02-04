@@ -2325,23 +2325,24 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                           />
 
                           {message.feedback?.comment && (
-                            <div className="relative group">
-                              <span className="cursor-pointer text-gray-400 hover:text-[#7D3AED] text-xs">
+                            <div className="relative flex flex-col items-center">
+                              <span className="peer cursor-pointer text-gray-400 hover:text-[#7D3AED] text-xs">
                                 <Info size={16} />
                               </span>
 
                               {/* Tooltip */}
                               <div
                                 className="
-        pointer-events-none absolute bottom-full left-1/2 mb-2
-        w-max max-w-xs -translate-x-1/2 rounded-md
+        pointer-events-none absolute bottom-full mb-2
+        w-max max-w-xs rounded-md
         bg-gray-900 px-3 py-1.5 text-xs text-white
         opacity-0 transition-opacity duration-200
-        group-hover:opacity-100
-        dark:bg-gray-700
+        peer-hover:opacity-100
+        dark:bg-gray-700 z-50 shadow-lg
       "
                               >
                                 {message.feedback.comment}
+                                <div className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-gray-900 dark:bg-gray-700"></div>
                               </div>
                             </div>
                           )}
