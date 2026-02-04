@@ -41,6 +41,7 @@ import {
   MessageSquare,
   ThumbsDown,
   ThumbsUp,
+  Info,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { chat } from "@microsoft/teams-js";
@@ -1662,6 +1663,11 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       { cache: "no-store" }
     );
   };
+  const isResponseGenerating =
+  isTyping ||
+  conversationLoading ||
+  requestingConversationId === currentConversationId;
+
 
   return (
     <div className="to-primary-medium/10 flex h-screen overflow-hidden bg-gradient-to-br from-[#bab9ff]/5 dark:from-gray-900 dark:to-gray-800">
@@ -2170,7 +2176,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                       </div>
 
                       <div className="flex items-center gap-2">
-                        {message.role === "assistant" && hoveredMessageId === message.id && (
+                        {message.role === "assistant" && hoveredMessageId === message.id && !isResponseGenerating && (
                           <div className="flex items-center gap-3 text-gray-400">
                             {/* Like */}
                             <button
@@ -2299,16 +2305,27 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                             isVisible={hoveredMessageId === message.id}
                           />
 
-                          {message.feedback?.comment && (
-                            <span
-                              title={message.feedback.comment}
-                              className="cursor-pointer text-gray-400 hover:text-[#7D3AED] text-xs"
-                            >
-                              ℹ️
-                            </span>
-                          )}
+{message.feedback?.comment && (
+  <div className="relative group">
+    <span className="cursor-pointer text-gray-400 hover:text-[#7D3AED] text-xs">
+      <Info size={16} />
+    </span>
 
-
+    {/* Tooltip */}
+    <div
+      className="
+        pointer-events-none absolute bottom-full left-1/2 mb-2
+        w-max max-w-xs -translate-x-1/2 rounded-md
+        bg-gray-900 px-3 py-1.5 text-xs text-white
+        opacity-0 transition-opacity duration-200
+        group-hover:opacity-100
+        dark:bg-gray-700
+      "
+    >
+      {message.feedback.comment}
+    </div>
+  </div>
+)}
 
                         </div>
 
