@@ -25,13 +25,15 @@ const MessageActions: React.FC<MessageActionsProps> = ({
 }) => {
   const [showEditModal, setShowEditModal] = useState(false);
   const [editContent, setEditContent] = useState(content);
-
+  const isDark =
+    typeof window !== "undefined" &&
+    document.documentElement.classList.contains("dark");
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(content);
       toast.success("Message copied to clipboard!", {
         style: {
-          background: "linear-gradient(135deg, #7a58ff, #4800b6)",
+          background: isDark ? "linear-gradient(135deg, #000000, #000000)" : "linear-gradient(135deg, #7a58ff, #4800b6)",
           color: "white",
         },
       });
@@ -50,10 +52,8 @@ const MessageActions: React.FC<MessageActionsProps> = ({
     if (editContent.trim() && editContent !== content) {
       onEdit?.(messageId, editContent.trim());
       toast.success("Message updated!", {
-        style: {
-          background: "linear-gradient(135deg, #7a58ff, #4800b6)",
-          color: "white",
-        },
+        className:
+          "bg-gradient-to-br from-[#7a58ff] to-[#4800b6] text-white dark:bg-none dark:bg-black",
       });
     }
     setShowEditModal(false);
@@ -63,10 +63,8 @@ const MessageActions: React.FC<MessageActionsProps> = ({
     if (window.confirm("Are you sure you want to delete this message?")) {
       onDelete?.(messageId);
       toast.success("Message deleted", {
-        style: {
-          background: "linear-gradient(135deg, #7a58ff, #4800b6)",
-          color: "white",
-        },
+        className:
+          "bg-gradient-to-br from-[#7a58ff] to-[#4800b6] text-white dark:bg-none dark:bg-black",
       });
     }
   };
@@ -79,8 +77,8 @@ const MessageActions: React.FC<MessageActionsProps> = ({
     <>
       <div
         className={`flex items-center space-x-1 transition-all duration-200 ${isVisible
-            ? "scale-100 opacity-100"
-            : "pointer-events-none scale-95 opacity-0"
+          ? "scale-100 opacity-100"
+          : "pointer-events-none scale-95 opacity-0"
           }`}
       >
         {/* Copy Button */}

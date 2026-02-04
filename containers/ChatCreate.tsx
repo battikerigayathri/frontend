@@ -9,6 +9,9 @@ import { useLoading } from "@/hooks/useLoading";
 import Loader from "@/components/Loader";
 
 const ChatCreate = ({ edit = false, id }: { edit?: boolean, id?: string }) => {
+  const isDark =
+    typeof window !== "undefined" &&
+    document.documentElement.classList.contains("dark");
   const router = useRouter();
   const { isLoading, withLoading } = useLoading();
   const [agents, setAgents] = useState([]);
@@ -111,20 +114,8 @@ const ChatCreate = ({ edit = false, id }: { edit?: boolean, id?: string }) => {
       <Toaster
         toastOptions={{
           style: {
-            background: "#7a58ff",
-            color: "#fff",
-          },
-          success: {
-            style: {
-              background: "#7a58ff",
-              color: "#fff",
-            },
-          },
-          error: {
-            style: {
-              background: "#4800b6",
-              color: "#fff",
-            },
+            background: isDark ? "linear-gradient(135deg, #000000, #000000)" : "linear-gradient(135deg, #7a58ff, #4800b6)",
+            color: "white",
           },
         }}
       />

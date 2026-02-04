@@ -153,7 +153,14 @@
 
 // //   return (
 // //     <div className="min-h-screen bg-gradient-to-br from-white via-[#bab9ff]/5 to-primary-dark/10">
-// //       <Toaster />
+// //       <Toaster
+// toastOptions = {{
+//   style: {
+//     background: isDark ? "linear-gradient(135deg, #000000, #000000)" : "linear-gradient(135deg, #7a58ff, #4800b6)",
+//       color: "white",
+//           },
+// }}
+//       />
 // //       {/* Navigation */}
 // //       <nav className="relative z-10 px-6 py-4">
 // //         <div className="mx-auto flex max-w-7xl items-center justify-between">
@@ -327,7 +334,7 @@
 // //             <div className="rounded-2xl border border-[#bab9ff]/30 bg-white p-8 shadow-2xl shadow-primary-medium/10">
 // //               <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
 // //                 <WobbleCard
-// //                   containerClassName="col-span-1 lg:col-span-1 bg-[#006DFF] "
+// //                   containerClassName="col-span-1 lg:col-span-1 bg-[#006DFF]"
 // //                   className=""
 // //                 >
 // //                   <div className="max-w-xs">
@@ -367,7 +374,7 @@
 // //                     className="absolute -right-4 bottom-0 rounded-t-2xl object-contain grayscale filter lg:-right-[40%]"
 // //                   />
 // //                 </WobbleCard>
-// //                 <WobbleCard containerClassName="col-span-1 lg:col-span-1 bg-[#BC299B] ">
+// //                 <WobbleCard containerClassName="col-span-1 lg:col-span-1 bg-[#BC299B]">
 // //                   <div className="max-w-sm">
 // //                     <h5
 // //                       className="line-clamp-2 text-right text-xl font-semibold tracking-normal text-gray-900 dark:text-white"
@@ -578,7 +585,10 @@
 //     },
 //   ];
 
-//   return (
+//   const isDark =
+// typeof window !== "undefined" &&
+//   document.documentElement.classList.contains("dark");
+// return (
 //     <div className="min-h-screen bg-gradient-to-br from-white via-[#bab9ff]/5 to-primary-dark/8">
 //       <header className="z-20 w-full border-b border-[#bab9ff]/10 bg-gradient-to-b from-white/60 to-transparent backdrop-blur-sm">
 //         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">

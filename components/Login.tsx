@@ -20,6 +20,11 @@ export default function LoginPage() {
       ? "localhost"
       : "vithiit.com";
 
+  const currentUrl =
+    typeof window !== "undefined" && window.location.hostname === "localhost"
+      ? "http://localhost:3000"
+      : "https://ai.vithiit.com";
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -118,77 +123,12 @@ export default function LoginPage() {
   const handleLoginWithMicrosoft = () => {
     const backendUrl = process.env.NEXT_PUBLIC_ROC_FRONTEND_URL?.replace(/\/$/, "")
 
-    const currentUrl =
-      typeof window !== "undefined" && window.location.hostname === "localhost"
-        ? "http://localhost:3000"
-        : "https://ai.vithiit.com";
-
-
-    const targetUrl = `${backendUrl}/sso-login-redirect?redirect_url=pmpo&redirect_to=${currentUrl}/session&sso=true`;
+    const targetUrl = `${backendUrl}/sso-login-redirect?redirect_url=vgen&redirect_to=${currentUrl}/session?redirectTo=/chat&sso=true`;
 
     window.location.href = targetUrl;
   };
 
-  useEffect(() => {
-    const checkSSOLogin = async () => {
 
-      const rawSessionId = getCookie("res-ai-session") || getCookie("rocSid");
-      const isLoginComplete = getCookie("userLogin");
-
-      if (rawSessionId && !isLoginComplete) {
-        setLoading(true);
-        try {
-          const query = `
-            query Me {
-              me {
-                id
-                role
-                region
-                firstName
-                lastName
-                email
-              }
-            }
-          `;
-
-          const res = await fetch("https://api-connect.vithiit.com/graphql", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "x-api-key": "121",
-              "session": String(rawSessionId)
-            },
-            body: JSON.stringify({ query }),
-          });
-
-          const data = await res.json();
-
-          if (data.data?.me) {
-            const userData = data.data.me;
-            const sessionId = rawSessionId;
-
-            setCookie("rocSid", sessionId, { domain, secure: true });
-            setCookie("userId", userData?.id, { domain, secure: true });
-            setCookie("userRole", userData?.role, { domain, secure: true });
-            setCookie("userLogin", "true", { domain, secure: true });
-            setCookie("RegionCode", userData?.region || "en-in", { domain, secure: true });
-            setCookie("username", `${userData?.firstName} ${userData?.lastName}`, { domain });
-            setCookie("b2bFirstName", userData?.firstName, { domain, secure: true });
-            setCookie("rocEmail", userData?.email, { domain, secure: true });
-
-            router.push(`/session?sessionId=${sessionId}&redirectTo=/chat`);
-          }
-        } catch (err) {
-          console.error("SSO Profile Fetch Error", err);
-        } finally {
-          setLoading(false);
-        }
-      } else if (rawSessionId && isLoginComplete) {
-      }
-    };
-
-    checkSSOLogin();
-  }, [router, domain]);
 
   const [showPassword, setShowPassword] = useState(false);
 

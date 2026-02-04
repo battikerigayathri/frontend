@@ -115,7 +115,14 @@ export default function Navbar() {
 
   return (
     <>
-      <Toaster />
+      <Toaster
+        toastOptions={{
+          style: {
+            background: theme === "dark" || (typeof window !== "undefined" && document.documentElement.classList.contains("dark")) ? "linear-gradient(135deg, #000000, #000000)" : "linear-gradient(135deg, #7a58ff, #4800b6)",
+            color: "white",
+          },
+        }}
+      />
 
       <nav
         className={`

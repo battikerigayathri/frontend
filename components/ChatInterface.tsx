@@ -212,7 +212,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
   // const isGeneralAssistant = chatConfig?.slug === "general-assistant" || chatConfig?.slug === "hr-assistant";
 
-
+  const isDark =
+    typeof window !== "undefined" &&
+    document.documentElement.classList.contains("dark");
   const welcomeText = chatConfig?.welcomeMessage || "How can I assist you today?";
   const descriptionText =
     chatConfig?.welcomeDescription ||
@@ -1665,7 +1667,15 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
   return (
     <div className="to-primary-medium/10 flex h-screen overflow-hidden bg-gradient-to-br from-[#bab9ff]/5 dark:from-gray-900 dark:to-gray-800">
-      <Toaster position="top-center" />
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          style: {
+            background: isDark ? "linear-gradient(135deg, #000000, #000000)" : "linear-gradient(135deg, #7a58ff, #4800b6)",
+            color: "white",
+          },
+        }}
+      />
 
       {/* Sidebar */}
       <Sidebar
@@ -2256,7 +2266,12 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                           )
                                         );
 
-                                        toast.success("Thanks for your feedback 🙌");
+                                        toast.success(("Thanks for your feedback"), {
+                                          style: {
+                                            background: isDark ? "linear-gradient(135deg, #000000, #000000)" : "linear-gradient(135deg, #7a58ff, #4800b6)",
+                                            color: "white",
+                                          },
+                                        });
 
                                         setShowFeedbackModal(false);
                                         setFeedbackText("");

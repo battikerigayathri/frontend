@@ -321,52 +321,64 @@ await login({ email: "user@example.com", password: "123456" })
 
   const [paperWidth, setPaperWidth] = useState(500); // initial width
 
-const startResize = (e) => {
-  const startX = e.clientX;
-  const startWidth = paperRef.current.offsetWidth;
+  const startResize = (e) => {
+    const startX = e.clientX;
+    const startWidth = paperRef.current.offsetWidth;
 
-  const doDrag = (event) => {
-    // Reverse the direction: left drag increases width, right drag decreases
-    const newWidth = startWidth - (event.clientX - startX);
+    const doDrag = (event) => {
+      // Reverse the direction: left drag increases width, right drag decreases
+      const newWidth = startWidth - (event.clientX - startX);
 
-    const screenWidth = window.innerWidth;
-    const maxWidth = screenWidth - 50;
-    const minWidth = 238;
+      const screenWidth = window.innerWidth;
+      const maxWidth = screenWidth - 50;
+      const minWidth = 238;
 
-    setPaperWidth(Math.min(Math.max(newWidth, minWidth), maxWidth));
+      setPaperWidth(Math.min(Math.max(newWidth, minWidth), maxWidth));
+    };
+
+    const stopDrag = () => {
+      window.removeEventListener('mousemove', doDrag);
+      window.removeEventListener('mouseup', stopDrag);
+    };
+
+    window.addEventListener('mousemove', doDrag);
+    window.addEventListener('mouseup', stopDrag);
   };
+  const isDark =
+    typeof window !== "undefined" &&
+    document.documentElement.classList.contains("dark");
 
-  const stopDrag = () => {
-    window.removeEventListener('mousemove', doDrag);
-    window.removeEventListener('mouseup', stopDrag);
-  };
-
-  window.addEventListener('mousemove', doDrag);
-  window.addEventListener('mouseup', stopDrag);
-};
   return (
     <Box position="fixed" className={Container}>
-      <Toaster />
+      <Toaster
+        toastOptions={{
+          style: {
+            background: isDark ? "linear-gradient(135deg, #000000, #000000)" : "linear-gradient(135deg, #7a58ff, #4800b6)",
+            color: "white",
+          },
+        }}
+      />
       {isPaperOpen && (
         <Paper
-        ref={paperRef}
-  borderRadius={30}
-  display="flex"
-  flexDirection="column"
-  minWidth="238px"
-  color={theme.colors.primary[0]}
-  backgroundColor={theme.colors.white[0]}
-  padding={15}
-  position="absolute"
-  justifyContent="space-between"
-  bottom="60px"
-  right="0"
-  gap="5px"
-  style={{
-    transformOrigin: "bottom right",
-width: `${paperWidth}px`,
-    transition: 'width 0.1s ease-out',  }}
-  className={PaperContainer}
+          ref={paperRef}
+          borderRadius={30}
+          display="flex"
+          flexDirection="column"
+          minWidth="238px"
+          color={theme.colors.primary[0]}
+          backgroundColor={theme.colors.white[0]}
+          padding={15}
+          position="absolute"
+          justifyContent="space-between"
+          bottom="60px"
+          right="0"
+          gap="5px"
+          style={{
+            transformOrigin: "bottom right",
+            width: `${paperWidth}px`,
+            transition: 'width 0.1s ease-out',
+          }}
+          className={PaperContainer}
         >
           {/* {(!selectedDocument || !agentTrained) && (
             <Box
@@ -513,129 +525,129 @@ width: `${paperWidth}px`,
                             : "black",
                     }}
                   >
-<ReactMarkdown
-  remarkPlugins={[remarkGfm]} // ✅ Enables table syntax, strikethrough, task lists, etc.
-  components={{
-    p: ({ node, ...props }) => (
-      <p style={{ fontSize: "14px", lineHeight: "1.6", margin: "8px 0" }} {...props} />
-    ),
-    h1: ({ node, ...props }) => (
-      <h1 style={{ fontSize: "20px", fontWeight: "bold", margin: "16px 0" }} {...props} />
-    ),
-    h2: ({ node, ...props }) => (
-      <h2 style={{ fontSize: "18px", fontWeight: "bold", margin: "14px 0" }} {...props} />
-    ),
-    h3: ({ node, ...props }) => (
-      <h3 style={{ fontSize: "16px", fontWeight: "bold", margin: "12px 0" }} {...props} />
-    ),
-    ul: ({ node, ...props }) => (
-      <ul style={{ paddingLeft: "20px", margin: "8px 0" }} {...props} />
-    ),
-    li: ({ node, ...props }) => (
-      <li style={{ marginBottom: "4px", listStyleType: "disc" }} {...props} />
-    ),
-    a: ({ node, ...props }) => (
-      <a
-        style={{ color: "#1a73e8", textDecoration: "underline" }}
-        target="_blank"
-        rel="noopener noreferrer"
-        {...props}
-      />
-    ),
-   code({ inline, className, children, ...props }) {
-          return !inline ? (
-            <pre
-              style={{
-                background: "#1e1e1e",
-                color: "#d4d4d4",
-                padding: "14px 16px",
-                borderRadius: "8px",
-                overflowX: "auto",
-                fontSize: "14px",
-                fontFamily: "'Fira Code', monospace",
-                lineHeight: "1.5",
-                margin: "12px 0",
-                boxShadow: "0 2px 6px rgba(0,0,0,0.15)",
-              }}
-            >
-              <code {...props}>{children}</code>
-            </pre>
-          ) : (
-            <code
-              style={{
-                background: "rgba(27,31,35,0.1)",
-                padding: "2px 6px",
-                borderRadius: "4px",
-                fontFamily: "'Fira Code', monospace",
-                fontSize: "13px",
-              }}
-              {...props}
-            >
-              {children}
-            </code>
-          );
-        },
-    pre: ({ node, ...props }) => (
-      <pre
-        style={{
-          background: "#f6f8fa",
-          padding: "8px",
-          borderRadius: "6px",
-          overflowX: "auto",
-          fontFamily: "monospace",
-          fontSize: "13px",
-        }}
-        {...props}
-      />
-    ),
-    table: ({ node, ...props }) => (
-      <table
-        style={{
-          borderCollapse: "collapse",
-          width: "100%",
-          margin: "12px 0",
-        }}
-        {...props}
-      />
-    ),
-    thead: ({ node, ...props }) => (
-      <thead style={{ background: "#f1f3f4" }} {...props} />
-    ),
-    tbody: ({ node, ...props }) => <tbody {...props} />,
-    tr: ({ node, ...props }) => (
-      <tr
-        style={{
-          borderBottom: "1px solid #ddd",
-        }}
-        {...props}
-      />
-    ),
-    th: ({ node, ...props }) => (
-      <th
-        style={{
-          border: "1px solid #ddd",
-          padding: "8px",
-          textAlign: "left",
-          fontWeight: "bold",
-          background: "#f9f9f9",
-        }}
-        {...props}
-      />
-    ),
-    td: ({ node, ...props }) => (
-      <td
-        style={{
-          border: "1px solid #ddd",
-          padding: "8px",
-          textAlign: "left",
-        }}
-        {...props}
-      />
-    ),
-  }}
->
-  {message?.text}
-</ReactMarkdown>
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]} // ✅ Enables table syntax, strikethrough, task lists, etc.
+                      components={{
+                        p: ({ node, ...props }) => (
+                          <p style={{ fontSize: "14px", lineHeight: "1.6", margin: "8px 0" }} {...props} />
+                        ),
+                        h1: ({ node, ...props }) => (
+                          <h1 style={{ fontSize: "20px", fontWeight: "bold", margin: "16px 0" }} {...props} />
+                        ),
+                        h2: ({ node, ...props }) => (
+                          <h2 style={{ fontSize: "18px", fontWeight: "bold", margin: "14px 0" }} {...props} />
+                        ),
+                        h3: ({ node, ...props }) => (
+                          <h3 style={{ fontSize: "16px", fontWeight: "bold", margin: "12px 0" }} {...props} />
+                        ),
+                        ul: ({ node, ...props }) => (
+                          <ul style={{ paddingLeft: "20px", margin: "8px 0" }} {...props} />
+                        ),
+                        li: ({ node, ...props }) => (
+                          <li style={{ marginBottom: "4px", listStyleType: "disc" }} {...props} />
+                        ),
+                        a: ({ node, ...props }) => (
+                          <a
+                            style={{ color: "#1a73e8", textDecoration: "underline" }}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            {...props}
+                          />
+                        ),
+                        code({ inline, className, children, ...props }) {
+                          return !inline ? (
+                            <pre
+                              style={{
+                                background: "#1e1e1e",
+                                color: "#d4d4d4",
+                                padding: "14px 16px",
+                                borderRadius: "8px",
+                                overflowX: "auto",
+                                fontSize: "14px",
+                                fontFamily: "'Fira Code', monospace",
+                                lineHeight: "1.5",
+                                margin: "12px 0",
+                                boxShadow: "0 2px 6px rgba(0,0,0,0.15)",
+                              }}
+                            >
+                              <code {...props}>{children}</code>
+                            </pre>
+                          ) : (
+                            <code
+                              style={{
+                                background: "rgba(27,31,35,0.1)",
+                                padding: "2px 6px",
+                                borderRadius: "4px",
+                                fontFamily: "'Fira Code', monospace",
+                                fontSize: "13px",
+                              }}
+                              {...props}
+                            >
+                              {children}
+                            </code>
+                          );
+                        },
+                        pre: ({ node, ...props }) => (
+                          <pre
+                            style={{
+                              background: "#f6f8fa",
+                              padding: "8px",
+                              borderRadius: "6px",
+                              overflowX: "auto",
+                              fontFamily: "monospace",
+                              fontSize: "13px",
+                            }}
+                            {...props}
+                          />
+                        ),
+                        table: ({ node, ...props }) => (
+                          <table
+                            style={{
+                              borderCollapse: "collapse",
+                              width: "100%",
+                              margin: "12px 0",
+                            }}
+                            {...props}
+                          />
+                        ),
+                        thead: ({ node, ...props }) => (
+                          <thead style={{ background: "#f1f3f4" }} {...props} />
+                        ),
+                        tbody: ({ node, ...props }) => <tbody {...props} />,
+                        tr: ({ node, ...props }) => (
+                          <tr
+                            style={{
+                              borderBottom: "1px solid #ddd",
+                            }}
+                            {...props}
+                          />
+                        ),
+                        th: ({ node, ...props }) => (
+                          <th
+                            style={{
+                              border: "1px solid #ddd",
+                              padding: "8px",
+                              textAlign: "left",
+                              fontWeight: "bold",
+                              background: "#f9f9f9",
+                            }}
+                            {...props}
+                          />
+                        ),
+                        td: ({ node, ...props }) => (
+                          <td
+                            style={{
+                              border: "1px solid #ddd",
+                              padding: "8px",
+                              textAlign: "left",
+                            }}
+                            {...props}
+                          />
+                        ),
+                      }}
+                    >
+                      {message?.text}
+                    </ReactMarkdown>
 
 
                   </div>
@@ -663,18 +675,18 @@ width: `${paperWidth}px`,
           </ChatInputContainer>
 
           <div
-  onMouseDown={startResize}
-  style={{
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    width: '10px',
-    height: '100%',
-    cursor: 'ew-resize',
-    zIndex: 50,
-    background: 'transparent',
-  }}
-/>
+            onMouseDown={startResize}
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              width: '10px',
+              height: '100%',
+              cursor: 'ew-resize',
+              zIndex: 50,
+              background: 'transparent',
+            }}
+          />
         </Paper>
       )}
 

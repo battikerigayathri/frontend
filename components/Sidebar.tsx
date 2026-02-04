@@ -74,7 +74,7 @@ interface SidebarProps {
   toggleMobileSidebar?: () => void;
   setChatConfig?: any;
   setSelectedChatbotForNew?: any;
-  onRenameConversation?:any;
+  onRenameConversation?: any;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -121,29 +121,29 @@ const Sidebar: React.FC<SidebarProps> = ({
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [isStoreOpen, setIsStoreOpen] = useState(false);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
-const menuRef = useRef<HTMLDivElement | null>(null);
-const [editingId, setEditingId] = useState<string | null>(null);
-const [editTitle, setEditTitle] = useState("");
+  const menuRef = useRef<HTMLDivElement | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editTitle, setEditTitle] = useState("");
 
 
-useEffect(() => {
-  const handleClickOutside = (event: MouseEvent) => {
-    if (
-      menuRef.current &&
-      !menuRef.current.contains(event.target as Node)
-    ) {
-      setOpenMenuId(null);
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(event.target as Node)
+      ) {
+        setOpenMenuId(null);
+      }
+    };
+
+    if (openMenuId) {
+      document.addEventListener("mousedown", handleClickOutside);
     }
-  };
 
-  if (openMenuId) {
-    document.addEventListener("mousedown", handleClickOutside);
-  }
-
-  return () => {
-    document.removeEventListener("mousedown", handleClickOutside);
-  };
-}, [openMenuId]);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [openMenuId]);
 
 
   const pathname = usePathname();
@@ -170,7 +170,7 @@ useEffect(() => {
   const [loadingAssistants, setLoadingAssistants] = useState(false);
   const [showNewChatPopup, setShowNewChatPopup] = useState(false);
   const [avatarLoading, setAvatarLoading] = useState(true);
-const [avatarError, setAvatarError] = useState(false);
+  const [avatarError, setAvatarError] = useState(false);
 
 
   React.useEffect(() => {
@@ -893,7 +893,7 @@ const [avatarError, setAvatarError] = useState(false);
 
           {/* Conversations List */}
           <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto bg-gradient-to-b from-[#F8F5FF] to-[#FFFFFF] px-2 dark:bg-[#181818] dark:bg-none">
-            {conversations && conversations.length > 0 && (
+            {conversations && (
               <div
                 className={`sticky top-0 z-10 bg-[#F8F5FF] dark:bg-[#181818] flex items-center ${isContentVisible ? "gap-2" : "justify-center"} cursor-pointer py-4 text-sm font-medium text-[#6D28D9] dark:text-[#AFAFAF] transition-colors`}
                 onClick={() => {
@@ -917,7 +917,7 @@ const [avatarError, setAvatarError] = useState(false);
               </div>
             )}
 
-            {conversations && conversations.length > 0 && showChats && (
+            {conversations && showChats && (
               <div className="space-y-1">
                 {filteredConversations.length === 0 && !isInitialLoading ? (
                   <div className="py-8 text-center">
@@ -972,33 +972,33 @@ const [avatarError, setAvatarError] = useState(false);
                           />
                         )}
 
-{isContentVisible && (
-  editingId === conversation.id ? (
-    <input
-      autoFocus
-      value={editTitle}
-      onChange={(e) => setEditTitle(e.target.value)}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          if (editTitle.trim() && editTitle !== conversation.title) {
-            onRenameConversation(conversation.id, editTitle.trim());
-          }
-          setEditingId(null);
-        }
+                        {isContentVisible && (
+                          editingId === conversation.id ? (
+                            <input
+                              autoFocus
+                              value={editTitle}
+                              onChange={(e) => setEditTitle(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter") {
+                                  e.preventDefault();
+                                  if (editTitle.trim() && editTitle !== conversation.title) {
+                                    onRenameConversation(conversation.id, editTitle.trim());
+                                  }
+                                  setEditingId(null);
+                                }
 
-        if (e.key === "Escape") {
-          setEditTitle(conversation.title);
-          setEditingId(null);
-        }
-      }}
-      onBlur={() => {
-        if (editTitle.trim() && editTitle !== conversation.title) {
-          onRenameConversation(conversation.id, editTitle.trim());
-        }
-        setEditingId(null);
-      }}
-      className="
+                                if (e.key === "Escape") {
+                                  setEditTitle(conversation.title);
+                                  setEditingId(null);
+                                }
+                              }}
+                              onBlur={() => {
+                                if (editTitle.trim() && editTitle !== conversation.title) {
+                                  onRenameConversation(conversation.id, editTitle.trim());
+                                }
+                                setEditingId(null);
+                              }}
+                              className="
         ml-2 w-full
       rounded-md
       border border-gray-300
@@ -1012,36 +1012,36 @@ const [avatarError, setAvatarError] = useState(false);
       dark:bg-[#1F1635]
       dark:text-white
       "
-    />
-  ) : (
-    <span className="ml-2 truncate text-sm font-normal text-gray-700 dark:text-gray-200">
-      {conversation.title}
-    </span>
-  )
-)}
+                            />
+                          ) : (
+                            <span className="ml-2 truncate text-sm font-normal text-gray-700 dark:text-gray-200">
+                              {conversation.title}
+                            </span>
+                          )
+                        )}
 
 
 
                       </button>
 
                       {/* Delete Button */}
-{hoveredId === conversation.id && isContentVisible && (
-  <button
-    onClick={(e) => {
-      e.stopPropagation();
-      setOpenMenuId(
-        openMenuId === conversation.id ? null : conversation.id
-      );
-    }}
-    className="absolute top-1/2 right-2 -translate-y-1/2 p-1 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100 hover:text-gray-600"
-  >
-    <EllipsisVertical className="h-4 w-4" />
-  </button>
-)}
-{openMenuId === conversation.id && (
-  <div
-    ref={menuRef}
-className="
+                      {hoveredId === conversation.id && isContentVisible && (
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setOpenMenuId(
+                              openMenuId === conversation.id ? null : conversation.id
+                            );
+                          }}
+                          className="absolute top-1/2 right-2 -translate-y-1/2 p-1 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100 hover:text-gray-600"
+                        >
+                          <EllipsisVertical className="h-4 w-4" />
+                        </button>
+                      )}
+                      {openMenuId === conversation.id && (
+                        <div
+                          ref={menuRef}
+                          className="
   absolute
   right-0
   top-8
@@ -1055,34 +1055,34 @@ className="
   dark:border-gray-700
   dark:bg-[#1F1635]
 "
-    onClick={(e) => e.stopPropagation()}
-  >
-    {/* Rename */}
-    <button
-onClick={() => {
-  setOpenMenuId(null);
-  setEditingId(conversation.id);
-  setEditTitle(conversation.title);
-}}
-      className="flex w-full items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-[#F3E8FF] dark:text-gray-200 dark:hover:bg-[#2A1D4A]"
-    >
-      <Pencil className="h-4 w-4 text-gray-500" />
-      Rename
-    </button>
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          {/* Rename */}
+                          <button
+                            onClick={() => {
+                              setOpenMenuId(null);
+                              setEditingId(conversation.id);
+                              setEditTitle(conversation.title);
+                            }}
+                            className="flex w-full items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-[#F3E8FF] dark:text-gray-200 dark:hover:bg-[#2A1D4A]"
+                          >
+                            <Pencil className="h-4 w-4 text-gray-500" />
+                            Rename
+                          </button>
 
-    {/* Delete */}
-    <button
-      onClick={() => {
-        setOpenMenuId(null);
-        onDeleteConversation(conversation.id);
-      }}
-      className="flex w-full items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
-    >
-      <Trash2 className="h-4 w-4 text-red-500" />
-      Delete
-    </button>
-  </div>
-)}
+                          {/* Delete */}
+                          <button
+                            onClick={() => {
+                              setOpenMenuId(null);
+                              onDeleteConversation(conversation.id);
+                            }}
+                            className="flex w-full items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
+                          >
+                            <Trash2 className="h-4 w-4 text-red-500" />
+                            Delete
+                          </button>
+                        </div>
+                      )}
 
 
                     </div>
@@ -1090,7 +1090,7 @@ onClick={() => {
                 )}
 
                 {/* Loading indicator for background session loading */}
-                {isInitialLoading && conversations.length > 0 && (
+                {isInitialLoading && (
                   <>
                     <div className="animate-pulse">
                       {[...Array(3)].map((_, i) => (
@@ -1133,39 +1133,38 @@ onClick={() => {
                     className={`absolute bottom-full z-20 mb-2 ${isContentVisible ? "left-0 w-full" : "left-0 ml-2 w-64"} overflow-hidden rounded-xl border border-gray-100 bg-white p-2 shadow-2xl dark:border-[#313131] dark:bg-[#2F2F2F]`}
                   >
                     <div className="mb-2 flex items-center gap-3 border-b border-gray-100 p-2 dark:border-[#313131]">
-<div className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-white bg-gray-200 dark:border-[#313131] dark:bg-[#2F2F2F]">
-  
-  {/* Loader */}
-{avatarLoading && !avatarError && (
-  <div className="absolute inset-0 flex items-center justify-center">
-    <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#7C3AED] border-t-transparent" />
-  </div>
-)}
+                      <div className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-white bg-gray-200 dark:border-[#313131] dark:bg-[#2F2F2F]">
+
+                        {/* Loader */}
+                        {avatarLoading && !avatarError && (
+                          <div className="absolute inset-0 flex items-center justify-center">
+                            <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#7C3AED] border-t-transparent" />
+                          </div>
+                        )}
 
 
-  {/* Image */}
-  {!avatarError && (
-    <img
-      src="/assets/user-avatar.png"
-      alt="User"
-      className={`h-full w-full object-cover transition-opacity duration-200 ${
-        avatarLoading ? "opacity-0" : "opacity-100"
-      }`}
-      onLoad={() => setAvatarLoading(false)}
-      onError={() => {
-        setAvatarLoading(false);
-        setAvatarError(true);
-      }}
-    />
-  )}
+                        {/* Image */}
+                        {!avatarError && (
+                          <img
+                            src="/assets/user-avatar.png"
+                            alt="User"
+                            className={`h-full w-full object-cover transition-opacity duration-200 ${avatarLoading ? "opacity-0" : "opacity-100"
+                              }`}
+                            onLoad={() => setAvatarLoading(false)}
+                            onError={() => {
+                              setAvatarLoading(false);
+                              setAvatarError(true);
+                            }}
+                          />
+                        )}
 
-  {/* Fallback initials */}
-  {avatarError && (
-    <div className="flex h-full w-full items-center justify-center bg-[#7C3AED] text-xs font-semibold text-white dark:bg-white dark:text-black">
-      {getInitials(resolvedName)}
-    </div>
-  )}
-</div>
+                        {/* Fallback initials */}
+                        {avatarError && (
+                          <div className="flex h-full w-full items-center justify-center bg-[#7C3AED] text-xs font-semibold text-white dark:bg-white dark:text-black">
+                            {getInitials(resolvedName)}
+                          </div>
+                        )}
+                      </div>
 
 
                       <div className="flex flex-col">
@@ -1370,36 +1369,35 @@ onClick={() => {
               }}
               className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} cursor-pointer rounded-[12px] bg-[#F2ECFF] p-3 transition-colors hover:bg-[#EDE9FE] dark:bg-[#2F2F2F] dark:hover:bg-[#424242]`}
             >
-<div className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-white bg-gray-200 dark:border-[#313131] dark:bg-[#2F2F2F] flex items-center justify-center">
-{avatarLoading && !avatarError && (
-  <div className="absolute inset-0 flex items-center justify-center">
-    <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#7C3AED] border-t-transparent" />
-  </div>
-)}
+              <div className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-white bg-gray-200 dark:border-[#313131] dark:bg-[#2F2F2F] flex items-center justify-center">
+                {avatarLoading && !avatarError && (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#7C3AED] border-t-transparent" />
+                  </div>
+                )}
 
 
-  {!avatarError && (
-    <img
-      src="/assets/user-avatar.png"
-      alt="User"
-      className={`h-full w-full object-cover transition-opacity duration-200 ${
-        avatarLoading ? "opacity-0" : "opacity-100"
-      }`}
-      onLoad={() => setAvatarLoading(false)}
-      onError={() => {
-        setAvatarLoading(false);
-        setAvatarError(true);
-      }}
-    />
-  )}
+                {!avatarError && (
+                  <img
+                    src="/assets/user-avatar.png"
+                    alt="User"
+                    className={`h-full w-full object-cover transition-opacity duration-200 ${avatarLoading ? "opacity-0" : "opacity-100"
+                      }`}
+                    onLoad={() => setAvatarLoading(false)}
+                    onError={() => {
+                      setAvatarLoading(false);
+                      setAvatarError(true);
+                    }}
+                  />
+                )}
 
-  {/* Fallback initials */}
-  {avatarError && (
-    <div className="flex h-full w-full items-center justify-center bg-[#7C3AED] text-xs font-semibold text-white dark:bg-white dark:text-black">
-      {getInitials(resolvedName)}
-    </div>
-  )}
-</div>
+                {/* Fallback initials */}
+                {avatarError && (
+                  <div className="flex h-full w-full items-center justify-center bg-[#7C3AED] text-xs font-semibold text-white dark:bg-white dark:text-black">
+                    {getInitials(resolvedName)}
+                  </div>
+                )}
+              </div>
 
               {isContentVisible && (
                 <div className="flex flex-col">

@@ -58,25 +58,17 @@ const SessionCreate = () => {
       toast.error("Something went wrong");
     }
   };
+  const isDark =
+    typeof window !== "undefined" &&
+    document.documentElement.classList.contains("dark");
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#bab9ff]/10 to-primary-medium/20 py-8 dark:from-primary-dark/20 dark:to-gray-900">
       <Toaster
         toastOptions={{
           style: {
-            background: "#7a58ff",
-            color: "#fff",
-          },
-          success: {
-            style: {
-              background: "#7a58ff",
-              color: "#fff",
-            },
-          },
-          error: {
-            style: {
-              background: "#4800b6",
-              color: "#fff",
-            },
+            background: isDark ? "linear-gradient(135deg, #000000, #000000)" : "linear-gradient(135deg, #7a58ff, #4800b6)",
+            color: "white",
           },
         }}
       />
