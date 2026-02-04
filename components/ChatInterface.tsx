@@ -1868,7 +1868,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         <div
           ref={scrollContainerRef}
           onScroll={handleScroll}
-          className="no-scrollbar flex-1 overflow-y-auto overflow-x-hidden bg-white px-4 py-10 pb-32 lg:pb-0 dark:bg-[#212121]"
+          className="no-scrollbar flex-1 overflow-y-auto overflow-x-hidden bg-white px-4 py-10 pb-46 lg:pb-0 dark:bg-[#212121]"
         >
           <div className="mx-auto max-w-6xl space-y-4 mt-6 sm:mt-0 md:mt-6 lg:mt-0">
             {messages?.length === 0 ? (
@@ -2423,7 +2423,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                           <button
                             key={idx}
                             onClick={() => handleSend(question)}
-                            className="whitespace-nowrap cursor-pointer rounded-full border border-[#7D3AED] bg-white/50 px-3 py-1 text-xs text-[#7D3AED] hover:bg-[#F3E8FF] backdrop-blur-sm transition hover:bg-primary/10 dark:border-primary-dark/30 dark:bg-gray-800/80 dark:text-primary-400 dark:hover:bg-gray-700"
+                            className="whitespace-nowrap cursor-pointer rounded-full border border-primary-dark/90 bg-white/50 px-3 py-1 text-xs text-primary-dark/90 hover:bg-[#F3E8FF] backdrop-blur-sm transition hover:bg-primary/10 dark:border-primary-dark/30 dark:bg-gray-800/80 dark:text-primary-400 dark:hover:bg-gray-700"
                           >
                             {question}
                           </button>
