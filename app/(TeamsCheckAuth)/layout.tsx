@@ -136,9 +136,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           onNewConversation={() => isTeams ? router.push(`/teams`) : router.push("/chat")}
           userRoles={userRoles}
         />
-        <div className="flex-1 h-full overflow-hidden flex flex-col relative">
+        <div className="flex-1 h-full overflow-hidden flex flex-col relative dark:bg-[#212121]">
           <MobileHeader onToggle={toggleMobileSidebar} />
-          <div className="flex-1 overflow-y-auto">
+          <div className="flex-1 overflow-y-auto dark:bg-[#212121]">
             {children}
           </div>
         </div>

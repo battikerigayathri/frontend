@@ -294,9 +294,9 @@ export default function AddAgentPopup({
             <GridItem
               area="md:[grid-area:3/1/4/13] xl:[grid-area:2/8/3/13]"
               children={
-                <div className="relative rounded-2xl bg-white shadow-sm dark:bg-gray-700">
+                <div className="relative rounded-2xl bg-white shadow-sm dark:bg-[#212121]">
                   {/* Header */}
-                  <div className="flex flex-row items-center justify-between gap-3 rounded-t border-b border-gray-200 px-4 py-2 md:px-5 md:py-2 dark:border-gray-600">
+                  <div className="flex flex-row items-center justify-between gap-3 rounded-t border-b border-gray-200 px-4 py-2 md:px-5 md:py-2 dark:border-[#353535]">
                     <h3 className="text-primary-dark text-lg font-semibold dark:text-white">
                       Select Assistants
                     </h3>
@@ -331,7 +331,7 @@ export default function AddAgentPopup({
                             className="peer sr-only"
                           />
 
-                          <div className="peer relative h-4 w-7 rounded-full bg-gray-200 peer-checked:bg-[#bcabff] peer-focus:ring-blue-300 peer-focus:outline-none after:absolute after:start-[2px] after:top-[2px] after:h-3 after:w-3 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:after:translate-x-full peer-checked:after:border-white rtl:peer-checked:after:-translate-x-full dark:border-gray-600 dark:bg-gray-700 dark:peer-focus:ring-blue-800"></div>
+                          <div className="peer relative h-4 w-7 rounded-full bg-gray-200 peer-checked:bg-[#bcabff] dark:peer-checked:bg-[#8e8989] peer-focus:ring-blue-300 peer-focus:outline-none after:absolute after:start-[2px] after:top-[2px] after:h-3 after:w-3 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:after:translate-x-full peer-checked:after:border-white rtl:peer-checked:after:-translate-x-full dark:border-[#353535] dark:bg-[#303030] dark:peer-focus:ring-blue-800"></div>
                         </label>
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -353,7 +353,7 @@ export default function AddAgentPopup({
                       <button
                         type="button"
                         onClick={() => setIsOpen(false)}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-transparent text-sm text-gray-400 hover:bg-gray-200 hover:text-gray-900 dark:hover:bg-gray-600 dark:hover:text-white"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-transparent text-sm text-gray-400 hover:bg-gray-200 hover:text-gray-900 dark:hover:bg-[#454545] dark:hover:text-white"
                       >
                         <svg
                           className="h-3 w-3"
@@ -384,7 +384,7 @@ export default function AddAgentPopup({
                         placeholder="Search assistants..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full rounded-lg border border-gray-200 bg-gray-50 py-2 pr-4 pl-9 text-sm outline-none focus:border-[#4800B6] focus:ring-1 focus:ring-[#4800B6] dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+                        className="w-full rounded-lg border border-gray-200 bg-gray-50 py-2 pr-4 pl-9 text-sm outline-none focus:border-[#4800B6] focus:ring-1 focus:ring-[#4800B6] dark:focus:ring-gray-500 dark:focus:border-gray-500 dark:border-[#353535] dark:bg-[#303030] dark:text-white"
                       />
                     </div>
                   </div>
@@ -408,10 +408,10 @@ export default function AddAgentPopup({
                             key={assistant.id}
                             className={`flex cursor-pointer items-center space-x-3 rounded-md px-3 py-2 transition
             ${isAssistantSelected(assistant)
-                                ? "bg-[#ECEBFF] dark:bg-[#B9B9FF]"
+                                ? "bg-[#ECEBFF] dark:bg-[#454545] dark:hover:bg-[#454545]"
                                 : ""
                               }
-            hover:bg-[#F6F5FF] dark:text-black dark:hover:bg-[#e3e3fc]
+            hover:bg-[#F6F5FF] dark:text-black dark:hover:bg-[#454545]
           `}
                           >
                             <input
@@ -422,7 +422,7 @@ export default function AddAgentPopup({
                             />
 
                             <div className="flex items-center gap-3">
-                              <div className="relative h-[35px] w-[35px] rounded-full flex items-center justify-center bg-[#ECEBFF] text-[#4C2899] font-semibold">
+                              <div className="relative h-[35px] w-[35px] rounded-full flex items-center justify-center bg-[#ECEBFF] text-[#4C2899] dark:bg-white dark:text-black font-semibold">
                                 {assistant.image ? (
                                   <img
                                     src={assistant.image}
@@ -460,7 +460,7 @@ export default function AddAgentPopup({
                             key={idx}
                             className="flex animate-pulse flex-col items-center rounded-lg bg-[#F6F5FF] px-4 py-4"
                           >
-                            <div className="mb-2 h-[45px] w-[45px] rounded-full bg-gray-300 dark:bg-gray-700" />
+                            <div className="mb-2 h-[45px] w-[45px] rounded-full bg-gray-300 dark:bg-[#303030]" />
                             <div className="h-4 w-2/3 rounded bg-gray-300 dark:bg-gray-700" />
                           </div>
                         ))
@@ -473,10 +473,10 @@ export default function AddAgentPopup({
                               key={assistant.id}
                               className={`relative flex cursor-pointer flex-col items-center rounded-lg border px-4 py-4 text-center transition
               ${isSelected
-                                  ? "bg-[#ECEBFF] dark:bg-[#B9B9FF]"
-                                  : "border-[#F6F5FF]"
+                                  ? "bg-[#ECEBFF] dark:bg-[#303030]"
+                                  : "border-[#F6F5FF] dark:border-[#353535]"
                                 }
-              shadow hover:bg-[#F6F5FF] dark:hover:bg-[#e3e3fc]
+              shadow hover:bg-[#F6F5FF] dark:hover:bg-[#454545]
             `}
                             >
                               {isSelected && (
@@ -505,7 +505,7 @@ export default function AddAgentPopup({
                                 className="hidden"
                               />
 
-                              <div className="mb-2 h-[45px] w-[45px] rounded-full flex items-center justify-center bg-[#ECEBFF] text-[#4C2899] font-semibold text-lg">
+                              <div className="mb-2 h-[45px] w-[45px] rounded-full flex items-center justify-center bg-[#ECEBFF] text-[#4C2899] dark:bg-white dark:text-black font-semibold text-lg">
                                 {assistant.image ? (
                                   <img
                                     src={assistant.image}
@@ -538,7 +538,7 @@ export default function AddAgentPopup({
 
 
                   {/* Footer */}
-                  <div className="flex items-center justify-between rounded-b border-t border-gray-200 px-4 py-2 md:px-5 md:py-2 dark:border-gray-600">
+                  <div className="flex items-center justify-between rounded-b border-t border-gray-200 px-4 py-2 md:px-5 md:py-2 dark:border-[#353535]">
                     <div>
                       {/*
                 <div className="text-sm text-gray-600 dark:text-gray-300">
@@ -554,7 +554,7 @@ export default function AddAgentPopup({
 
                     <button
                       onClick={() => setIsOpen(false)}
-                      className="bg-black rounded-lg px-3 py-2 text-sm font-medium text-white hover:bg-[#000] focus:ring-4 focus:ring-blue-300 focus:outline-none dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 cursor-pointer"
+                      className="bg-black rounded-lg px-3 py-2 text-sm font-medium text-white hover:bg-[#000] focus:ring-4 focus:ring-blue-300 focus:outline-none dark:bg-[#303030] dark:hover:bg-[#454545] dark:focus:ring-[#454545] cursor-pointer"
                     >
                       Done
                     </button>

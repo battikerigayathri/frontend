@@ -79,7 +79,7 @@ if(edit&&id){
 }
 },[edit,id])
   return (
-    <div className="min-h-screen bg-[#FCFAFF] py-4 dark:from-primary-dark/20 dark:to-gray-900">
+    <div className="min-h-screen bg-[#FCFAFF] py-4 dark:bg-[#0B0B14]">
       <Toaster
         toastOptions={{
           style: {

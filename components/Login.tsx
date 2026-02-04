@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
@@ -194,14 +193,14 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <div className="grid min-h-[100dvh] grid-cols-1 bg-white lg:grid-cols-2">
+    <div className="grid min-h-[100dvh] grid-cols-1 bg-white dark:bg-[#0F0F0F] lg:grid-cols-2">
       {/* LEFT SIDE: Centered Card */}
-      <div className="flex items-center justify-center px-6 py-12 bg-[#F3E8FF]/30">
-        <div className="w-full max-w-[480px] rounded-[32px] bg-white p-8 shadow-2xl relative">
+      <div className="flex items-center justify-center px-6 py-12 bg-[#F3E8FF]/30 dark:bg-[#0F0F0F]">
+        <div className="w-full max-w-[480px] rounded-[32px] bg-white p-8 shadow-2xl relative dark:bg-[#1E1E1E] dark:shadow-black/40 dark:border-white/10">
 
           {/* Logo */}
           <div className="absolute -top-10 left-1/2 -translate-x-1/2">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-lg">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-lg dark:bg-[#1E1E1E] dark:border-white/10">
               <div className="relative h-12 w-12">
                 <Image
                   src="/assets/Vlogo.png"
@@ -214,10 +213,10 @@ export default function LoginPage() {
           </div>
 
           <div className="mt-10 text-center">
-            <h1 className="text-3xl font-bold text-[#2D2D2D]">
+            <h1 className="text-3xl font-bold text-[#2D2D2D] dark:text-[#EDEDED]">
               <span className="text-[#7C3AED] font-funnel">VGen AI</span> Login
             </h1>
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
               Hey, Enter your details to get sign in to your account
             </p>
           </div>
@@ -230,7 +229,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full rounded-xl bg-[#F8F9FE] px-4 py-3.5 text-sm text-gray-700 placeholder-gray-400 outline-none focus:ring-2 focus:ring-[#7C3AED]/20 transition-all"
+                className="w-full rounded-xl bg-[#F8F9FE] px-4 py-3.5 text-sm text-gray-700 placeholder-gray-400 outline-none focus:ring-2 focus:ring-[#7C3AED]/20 transition-all dark:bg-[#2A2A2A] dark:text-gray-200 dark:placeholder-gray-500"
               />
             </div>
 
@@ -241,12 +240,12 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full rounded-xl bg-[#F8F9FE] px-4 py-3.5 text-sm text-gray-700 placeholder-gray-400 outline-none focus:ring-2 focus:ring-[#7C3AED]/20 transition-all"
+                className="w-full rounded-xl bg-[#F8F9FE] px-4 py-3.5 text-sm text-gray-700 placeholder-gray-400 outline-none focus:ring-2 focus:ring-[#7C3AED]/20 transition-all dark:bg-[#2A2A2A] dark:text-gray-200 dark:placeholder-gray-500"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
               >
                 {showPassword ? (
                   <EyeOff className="h-5 w-5" />
@@ -259,7 +258,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] py-3.5 text-sm font-semibold text-white shadow-lg transition-all hover:shadow-xl disabled:opacity-70 disabled:cursor-not-allowed"
+              className="w-full rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] py-3.5 text-sm font-semibold text-white shadow-lg transition-all hover:shadow-xl disabled:opacity-70 disabled:cursor-not-allowed dark:from-[#2A2A2A] dark:to-[#2A2A2A] dark:text-gray-300 dark:border-white/10 dark:hover:from-[#333333] dark:hover:to-[#333333] cursor-pointer"
             >
               {loading ? "Signing in..." : "SIGN IN"}
             </button>

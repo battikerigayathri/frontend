@@ -198,68 +198,68 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [showScrollBottom, setShowScrollBottom] = useState(false);
   const [messageFeedback, setMessageFeedback] = useState<{
-  [messageId: string]: "like" | "dislike" | null;
-}>({});
-const [showFeedbackModal, setShowFeedbackModal] = useState(false);
-const [activeFeedbackMessageId, setActiveFeedbackMessageId] = useState<string | null>(null);
-const [activeFeedbackType, setActiveFeedbackType] = useState<"LIKE" | "DISLIKE" | null>(null);
-const [feedbackText, setFeedbackText] = useState("");
-const [messageFeedbackText, setMessageFeedbackText] = useState<{
-  [messageId: string]: string;
-}>({});
+    [messageId: string]: "like" | "dislike" | null;
+  }>({});
+  const [showFeedbackModal, setShowFeedbackModal] = useState(false);
+  const [activeFeedbackMessageId, setActiveFeedbackMessageId] = useState<string | null>(null);
+  const [activeFeedbackType, setActiveFeedbackType] = useState<"LIKE" | "DISLIKE" | null>(null);
+  const [feedbackText, setFeedbackText] = useState("");
+  const [messageFeedbackText, setMessageFeedbackText] = useState<{
+    [messageId: string]: string;
+  }>({});
 
 
 
   // const isGeneralAssistant = chatConfig?.slug === "general-assistant" || chatConfig?.slug === "hr-assistant";
-  
 
-const welcomeText = chatConfig?.welcomeMessage || "How can I assist you today?";
-const descriptionText =
-  chatConfig?.welcomeDescription ||
-  "Choose a prompt below to get started, or type your own question";
+
+  const welcomeText = chatConfig?.welcomeMessage || "How can I assist you today?";
+  const descriptionText =
+    chatConfig?.welcomeDescription ||
+    "Choose a prompt below to get started, or type your own question";
   const parsePromptGrid = (description: string) => {
-  const gridMatch = description.match(
-    /<promptgrid[^>]*>([\s\S]*?)<\/promptgrid>/
-  );
+    const gridMatch = description.match(
+      /<promptgrid[^>]*>([\s\S]*?)<\/promptgrid>/
+    );
 
-  if (!gridMatch) {
-    return { text: description, cards: [] };
-  }
+    if (!gridMatch) {
+      return { text: description, cards: [] };
+    }
 
-  const cards: { title: string; description?: string }[] = [];
+    const cards: { title: string; description?: string }[] = [];
 
-  const cardRegex = /<promptcard[^>]*>([\s\S]*?)<\/promptcard>/g;
-  let match;
+    const cardRegex = /<promptcard[^>]*>([\s\S]*?)<\/promptcard>/g;
+    let match;
 
-  while ((match = cardRegex.exec(gridMatch[1])) !== null) {
-    const raw = match[1].trim();
+    while ((match = cardRegex.exec(gridMatch[1])) !== null) {
+      const raw = match[1].trim();
 
-    const [titleLine, descLine] = raw
-      .replace(/<small>|<\/small>/g, "")
-      .split("\n")
-      .map((s) => s.trim())
-      .filter(Boolean);
+      const [titleLine, descLine] = raw
+        .replace(/<small>|<\/small>/g, "")
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean);
 
-    cards.push({
-      title: titleLine,
-      description: descLine,
-    });
-  }
+      cards.push({
+        title: titleLine,
+        description: descLine,
+      });
+    }
 
-  const cleanText = description.replace(gridMatch[0], "").trim();
+    const cleanText = description.replace(gridMatch[0], "").trim();
 
-  return { text: cleanText, cards };
-};
+    return { text: cleanText, cards };
+  };
   const { text: cleanDescription, cards } = parsePromptGrid(descriptionText);
 
   const hasBackendCards = cards.length > 0;
 
-const cardsToRender = hasBackendCards
-  ? cards.map((c) => ({
+  const cardsToRender = hasBackendCards
+    ? cards.map((c) => ({
       title: c.title,
       description: c.description,
     }))
-  : promptCards.map((c) => ({
+    : promptCards.map((c) => ({
       title: c.title,
       description: c.description,
     }));
@@ -385,7 +385,7 @@ const cardsToRender = hasBackendCards
       localStorage.setItem("darkMode", "false");
     }
   }, [darkMode, isMounted]);
- const scrollToBottom = () => {
+  const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -685,30 +685,30 @@ const cardsToRender = hasBackendCards
       setChatConfig(chat);
     }
     setInputValue("Loading previous messages...");
-const interactions = await serverFetch(
-  "/query-records",
-  {
-    documentQueries: [
+    const interactions = await serverFetch(
+      "/query-records",
       {
-        collectionName: "agentInteractions",
-        query: {
-          session: sessionId,
-        },
-        options: {
-          populate: [
-            {
-              path: "feedbackId",           
-              from: "llm_response_feedback",  
+        documentQueries: [
+          {
+            collectionName: "agentInteractions",
+            query: {
+              session: sessionId,
             },
-          ],
-        },
+            options: {
+              populate: [
+                {
+                  path: "feedbackId",
+                  from: "llm_response_feedback",
+                },
+              ],
+            },
+          },
+        ],
       },
-    ],
-  },
-  {
-    cache: "no-store",
-  }
-);
+      {
+        cache: "no-store",
+      }
+    );
 
     const messages: Message[] = [];
 
@@ -728,12 +728,12 @@ const interactions = await serverFetch(
         guardRailsReason: interaction?.guardRailsReason,
         functionsResults: interaction?.functionsResults,
         predictedNextQuestions: interaction?.predictedNextQuestions,
-feedback: interaction.feedbackId
-  ? {
-      type: interaction.feedbackId.type,
-      comment: interaction.feedbackId.comment,
-    }
-  : undefined,
+        feedback: interaction.feedbackId
+          ? {
+            type: interaction.feedbackId.type,
+            comment: interaction.feedbackId.comment,
+          }
+          : undefined,
         customeMessage: (() => {
           if (!index || index <= 1) return undefined;
 
@@ -1202,38 +1202,38 @@ feedback: interaction.feedbackId
   };
 
   const handleRenameConversation = async (id: string, title: string) => {
-  if (!id || id === "NEW") return;
+    if (!id || id === "NEW") return;
 
-  try {
-    await serverFetch(
-      "/update-record",
-      {
-        collectionName: "session",
-        recordId: id,
-        document: {
-          title: title,
+    try {
+      await serverFetch(
+        "/update-record",
+        {
+          collectionName: "session",
+          recordId: id,
+          document: {
+            title: title,
+          },
         },
-      },
-      {
-        cache: "no-store",
-      }
-    );
-    setConversations((prev) =>
-      prev.map((conv) =>
-        conv.id === id
-          ? {
+        {
+          cache: "no-store",
+        }
+      );
+      setConversations((prev) =>
+        prev.map((conv) =>
+          conv.id === id
+            ? {
               ...conv,
               title,
             }
-          : conv
-      )
-    );
+            : conv
+        )
+      );
 
-    toast.success("Conversation renamed");
-  } catch (error) {
-    toast.error("Failed to rename conversation");
-  }
-};
+      toast.success("Conversation renamed");
+    } catch (error) {
+      toast.error("Failed to rename conversation");
+    }
+  };
 
 
   const handleCopyMessage = (messageId: string) => {
@@ -1539,12 +1539,12 @@ feedback: interaction.feedbackId
   const ToggleButton = () => (
     <div
       onClick={() => setDarkMode(!darkMode)}
-      className="flex cursor-pointer items-center justify-center rounded-md border border-gray-200 bg-transparent p-2 transition-all duration-300 dark:border-[#2D007B]"
+      className="flex cursor-pointer items-center justify-center rounded-md border border-gray-200 bg-transparent p-2 transition-all duration-300 dark:border-[#313131]"
     >
       {darkMode ? (
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          className="h-4 w-4 rotate-0 transform text-[#2D007B] transition-all duration-300"
+          className="h-4 w-4 rotate-0 transform text-[#181818] transition-all duration-300"
           fill="currentColor"
           viewBox="0 0 24 24"
         >
@@ -1628,40 +1628,40 @@ feedback: interaction.feedbackId
 
   if (isInitialLoading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-white">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-white dark:bg-[#0B0B14]">
         <img
           src="/assets/VGen Logo.gif"
           alt="VGen AI Logo Animation"
           className="mb-6 h-32 w-32 object-contain"
         />
 
-        <p className="px-4 text-center text-lg font-medium text-gray-700">
+        <p className="px-4 text-center text-lg font-medium text-gray-700 dark:text-white">
           Smart agents on the way...
         </p>
       </div>
     );
   }
-const submitFeedback = async ({
-  messageId,
-  feedbackType,
-  feedback,
-}: {
-  messageId: string;
-  feedbackType: "LIKE" | "DISLIKE";
-  feedback: string;
-}) => {
-  await serverFetch(
-    "/response-feedback",
-    {
-      userId: getCookie("userId") as string,
-      email: getCookie("rocEmail") as string,
-      responseId: messageId.match(/^[a-f0-9]{24}/)?.[0] || messageId,
-      type: feedbackType,
-      comment: feedback || "",
-    },
-    { cache: "no-store" }
-  );
-};
+  const submitFeedback = async ({
+    messageId,
+    feedbackType,
+    feedback,
+  }: {
+    messageId: string;
+    feedbackType: "LIKE" | "DISLIKE";
+    feedback: string;
+  }) => {
+    await serverFetch(
+      "/response-feedback",
+      {
+        userId: getCookie("userId") as string,
+        email: getCookie("rocEmail") as string,
+        responseId: messageId.match(/^[a-f0-9]{24}/)?.[0] || messageId,
+        type: feedbackType,
+        comment: feedback || "",
+      },
+      { cache: "no-store" }
+    );
+  };
 
   return (
     <div className="to-primary-medium/10 flex h-screen overflow-hidden bg-gradient-to-br from-[#bab9ff]/5 dark:from-gray-900 dark:to-gray-800">
@@ -1697,7 +1697,7 @@ const submitFeedback = async ({
       <div className="relative flex flex-1 flex-col transition-all duration-300 ease-in-out">
         {/* Header */}
         <div className="fixed top-0 left-0 right-0 z-40 bg-white backdrop-blur-sm lg:static">
-          <div className="flex items-center justify-between bg-white px-4 py-3 dark:bg-black">
+          <div className="flex items-center justify-between bg-white px-4 py-3 dark:bg-[#212121]">
             <div className="flex items-center space-x-3">
               <button
                 onClick={() => {
@@ -1820,7 +1820,7 @@ const submitFeedback = async ({
                 </button>
 
                 {showUserMenu && (
-                  <div className="absolute right-0 mt-2 w-40 rounded-lg border border-gray-200 bg-white shadow-lg dark:border-gray-600 dark:bg-gray-800 z-20">
+                  <div className="absolute right-0 mt-2 w-40 rounded-lg border border-gray-200 bg-white shadow-lg dark:border-[#313131] dark:bg-[#303030] z-20">
                     <div className="py-1 text-sm text-gray-800 dark:text-white">
                       <button
                         onClick={() => {
@@ -1862,7 +1862,7 @@ const submitFeedback = async ({
         <div
           ref={scrollContainerRef}
           onScroll={handleScroll}
-          className="no-scrollbar flex-1 overflow-y-auto overflow-x-hidden bg-white px-4 py-10 pb-32 lg:pb-0 dark:bg-black"
+          className="no-scrollbar flex-1 overflow-y-auto overflow-x-hidden bg-white px-4 py-10 pb-32 lg:pb-0 dark:bg-[#212121]"
         >
           <div className="mx-auto max-w-6xl space-y-4 mt-6 sm:mt-0 md:mt-6 lg:mt-0">
             {messages?.length === 0 ? (
@@ -1877,34 +1877,34 @@ const submitFeedback = async ({
                   />
                 </div>
 
-<h1 className="mb-2 text-[20px] leading-[0.9] font-medium md:text-[30px] lg:text-[40px] dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)]">
-  <span className="font-funnel bg-[#4C2899] bg-clip-text text-transparent">
-    {welcomeText}
-  </span>
-</h1>
-<MarkdownRenderer
-  content={cleanDescription}
-  className=" max-w-lg text-[12px]"
-/>
+                <h1 className="mb-2 text-[20px] leading-[0.9] font-medium md:text-[30px] lg:text-[40px] dark:drop-shadow-[2px_4px_6px_rgba(0,0,0,0.8)]">
+                  <span className="font-funnel bg-[#4C2899] bg-clip-text text-transparent">
+                    {welcomeText}
+                  </span>
+                </h1>
+                <MarkdownRenderer
+                  content={cleanDescription}
+                  className=" max-w-lg text-[12px]"
+                />
 
 
 
                 {/* Prompt Cards Section - Updated for dark mode */}
-{cardsToRender.length > 0 && (
-  <div className="grid w-full max-w-xl gap-4 grid-cols-1 sm:grid-cols-2">
-    {cardsToRender.map((card, index) => (
-      <PromptCard
-        key={index}
-        title={card.title}
-        description={card.description}
-        onClick={() => handleSend(card.title)}
-      />
-    ))}
-  </div>
-)}
+                {cardsToRender.length > 0 && (
+                  <div className="grid w-full max-w-xl gap-4 grid-cols-1 sm:grid-cols-2">
+                    {cardsToRender.map((card, index) => (
+                      <PromptCard
+                        key={index}
+                        title={card.title}
+                        description={card.description}
+                        onClick={() => handleSend(card.title)}
+                      />
+                    ))}
+                  </div>
+                )}
 
 
-                </div>
+              </div>
             ) : (
               // Your existing messages rendering code...
               messages.map((message) => (
@@ -1920,7 +1920,7 @@ const submitFeedback = async ({
                   {/* Avatar */}
                   <div
                     className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full ${message.role === "user"
-                      ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF]"
+                      ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] dark:bg-gray-500"
                       : ""
                       }`}
                   >
@@ -1954,7 +1954,7 @@ const submitFeedback = async ({
                     <div
                       className={`relative rounded-2xl px-4 py-3
     max-h-[520px] overflow-y-auto no-scrollbar ${message.role === "user"
-                          ? "bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] text-white text-sm md:text-base"
+                          ? "bg-[#7E43FF] dark:bg-[#303030] text-white text-sm md:text-base"
                           : (() => {
                             const hasFetchHITL = message.functionsResults?.some(
                               (result: FunctionResult) => result.skill_id?.endsWith("HITLConfig")
@@ -1966,12 +1966,12 @@ const submitFeedback = async ({
                                 );
                                 const parsedResult = functionResult?.result ? JSON.parse(functionResult?.result) : null;
                                 const hasPreOrPost = !!(parsedResult?.preMessage || parsedResult?.postMessage);
-                                return hasPreOrPost ? "max-w-full" : "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800";
+                                return hasPreOrPost ? "max-w-full" : "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#313131] dark:bg-[#303030]";
                               } catch (e) {
-                                return "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800";
+                                return "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#313131] dark:bg-[#303030]";
                               }
                             }
-                            return "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800";
+                            return "max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#313131] dark:bg-[#303030]";
                           })()
                         }`}
                     >
@@ -1982,7 +1982,7 @@ const submitFeedback = async ({
                             title={message.guardRailsReason}
                           >
                             {/* Shield Icon */}
-<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="text-[#753EED]"><path d="M19 5a2 2 0 0 0-2 2v11"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M7 13h10"/><path d="M7 9h10"/><path d="M9 5a2 2 0 0 0-2 2v11"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="text-[#753EED]"><path d="M19 5a2 2 0 0 0-2 2v11" /><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /><path d="M7 13h10" /><path d="M7 9h10" /><path d="M9 5a2 2 0 0 0-2 2v11" /></svg>
                           </div>
                         )}
                       {message.role === "assistant" ? (
@@ -2024,14 +2024,14 @@ const submitFeedback = async ({
                                 return (
                                   <div className="space-y-3">
                                     {preMessage && showAdaptiveCard[message.id] ? (
-                                      <div className="rounded-2xl px-4 pt-3  max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800">
+                                      <div className="rounded-2xl px-4 pt-3  max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#313131] dark:bg-[#303030]">
                                         <MarkdownRenderer
                                           content={preMessage}
                                           className="text-sm text-[#4800b6] dark:text-gray-200 mb-0"
                                         />
                                       </div>
                                     ) : (
-                                      <div className="rounded-2xl px-4 pt-3  max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#4800b6]/30 dark:bg-gray-800">
+                                      <div className="rounded-2xl px-4 pt-3  max-w-full border border-[#bab9ff]/30 bg-white dark:border-[#313131] dark:bg-[#303030]">
                                         <MarkdownRenderer
                                           content={postMessage}
                                           className="text-sm text-[#4800b6] dark:text-gray-200 mb-0"
@@ -2040,7 +2040,7 @@ const submitFeedback = async ({
                                     )}
 
                                     {showAdaptiveCard[message.id] ? (
-                                      <div className="rounded-2xl border border-[#7a58ff]/30 bg-white p-4 shadow-sm dark:border-[#7a58ff]/40 dark:bg-gray-800">
+                                      <div className="rounded-2xl border border-[#7a58ff]/30 bg-white p-4 shadow-sm dark:border-[#7a58ff]/40 dark:bg-[#303030]">
                                         <AdaptiveCardRenderer
                                           config={(() => {
                                             try {
@@ -2160,163 +2160,160 @@ const submitFeedback = async ({
                       )}
                     </div>
 
-<div className="mt-1 flex items-center justify-between">
-  {/* Time */}
-  <div
-    className={`text-primary-dark/50 text-xs dark:text-gray-400 ${
-      message.role === "user" ? "text-right" : ""
-    }`}
-  >
-    {formatTime(message.timestamp)}
-  </div>
+                    <div className="mt-1 flex items-center justify-between">
+                      {/* Time */}
+                      <div
+                        className={`text-primary-dark/50 text-xs dark:text-gray-400 ${message.role === "user" ? "text-right" : ""
+                          }`}
+                      >
+                        {formatTime(message.timestamp)}
+                      </div>
 
-  <div className="flex items-center gap-2">
-    {message.role === "assistant" && hoveredMessageId === message.id && (
-      <div className="flex items-center gap-3 text-gray-400">
-        {/* Like */}
-<button
-  onClick={() => {
-    setActiveFeedbackMessageId(message.id);
-    setActiveFeedbackType("LIKE");
-    setShowFeedbackModal(true);
-  }}
-  className={`transition hover:text-[#7D3AED] ${
-    message.feedback?.type === "LIKE" ? "text-[#7D3AED]" : ""
-  }`}
->
-  <ThumbsUp size={14} />
-</button>
+                      <div className="flex items-center gap-2">
+                        {message.role === "assistant" && hoveredMessageId === message.id && (
+                          <div className="flex items-center gap-3 text-gray-400">
+                            {/* Like */}
+                            <button
+                              onClick={() => {
+                                setActiveFeedbackMessageId(message.id);
+                                setActiveFeedbackType("LIKE");
+                                setShowFeedbackModal(true);
+                              }}
+                              className={`transition hover:text-[#7D3AED] ${message.feedback?.type === "LIKE" ? "text-[#7D3AED]" : ""
+                                }`}
+                            >
+                              <ThumbsUp size={14} />
+                            </button>
 
-        {/* Dislike */}
-<button
-  onClick={() => {
-    setActiveFeedbackMessageId(message.id);
-    setActiveFeedbackType("DISLIKE");
-    setShowFeedbackModal(true);
-  }}
-  className={`transition hover:text-red-500 ${
-    message.feedback?.type === "DISLIKE" ? "text-red-500" : ""
-  }`}
->
-  <ThumbsDown size={14} />
-</button>
+                            {/* Dislike */}
+                            <button
+                              onClick={() => {
+                                setActiveFeedbackMessageId(message.id);
+                                setActiveFeedbackType("DISLIKE");
+                                setShowFeedbackModal(true);
+                              }}
+                              className={`transition hover:text-red-500 ${message.feedback?.type === "DISLIKE" ? "text-red-500" : ""
+                                }`}
+                            >
+                              <ThumbsDown size={14} />
+                            </button>
 
-{showFeedbackModal && (
-  <div className="fixed inset-0 z-100 flex items-center justify-center bg-black/40">
-    <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl dark:bg-gray-900">
-      <h2 className="mb-2 text-lg font-semibold text-[#7D3AED] dark:text-white">
-        Feedback
-      </h2>
+                            {showFeedbackModal && (
+                              <div className="fixed inset-0 z-100 flex items-center justify-center bg-black/40">
+                                <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl dark:bg-gray-900">
+                                  <h2 className="mb-2 text-lg font-semibold text-[#7D3AED] dark:text-white">
+                                    Feedback
+                                  </h2>
 
-      <p className="mb-3 text-sm text-gray-600 dark:text-gray-400">
-        {activeFeedbackType === "LIKE"
-          ? "What was satisfying about this response?"
-          : "What could be improved about this response?"}
-      </p>
+                                  <p className="mb-3 text-sm text-gray-600 dark:text-gray-400">
+                                    {activeFeedbackType === "LIKE"
+                                      ? "What was satisfying about this response?"
+                                      : "What could be improved about this response?"}
+                                  </p>
 
-      <textarea
-        value={feedbackText}
-        onChange={(e) => setFeedbackText(e.target.value)}
-        placeholder="Optional feedback..."
-        className="w-full text-black rounded-lg border border-gray-300 p-3 text-sm outline-none focus:ring-2 focus:ring-[#7D3AED] dark:border-gray-700 dark:bg-gray-800 dark:text-white"
-        rows={4}
-      />
+                                  <textarea
+                                    value={feedbackText}
+                                    onChange={(e) => setFeedbackText(e.target.value)}
+                                    placeholder="Optional feedback..."
+                                    className="w-full text-black rounded-lg border border-gray-300 p-3 text-sm outline-none focus:ring-2 focus:ring-[#7D3AED] dark:border-gray-700 dark:bg-gray-800 dark:text-white"
+                                    rows={4}
+                                  />
 
-      <div className="mt-4 flex justify-end gap-3">
-        <button
-          onClick={() => {
-            setShowFeedbackModal(false);
-            setFeedbackText("");
-            setActiveFeedbackMessageId(null);
-            setActiveFeedbackType(null);
-          }}
-          className="rounded-md px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800"
-        >
-          Cancel
-        </button>
+                                  <div className="mt-4 flex justify-end gap-3">
+                                    <button
+                                      onClick={() => {
+                                        setShowFeedbackModal(false);
+                                        setFeedbackText("");
+                                        setActiveFeedbackMessageId(null);
+                                        setActiveFeedbackType(null);
+                                      }}
+                                      className="rounded-md px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800"
+                                    >
+                                      Cancel
+                                    </button>
 
-<button
-  onClick={async () => {
-    if (!activeFeedbackMessageId || !activeFeedbackType) return;
+                                    <button
+                                      onClick={async () => {
+                                        if (!activeFeedbackMessageId || !activeFeedbackType) return;
 
-    await submitFeedback({
-      messageId: activeFeedbackMessageId,
-      feedbackType: activeFeedbackType,
-      feedback: feedbackText,
-    });
+                                        await submitFeedback({
+                                          messageId: activeFeedbackMessageId,
+                                          feedbackType: activeFeedbackType,
+                                          feedback: feedbackText,
+                                        });
 
-    setMessages((prevMessages) =>
-      prevMessages.map((msg) =>
-        msg.id === activeFeedbackMessageId
-          ? {
-              ...msg,
-              feedback: {
-                type: activeFeedbackType,
-                comment: feedbackText,
-              },
-            }
-          : msg
-      )
-    );
+                                        setMessages((prevMessages) =>
+                                          prevMessages.map((msg) =>
+                                            msg.id === activeFeedbackMessageId
+                                              ? {
+                                                ...msg,
+                                                feedback: {
+                                                  type: activeFeedbackType,
+                                                  comment: feedbackText,
+                                                },
+                                              }
+                                              : msg
+                                          )
+                                        );
 
-    toast.success("Thanks for your feedback 🙌");
+                                        toast.success("Thanks for your feedback 🙌");
 
-    setShowFeedbackModal(false);
-    setFeedbackText("");
-    setActiveFeedbackMessageId(null);
-    setActiveFeedbackType(null);
-  }}
-  className="rounded-md bg-[#7D3AED] px-4 py-2 text-sm text-white hover:bg-[#6a2fca]"
->
-  Submit
-</button>
+                                        setShowFeedbackModal(false);
+                                        setFeedbackText("");
+                                        setActiveFeedbackMessageId(null);
+                                        setActiveFeedbackType(null);
+                                      }}
+                                      className="rounded-md bg-[#7D3AED] px-4 py-2 text-sm text-white hover:bg-[#6a2fca]"
+                                    >
+                                      Submit
+                                    </button>
 
 
 
-      </div>
-    </div>
-  </div>
-)}
+                                  </div>
+                                </div>
+                              </div>
+                            )}
 
 
-        {/* Feedback */}
-        {/* <button
+                            {/* Feedback */}
+                            {/* <button
           onClick={() => toast("Feedback coming soon 🚀")}
           className="transition hover:text-gray-600"
           title="Give feedback"
         >
           <MessageSquare size={14} />
         </button> */}
-      </div>
-    )}
+                          </div>
+                        )}
 
-<div className="flex items-center gap-2">
-  <MessageActions
-    messageId={message.id}
-    content={message.content}
-    onCopy={() => handleCopyMessage(message.id)}
-    onDelete={handleDeleteMessage}
-    onEdit={handleEditMessage}
-    onRegenerate={handleRegenerateMessage}
-    isAssistant={message.role === "assistant"}
-    isVisible={hoveredMessageId === message.id}
-  />
+                        <div className="flex items-center gap-2">
+                          <MessageActions
+                            messageId={message.id}
+                            content={message.content}
+                            onCopy={() => handleCopyMessage(message.id)}
+                            onDelete={handleDeleteMessage}
+                            onEdit={handleEditMessage}
+                            onRegenerate={handleRegenerateMessage}
+                            isAssistant={message.role === "assistant"}
+                            isVisible={hoveredMessageId === message.id}
+                          />
 
-{message.feedback?.comment && (
-  <span
-    title={message.feedback.comment}
-    className="cursor-pointer text-gray-400 hover:text-[#7D3AED] text-xs"
-  >
-    ℹ️
-  </span>
-)}
+                          {message.feedback?.comment && (
+                            <span
+                              title={message.feedback.comment}
+                              className="cursor-pointer text-gray-400 hover:text-[#7D3AED] text-xs"
+                            >
+                              ℹ️
+                            </span>
+                          )}
 
 
 
-</div>
+                        </div>
 
-  </div>
-</div>
+                      </div>
+                    </div>
 
 
                   </div>
@@ -2328,14 +2325,14 @@ const submitFeedback = async ({
             {isTyping && requestingConversationId === currentConversationId && (
               <div className="flex items-start space-x-3">
                 <div className="">
-                <img
-  src="/assets/VGen Logo.gif"
-  alt="VGen AI"
-  className="h-13 w-13 object-contain"
-/>
+                  <img
+                    src="/assets/VGen Logo.gif"
+                    alt="VGen AI"
+                    className="h-13 w-13 object-contain"
+                  />
                 </div>
                 <div className="max-w-2xl">
-                  <div className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-600 dark:bg-gray-800">
+                  <div className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 dark:border-[#313131] dark:bg-[#303030]">
                     <TypingIndicator />
                   </div>
                 </div>
@@ -2344,7 +2341,7 @@ const submitFeedback = async ({
 
             <div ref={messagesEndRef} />
           </div>
-             <div className="sticky bottom-4 w-full flex justify-center z-50">
+          <div className="sticky bottom-4 w-full flex justify-center z-50">
             {showScrollBottom && (
               <button
                 onClick={scrollToBottom}
@@ -2355,10 +2352,10 @@ const submitFeedback = async ({
               </button>
             )}
           </div>
- 
+
         </div>
         {showFileUpload && (
-          <div className="dark:border-primary-dark/30 border-t border-[#28065F] bg-black p-4 backdrop-blur-sm dark:bg-gray-800/80">
+          <div className="dark:border-[#313131] border-t border-[#28065F] bg-black p-4 backdrop-blur-sm dark:bg-[#303030]/80">
             <div className="mx-auto max-w-4xl">
               <FileUpload
                 onFileSelect={setSelectedFiles}
@@ -2373,7 +2370,7 @@ const submitFeedback = async ({
           {/* {showScrollTop && (
             <button
               onClick={scrollToTop}
-              className="group flex h-8 w-8 items-center justify-center rounded-full bg-white/80 shadow-lg backdrop-blur-sm transition-all hover:bg-white hover:scale-110 border border-gray-200 dark:bg-gray-800/80 dark:border-gray-700 dark:hover:bg-gray-800"
+              className="group flex h-8 w-8 items-center justify-center rounded-full bg-white/80 shadow-lg backdrop-blur-sm transition-all hover:bg-white hover:scale-110 border border-gray-200 dark:bg-[#303030]/80 dark:border-gray-700 dark:hover:bg-gray-800"
               title="Scroll to Top"
             >
               <ChevronUp className="h-5 w-5 text-gray-600 dark:text-gray-300" />
@@ -2382,7 +2379,7 @@ const submitFeedback = async ({
           {/* {showScrollBottom && (
             <button
               onClick={scrollToBottom}
-              className="group flex h-8 w-8 items-center justify-center rounded-full bg-white/80  backdrop-blur-sm transition-all hover:bg-white hover:scale-110 border border-gray-200 dark:bg-gray-800/80 dark:border-gray-700 dark:hover:bg-gray-800"
+              className="group flex h-8 w-8 items-center justify-center rounded-full bg-white/80  backdrop-blur-sm transition-all hover:bg-white hover:scale-110 border border-gray-200 dark:bg-[#303030]/80 dark:border-gray-700 dark:hover:bg-gray-800"
               title="Scroll to Bottom"
             >
               <ChevronDown className="h-5 w-5 text-gray-600 dark:text-gray-300" />
@@ -2391,7 +2388,7 @@ const submitFeedback = async ({
         </div>
 
         {/* Input Area - Updated for dark mode */}
-        <div className="fixed right-0 bottom-0 left-0 z-30 bg-white p-4 lg:static lg:z-auto dark:bg-black">
+        <div className="fixed right-0 bottom-0 left-0 z-30 bg-white p-4 lg:static lg:z-auto dark:bg-[#212121]">
           <div className="bottom-4 mx-auto max-w-4xl">
             <div className="relative">
               {(() => {
@@ -2454,11 +2451,11 @@ const submitFeedback = async ({
                 {/* Glowing Background */}
                 <div className="" />
 
-                <div className="dark:border-primary-dark/30 relative z-10 flex min-h-[56px] h-auto w-full items-center gap-3 rounded-3xl border border-[#ECE3FF] bg-white px-4 py-2 shadow-sm focus-within:border-[#7D3AED] focus-within:ring-2 focus-within:ring-[#bab9ff]/50 dark:bg-black">
+                <div className=" relative z-10 flex min-h-[56px] h-auto w-full items-center gap-3 rounded-3xl border border-[#ECE3FF] bg-white px-4 py-2 shadow-sm focus-within:border-[#7D3AED] focus-within:ring-2 focus-within:ring-[#bab9ff]/50 dark:bg-[#303030] dark:focus-within:ring-none dark:focus-within:border-gray-600 dark:border-[#313131]">
                   {/* Plus Button */}
                   <button
                     onClick={() => setShowPlusMenu((v) => !v)}
-                    className="dark:bg-primary-dark/30 flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3EDFF] text-lg font-medium text-[#7D3AED] transition hover:bg-[#E6DAFF]"
+                    className=" flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3EDFF] text-lg font-medium text-[#7D3AED] dark:text-white dark:bg-[#212121] transition hover:bg-[#E6DAFF] dark:hover:bg-white dark:hover:text-black"
                   >
                     +
                   </button>
@@ -2515,13 +2512,13 @@ const submitFeedback = async ({
                       conversationLoading
                     }
                     rows={1}
-                    className="no-scrollbar flex-1 resize-none bg-transparent text-[14px] leading-[22px] text-gray-800 outline-none placeholder:text-gray-400 dark:text-white break-all"
+                    className="no-scrollbar flex-1 resize-none bg-transparent text-[14px] leading-[22px] text-gray-800 outline-none placeholder:text-gray-400 dark:placeholder:text-[#A6A6A6] dark:text-white break-all"
                   />
                   {/* {conversations.find((c) => c.id === currentConversationId)?.chat?.slug === "general-assistant" && */}
                   <div className="relative">
                     <button
                       onClick={() => setShowAutoMenu((v) => !v)}
-                      className="flex items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-[#7D3AED] transition"
+                      className="flex items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-[#7D3AED] dark:text-white transition"
                     >
                       <Zap size={14} /> Auto
                       <svg
@@ -2553,9 +2550,9 @@ const submitFeedback = async ({
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 10, scale: 0.95 }}
                             transition={{ duration: 0.15, ease: "easeOut" }}
-                            className="absolute right-0 bottom-12 z-20 w-64 max-h-[450px] rounded-xl border border-[#ECE3FF] bg-white py-2 shadow-xl"
+                            className="absolute right-0 bottom-12 z-20 w-64 max-h-[450px] rounded-xl border border-[#ECE3FF] dark:border-[#313131] bg-white py-2 shadow-xl dark:bg-[#303030]"
                           >
-                            <div className="px-4 py-1 text-[10px] font-semibold uppercase text-gray-600">
+                            <div className="px-4 py-1 text-[10px] font-semibold uppercase text-gray-600 dark:text-white">
                               Chat Assistants
                             </div>
                             {/* ================= CHAT ASSISTANTS ================= */}
@@ -2599,8 +2596,8 @@ const submitFeedback = async ({
                                               setShowAutoMenu(false);
                                             }}
                                             className={`flex w-full items-center gap-3 px-4 py-2 text-[12px] transition ${isSelected
-                                              ? "bg-[#F5F3FF] text-black"
-                                              : "text-gray-700 hover:bg-[#F5F3FF]"
+                                              ? "bg-[#F5F3FF] text-black dark:bg-white"
+                                              : "text-gray-700 hover:bg-[#F5F3FF] dark:text-white dark:hover:text-black dark:hover:bg-white"
                                               }`}
                                           >
                                             <Zap size={14} />
@@ -2633,7 +2630,7 @@ const submitFeedback = async ({
                                         setShowAutoMenu(false);
                                         setIsOpen(true); // reuse existing popup state
                                       }}
-                                      className="flex w-full items-center gap-3 px-4 py-2 text-[12px] font-medium text-[#7D3AED] hover:bg-[#F5F3FF]"
+                                      className="flex w-full items-center gap-3 px-4 py-2 text-[12px] font-medium text-[#7D3AED] hover:bg-[#F5F3FF] dark:hover:bg-white dark:hover:text-black dark:text-white"
                                     >
                                       More
                                     </button>
@@ -2730,7 +2727,7 @@ const submitFeedback = async ({
                                 setShowAutoMenu(false);
                                 router.push("/agent-store");
                               }}
-                              className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-gray-700 hover:bg-[#F5F3FF]"
+                              className="flex w-full items-center gap-3 px-4 py-2 text-[12px] text-gray-700 hover:bg-[#F5F3FF] dark:hover:bg-white dark:hover:text-black dark:text-white"
                             >
                               🛒 <span>View Assistant Store</span>
                             </button>
@@ -2750,7 +2747,7 @@ const submitFeedback = async ({
                     }
                     className={`flex cursor-pointer items-center justify-center rounded-full transition ${isRecording
                       ? "bg-red-100 text-red-500"
-                      : "text-[#7D3AED] hover:bg-[#F3EDFF]"
+                      : "text-[#7D3AED] hover:bg-[#F3EDFF] dark:text-white dark:hover:bg-white dark:hover:text-[#212121]"
                       } `}
                   >
                     <Mic size={20} />
@@ -2766,7 +2763,7 @@ const submitFeedback = async ({
                       recordingRes ||
                       conversationLoading
                     }
-                    className="flex cursor-pointer items-center justify-center rounded-[12px] bg-gradient-to-b from-[#D7C5FF] to-[#7E43FF] p-2 text-white transition hover:bg-[#6930d3] disabled:opacity-50"
+                    className="flex cursor-pointer items-center justify-center rounded-[12px] bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] p-2 text-white transition hover:bg-gradient-to-b from-[#D7C5FF] to-[#6930d3] disabled:opacity-50 dark:bg-[#212121] dark:hover:bg-white dark:hover:text-black"
                   >
                     <Send size={18} />
                   </button>

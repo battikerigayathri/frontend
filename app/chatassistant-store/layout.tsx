@@ -94,7 +94,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           onSelectConversation={(id) => router.push(`/chat?conversationId=${id}`)}
           onNewConversation={() => router.push("/chat")}
         />
-        <div className="flex-1 h-full overflow-hidden flex flex-col relative">
+        <div className="flex-1 h-full overflow-hidden flex flex-col relative dark:bg-[#212121]">
           <MobileHeader onToggle={toggleMobileSidebar} />
           <div className={`flex-1 overflow-y-auto transition-all duration-300 ease-in-out ${isCollapsed ? "lg:ml-[60px]" : "lg:ml-[0px]"}`}>
             {children}

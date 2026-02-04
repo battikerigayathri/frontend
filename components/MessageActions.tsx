@@ -78,16 +78,15 @@ const MessageActions: React.FC<MessageActionsProps> = ({
   return (
     <>
       <div
-        className={`flex items-center space-x-1 transition-all duration-200 ${
-          isVisible
+        className={`flex items-center space-x-1 transition-all duration-200 ${isVisible
             ? "scale-100 opacity-100"
             : "pointer-events-none scale-95 opacity-0"
-        }`}
+          }`}
       >
         {/* Copy Button */}
         <button
           onClick={handleCopy}
-          className="text-gray-400 hover:text-[#7D3AED] dark:border-primary-dark/30 dark:hover:bg-primary-dark/10"
+          className="rounded-lg border border-[#bab9ff]/30 p-1.5 text-primary-medium dark:text-white dark:border-white dark:hover:border-white transition-all duration-200 hover:scale-105 hover:border-primary-medium/50 hover:bg-[#bab9ff]/10"
           title="Copy message"
         >
           <svg

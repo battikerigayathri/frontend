@@ -76,7 +76,7 @@ function ToolsContainer() {
     router.push(`/skill/${id}/edit`);
   };
   return (
-    <div className="min-h-screen bg-[#FCFAFF] px-4 py-3 dark:bg-gray-900">
+    <div className="min-h-screen bg-[#FCFAFF] px-4 py-3 dark:bg-[#0B0B14]">
       {/* <div className="py-4 text-left sm:py-6">
         <button
           onClick={() => {
@@ -96,16 +96,16 @@ function ToolsContainer() {
   bg-white
   
   dark:border-[#2A2A3A]
-  dark:bg-[#111827] py-4">
+  dark:bg-[#212121] py-4">
         {/* Header */}
         <div className="mb-8 border-b border-[#F2ECFF] px-6 py-4 dark:border-[#2A2A3A]">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between items-start gap-4">
             <div className="flex flex-col">
-              <h1 className="mb-2 text-xl font-normal text-[#4C2899] dark:text-[#E5D9FF]">
+              <h1 className="mb-2 text-xl font-normal text-[#4C2899] dark:text-[#AFAFAF]">
                 Tools
               </h1>
 
-              <p className="max-w-2xl text-sm text-[#A894D1] dark:text-[#9CA3AF]">
+              <p className="max-w-2xl text-sm text-[#A894D1] dark:text-white">
                 Develop enterprise-ready tools that combine internal knowledge,
                 business rules, and advanced capabilities.
               </p>
@@ -113,7 +113,7 @@ function ToolsContainer() {
             <div className="flex flex-row gap-2 shrink-0">
               <button
                 onClick={() => router.push("/skill/create")}
-                className="inline-flex items-center justify-center rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] px-4 py-2 text-sm font-medium text-white transition-all duration-300 sm:px-6 sm:py-3 sm:text-base cursor-pointer shadow-[0px_4px_6px_-4px_#7E43FF66,0px_10px_15px_-3px_#7E43FF66] hover:shadow-lg whitespace-nowrap h-fit"
+                className="inline-flex items-center justify-center rounded-md bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] dark:from-[#373838] dark:to-[#373838] dark:shadow-black px-4 py-2 text-sm font-medium text-white transition-all duration-300 sm:px-6 sm:py-3 sm:text-base cursor-pointer shadow-[0px_4px_6px_-4px_#7E43FF66,0px_10px_15px_-3px_#7E43FF66] hover:shadow-lg whitespace-nowrap h-fit"
               >
                 <svg
                   className="mr-2 h-4 w-4"
@@ -163,7 +163,7 @@ function ToolsContainer() {
                 }
                 icon={
                   <div className="rounded-xl border border-gray-400 p-3">
-                    <FaTools className="text-primary-medium h-6 w-6 dark:text-[#bab9ff]" />
+                    <FaTools className="text-primary-medium h-6 w-6 dark:text-white" />
                   </div>
                 }
               />

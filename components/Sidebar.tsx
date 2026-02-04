@@ -153,8 +153,8 @@ useEffect(() => {
     return `
           flex items-center p-2 rounded-md transition-all duration-200 group relative cursor-pointer w-full text-start text-sm
           ${isActive
-        ? "bg-[#F3E8FF] text-[#7C3AED]"
-        : "text-gray-700 dark:text-gray-200 w-full hover:bg-[#F5F3FF] dark:hover:bg-[#241A3D]"
+        ? "bg-[#F3E8FF] text-[#7C3AED] dark:bg-[#424242] dark:text-white"
+        : "text-gray-700 dark:text-gray-200 w-full hover:bg-[#F5F3FF] dark:hover:bg-[#424242]"
       }
           ${isContentVisible ? "justify-start gap-3 px-3 py-2" : "justify-center px-2 py-2"}
         `;
@@ -364,13 +364,13 @@ const [avatarError, setAvatarError] = useState(false);
 
       {/* Sidebar */}
       <div
-        className={`fixed top-0 left-0 z-50 h-screen w-[260px] transform bg-white backdrop-blur-md transition-all duration-300 dark:bg-[#110821] ${isOpen ? "translate-x-0" : "-translate-x-full"} lg:relative ${isDesktopOpen ? "lg:w-[260px] lg:translate-x-0" : "lg:w-20 lg:translate-x-0"}`}
+        className={`fixed top-0 left-0 z-50 h-screen w-[260px] transform bg-white backdrop-blur-md transition-all duration-300 dark:bg-[#181818] ${isOpen ? "translate-x-0" : "-translate-x-full"} lg:relative ${isDesktopOpen ? "lg:w-[260px] lg:translate-x-0" : "lg:w-20 lg:translate-x-0"}`}
       >
         <div
-          className={`dark:border-primary-dark/30 flex h-full flex-col border-r border-gray-200`}
+          className={`dark:border-[#313131] flex h-full flex-col border-r border-gray-200`}
         >
           {/* Header */}
-          <div className="dark:border-primary-dark/30 flex items-center justify-between border-b border-gray-100 p-4">
+          <div className="dark:border-[#313131] flex items-center justify-between border-b border-gray-100 p-4">
             <div className="flex items-center space-x-2">
               <div
                 className="flex items-center justify-center rounded-md bg-[#F3E8FF] p-1"
@@ -393,11 +393,11 @@ const [avatarError, setAvatarError] = useState(false);
               onClick={onClose}
               className="text-gray-400 hover:text-gray-600 lg:hidden dark:text-gray-400 dark:hover:text-gray-200"
             >
-              <PanelLeftOpen className="h-5 w-5" />
+              <PanelLeftOpen className="h-5 w-5 dark:text-white" />
             </button>
             <button
               onClick={onToggleDesktop}
-              className={`hidden text-[#D8B4FE] hover:text-[#c084fc] lg:block ${!isDesktopOpen && "mx-auto"}`}
+              className={`hidden text-[#D8B4FE] dark:text-white dark:hover:text-[#AFAFAF] hover:text-[#c084fc] lg:block ${!isDesktopOpen && "mx-auto"}`}
             >
               {isDesktopOpen ? (
                 <PanelLeftClose className="h-5 w-5" />
@@ -407,7 +407,7 @@ const [avatarError, setAvatarError] = useState(false);
             </button>
           </div>
 
-          <div className="dark:border-primary-dark/30 flex flex-col border-b border-gray-100 p-3">
+          <div className="dark:border-[#313131] flex flex-col border-b border-gray-100 p-3">
             {/* New Chat */}
             <div className="relative">
               <button
@@ -421,7 +421,7 @@ const [avatarError, setAvatarError] = useState(false);
                   handleCreateNewChat();
                 }}
                 disabled={isCreatingSession}
-                className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full rounded-md bg-[#F5F3FF] px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#EDE9FE] dark:bg-[#1A132B] dark:text-gray-200 dark:hover:bg-[#241A3D]`}
+                className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full rounded-md bg-[#F5F3FF] px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#EDE9FE] dark:bg-[#2F2F2F] dark:text-gray-200 dark:hover:bg-[#424242]`}
               >
                 <SquarePen className="h-4 w-4 text-gray-500" />
                 {isContentVisible && <span>New chat</span>}
@@ -434,10 +434,10 @@ const [avatarError, setAvatarError] = useState(false);
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.98 }}
                     transition={{ duration: 0.15 }}
-                    className="absolute top-0 left-full z-50 ml-2 w-64 rounded-xl border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-[#1F1635]"
+                    className="absolute top-0 left-full z-50 ml-2 w-64 rounded-xl border border-gray-200 bg-white shadow-lg dark:border-[#313131] dark:bg-[#1F1635]"
                   >
                     
-                    <div className="border-b border-gray-100 px-4 py-3 dark:border-gray-700">
+                    <div className="border-b border-gray-100 px-4 py-3 dark:border-[#313131]">
                       <p className="text-sm font-normal text-[#6D28D9]">
                         Start a new chat
                       </p>
@@ -452,7 +452,7 @@ const [avatarError, setAvatarError] = useState(false);
                           // onNewConversation();
                           handleCreateNewChat();
                         }}
-                        className="w-full px-4 py-2 text-left text-sm font-medium text-gray-700 hover:bg-[#F3E8FF] dark:text-gray-200 dark:hover:bg-[#2A1D4A]"
+                        className="w-full px-4 py-2 text-left text-sm font-medium text-gray-700 hover:bg-[#F3E8FF] dark:text-gray-200 dark:hover:bg-[#424242]"
                       >
                         General Assistant
                       </button>
@@ -512,7 +512,7 @@ const [avatarError, setAvatarError] = useState(false);
                               setShowNewChatPopup(false);
                               onNewConversation();
                             }}
-                            className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-[#F3E8FF] dark:text-gray-200 dark:hover:bg-[#2A1D4A]"
+                            className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-[#F3E8FF] dark:text-gray-200 dark:hover:bg-[#424242]"
                           >
                             {assistant.name}
                           </button>
@@ -536,25 +536,25 @@ const [avatarError, setAvatarError] = useState(false);
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search chats"
-                    className="w-full rounded-md border border-transparent bg-[#F9FAFB] py-2 pr-3 pl-9 text-sm text-gray-700 transition-colors placeholder:text-gray-500 focus:ring-1 focus:ring-purple-500 dark:border dark:border-[#2C2A33] dark:bg-[#0F0F14] dark:text-gray-200 dark:placeholder:text-gray-400 dark:focus:border-purple-500"
+                    className="w-full rounded-md border border-transparent bg-[#F9FAFB] py-2 pr-3 pl-9 text-sm text-gray-700 transition-colors placeholder:text-gray-500 focus:ring-1 focus:ring-purple-500 dark:border dark:border-[#2C2A33] dark:bg-[#2F2F2F] dark:text-gray-200 dark:placeholder:text-gray-400 dark:focus:border-purple-500"
                   />
                 </>
               ) : (
-                <div className="flex w-full cursor-pointer justify-center rounded-md bg-[#F9FAFB] py-2 transition-colors hover:bg-[#EDE9FE] dark:bg-[#0F0F14] dark:hover:bg-[#241A3D]">
+                <div className="flex w-full cursor-pointer justify-center rounded-md bg-[#F9FAFB] py-2 transition-colors hover:bg-[#EDE9FE] dark:bg-[#0F0F14] dark:hover:bg-[#424242]">
                   <Search className="h-4 w-4 text-gray-500" />
                 </div>
               )}
             </div>
           </div>
 
-          <div className="dark:border-primary-dark/30 flex flex-col border-b border-gray-100 p-3">
+          <div className="dark:border-[#313131] flex flex-col border-b border-gray-100 p-3">
             {/* <div className="lg:hidden space-y-1">
               <div
                 onClick={() => {
                   if (!isStoreOpen) setIsAdminOpen(false);
                   setIsStoreOpen(!isStoreOpen);
                 }}
-                className={`flex items-center ${isContentVisible ? "justify-between" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D]`}
+                className={`flex items-center ${isContentVisible ? "justify-between" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#424242]`}
               >
                 <div className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"}`}>
                   <Store className="h-4 w-4 text-gray-500" />
@@ -573,18 +573,18 @@ const [avatarError, setAvatarError] = useState(false);
                     exit={{ height: 0, opacity: 0 }}
                     className="overflow-hidden pl-2"
                   >
-                    <div className="space-y-1 mt-1 border-l-2 border-gray-100 dark:border-gray-700 ml-2 pl-2">
+                    <div className="space-y-1 mt-1 border-l-2 border-gray-100 dark:border-[#313131] ml-2 pl-2">
                       <button onClick={() => {
                         router.push("/agent-store");
                         handleLinkClick();
-                      }} className={`flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-600 dark:text-gray-300 rounded-md hover:bg-[#F5F3FF] dark:hover:bg-[#241A3D] cursor-pointer`}>
+                      }} className={`flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-600 dark:text-gray-300 rounded-md hover:bg-[#F5F3FF] dark:hover:bg-[#424242] cursor-pointer`}>
                         <span>Agent Store</span>
                       </button>
 
                       <button onClick={() => {
                         router.push("/chatassistant-store");
                         handleLinkClick();
-                      }} className={`flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-600 dark:text-gray-300 rounded-md hover:bg-[#F5F3FF] dark:hover:bg-[#241A3D] cursor-pointer`}>
+                      }} className={`flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-600 dark:text-gray-300 rounded-md hover:bg-[#F5F3FF] dark:hover:bg-[#424242] cursor-pointer`}>
                         <span>Chat Assistant Store</span>
                       </button>
                     </div>
@@ -598,7 +598,7 @@ const [avatarError, setAvatarError] = useState(false);
                   if (!isStoreOpen) setIsAdminOpen(false);
                   setIsStoreOpen(!isStoreOpen);
                 }}
-                className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#241A3D] dark:border-primary-dark/30`}
+                className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full px-3 py-2 text-sm text-gray-700 cursor-pointer dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] transition-colors text-left dark:hover:bg-[#424242] dark:border-[#313131]`}
               >
                 <Store className="h-4 w-4 text-gray-500" />
                 {isContentVisible && <span>Store</span>}
@@ -614,7 +614,7 @@ const [avatarError, setAvatarError] = useState(false);
                     animate={{ opacity: 1, x: 0, scale: 1 }}
                     exit={{ opacity: 0, x: -10, scale: 0.95 }}
                     transition={{ duration: 0.15, ease: "easeOut" }}
-                    className="absolute left-full top-0 ml-2 w-56 bg-white dark:bg-[#1F1635] shadow-2xl rounded-xl border border-gray-200 dark:border-gray-700 z-[60] overflow-hidden p-1"
+                    className="absolute left-full top-0 ml-2 w-56 bg-white dark:bg-[#1F1635] shadow-2xl rounded-xl border border-gray-200 dark:border-[#313131] z-[60] overflow-hidden p-1"
                   >
                     <div className="flex flex-col gap-1">
                       <button
@@ -623,7 +623,7 @@ const [avatarError, setAvatarError] = useState(false);
                           handleLinkClick();
                           setIsStoreOpen(false);
                         }}
-                        className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] dark:hover:bg-[#2A1D4A] transition-colors text-left"
+                        className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] dark:hover:bg-[#424242] transition-colors text-left"
                       >
                         <Store className="h-4 w-4 text-[#7C3AED]" />
                         <div className="flex flex-col">
@@ -638,7 +638,7 @@ const [avatarError, setAvatarError] = useState(false);
                           handleLinkClick();
                           setIsStoreOpen(false);
                         }}
-                        className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] dark:hover:bg-[#2A1D4A] transition-colors text-left"
+                        className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F5F3FF] dark:hover:bg-[#424242] transition-colors text-left"
                       >
                         <MessageCircleMore className="h-4 w-4 text-[#7C3AED]" />
                         <div className="flex flex-col">
@@ -656,9 +656,9 @@ const [avatarError, setAvatarError] = useState(false);
                 router.push("/agent-store");
                 handleLinkClick();
               }}
-              className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} dark:border-primary-dark/30 w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#F5F3FF] dark:text-gray-200 dark:hover:bg-[#241A3D]`}
+              className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} dark:border-[#313131] w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#F5F3FF] dark:text-gray-200 dark:hover:bg-[#424242]`}
             >
-              <Store className="h-4 w-4 text-gray-500" />
+              <Store className="h-4 w-4 text-gray-500 dark:text-white" />
               {isContentVisible && <span>Assistant Store</span>}
             </button>
 
@@ -667,9 +667,9 @@ const [avatarError, setAvatarError] = useState(false);
                 router.push("/myagents");
                 handleLinkClick();
               }}
-              className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#F5F3FF] dark:text-gray-200 dark:hover:bg-[#241A3D]`}
+              className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#F5F3FF] dark:text-gray-200 dark:hover:bg-[#424242]`}
             >
-              <LayoutGrid className="h-4 w-4 text-gray-500" />
+              <LayoutGrid className="h-4 w-4 text-gray-500 dark:text-white" />
               {isContentVisible && <span>My Assistants</span>}
             </button>
             {!isTeamsInterface && (
@@ -688,13 +688,13 @@ const [avatarError, setAvatarError] = useState(false);
                           }
                           setIsAdminOpen(!isAdminOpen);
                         }}
-                        className={`flex items-center ${isContentVisible ? "justify-between" : "justify-center"} w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#F5F3FF] dark:text-gray-200 dark:hover:bg-[#241A3D]`}
+                        className={`flex items-center ${isContentVisible ? "justify-between" : "justify-center"} w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#F5F3FF] dark:text-gray-200 dark:hover:bg-[#424242]`}
                         title={!isContentVisible ? "Admin" : ""}
                       >
                         <div
                           className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"}`}
                         >
-                          <Shield className="h-4 w-4 text-gray-500" />
+                          <Shield className="h-4 w-4 text-gray-500 dark:text-white" />
                           {isContentVisible && <span>Admin</span>}
                         </div>
                         {isContentVisible && (
@@ -777,7 +777,7 @@ const [avatarError, setAvatarError] = useState(false);
                           setIsAdminOpen((v) => !v);
                         }
                       }}
-                      className={`flex items-center ${isContentVisible ? "justify-between" : "justify-center"} w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#F5F3FF] dark:text-gray-200 dark:hover:bg-[#241A3D]`}
+                      className={`flex items-center ${isContentVisible ? "justify-between" : "justify-center"} w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-[#F5F3FF] dark:text-gray-200 dark:hover:bg-[#424242]`}
                       title={!isContentVisible ? "Admin" : ""}
                     >
                       <div
@@ -802,7 +802,7 @@ const [avatarError, setAvatarError] = useState(false);
                           exit={{ height: 0, opacity: 0 }}
                           className="overflow-hidden pl-2"
                         >
-                          <div className="mt-1 ml-2 space-y-1 border-l-2 border-gray-100 pl-2 dark:border-gray-700">
+                          <div className="mt-1 ml-2 space-y-1 border-l-2 border-gray-100 pl-2 dark:border-[#313131]">
                             <button
                               onClick={() => {
                                 router.push("/agent");
@@ -855,10 +855,10 @@ const [avatarError, setAvatarError] = useState(false);
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.98 }}
                     transition={{ duration: 0.15 }}
-                    className="absolute top-[280px] left-40 z-50 ml-2 w-64 rounded-xl border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-[#1F1635]"
+                    className="absolute top-[280px] left-40 z-50 ml-2 w-64 rounded-xl border border-gray-200 bg-white shadow-lg dark:border-[#313131] dark:bg-[#1F1635]"
                   >
                     {/* Header */}
-                    <div className="border-b border-gray-100 px-3 py-2 dark:border-gray-700">
+                    <div className="border-b border-gray-100 px-3 py-2 dark:border-[#313131]">
                       <p className="text-sm font-semibold text-[#6D28D9]">
                         Chat Assistants
                       </p>
@@ -878,7 +878,7 @@ const [avatarError, setAvatarError] = useState(false);
                         allowedChatAssistants.map((assistant) => (
                           <button
                             key={assistant._id?.["$oid"]}
-                            className="w-full px-3 py-2 text-left text-sm text-gray-700 hover:bg-[#F3E8FF] dark:text-gray-200 dark:hover:bg-[#2A1D4A]"
+                            className="w-full px-3 py-2 text-left text-sm text-gray-700 hover:bg-[#F3E8FF] dark:text-gray-200 dark:hover:bg-[#424242]"
                           >
                             {assistant.name}
                           </button>
@@ -892,10 +892,10 @@ const [avatarError, setAvatarError] = useState(false);
           </div>
 
           {/* Conversations List */}
-          <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto bg-gradient-to-b from-[#F8F5FF] to-[#FFFFFF] px-2 dark:bg-[#110821] dark:bg-none">
+          <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto bg-gradient-to-b from-[#F8F5FF] to-[#FFFFFF] px-2 dark:bg-[#181818] dark:bg-none">
             {conversations && conversations.length > 0 && (
               <div
-                className={`sticky top-0 z-10 bg-[#F8F5FF] dark:bg-[#110821] flex items-center ${isContentVisible ? "gap-2" : "justify-center"} cursor-pointer py-4 text-sm font-medium text-[#6D28D9] transition-colors`}
+                className={`sticky top-0 z-10 bg-[#F8F5FF] dark:bg-[#181818] flex items-center ${isContentVisible ? "gap-2" : "justify-center"} cursor-pointer py-4 text-sm font-medium text-[#6D28D9] dark:text-[#AFAFAF] transition-colors`}
                 onClick={() => {
                   if (!isDesktopOpen && onToggleDesktop) {
                     onToggleDesktop();
@@ -948,8 +948,8 @@ const [avatarError, setAvatarError] = useState(false);
                     <div
                       key={conversation.id}
                       className={`group relative rounded-md transition-all duration-200 ${currentConversationId === conversation.id
-                        ? "bg-[#F3E8FF] text-gray-900 dark:bg-[#2a1d4a] dark:text-white"
-                        : "text-gray-600 hover:bg-[#F3E8FF] dark:text-gray-300 dark:hover:bg-gray-800"
+                        ? "bg-[#F3E8FF] text-gray-900 dark:bg-[#424242] dark:text-white"
+                        : "text-gray-600 hover:bg-[#F3E8FF] dark:text-gray-300 dark:hover:bg-[#424242]"
                         }`}
                       onMouseEnter={() => setHoveredId(conversation.id)}
                       onMouseLeave={() => setHoveredId(null)}
@@ -1130,10 +1130,10 @@ onClick={() => {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
                     transition={{ duration: 0.2, ease: "easeOut" }}
-                    className={`absolute bottom-full z-20 mb-2 ${isContentVisible ? "left-0 w-full" : "left-0 ml-2 w-64"} overflow-hidden rounded-xl border border-gray-100 bg-white p-2 shadow-2xl dark:border-gray-700 dark:bg-gray-800`}
+                    className={`absolute bottom-full z-20 mb-2 ${isContentVisible ? "left-0 w-full" : "left-0 ml-2 w-64"} overflow-hidden rounded-xl border border-gray-100 bg-white p-2 shadow-2xl dark:border-[#313131] dark:bg-[#2F2F2F]`}
                   >
-                    <div className="mb-2 flex items-center gap-3 border-b border-gray-100 p-2 dark:border-gray-700">
-<div className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-white bg-gray-200 dark:border-[#2A1D4A] dark:bg-gray-700">
+                    <div className="mb-2 flex items-center gap-3 border-b border-gray-100 p-2 dark:border-[#313131]">
+<div className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-white bg-gray-200 dark:border-[#313131] dark:bg-[#2F2F2F]">
   
   {/* Loader */}
 {avatarLoading && !avatarError && (
@@ -1161,7 +1161,7 @@ onClick={() => {
 
   {/* Fallback initials */}
   {avatarError && (
-    <div className="flex h-full w-full items-center justify-center bg-[#7C3AED] text-xs font-semibold text-white">
+    <div className="flex h-full w-full items-center justify-center bg-[#7C3AED] text-xs font-semibold text-white dark:bg-white dark:text-black">
       {getInitials(resolvedName)}
     </div>
   )}
@@ -1183,7 +1183,7 @@ onClick={() => {
                         <>
                           {/* <button
                             onClick={handleDashboardClick}
-                            className="flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-left text-[14px] text-gray-700 transition-colors hover:bg-[#F3E8FF] hover:text-[#6D28D9] dark:text-gray-200 dark:hover:bg-gray-700 dark:hover:text-white"
+                            className="flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-left text-[14px] text-gray-700 transition-colors hover:bg-[#F3E8FF] hover:text-[#6D28D9] dark:text-gray-200 dark:hover:bg-[#424242] dark:hover:text-white"
                           >
                             <LayoutGrid className="h-4 w-4" />
                             <span>Dashboard</span>
@@ -1195,7 +1195,7 @@ onClick={() => {
                               router.push("/chat");
                               handleLinkClick();
                             }}
-                            className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-[14px] text-gray-700 transition-colors hover:bg-[#F3E8FF] hover:text-[#6D28D9] dark:text-gray-200 dark:hover:bg-gray-700 dark:hover:text-white"
+                            className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-[14px] text-gray-700 transition-colors hover:bg-[#F3E8FF] hover:text-[#6D28D9] dark:text-gray-200 dark:hover:bg-[#424242] dark:hover:text-white"
                           >
                             <Store className="h-4 w-4" />
                             <span>Home</span>
@@ -1214,7 +1214,7 @@ onClick={() => {
     hover:bg-[#F3E8FF]
     hover:text-[#6D28D9]
     transition-colors
-    text-left dark:hover:bg-gray-700 dark:hover:text-white
+    text-left dark:hover:bg-[#424242] dark:hover:text-white
   "
                           >
                             <MessageCircle className="h-4 w-4" />
@@ -1223,7 +1223,7 @@ onClick={() => {
                         </>
                       )}
 
-                      {/* <button
+                      <button
                         onClick={() => setShowSettingsMenu((v) => !v)}
                         className="
     flex items-center gap-3
@@ -1234,7 +1234,7 @@ onClick={() => {
     hover:text-[#6D28D9]
     transition-colors
     text-left
-    dark:hover:bg-gray-700 dark:hover:text-white
+    dark:hover:bg-[#424242] dark:hover:text-white
   "
                       >
                         <Settings className="h-4 w-4" />
@@ -1250,8 +1250,8 @@ onClick={() => {
                             className="
         ml-8 mt-1
         rounded-lg
-        border border-gray-200 dark:border-gray-700
-        bg-white dark:bg-[#1F1635]
+        border border-gray-200 dark:border-[#313131]
+        bg-white dark:bg-[#181818]
         shadow-lg
         overflow-hidden
       "
@@ -1265,8 +1265,8 @@ onClick={() => {
           flex items-center gap-3
           w-full px-4 py-2 text-sm
           ${!darkMode
-                                  ? "bg-[#F3E8FF] text-[#6D28D9]"
-                                  : "text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#2A1D4A]"
+                                  ? "bg-[#F3E8FF] text-[#6D28D9] hover:bg-[#EDE9FE]"
+                                  : "text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#424242]"
                                 }
         `}
                             >
@@ -1283,8 +1283,8 @@ onClick={() => {
           flex items-center gap-3
           w-full px-4 py-2 text-sm
           ${darkMode
-                                  ? "bg-[#F3E8FF] text-[#6D28D9]"
-                                  : "text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#2A1D4A]"
+                                  ? "bg-white text-black"
+                                  : "bg-white text-[#6D28D9]"
                                 }
         `}
                             >
@@ -1293,7 +1293,7 @@ onClick={() => {
                             </button>
                           </motion.div>
                         )}
-                      </AnimatePresence> */}
+                      </AnimatePresence>
 
                       {/* <button className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-200 rounded-md hover:bg-[#F3E8FF] hover:text-[#6D28D9] transition-colors text-left">
                         <LayoutGrid className="h-4 w-4" />
@@ -1346,7 +1346,7 @@ onClick={() => {
                             toast.success("Logged out!");
                             router.replace("/");
                           }}
-                          className="flex w-full cursor-pointer items-center space-x-2 px-3 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700"
+                          className="flex w-full cursor-pointer items-center space-x-2 px-3 py-2 text-left hover:bg-gray-100 dark:hover:bg-[#424242]"
                         >
                           <LogOut className="h-4 w-4 text-black dark:text-white" />
                           <span className="text-[14px] text-black dark:text-white">
@@ -1368,9 +1368,9 @@ onClick={() => {
                 }
                 setShowProfileMenu(!showProfileMenu);
               }}
-              className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} cursor-pointer rounded-[12px] bg-[#F2ECFF] p-3 transition-colors hover:bg-[#EDE9FE] dark:bg-[#1F1635] dark:hover:bg-[#2A1D4A]`}
+              className={`flex items-center ${isContentVisible ? "gap-3" : "justify-center"} cursor-pointer rounded-[12px] bg-[#F2ECFF] p-3 transition-colors hover:bg-[#EDE9FE] dark:bg-[#2F2F2F] dark:hover:bg-[#424242]`}
             >
-<div className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-white bg-gray-200 dark:border-[#2A1D4A] dark:bg-gray-700 flex items-center justify-center">
+<div className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-white bg-gray-200 dark:border-[#313131] dark:bg-[#2F2F2F] flex items-center justify-center">
 {avatarLoading && !avatarError && (
   <div className="absolute inset-0 flex items-center justify-center">
     <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#7C3AED] border-t-transparent" />
@@ -1395,7 +1395,7 @@ onClick={() => {
 
   {/* Fallback initials */}
   {avatarError && (
-    <div className="flex h-full w-full items-center justify-center bg-[#7C3AED] text-xs font-semibold text-white">
+    <div className="flex h-full w-full items-center justify-center bg-[#7C3AED] text-xs font-semibold text-white dark:bg-white dark:text-black">
       {getInitials(resolvedName)}
     </div>
   )}

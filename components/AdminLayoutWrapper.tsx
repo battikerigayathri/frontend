@@ -136,7 +136,7 @@ const AdminLayoutWrapper: React.FC<AdminLayoutWrapperProps> = ({ children, authC
 
             {authCheckProp}
 
-            <main className="flex-1 h-full overflow-hidden flex flex-col relative">
+            <main className="flex-1 h-full overflow-hidden flex flex-col relative dark:bg-[#212121]">
                 <MobileHeader onToggle={toggleMobileSidebar} />
                 <div className="flex-1 overflow-y-auto w-full">
                     {children}

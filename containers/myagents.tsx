@@ -198,14 +198,14 @@ export default function MyAgentsContainer() {
     }, []);
 
     if (loading) {
-        return <div className="flex flex-col items-center justify-center min-h-screen bg-white">
+        return <div className="flex flex-col items-center justify-center min-h-screen bg-white dark:bg-[#0B0B14]">
             <img
                 src="/assets/VGen Logo.gif"
                 alt="VGen AI Logo Animation"
                 className="w-32 h-32 object-contain mb-6"
             />
 
-            <p className="text-lg text-gray-700 font-medium text-center px-4">
+            <p className="text-lg text-gray-700 dark:text-white font-medium text-center px-4">
                 Smart agents on the way...
             </p>
         </div>
@@ -216,7 +216,7 @@ export default function MyAgentsContainer() {
             <div className="">
                 <div className="px-4 sm:px-6 lg:px-8 pb-6 sm:py-6">
                     <div className="flex items-center gap-3 mt-5 sm:mt-0">
-                        <h1 className="text-xl font-normal text-[#4C2899] sm:text-2xl md:text-3xl dark:text-[#E5D9FF]">
+                        <h1 className="text-xl font-normal text-[#4C2899] sm:text-2xl md:text-3xl dark:text-[#AFAFAF]">
                             My Assistant
                         </h1>
                     </div>
@@ -229,23 +229,23 @@ export default function MyAgentsContainer() {
                 <div className="flex flex-col sm:flex-row gap-3 mb-6">
                     {/* Search */}
                     <div className="relative flex-1">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 dark:text-white" />
                         <input
                             type="text"
                             placeholder="Search assistants..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-[#313131] dark:focus:ring-[#313131] dark:placeholder:text-white dark:text-white dark:bg-[#373838]"
                         />
                     </div>
 
                     {/* Filter */}
                     <div className="relative w-full sm:w-48">
-                        <Filter className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                        <Filter className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 dark:text-white" />
                         <select
                             value={filterType}
                             onChange={(e) => setFilterType(e.target.value as any)}
-                            className="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-[#313131] dark:bg-[#373838] dark:text-white"
                         >
                             <option value="All">All Assistants</option>
                             <option value="Public">Public</option>
@@ -266,7 +266,7 @@ export default function MyAgentsContainer() {
                         filteredAgents.map((agent) => (
                             <div
                                 key={agent._id?.$oid}
-                                className="flex flex-col rounded-2xl border border-gray-200 bg-gradient-to-b from-[#FFFFFF] to-[#FCFAFF] p-6 transition-shadow hover:shadow-md"
+                                className="flex flex-col rounded-2xl border border-gray-200 bg-[#FFFFFF] dark:bg-[#373838] dark:border-[#313131] p-6 transition-shadow hover:shadow-md"
                             >
                                 {/* Header: Icon + Title */}
                                 <div className="flex items-start gap-4 mb-3">
@@ -282,10 +282,10 @@ export default function MyAgentsContainer() {
                                     </div>
 
                                     <div className="flex-1">
-                                        <h3 className="text-base font-semibold text-gray-900">
+                                        <h3 className="text-base font-semibold text-gray-900 dark:text-[#AFAFAF]">
                                             {_.startCase(agent?.name)}
                                         </h3>
-                                        <p className="text-xs text-gray-500">
+                                        <p className="text-xs text-gray-500 dark:text-white">
                                             {agent?.slug}
                                         </p>
                                     </div>
@@ -293,7 +293,7 @@ export default function MyAgentsContainer() {
 
                                 {/* Description */}
                                 <p
-                                    className={`mt-2 text-sm text-gray-600 transition-all duration-300 ${expandedAgentId === agent._id?.$oid
+                                    className={`mt-2 text-sm text-gray-600 dark:text-white transition-all duration-300 ${expandedAgentId === agent._id?.$oid
                                         ? "line-clamp-none"
                                         : "line-clamp-3"
                                         }`}
@@ -306,7 +306,7 @@ export default function MyAgentsContainer() {
                                 {agent?.description?.length > 100 && (
                                     <button
                                         onClick={() => toggleExpand(agent._id?.$oid)}
-                                        className="mt-3 flex items-center gap-1 text-sm font-medium text-indigo-600 hover:opacity-80"
+                                        className="mt-3 flex items-center gap-1 text-sm font-medium text-indigo-600 hover:opacity-80 dark:hover:opacity-100 dark:text-gray-300 dark:hover:text-gray-200 cursor-pointer"
                                     >
                                         {expandedAgentId === agent._id?.$oid ? "Read Less" : "Read More"}
 

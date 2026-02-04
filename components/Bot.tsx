@@ -53,7 +53,7 @@ const Bot = ({
   const toggleDescription = () => setIsExpanded((prev) => !prev);
 
   return (
-    <div className="group relative flex w-full max-w-lg flex-col justify-between rounded-2xl border border-gray-200 bg-gradient-to-b from-[#FFFFFF] to-[#FCFAFF] p-3 transition-shadow duration-300 sm:p-4 dark:border-[#1E293B] dark:from-[#0F172A] dark:to-[#020617]">
+    <div className="group relative flex w-full max-w-lg flex-col justify-between rounded-2xl border border-gray-200 bg-gradient-to-b from-[#FFFFFF] to-[#FCFAFF] p-3 transition-shadow duration-300 sm:p-4 dark:border-[#313131] dark:from-[#373838] dark:to-[#373838]">
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div className="flex-shrink-0">
           <div className="flex h-12 w-12 items-center justify-center rounded-lg sm:h-14 sm:w-14 dark:bg-[#1E1B4B]/40">
@@ -88,14 +88,14 @@ const Bot = ({
         </div>
       </div>
       <div
-        className={`border-t border-[#f2ecff] pt-2 sm:pt-3 dark:border-[#1E293B] ${
+        className={`border-t border-[#f2ecff] pt-2 sm:pt-3 dark:border-[#313131] ${
           description?.length > 100 ? "pb-2 sm:pb-3" : "pb-6 sm:pb-8"
         }`}
       >
         {description?.length > 100 && (
           <button
             onClick={toggleDescription}
-            className="mt-1 flex items-center gap-1 text-[12px] font-medium text-[#4C2899] transition-colors hover:opacity-80 dark:text-[#bab9ff] dark:hover:text-[#E9D5FF] cursor-pointer"
+            className="mt-1 flex items-center gap-1 text-[12px] font-medium text-[#4C2899] transition-colors hover:opacity-80 dark:text-gray-300 dark:hover:text-gray-200 cursor-pointer"
           >
             {isExpanded ? "Read Less" : "Read More"}
 
@@ -208,26 +208,26 @@ focus:ring-2 focus:ring-[#bab9ff]/50 focus:ring-opacity-20 focus:outline-none"
               : "right-2 bottom-2 sm:right-3 sm:bottom-3"
           } flex gap-2`}
         >
-          <div className="h-7 w-7 items-center rounded-full bg-transparent border border-[#bab9ff] p-1 text-center sm:h-[27px] sm:w-[27px] dark:bg-[#312E81]">
+          <div className="h-7 w-7 items-center rounded-full bg-transparent border border-[#bab9ff] dark:border-[#313131] p-1 text-center sm:h-[27px] sm:w-[27px] dark:bg-[#212121]">
             <button
-              className="hover:text-primary-medium cursor-pointer text-gray-500 transition-colors dark:bg-[#312E81]
+              className="hover:text-primary-medium cursor-pointer text-gray-500 transition-colors dark:bg-[#212121]
  dark:hover:text-[#bab9ff]"
               title="Edit"
               onClick={handleEdit}
             >
-              <MdEdit className="text-primary-medium h-4 w-4 dark:text-[#C4B5FD]
+              <MdEdit className="text-primary-medium h-4 w-4 dark:text-gray-300
 " />
             </button>
           </div>
-          <div className="h-[27px] w-[27px] items-center rounded-full bg-transparent border border-[#bab9ff] p-1 text-center dark:bg-[#312E81]
+          <div className="h-[27px] w-[27px] items-center rounded-full bg-transparent border border-[#bab9ff] dark:border-[#313131] p-1 text-center dark:bg-[#212121]
 ">
             <button
-              className="cursor-pointer text-gray-500 transition-colors hover:text-red-500 dark:bg-[#312E81]
+              className="cursor-pointer text-gray-500 transition-colors hover:text-red-500 dark:bg-[#212121]
 "
               title="Delete"
               onClick={() => setOpen(true)}
             >
-              <MdDelete className="h-4 w-4 text-red-600" />
+              <MdDelete className="h-4 w-4 text-red-600 dark:text-red-500" />
             </button>
           </div>
         </div>
