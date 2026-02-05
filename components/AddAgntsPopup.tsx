@@ -554,7 +554,7 @@ export default function AddAgentPopup({
 
                     <button
                       onClick={() => setIsOpen(false)}
-                      className="bg-black rounded-lg px-3 py-2 text-sm font-medium text-white hover:bg-[#000] focus:ring-4 focus:ring-blue-300 focus:outline-none dark:bg-[#303030] dark:hover:bg-[#454545] dark:focus:ring-[#454545] cursor-pointer"
+                      className="bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] rounded-lg px-3 py-2 text-sm font-medium text-white hover:shadow-lg focus:ring-4 focus:ring-blue-300 focus:outline-none dark:bg-[#303030] dark:hover:bg-[#454545] dark:focus:ring-[#454545] cursor-pointer"
                     >
                       Done
                     </button>
