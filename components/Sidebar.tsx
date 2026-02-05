@@ -1064,9 +1064,9 @@ const Sidebar: React.FC<SidebarProps> = ({
                               setEditingId(conversation.id);
                               setEditTitle(conversation.title);
                             }}
-                            className="flex w-full items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-[#F3E8FF] dark:text-gray-200 dark:hover:bg-[#2A1D4A] cursor-pointer"
+                            className="flex w-full items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-[#F3E8FF] dark:bg-[#2F2F2F] dark:hover:bg-[#424242] dark:text-white cursor-pointer"
                           >
-                            <Pencil className="h-4 w-4 text-gray-500" />
+                            <Pencil className="h-4 w-4 text-gray-500 dark:text-white" />
                             Rename
                           </button>
 
@@ -1076,7 +1076,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                               setOpenMenuId(null);
                               onDeleteConversation(conversation.id);
                             }}
-                            className="flex w-full items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 cursor-pointeru"
+                            className="flex w-full items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:bg-[#2F2F2F] dark:hover:bg-[#424242] cursor-pointeru"
                           >
                             <Trash2 className="h-4 w-4 text-red-500" />
                             Delete
