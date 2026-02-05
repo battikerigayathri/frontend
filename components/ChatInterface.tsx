@@ -2199,7 +2199,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                 setActiveFeedbackType("LIKE");
                                 setShowFeedbackModal(true);
                               }}
-                              className={`transition hover:text-[#7D3AED] ${message.feedback?.type === "LIKE" ? "text-[#7D3AED]" : ""
+                              className={`transition cursor-pointer hover:text-[#7D3AED] ${message.feedback?.type === "LIKE" ? "text-[#7D3AED]" : ""
                                 }`}
                             >
                               <ThumbsUp size={14} />
@@ -2212,7 +2212,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                                 setActiveFeedbackType("DISLIKE");
                                 setShowFeedbackModal(true);
                               }}
-                              className={`transition hover:text-red-500 ${message.feedback?.type === "DISLIKE" ? "text-red-500" : ""
+                              className={`transition cursor-pointer hover:text-red-500 ${message.feedback?.type === "DISLIKE" ? "text-red-500" : ""
                                 }`}
                             >
                               <ThumbsDown size={14} />
