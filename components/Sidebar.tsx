@@ -1033,7 +1033,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                               openMenuId === conversation.id ? null : conversation.id
                             );
                           }}
-                          className="absolute top-1/2 right-2 -translate-y-1/2 p-1 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100 hover:text-gray-600 cursor-pointer"
+                          className="absolute top-1/2 right-2 -translate-y-1/2 p-1 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100 hover:text-gray-600 dark:hover:text-white cursor-pointer"
                         >
                           <EllipsisVertical className="h-4 w-4" />
                         </button>
