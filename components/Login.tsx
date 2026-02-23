@@ -23,7 +23,7 @@ export default function LoginPage() {
   const currentUrl =
     typeof window !== "undefined" && window.location.hostname === "localhost"
       ? "http://localhost:3000"
-      : "https://ai.vithiit.com";
+      : process.env.NEXT_PUBLIC_RES_AI_URL;
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
