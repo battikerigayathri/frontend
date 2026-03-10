@@ -585,7 +585,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
 
                     <textarea
                       name="guardrailsContext"
-                      rows={3}
+                      rows={14}
                       value={formik.values.guardrailsContext}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
@@ -609,7 +609,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
 
                     <textarea
                       name="guardrailsViolationFallback"
-                      rows={2}
+                      rows={9}
                       value={formik.values.guardrailsViolationFallback}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
@@ -647,7 +647,7 @@ const ChatForm: React.FC<ChatFormProps> = ({
                     <textarea
                       id="systemContext"
                       name="systemContext"
-                      rows={3}
+                      rows={30}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
                       value={formik.values.systemContext}

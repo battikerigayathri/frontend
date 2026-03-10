@@ -8,7 +8,8 @@ import { serverSideAction } from "@/utils/server-action";
 import { getCookie } from "cookies-next";
 import { rocserverSideAction } from "@/utils/roc-backend";
 import { IoArrowBack, IoArrowForward } from "react-icons/io5";
-import { FiArrowLeft } from "react-icons/fi";
+import { FiArrowLeft, FiMaximize, FiMinimize } from "react-icons/fi";
+import Editor from "@monaco-editor/react";
 
 interface ToolFormValues {
   name: string;
@@ -45,6 +46,7 @@ const ToolForm: React.FC<ToolFormProps> = ({
     useState<boolean>(false);
   const [isOutputModeDropdownOpen, setIsOutputModeDropdownOpen] =
     useState<boolean>(false);
+  const [fullScreenEditor, setFullScreenEditor] = useState<"code" | "arguments" | null>(null);
   const router = useRouter();
 
   const inputDropdownRef = useRef(null);
@@ -580,16 +582,30 @@ const ToolForm: React.FC<ToolFormProps> = ({
                   >
                     Description <span className="text-red-500">*</span>
                   </label>
-                  <textarea
-                    id="description"
-                    name="description"
-                    rows={3}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    value={formik.values.description}
-                    className="w-full resize-none rounded-md border border-[#E0E3EA] px-4 py-2.5 text-[12px] placeholder-[#A894D1] dark:placeholder-white dark:text-white dark:bg-[#373838] dark:border-[#313131] transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED] dark:focus:border-white dark:focus:ring-white"
-                    placeholder="Describe the functionality and purpose of this development tool..."
-                  />
+                  <div className="relative h-[120px] w-full overflow-hidden rounded-md border border-[#E0E3EA] transition-all focus-within:border-[#7C3AED] focus-within:ring-1 focus-within:ring-[#7C3AED] dark:border-[#313131] dark:focus-within:border-white dark:focus-within:ring-white">
+                    <Editor
+                      height="100%"
+                      language="plaintext"
+                      theme={isDark ? "vs-dark" : "light"}
+                      value={formik.values.description}
+                      onChange={(value) => formik.setFieldValue("description", value || "")}
+                      onMount={(editor) => {
+                        editor.onDidBlurEditorWidget(() => formik.setFieldTouched("description", true));
+                      }}
+                      options={{
+                        minimap: { enabled: false },
+                        fontSize: 12,
+                        scrollBeyondLastLine: false,
+                        wordWrap: "on",
+                        lineNumbers: "on",
+                        padding: { top: 10, bottom: 10 },
+                        renderLineHighlight: "none",
+                        overviewRulerBorder: false,
+                        hideCursorInOverviewRuler: true,
+                        scrollbar: { vertical: "hidden", horizontal: "hidden" },
+                      }}
+                    />
+                  </div>
                   {formik.touched.description && formik.errors.description && (
                     <p className="flex items-center gap-1 text-[12px] text-red-600">
                       <svg
@@ -986,22 +1002,35 @@ const ToolForm: React.FC<ToolFormProps> = ({
                   >
                     Implementation Code <span className="text-red-500">*</span>
                   </label>
-                  <div className="relative">
-                    <textarea
-                      id="code"
-                      name="code"
-                      rows={12}
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      value={formik.values.code}
-                      className="w-full resize-none rounded-md border text-[12px] border-[#E0E3EA] bg-[#FFFFFF] px-4 py-3 font-mono text-[12px] placeholder-[#A894D1] dark:placeholder-white dark:text-white transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED] dark:focus:border-white dark:focus:ring-white dark:border-[#313131] dark:bg-[#373838]"
-                      placeholder={`// Enter your implementation code here...`}
-                    />
-                    <div className="absolute top-2 right-2">
+                  <div className="relative overflow-hidden rounded-md border border-[#E0E3EA] bg-[#FFFFFF] transition-all focus-within:border-[#7C3AED] focus-within:ring-1 focus-within:ring-[#7C3AED] dark:border-[#313131] dark:bg-[#373838] dark:focus-within:border-white dark:focus-within:ring-white h-[300px] w-full">
+
+                    <div className="absolute right-2 top-2 z-10 flex items-center gap-2">
                       <span className="inline-flex items-center rounded bg-gray-200 px-2 py-1 text-xs font-medium text-gray-700 dark:bg-gray-700 dark:text-[#A1A1AA]">
                         {formik.values.type}
                       </span>
+                      <button
+                        type="button"
+                        onClick={() => setFullScreenEditor(fullScreenEditor === "code" ? null : "code")}
+                        className="inline-flex cursor-pointer items-center justify-center rounded bg-gray-200 p-1 text-gray-700 transition-colors hover:bg-gray-300 dark:bg-gray-700 dark:text-[#A1A1AA] dark:hover:bg-gray-600"
+                        title="Toggle Fullscreen"
+                      >
+                        {fullScreenEditor === "code" ? <FiMinimize size={14} /> : <FiMaximize size={14} />}
+                      </button>
                     </div>
+
+                    <Editor
+                      height="100%"
+                      language={formik.values.type === "JS" ? "javascript" : "plaintext"}
+                      theme={isDark ? "vs-dark" : "light"}
+                      value={formik.values.code}
+                      onChange={(value) => formik.setFieldValue("code", value || "")}
+                      options={{
+                        minimap: { enabled: false },
+                        fontSize: 12,
+                        scrollBeyondLastLine: false,
+                        padding: { top: 36, bottom: 12 }, // Prevents text hiding behind the buttons
+                      }}
+                    />
                   </div>
                   {formik.touched.code && formik.errors.code && (
                     <p className="flex items-center gap-1 text-[12px] text-red-600">
@@ -1034,16 +1063,30 @@ const ToolForm: React.FC<ToolFormProps> = ({
                   >
                     Specify the arguments for your tool as a JSON object
                   </label>
-                  <textarea
-                    id="arguments"
-                    name="arguments"
-                    rows={8}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    value={formik.values.arguments}
-                    className="w-full resize-none rounded-md border border-[#E0E3EA] bg-[#FFFFFF] px-4 py-3 font-mono text-[12px] placeholder-[#A894D1] dark:placeholder-white dark:text-white transition-all outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED] dark:focus:border-white dark:focus:ring-white dark:border-[#313131] dark:bg-[#373838]"
-                    placeholder={`{\n  "a": "number",\n  "b": "number"\n}`}
-                  />
+                  <div className="relative h-[200px] w-full overflow-hidden rounded-md border border-[#E0E3EA] transition-all focus-within:border-[#7C3AED] focus-within:ring-1 focus-within:ring-[#7C3AED] dark:border-[#313131] dark:focus-within:border-white dark:focus-within:ring-white">
+                    <button
+                      type="button"
+                      onClick={() => setFullScreenEditor(fullScreenEditor === "arguments" ? null : "arguments")}
+                      className="absolute right-2 top-2 z-10 inline-flex cursor-pointer items-center justify-center rounded bg-gray-200 p-1 text-gray-700 transition-colors hover:bg-gray-300 dark:bg-gray-700 dark:text-[#A1A1AA] dark:hover:bg-gray-600"
+                      title="Toggle Fullscreen"
+                    >
+                      {fullScreenEditor === "arguments" ? <FiMinimize size={14} /> : <FiMaximize size={14} />}
+                    </button>
+                    <Editor
+                      height="100%"
+                      language="json"
+                      theme={isDark ? "vs-dark" : "light"}
+                      value={formik.values.arguments}
+                      onChange={(value) => formik.setFieldValue("arguments", value || "")}
+                      options={{
+                        minimap: { enabled: false },
+                        fontSize: 12,
+                        formatOnPaste: true,
+                        scrollBeyondLastLine: false,
+                        padding: { top: 12, bottom: 12 },
+                      }}
+                    />
+                  </div>
                   {formik.touched.arguments && formik.errors.arguments && (
                     <p className="flex items-center gap-1 text-[12px] text-red-600">
                       <svg
@@ -1136,7 +1179,60 @@ const ToolForm: React.FC<ToolFormProps> = ({
           </form>
         </div>
       </div>
+      {/* Fullscreen Editor Modal */}
+      {fullScreenEditor && (
+        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm">
+          <div className="relative flex h-[calc(100vh-4rem)] w-[calc(100vw-4rem)] flex-col overflow-hidden rounded-xl border border-[#313131] bg-[#1e1e1e] shadow-2xl">
+            
+            {/* Modal Header */}
+            <div className="flex items-center justify-between border-b border-[#313131] bg-white dark:bg-[#252525] px-4 py-3">
+              <div className="flex items-center gap-3">
+                <span className="text-[13px] font-medium text-black dark:text-white">
+                  {fullScreenEditor === "code" ? "Implementation Code" : "Arguments (JSON)"}
+                </span>
+                <span className="inline-flex items-center rounded bg-gray-300 dark:bg-gray-700 px-2 py-0.5 text-xs text-black dark:text-gray-300">
+                  {fullScreenEditor === "code" ? formik.values.type : "JSON"}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setFullScreenEditor(null)}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded bg-white dark:bg-gray-700 px-3 py-1.5 text-xs text-black dark:text-gray-300 hover:bg-gray-300"
+              >
+                <FiMinimize size={13} />
+                Exit Fullscreen
+              </button>
+            </div>
 
+            {/* Editor */}
+            <div className="flex-1 overflow-hidden">
+              <Editor
+                height="100%"
+                language={
+                  fullScreenEditor === "code"
+                    ? formik.values.type === "JS" ? "javascript" : "plaintext"
+                    : "json"
+                }
+                theme={isDark ? "vs-dark" : "light"}
+                value={fullScreenEditor === "code" ? formik.values.code : formik.values.arguments}
+                onChange={(value) =>
+                  formik.setFieldValue(
+                    fullScreenEditor === "code" ? "code" : "arguments",
+                    value || ""
+                  )
+                }
+                options={{
+                  minimap: { enabled: true },
+                  fontSize: 14,
+                  scrollBeyondLastLine: false,
+                  padding: { top: 16, bottom: 16 },
+                  formatOnPaste: true,
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
