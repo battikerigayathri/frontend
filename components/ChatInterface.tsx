@@ -168,6 +168,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [requestingConversationId, setRequestingConversationId] = useState<string | null>(null);
+  const [requestingMessageId, setRequestingMessageId] = useState<string | null>(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isDesktopSidebarOpen, setIsDesktopSidebarOpen] = useState(true);
   const [hoveredMessageId, setHoveredMessageId] = useState<string | null>(null);
@@ -179,6 +180,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const currentConversationIdRef = useRef(currentConversationId);
+  const newChatInstanceIdRef = useRef<number>(Date.now());
   const router = useRouter();
   const searchParams = useSearchParams();
   const [chatId, setChatId] = useState<string | null>(null);
@@ -621,7 +624,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         setCurrentConversationId(storedConversationId);
         setConversationCreated(false);
       } else {
-
+        newChatInstanceIdRef.current = Date.now();
         setCurrentConversationId("NEW");
         setMessages([]);
         setConversationCreated(true);
@@ -656,6 +659,10 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       }
     }
   }, [currentConversationId]);
+
+  useEffect(() => {
+  currentConversationIdRef.current = currentConversationId;
+}, [currentConversationId]);
 
 
   useEffect(() => {
@@ -858,6 +865,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
     // Set the requesting conversation ID to track which conversation is processing
     setRequestingConversationId(originalConversationId);
+    setRequestingMessageId(userMessage.id);
+    const originalNewChatInstance = newChatInstanceIdRef.current;
 
     const inputContent = contentToSend;
     setInputValue("");
@@ -876,6 +885,21 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
       if (onSendMessage) {
         response = await onSendMessage(inputContent, userMessage.files);
+        // Check if user is still on the same chat where this message was initiated
+        const userIsStillOnSameChat =
+          (originalConversationId === "NEW" 
+            ? currentConversationIdRef.current === "NEW" && newChatInstanceIdRef.current === originalNewChatInstance
+            : currentConversationIdRef.current === originalConversationId) ||
+          (originalConversationId === "NEW" && currentConversationIdRef.current === response._activeConversationId);
+          
+        // Only redirect to the newly created session if user hasn't navigated away
+        if (
+          originalConversationId === "NEW" &&
+          userIsStillOnSameChat &&
+          response._activeConversationId
+        ) {
+          setCurrentConversationId(response._activeConversationId);
+        }
       }
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
@@ -919,18 +943,39 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         setIsAdaptiveCard(true);
         setShowAdaptiveCard((prev) => ({ ...prev, [response?.["_id"]["$oid"]]: true }));
       }
+      const activeConvId = response?._activeConversationId || originalConversationId;
+
       const finalMessages = [...newMessages, assistantMessage];
-      setMessages(finalMessages);
-      updateCurrentConversation(finalMessages, currentConversationId);
-      setIsTyping(false);
-      setRequestingConversationId(null);
+      
+      const userIsStillOnSameChat =
+        (originalConversationId === "NEW" 
+          ? currentConversationIdRef.current === "NEW" && newChatInstanceIdRef.current === originalNewChatInstance
+          : currentConversationIdRef.current === originalConversationId) ||
+        (originalConversationId === "NEW" && currentConversationIdRef.current === activeConvId);
+
+      // Only update local messages array if the user is still looking at this chat
+      if (userIsStillOnSameChat) {
+        setMessages(finalMessages);
+      }
+      
+      updateCurrentConversation(finalMessages, activeConvId);
+      
+      // Only clear typing if we are still on the same chat that finished loading
+      if (requestingConversationId === originalConversationId) {
+        setIsTyping(false);
+        setRequestingConversationId(null);
+        setRequestingMessageId(null);
+      }
 
       if (originalConversationId === "NEW" || converstioncreated) {
         setConversationCreated(false);
       }
     } catch (error) {
-      setIsTyping(false);
-      setRequestingConversationId(null);
+      if (requestingConversationId === originalConversationId) {
+        setIsTyping(false);
+        setRequestingConversationId(null);
+        setRequestingMessageId(null);
+      }
       const errorText = error instanceof Error ? error.message : "Sorry, I encountered an error. Please try again.";
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
@@ -939,8 +984,16 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         timestamp: new Date(),
       };
       const finalMessages = [...newMessages, errorMessage];
-      setMessages(finalMessages);
-      updateCurrentConversation(finalMessages, currentConversationId);
+      
+      const userIsStillOnSameChat =
+        originalConversationId === "NEW" 
+          ? currentConversationIdRef.current === "NEW" && newChatInstanceIdRef.current === originalNewChatInstance
+          : currentConversationIdRef.current === originalConversationId;
+
+      if (userIsStillOnSameChat) {
+        setMessages(finalMessages);
+      }
+      updateCurrentConversation(finalMessages, originalConversationId);
       console.error("Chat error:", error);
     }
   };
@@ -982,7 +1035,6 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         const updatedTitle = generateConversationTitle(question);
         const updatedDescription =
           userMsg?.data?.agentResponse?.substring(0, 100) || "Chat conversation";
-        setCurrentConversationId(activeConversationId);
         setConversations((prev) =>
           prev.map((item) =>
             item.id === activeConversationId
@@ -1017,7 +1069,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
           },
         );
       }
-      return userMsg?.data;
+      return { ...userMsg?.data, _activeConversationId: activeConversationId };
     } catch (error) {
       console.error("onSendMessage error:", error);
       throw error;
@@ -1152,7 +1204,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       newSearchParams.delete("conversationId");
       router.replace(`${window.location.pathname}?${newSearchParams.toString()}`, { scroll: false });
 
-
+      newChatInstanceIdRef.current = Date.now();
       setCurrentConversationId("NEW");
       setMessages([]);
       setConversationCreated(true);
@@ -1191,6 +1243,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             // If only NEW conversation remains or no conversations, select NEW
             const newConv = remaining.find((c) => c.id === "NEW");
             if (newConv) {
+              newChatInstanceIdRef.current = Date.now();
               setCurrentConversationId("NEW");
               setMessages([]);
             } else {
@@ -1494,6 +1547,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
     });
 
     setMessages([]);
+    newChatInstanceIdRef.current = Date.now();
     setCurrentConversationId("NEW");
     setConversationCreated(true);
 
@@ -1601,6 +1655,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
         // Reset conversation state
         setConversationCreated(true);
         setConversations((prev) => prev.filter((c) => c.id !== "NEW"));
+        newChatInstanceIdRef.current = Date.now();
         setCurrentConversationId("NEW");
         setMessages([]);
 
@@ -1669,11 +1724,12 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       { cache: "no-store" }
     );
   };
-  const isResponseGenerating =
-    isTyping ||
-    conversationLoading ||
-    requestingConversationId === currentConversationId;
+  const isActiveTyping = 
+    isTyping && 
+    requestingConversationId === currentConversationId && 
+    (requestingConversationId !== "NEW" || messages.some((m) => m.id === requestingMessageId));
 
+  const isResponseGenerating = isActiveTyping || conversationLoading;
 
   return (
     <div className="to-primary-medium/10 flex h-screen overflow-hidden bg-gradient-to-br from-[#bab9ff]/5 dark:from-gray-900 dark:to-gray-800">
@@ -1756,7 +1812,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                         : selectedAgents.map((item) => item.name).join(", ")
                       : chatConfig?.name || "VGen AI General Assistant"}
 
-                    {(isTyping || conversationLoading || isInitialLoading) && (
+                    {(isResponseGenerating || isInitialLoading) && (
                       <DotLoader />
                     )}
                   </h1>
@@ -2359,7 +2415,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
             )}
 
             {/* Typing Indicator */}
-            {isTyping && requestingConversationId === currentConversationId && (
+            {isActiveTyping && (
               <div className="flex items-start space-x-3">
                 <div className="">
                   <img
@@ -2543,7 +2599,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                     placeholder="Ask anything about your business..."
                     disabled={
                       isLoading ||
-                      isTyping ||
+                      isActiveTyping ||
                       isRecording ||
                       recordingRes ||
                       conversationLoading
@@ -2798,7 +2854,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                       isLoading ||
                       isRecording ||
                       recordingRes ||
-                      conversationLoading
+                      conversationLoading ||
+                      isActiveTyping
                     }
                     className="flex cursor-pointer items-center justify-center rounded-[12px] bg-gradient-to-r from-[#5F32BF] to-[#7E43FF] p-2 text-white transition hover:bg-gradient-to-b hover:from-[#D7C5FF] hover:to-[#6930d3] disabled:opacity-50 dark:from-[#212121] dark:to-[#212121] dark:hover:bg-white dark:hover:text-black"
                   >
