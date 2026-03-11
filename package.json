@@ -17,6 +17,7 @@
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
     "@microsoft/teams-js": "^2.41.0",
+    "@monaco-editor/react": "^4.7.0",
     "@types/react-syntax-highlighter": "^15.5.13",
     "adaptivecards": "^3.0.5",
     "adaptivecards-react": "^1.1.1",
